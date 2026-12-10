@@ -917,3 +917,9 @@ A future agent entering this repository should act as though it has received thi
 
 - Customer register, ledger and aging include Approved, Pending Accounts Approval, Pending Manager Approval and both Correction Requested statuses. Closed approved credits retain history; rejected credits are separately disclosed unresolved exceptions, not counted in exposure. Drafts are excluded. Approval stages and payment authorization remain unchanged.
 - Aggregate dispatch balances once per dispatch; never join payment rows into credit totals. Preserve security-invoker RLS views and existing customer IDs. Individual customer ledger must expose dispatch status and transaction history separately, with office-scoped totals and exports.
+
+
+## 2026-12-10 — Billing upload chunk identity
+
+- For an order item, a nonblank invoice number and delivery number together identify a single billing chunk. Reuploads update the earliest matching chunk, including corrected billed quantity and dispatch metadata, rather than creating another chunk. Billing date, quantity, docket and transport are not identity fields.
+- A different invoice or delivery number may create a distinct chunk. Preserve the legacy fallback for missing identifiers and existing receipt information; reject a correction below already received quantity. Do not reconcile existing duplicate rows or change database schema without separate approval.

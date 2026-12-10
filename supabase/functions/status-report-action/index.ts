@@ -266,8 +266,8 @@ serve(async (req) => {
         gst_invoice_no: normNo(rawRow.gstInvoiceNo) || null,
         raw_status: clean(rawRow.rawStatus) || null,
         // Docket/transport details are mutable shipment metadata, not billing identity.
-        // Keep billed quantity so separate partial invoice lines with differing quantities remain distinct.
-        idempotency_key: idempotencyKey([activeItem.id, finalOrderNo, partNo, rawRow.billedQty, rawRow.invoiceDate, rawRow.deliveryNo, rawRow.invoiceNo]),
+        // Complete billing identity is scoped to the order item, invoice and delivery only.
+        idempotency_key: idempotencyKey([activeItem.id, 'invoice-delivery', rawRow.invoiceNo, rawRow.deliveryNo]),
         source: 'status_report_upload',
         created_by: profile.id,
         updated_at: now,
@@ -276,25 +276,28 @@ serve(async (req) => {
       // Match existing uploads by immutable invoice/delivery identity, even when their
       // old idempotency key included a blank or different docket. Never alter a receipt.
       // For insufficient identity use the legacy full key to avoid conflating shipments.
-      const completeBillingIdentity = Boolean(billingPayload.invoice_no && billingPayload.delivery_no && billingPayload.billing_date);
+      const completeBillingIdentity = Boolean(billingPayload.invoice_no && billingPayload.delivery_no);
       if (completeBillingIdentity) {
         const { data: matches, error: matchingError } = await adminClient
           .from('portal_order_item_billings')
-          .select('id, docket_no, transport_name, transport_mode, packing_detail, eway_bill_no, gst_invoice_no')
+          .select('id, received_qty, billing_date, order_reg_date, raw_status, docket_no, transport_name, transport_mode, packing_detail, eway_bill_no, gst_invoice_no')
           .eq('item_id', activeItem.id)
-          .eq('source', 'status_report_upload')
           .eq('invoice_no', billingPayload.invoice_no!)
           .eq('delivery_no', billingPayload.delivery_no!)
-          .eq('billing_date', billingPayload.billing_date!)
-          .eq('billed_qty', billingPayload.billed_qty)
-          .limit(2);
+          .order('created_at', { ascending: true })
+          .order('id', { ascending: true })
+          .limit(1);
         if (matchingError) throw matchingError;
-        if ((matches ?? []).length > 1) {
-          throw new Error('Multiple billing chunks match the same invoice/delivery/quantity. Reconcile duplicates before re-uploading.');
-        }
         if (matches?.length === 1) {
           const existing = matches[0];
+          if (billingPayload.billed_qty < num(existing.received_qty)) {
+            throw new Error('Uploaded billed quantity is below the already received quantity. Review the billing correction.');
+          }
           const metadata = {
+            billed_qty: billingPayload.billed_qty,
+            billing_date: billingPayload.billing_date || existing.billing_date,
+            order_reg_date: billingPayload.order_reg_date || existing.order_reg_date,
+            raw_status: billingPayload.raw_status || existing.raw_status,
             docket_no: billingPayload.docket_no || existing.docket_no,
             transport_name: billingPayload.transport_name || existing.transport_name,
             transport_mode: billingPayload.transport_mode || existing.transport_mode,
