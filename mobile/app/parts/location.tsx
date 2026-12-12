@@ -32,6 +32,8 @@ export default function PartLocationFinderScreen() {
   const [loading,setLoading] = useState(false);
   const [message,setMessage] = useState('');
   const [result,setResult] = useState<Awaited<ReturnType<typeof getPartLocationResult>> | null>(null);
+  const [recent,setRecent] = useState<string[]>([]);
+  const requestRef = useRef(0);
   const [scannerOpen,setScannerOpen] = useState(false);
   const [torch,setTorch] = useState(false);
   const [permission,requestPermission] = useCameraPermissions();
@@ -53,17 +55,22 @@ export default function PartLocationFinderScreen() {
   },[hasLocations,pulse]);
 
   async function search(value = partNo) {
-    const normalized=value.trim();
-    if(!normalized)return;
+    const normalized=value.trim().replace(/\s+/g,'').toUpperCase();
+    if(!normalized){setMessage('Enter a part number to search.');return;}
+    const requestId=++requestRef.current;
+    setPartNo(normalized);
     setLoading(true);setMessage('');setResult(null);
     try {
       const data=await getPartLocationResult(normalized);
+      if(requestId!==requestRef.current)return;
       setResult(data);
-      if(!data.part)setMessage('Part was not found in Part Master.');
+      setRecent(previous=>[normalized,...previous.filter(part=>part!==normalized)].slice(0,5));
+      if(!data.part && !data.locations.length)setMessage('Part details and location were not found.');
       else if(!data.locations.length)setMessage('No active storage location is mapped for this part.');
     } catch(error) {
+      if(requestId!==requestRef.current)return;
       setMessage(error instanceof Error?error.message:'Lookup failed.');
-    } finally {setLoading(false);}
+    } finally {if(requestId===requestRef.current)setLoading(false);}
   }
 
   async function openScanner(){
@@ -103,11 +110,18 @@ export default function PartLocationFinderScreen() {
 
   if(role==='accounts')return <View style={styles.center}><StateView icon="alert" tone="error" title="Part Location unavailable" message="This workflow is not available for Accounts."/></View>;
 
-  return <Screen title="Part Location" subtitle="Find the physical rack, bin or shelf for a part">
+  const stock=result?.inventory;
+  const reportDate=stock?.reportDate?stock.reportDate.split('-').reverse().join('/'):'Not uploaded';
+
+  return <Screen title="Part Location" subtitle="Find Jabalpur stock and storage locations">
+    <View style={styles.intro}>
+      <View style={styles.introIcon}><AppIcon name="inventory" size={21} color={colors.navy}/></View>
+      <View style={styles.copy}><Text style={styles.introTitle}>Find a Part</Text><Text style={styles.introSubtitle}>Search stock and physical storage</Text></View>
+    </View>
     <View style={styles.searchRow}>
       <View style={styles.search}>
         <AppIcon name="search" size={16} color={colors.textMuted}/>
-        <TextInput autoCapitalize="characters" autoCorrect={false} value={partNo} onChangeText={value=>{setPartNo(value);setResult(null);setMessage('');}} onSubmitEditing={()=>void search()} returnKeyType="search" placeholder="Part No." placeholderTextColor={colors.textMuted} style={styles.input}/>
+        <TextInput autoCapitalize="characters" autoCorrect={false} value={partNo} onChangeText={value=>{requestRef.current+=1;setLoading(false);setPartNo(value);setResult(null);setMessage('');}} onSubmitEditing={()=>void search()} returnKeyType="search" placeholder="Part No." placeholderTextColor={colors.textMuted} style={styles.input}/>
         <Pressable accessibilityRole="button" accessibilityLabel="Scan part barcode" onPress={()=>void openScanner()} style={styles.scanButton}>
           <AppIcon name="scan" size={20} color={colors.blue}/>
         </Pressable>
@@ -116,6 +130,7 @@ export default function PartLocationFinderScreen() {
         {loading?<ActivityIndicator color="#fff"/>:<Text style={styles.searchText}>Find</Text>}
       </Pressable>
     </View>
+    {recent.length>0 && !result && !loading?<View style={styles.recentWrap}><Text style={styles.recentTitle}>RECENT SEARCHES</Text><View style={styles.recentRow}>{recent.map(value=><Pressable key={value} onPress={()=>void search(value)} style={styles.recentChip}><Text style={styles.recentChipText}>{value}</Text></Pressable>)}</View></View>:null}
     {result?.part?<View style={[styles.partRow,hasLocations&&styles.partFound]}>
       <View style={styles.partIcon}><AppIcon name="package" size={16} color={colors.navy}/></View>
       <View style={styles.copy}>
@@ -124,6 +139,19 @@ export default function PartLocationFinderScreen() {
         <Text style={styles.meta}>DNP {formatMoney(result.part.dnp)} · {result.part.cat1||result.part.cat2||'Uncategorised'}</Text>
       </View>
     </View>:null}
+    {result?<View style={styles.stockMetrics}>
+      <View style={styles.stockCard}>
+        <Text style={styles.stockLabel}>JABALPUR AVAILABLE QTY</Text>
+        <Text style={styles.stockCount}>{stock?.available && stock.quantity!=null?stock.quantity.toLocaleString('en-IN',{maximumFractionDigits:2}):'—'}</Text>
+        <Text style={styles.stockCaption}>{stock?.available?'DBMS · '+reportDate:stock?.warning||'Not in latest Jabalpur report'}</Text>
+      </View>
+      <View style={styles.locationsCard}>
+        <Text style={styles.stockLabel}>MAPPED LOCATIONS</Text>
+        <Text style={styles.stockCount}>{result.locations.length}</Text>
+        <Text style={styles.stockCaption}>Active location master</Text>
+      </View>
+    </View>:null}
+    {result && !loading?<Pressable accessibilityRole="button" onPress={()=>void search(result.part?.part_no||partNo)} style={styles.refresh}><AppIcon name="refresh" size={14} color={colors.navy}/><Text style={styles.refreshText}>Refresh Jabalpur stock & locations</Text></Pressable>:null}
     {hasLocations?<Animated.View style={[styles.foundPanel,{transform:[{scale:pulse}]}]}>
       <View style={styles.foundHeading}>
         <View style={styles.foundIcon}><AppIcon name="mapPin" size={18} color="#087B58"/></View>
@@ -131,6 +159,7 @@ export default function PartLocationFinderScreen() {
         <AppIcon name="check" size={19} color="#087B58"/>
       </View>
       {result!.locations.map((location,index)=><LocationRow key={location.id} location={location} index={index}/>)}
+      <Text style={styles.quantityDisclosure}>Jabalpur DBMS quantity is a branch total, not a rack-wise physical count.</Text>
     </Animated.View>:null}
     {message?<View style={styles.message}><AppIcon name="alert" size={14} color={colors.warning}/><Text style={styles.messageText}>{message}</Text></View>:null}
     {['manager','admin','developer'].includes(role??'')?<Pressable onPress={()=>router.push('/parts/location-manage')} style={styles.manage}>
@@ -180,6 +209,24 @@ export default function PartLocationFinderScreen() {
 }
 
 const styles=StyleSheet.create({
+ intro:{flexDirection:'row',gap:10,alignItems:'center',backgroundColor:'#fff',borderRadius:13,borderColor:'#DCE6F1',borderWidth:1,padding:12},
+ introIcon:{width:42,height:42,backgroundColor:'#EAF3FC',alignItems:'center',justifyContent:'center',borderRadius:12},
+ introTitle:{color:colors.navy,fontSize:16,fontWeight:'900'},
+ introSubtitle:{color:colors.textMuted,fontSize:11,marginTop:2},
+ recentWrap:{gap:7},recentTitle:{fontSize:10,fontWeight:'900',color:'#6D8196',letterSpacing:.6},
+ recentRow:{flexDirection:'row',flexWrap:'wrap',gap:7},
+ recentChip:{borderRadius:9,backgroundColor:'#fff',borderWidth:1,borderColor:'#DCE6F1',paddingHorizontal:10,paddingVertical:8},
+ recentChipText:{fontSize:11,color:colors.navy,fontWeight:'800'},
+ stockMetrics:{flexDirection:'row',gap:9},
+ stockCard:{flex:1,minWidth:0,padding:12,borderWidth:1,borderColor:'#CCDFF0',borderRadius:13,backgroundColor:'#EDF5FF',justifyContent:'space-between',minHeight:104},
+ locationsCard:{flex:1,minWidth:0,padding:12,borderWidth:1,borderColor:'#DBE5EF',borderRadius:13,backgroundColor:'#F8FBFF',justifyContent:'space-between',minHeight:104},
+ stockLabel:{fontSize:9,fontWeight:'900',letterSpacing:.3,color:'#58708D'},
+ stockCount:{fontSize:26,fontWeight:'900',color:colors.navy,marginTop:5},
+ stockCaption:{fontSize:10,fontWeight:'700',color:'#64748B',marginTop:5},
+ quantityDisclosure:{fontSize:10,color:'#64748B',lineHeight:15,marginTop:3},
+ refresh:{minHeight:40,alignItems:'center',justifyContent:'center',flexDirection:'row',gap:7,borderColor:'#DCE6F1',borderWidth:1,borderRadius:10,backgroundColor:'#fff'},
+ refreshText:{fontSize:11,fontWeight:'800',color:colors.navy},
+
  center:{flex:1,justifyContent:'center',padding:spacing.xl,backgroundColor:colors.background},
  searchRow:{flexDirection:'row',gap:7},search:{flex:1,minHeight:46,flexDirection:'row',alignItems:'center',gap:7,borderWidth:1,borderColor:'#D6E2EF',borderRadius:11,paddingHorizontal:10,backgroundColor:'#fff'},
  input:{flex:1,minHeight:43,color:colors.text,fontSize:12},scanButton:{width:36,height:36,borderRadius:9,alignItems:'center',justifyContent:'center',backgroundColor:'#EDF5FF'},
