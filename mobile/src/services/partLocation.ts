@@ -14,8 +14,18 @@ async function invoke<T>(body: Record<string, unknown>): Promise<ActionResponse<
 export async function getPartLocationResult(partNo: string): Promise<{ part: PartLookup | null; locations: PartLocation[]; inventory: JabalpurStock | null }> {
   const normalized = normalizePartNo(partNo);
   if (!normalized) return { part: null, locations: [], inventory: null };
-  const [part, payload] = await Promise.all([lookupPart(normalized), invoke<{ locations: PartLocation[]; inventory?: JabalpurStock }>({ action: 'lookup', partNo: normalized })]);
-  return { part, locations: payload.locations ?? [], inventory: payload.inventory ?? null };
+  // Part Master may be temporarily unavailable; storage/stock lookup must
+  // still work independently for branch users scanning physical inventory.
+  const [partResult, payloadResult] = await Promise.allSettled([
+    lookupPart(normalized),
+    invoke<{ locations: PartLocation[]; inventory?: JabalpurStock }>({ action: 'lookup', partNo: normalized }),
+  ]);
+  if (payloadResult.status === 'rejected') throw payloadResult.reason;
+  return {
+    part: partResult.status === 'fulfilled' ? partResult.value : null,
+    locations: payloadResult.value.locations ?? [],
+    inventory: payloadResult.value.inventory ?? null,
+  };
 }
 export async function getKnownPartLocations(query: string) {
   const term = query.trim(); if (!term) return [] as string[];
