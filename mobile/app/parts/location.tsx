@@ -14,10 +14,10 @@ function LocationRow({location,index}:{location:PartLocation;index:number}) {
   const [open,setOpen]=useState(false);
   return <View style={styles.locationRow}>
     <Pressable accessibilityRole="button" accessibilityLabel={`Location ${location.location}, ${open?'collapse':'expand'} details`} onPress={()=>setOpen(value=>!value)} style={styles.locationHeader}>
-      <View style={styles.locationIndex}><Text style={styles.locationIndexText}>{index+1}</Text></View>
+      <View style={styles.locationIndex}><Text style={styles.locationIndexText}>{String(index+1).padStart(2,'0')}</Text></View>
       <AppIcon name="inventory" size={16} color="#087B58"/>
-      <Text style={styles.location}>{location.location}</Text>
-      <AppIcon name="chevronRight" size={17} color="#087B58"/>
+      <View style={styles.copy}><Text style={styles.location}>{location.location}</Text><Text style={styles.locationCaption}>STORAGE LOCATION</Text></View>
+      <AppIcon name="check" size={17} color="#13A37A"/>
     </Pressable>
     {open?<View style={styles.locationBody}>
       <Text style={styles.locationBodyText}>Location confirmed in Part Location master</Text>
@@ -115,9 +115,10 @@ export default function PartLocationFinderScreen() {
 
   return <Screen title="Part Location" subtitle="Find Jabalpur stock and storage locations">
     <View style={styles.intro}>
-      <View style={styles.introIcon}><AppIcon name="inventory" size={21} color={colors.navy}/></View>
-      <View style={styles.copy}><Text style={styles.introTitle}>Find a Part</Text><Text style={styles.introSubtitle}>Search stock and physical storage</Text></View>
+      <View style={styles.copy}><View style={styles.introEyebrow}><View style={styles.liveDot}/><Text style={styles.introKicker}>JABALPUR PARTS · LIVE FINDER</Text></View><Text style={styles.introTitle}>Find it. Locate it.</Text><Text style={styles.introSubtitle}>One search for stock and storage locations.</Text></View>
+      <View style={styles.introIcon}><AppIcon name="inventory" size={24} color="#CEEDFA"/></View>
     </View>
+    <Text style={styles.searchLabel}>SEARCH PART NUMBER</Text>
     <View style={styles.searchRow}>
       <View style={styles.search}>
         <AppIcon name="search" size={16} color={colors.textMuted}/>
@@ -142,7 +143,7 @@ export default function PartLocationFinderScreen() {
     {result?<View style={styles.stockMetrics}>
       <View style={styles.stockCard}>
         <Text style={styles.stockLabel}>JABALPUR AVAILABLE QTY</Text>
-        <Text style={styles.stockCount}>{stock?.available && stock.quantity!=null?stock.quantity.toLocaleString('en-IN',{maximumFractionDigits:2}):'—'}</Text>
+        <View style={styles.stockBigRow}><Text style={styles.stockCount}>{stock?.available && stock.quantity!=null?stock.quantity.toLocaleString('en-IN',{maximumFractionDigits:2}):'—'}</Text><Text style={styles.unitLabel}>DBMS PCS</Text></View>
         <Text style={styles.stockCaption}>{stock?.available?'DBMS · '+reportDate:stock?.warning||'Not in latest Jabalpur report'}</Text>
       </View>
       <View style={styles.locationsCard}>
@@ -154,9 +155,9 @@ export default function PartLocationFinderScreen() {
     {result && !loading?<Pressable accessibilityRole="button" onPress={()=>void search(result.part?.part_no||partNo)} style={styles.refresh}><AppIcon name="refresh" size={14} color={colors.navy}/><Text style={styles.refreshText}>Refresh Jabalpur stock & locations</Text></Pressable>:null}
     {hasLocations?<Animated.View style={[styles.foundPanel,{transform:[{scale:pulse}]}]}>
       <View style={styles.foundHeading}>
-        <View style={styles.foundIcon}><AppIcon name="mapPin" size={18} color="#087B58"/></View>
-        <View style={styles.copy}><Text style={styles.foundTitle}>Part location found</Text><Text style={styles.foundSubtitle}>{result!.locations.length} active {result!.locations.length===1?'location':'locations'} · Tap a location to expand</Text></View>
-        <AppIcon name="check" size={19} color="#087B58"/>
+        <View style={styles.foundIcon}><AppIcon name="mapPin" size={19} color="#1C7399"/></View>
+        <View style={styles.copy}><Text style={styles.foundTitle}>Storage locations</Text><Text style={styles.foundSubtitle}>{result!.locations.length} mapped · Tap for details</Text></View>
+        <View style={styles.countPill}><Text style={styles.countPillText}>{result!.locations.length} FOUND</Text></View>
       </View>
       {result!.locations.map((location,index)=><LocationRow key={location.id} location={location} index={index}/>)}
       <Text style={styles.quantityDisclosure}>Jabalpur DBMS quantity is a branch total, not a rack-wise physical count.</Text>
@@ -209,38 +210,48 @@ export default function PartLocationFinderScreen() {
 }
 
 const styles=StyleSheet.create({
- intro:{flexDirection:'row',gap:10,alignItems:'center',backgroundColor:'#fff',borderRadius:13,borderColor:'#DCE6F1',borderWidth:1,padding:12},
- introIcon:{width:42,height:42,backgroundColor:'#EAF3FC',alignItems:'center',justifyContent:'center',borderRadius:12},
- introTitle:{color:colors.navy,fontSize:16,fontWeight:'900'},
- introSubtitle:{color:colors.textMuted,fontSize:11,marginTop:2},
+  introEyebrow:{flexDirection:'row',alignItems:'center',gap:7,marginBottom:10},
+  liveDot:{width:7,height:7,borderRadius:4,backgroundColor:'#51E0AD'},
+  introKicker:{fontSize:9,fontWeight:'900',letterSpacing:1.15,color:'#BCDDEA'},
+  searchLabel:{fontSize:10,fontWeight:'900',letterSpacing:1.2,color:'#587992',marginTop:3},
+  stockBigRow:{flexDirection:'row',alignItems:'baseline',gap:8},
+  unitLabel:{fontSize:9,fontWeight:'800',color:'#B7DAEA'},
+  locationCaption:{marginTop:4,fontSize:9,fontWeight:'800',letterSpacing:.8,color:'#859BAB'},
+  countPill:{borderRadius:20,paddingVertical:7,paddingHorizontal:10,backgroundColor:'#E7F4FC'},
+  countPillText:{fontSize:9,fontWeight:'900',color:'#216B8E'},
+
+ intro:{minHeight:145,flexDirection:'row',gap:10,alignItems:'center',backgroundColor:'#0D3557',borderRadius:23,borderColor:'#194F78',borderWidth:1,padding:21,shadowColor:'#092E55',shadowOpacity:.16,shadowRadius:20,shadowOffset:{width:0,height:9},elevation:5},
+ introIcon:{width:55,height:55,backgroundColor:'#FFFFFF16',alignItems:'center',justifyContent:'center',borderRadius:16,borderWidth:1,borderColor:'#FFFFFF22'},
+ introTitle:{color:'#fff',fontSize:23,fontWeight:'900',letterSpacing:-.6},
+ introSubtitle:{color:'#BDDBEC',fontSize:11,marginTop:5,lineHeight:17},
  recentWrap:{gap:7},recentTitle:{fontSize:10,fontWeight:'900',color:'#6D8196',letterSpacing:.6},
  recentRow:{flexDirection:'row',flexWrap:'wrap',gap:7},
  recentChip:{borderRadius:9,backgroundColor:'#fff',borderWidth:1,borderColor:'#DCE6F1',paddingHorizontal:10,paddingVertical:8},
  recentChipText:{fontSize:11,color:colors.navy,fontWeight:'800'},
- stockMetrics:{flexDirection:'row',gap:9},
- stockCard:{flex:1,minWidth:0,padding:12,borderWidth:1,borderColor:'#CCDFF0',borderRadius:13,backgroundColor:'#EDF5FF',justifyContent:'space-between',minHeight:104},
- locationsCard:{flex:1,minWidth:0,padding:12,borderWidth:1,borderColor:'#DBE5EF',borderRadius:13,backgroundColor:'#F8FBFF',justifyContent:'space-between',minHeight:104},
- stockLabel:{fontSize:9,fontWeight:'900',letterSpacing:.3,color:'#58708D'},
- stockCount:{fontSize:26,fontWeight:'900',color:colors.navy,marginTop:5},
- stockCaption:{fontSize:10,fontWeight:'700',color:'#64748B',marginTop:5},
+ stockMetrics:{flexDirection:'row',gap:10},
+ stockCard:{flex:1.3,minWidth:0,padding:16,borderWidth:1,borderColor:'#1A557E',borderRadius:20,backgroundColor:'#0D3557',justifyContent:'space-between',minHeight:160,shadowColor:'#06335C',shadowOpacity:.16,shadowRadius:14,elevation:3},
+ locationsCard:{flex:1,minWidth:0,padding:14,borderWidth:1,borderColor:'#DCE9F1',borderRadius:20,backgroundColor:'#EDF6FC',justifyContent:'space-between',minHeight:160},
+ stockLabel:{fontSize:9,fontWeight:'900',letterSpacing:.5,color:'#A8CDDF'},
+ stockCount:{fontSize:44,fontWeight:'900',color:'#FFFFFF',marginTop:7,letterSpacing:-1.5},
+ stockCaption:{fontSize:10,fontWeight:'700',color:'#B6D5E5',marginTop:8,lineHeight:15},
  quantityDisclosure:{fontSize:10,color:'#64748B',lineHeight:15,marginTop:3},
- refresh:{minHeight:40,alignItems:'center',justifyContent:'center',flexDirection:'row',gap:7,borderColor:'#DCE6F1',borderWidth:1,borderRadius:10,backgroundColor:'#fff'},
+ refresh:{minHeight:46,alignItems:'center',justifyContent:'center',flexDirection:'row',gap:9,borderColor:'#D4E5F0',borderWidth:1,borderRadius:13,backgroundColor:'#fff'},
  refreshText:{fontSize:11,fontWeight:'800',color:colors.navy},
 
  center:{flex:1,justifyContent:'center',padding:spacing.xl,backgroundColor:colors.background},
- searchRow:{flexDirection:'row',gap:7},search:{flex:1,minHeight:46,flexDirection:'row',alignItems:'center',gap:7,borderWidth:1,borderColor:'#D6E2EF',borderRadius:11,paddingHorizontal:10,backgroundColor:'#fff'},
- input:{flex:1,minHeight:43,color:colors.text,fontSize:12},scanButton:{width:36,height:36,borderRadius:9,alignItems:'center',justifyContent:'center',backgroundColor:'#EDF5FF'},
- searchButton:{width:64,minHeight:46,alignItems:'center',justifyContent:'center',borderRadius:11,backgroundColor:colors.navy},searchText:{color:'#fff',fontSize:10,fontWeight:'900'},disabled:{opacity:.5},
- partRow:{minHeight:60,flexDirection:'row',alignItems:'center',gap:9,padding:10,borderRadius:12,borderWidth:1,borderColor:'#E1E7EE',backgroundColor:'#fff'},
- partFound:{borderColor:'#B4DFCB',backgroundColor:'#F3FBF7'},partIcon:{width:34,height:34,borderRadius:9,alignItems:'center',justifyContent:'center',backgroundColor:'#E8F2FC'},
- copy:{flex:1,minWidth:0},partNo:{color:colors.text,fontSize:12,fontWeight:'900'},description:{color:colors.textMuted,fontSize:10,fontWeight:'700',marginTop:2},meta:{color:'#6D7B8B',fontSize:9,fontWeight:'700',marginTop:4},
- foundPanel:{gap:8,padding:11,borderRadius:16,borderWidth:1.3,borderColor:'#72C7A4',backgroundColor:'#E8F8F0',shadowColor:'#15865E',shadowOpacity:.12,shadowRadius:8,shadowOffset:{width:0,height:3},elevation:2},
- foundHeading:{flexDirection:'row',gap:9,alignItems:'center',paddingVertical:4},foundIcon:{width:34,height:34,borderRadius:10,backgroundColor:'#D0F1E0',alignItems:'center',justifyContent:'center'},
- foundTitle:{color:'#075D43',fontSize:13,fontWeight:'900'},foundSubtitle:{color:'#42826D',fontSize:9,marginTop:2},
- locationRow:{borderRadius:11,borderWidth:1,borderColor:'#BFE4D3',backgroundColor:'#FFFFFF',overflow:'hidden'},
- locationHeader:{minHeight:48,flexDirection:'row',alignItems:'center',gap:8,paddingHorizontal:10},
- locationIndex:{width:25,height:25,borderRadius:8,alignItems:'center',justifyContent:'center',backgroundColor:'#E0F6EA'},locationIndexText:{color:'#087B58',fontSize:10,fontWeight:'900'},
- location:{flex:1,color:'#15392D',fontSize:12,fontWeight:'900'},locationBody:{paddingHorizontal:12,paddingBottom:10,gap:4,borderTopColor:'#E0F1E8',borderTopWidth:1,paddingTop:8},
+ searchRow:{flexDirection:'row',gap:9},search:{flex:1,minHeight:56,flexDirection:'row',alignItems:'center',gap:9,borderWidth:1,borderColor:'#BDD9E8',borderRadius:16,paddingHorizontal:12,backgroundColor:'#fff',shadowColor:'#113D5B',shadowOpacity:.05,shadowRadius:8,elevation:2},
+ input:{flex:1,minHeight:54,color:'#0C2C4A',fontWeight:'800',fontSize:14},scanButton:{width:43,height:43,borderRadius:13,alignItems:'center',justifyContent:'center',backgroundColor:'#E4F3FC'},
+ searchButton:{width:74,minHeight:56,alignItems:'center',justifyContent:'center',borderRadius:16,backgroundColor:'#0B3559',shadowColor:'#0A4165',shadowOpacity:.2,shadowRadius:8,elevation:2},searchText:{color:'#fff',fontSize:12,fontWeight:'900'},disabled:{opacity:.5},
+ partRow:{minHeight:95,flexDirection:'row',alignItems:'center',gap:12,padding:15,borderRadius:19,borderWidth:1,borderColor:'#DFE9F2',backgroundColor:'#F9FCFF'},
+ partFound:{borderColor:'#C9E4EE',backgroundColor:'#F8FBFF'},partIcon:{width:46,height:46,borderRadius:14,alignItems:'center',justifyContent:'center',backgroundColor:'#E5F2FA'},
+ copy:{flex:1,minWidth:0},partNo:{color:'#0C2C4A',fontSize:19,fontWeight:'900',letterSpacing:-.35},description:{color:'#647E93',fontSize:11,fontWeight:'700',marginTop:4},meta:{color:'#25688B',fontSize:10,fontWeight:'900',marginTop:5},
+ foundPanel:{gap:11,padding:15,borderRadius:20,borderWidth:1,borderColor:'#DFEAF2',backgroundColor:'#F7FBFF',shadowColor:'#113C61',shadowOpacity:.06,shadowRadius:12,elevation:2},
+ foundHeading:{flexDirection:'row',gap:9,alignItems:'center',paddingVertical:4},foundIcon:{width:40,height:40,borderRadius:12,backgroundColor:'#E4F3FC',alignItems:'center',justifyContent:'center'},
+ foundTitle:{color:'#103650',fontSize:16,fontWeight:'900'},foundSubtitle:{color:'#7996A9',fontSize:10,marginTop:4},
+ locationRow:{borderRadius:16,borderWidth:1,borderColor:'#D4E6EF',backgroundColor:'#FFFFFF',overflow:'hidden'},
+ locationHeader:{minHeight:74,flexDirection:'row',alignItems:'center',gap:10,paddingHorizontal:13},
+ locationIndex:{width:31,height:31,borderRadius:9,alignItems:'center',justifyContent:'center',backgroundColor:'#E5F3FC'},locationIndexText:{color:'#236D94',fontSize:11,fontWeight:'900'},
+ location:{color:'#123850',fontSize:14,fontWeight:'900'},locationBody:{paddingHorizontal:12,paddingBottom:10,gap:4,borderTopColor:'#E0F1E8',borderTopWidth:1,paddingTop:8},
  locationBodyText:{fontSize:10,color:'#287357',fontWeight:'700'},quantityNote:{fontSize:9,color:'#64748B'},
  message:{flexDirection:'row',alignItems:'center',gap:7,paddingHorizontal:10,paddingVertical:9,borderRadius:10,backgroundColor:colors.warningSoft},
  messageText:{flex:1,color:colors.warning,fontSize:10,fontWeight:'700'},
