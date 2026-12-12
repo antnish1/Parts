@@ -8,6 +8,16 @@ export type PartLocation = {
   updated_at?: string | null;
 };
 
+export type PartLocationInventory = {
+  branch: 'JABALPUR_PARTS';
+  reportDate: string | null;
+  quantity: number | null;
+  available: boolean;
+  warning: string | null;
+};
+
+export type PartLocationLookup = { locations: PartLocation[]; inventory: PartLocationInventory | null };
+
 type ActionResponse<T> = {
   ok?: boolean;
   error?: string;
@@ -43,11 +53,16 @@ async function invokePartLocationAction<T>(body: Record<string, unknown>): Promi
   return data as ActionResponse<T>;
 }
 
-export async function findPartLocations(partNo: string): Promise<PartLocation[]> {
+export async function findPartLocationResult(partNo: string): Promise<PartLocationLookup> {
   const normalized = normalizePartNo(partNo);
-  if (!normalized) return [];
-  const data = await invokePartLocationAction<{ locations: PartLocation[] }>({ action: 'lookup', partNo: normalized });
-  return data.locations ?? [];
+  if (!normalized) return { locations: [], inventory: null };
+  const data = await invokePartLocationAction<PartLocationLookup>({ action: 'lookup', partNo: normalized });
+  return { locations: data.locations ?? [], inventory: data.inventory ?? null };
+}
+
+/** Legacy management consumers still require only location rows. */
+export async function findPartLocations(partNo: string): Promise<PartLocation[]> {
+  return (await findPartLocationResult(partNo)).locations;
 }
 
 export async function getKnownPartLocations(query: string): Promise<string[]> {
