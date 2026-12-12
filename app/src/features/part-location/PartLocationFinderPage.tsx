@@ -1,10 +1,10 @@
 import { FormEvent, useEffect, useMemo, useRef, useState } from 'react';
-import { Camera, MapPin, Plus, Search, X } from 'lucide-react';
+import { Camera, MapPin, PackageCheck, Plus, RefreshCw, Search, Warehouse, X } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../auth/useAuth';
 import { Button } from '../../components/ui/Button';
 import { PageCard } from '../../components/ui/PageCard';
-import { findPartLocations, type PartLocation } from '../../services/partLocation.service';
+import { findPartLocationResult, type PartLocation, type PartLocationInventory } from '../../services/partLocation.service';
 import { lookupTestPartByNo, suggestTestParts, type TestPart } from '../../services/testPart.service';
 
 const RECENT_KEY = 'pc-part-location-recent';
@@ -51,6 +51,7 @@ export function PartLocationFinderPage() {
   const [searchedPartNo, setSearchedPartNo] = useState('');
   const [part, setPart] = useState<TestPart | null>(null);
   const [locations, setLocations] = useState<PartLocation[]>([]);
+  const [inventory, setInventory] = useState<PartLocationInventory | null>(null);
   const [recent, setRecent] = useState<string[]>(() => loadRecentSearches());
   const [isSearching, setIsSearching] = useState(false);
   const [lookupWarning, setLookupWarning] = useState('');
@@ -185,16 +186,18 @@ export function PartLocationFinderPage() {
     setLookupWarning('');
     setPart(null);
     setLocations([]);
+    setInventory(null);
 
     const [locationResult, partResult] = await Promise.allSettled([
-      findPartLocations(normalized),
+      findPartLocationResult(normalized),
       lookupTestPartByNo(normalized),
     ]);
 
     if (sequence !== searchSequenceRef.current) return;
 
     if (locationResult.status === 'fulfilled') {
-      setLocations(locationResult.value);
+      setLocations(locationResult.value.locations);
+      setInventory(locationResult.value.inventory);
     } else {
       setError(locationResult.reason instanceof Error ? locationResult.reason.message : 'Location lookup failed.');
     }
@@ -214,12 +217,15 @@ export function PartLocationFinderPage() {
     void searchForPart(partNo);
   }
 
+  const inventoryDate = inventory?.reportDate ? inventory.reportDate.split('-').reverse().join('/') : 'Not uploaded';
+
   return (
     <PageCard eyebrow="Inventory" title="Part Location Finder" description="Find the physical storage location of a part.">
-      <div className="mx-auto max-w-3xl space-y-3">
-        <form onSubmit={handleSubmit} className="rounded-xl border border-[#d9e2ec] bg-white p-3 shadow-sm">
+      <div className="mx-auto w-full max-w-4xl space-y-3">
+        <form onSubmit={handleSubmit} className="rounded-xl border border-[#d9e2ec] bg-white p-3 shadow-sm sm:p-4">
+          <div className="mb-3 flex items-center gap-2"><span className="rounded-xl bg-[#eaf3fc] p-2 text-[#0b3765]"><Warehouse className="h-5 w-5" /></span><div><p className="text-sm font-black text-[#0b2a52]">Find a Part</p><p className="text-xs text-[#64748b]">Search Jabalpur stock and storage locations</p></div></div>
           <label htmlFor="part-location-search" className="mb-1.5 block text-[11px] font-black uppercase tracking-[0.12em] text-[#475569]">Part Number</label>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2 sm:flex-nowrap">
             <div className="relative min-w-0 flex-1">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748b]" />
               <input
@@ -274,7 +280,7 @@ export function PartLocationFinderPage() {
               ) : null}
             </div>
             <button type="button" disabled={isSearching} onClick={() => { scanLockedRef.current = false; setScannerError(''); setScannerOpen(true); }} aria-label="Scan part barcode or QR code" title="Scan part barcode or QR code" className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#cbd5e1] bg-[#f8fbff] text-[#0f4c81] hover:bg-[#eef8ff] disabled:opacity-50"><Camera className="h-5 w-5" /></button>
-            <Button type="submit" disabled={isSearching} className="h-11 shrink-0 rounded-xl px-4">{isSearching ? 'Searching…' : 'Search'}</Button>
+            <Button type="submit" disabled={isSearching} className="h-11 w-full shrink-0 rounded-xl px-4 sm:w-auto">{isSearching ? 'Searching…' : 'Search'}</Button>
           </div>
 
           {!searchedPartNo && recent.length > 0 ? (
@@ -307,41 +313,51 @@ export function PartLocationFinderPage() {
         {lookupWarning ? <div className="rounded-xl border border-[#fde68a] bg-[#fffbeb] px-3 py-2.5 text-xs font-semibold text-[#92400e]">{lookupWarning}</div> : null}
 
         {searchedPartNo && !isSearching ? (
-          <section className="overflow-hidden rounded-xl border border-[#d9e2ec] bg-white shadow-sm">
-            <div className="border-b border-[#e2e8f0] p-3">
-              <div className="flex items-start justify-between gap-3">
-                <div className="min-w-0">
-                  <p className="text-[10px] font-black uppercase tracking-[0.14em] text-[#64748b]">Part</p>
-                  <h2 className="break-all text-lg font-black text-[#0f172a]">{searchedPartNo}</h2>
-                  <p className="mt-0.5 text-sm font-semibold text-[#475569]">{part?.description || 'Part description unavailable'}</p>
-                  {part?.dnp != null ? <p className="mt-1 text-xs font-black text-[#0f4c81]">DNP ₹{part.dnp.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</p> : null}
-                </div>
-                {canManage ? <Button type="button" variant="secondary" className="shrink-0 rounded-lg px-3 py-2 text-xs" onClick={() => navigate(`/parts/location-finder/manage?partNo=${encodeURIComponent(searchedPartNo)}`)}><Plus className="h-4 w-4" />Add</Button> : null}
+          <section aria-label="Part lookup result" className="overflow-hidden rounded-xl border border-[#d9e2ec] bg-white shadow-sm">
+            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#e2e8f0] p-3 sm:p-4">
+              <div className="min-w-0 flex-1">
+                <p className="text-[10px] font-black uppercase tracking-[0.14em] text-[#64748b]">Part found / searched</p>
+                <h2 className="break-all text-lg font-black text-[#0b2a52]">{searchedPartNo}</h2>
+                <p className="mt-1 text-sm text-[#475569]">{part?.description || 'Description unavailable'}</p>
+                {part?.dnp != null ? <p className="mt-1 text-xs font-bold text-[#0f4c81]">DNP ₹{part.dnp.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</p> : null}
+              </div>
+              <div className="flex shrink-0 gap-2">
+                <button type="button" onClick={() => void searchForPart(searchedPartNo)} aria-label="Refresh Jabalpur stock and locations" className="inline-flex h-10 items-center gap-2 rounded-lg border border-[#cbd5e1] bg-white px-3 text-xs font-bold text-[#0b2a52] hover:bg-[#f1f7fd]"><RefreshCw className="h-4 w-4" /><span className="hidden sm:inline">Refresh</span></button>
+                {canManage ? <Button type="button" variant="secondary" className="rounded-lg px-3 py-2 text-xs" onClick={() => navigate(`/parts/location-finder/manage?partNo=${encodeURIComponent(searchedPartNo)}`)}><Plus className="h-4 w-4" />Add</Button> : null}
               </div>
             </div>
-
-            <div className="p-3">
-              <div className="mb-2 flex items-center justify-between gap-2">
-                <p className="text-[11px] font-black uppercase tracking-[0.12em] text-[#475569]">{locations.length === 1 ? '1 Location Found' : `${locations.length} Locations Found`}</p>
+            <div className="grid grid-cols-2 gap-2 p-3 sm:gap-3 sm:p-4">
+              <div className="min-w-0 rounded-xl border border-[#dce6f1] bg-[#f0f6fd] p-3">
+                <p className="text-[10px] font-black uppercase tracking-wide text-[#58708d]">Jabalpur Available Qty</p>
+                <p className="mt-1 text-2xl font-black tabular-nums text-[#0b2a52]">{inventory?.available && inventory.quantity != null ? inventory.quantity.toLocaleString('en-IN', { maximumFractionDigits: 2 }) : '—'}</p>
+                <p className="mt-1 text-[10px] font-semibold text-[#64748b]">{inventory?.available ? `DBMS inventory · ${inventoryDate}` : inventory?.warning || 'Not in latest Jabalpur report'}</p>
               </div>
-
-              {locations.length > 0 ? (
-                <div className="grid gap-2 sm:grid-cols-2">
-                  {locations.map((item) => (
-                    <div key={item.id} className="flex min-h-[64px] items-center gap-3 rounded-xl border border-[#dbe4ee] bg-[#f8fbff] px-3 py-2.5">
-                      <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#e6f4ff] text-[#0f4c81]"><MapPin className="h-4 w-4" /></span>
-                      <p className="break-words text-base font-black leading-tight text-[#0f172a]">{item.location}</p>
+              <div className="min-w-0 rounded-xl border border-[#dce6f1] bg-[#f8fbff] p-3">
+                <p className="text-[10px] font-black uppercase tracking-wide text-[#58708d]">Mapped Locations</p>
+                <p className="mt-1 text-2xl font-black tabular-nums text-[#0b2a52]">{locations.length}</p>
+                <p className="mt-1 text-[10px] font-semibold text-[#64748b]">Active location master</p>
+              </div>
+            </div>
+            {inventory?.warning ? <p role="status" className="mx-3 mb-2 rounded-lg bg-[#fffbeb] px-3 py-2 text-xs font-semibold text-[#92400e]">{inventory.warning}</p> : null}
+            <div className="px-3 pb-3 sm:px-4 sm:pb-4">
+              <div className="mb-2 flex items-center justify-between">
+                <p className="text-xs font-black uppercase tracking-wide text-[#334155]">Storage Locations</p>
+                <span className="text-xs font-semibold text-[#64748b]">{locations.length} found</span>
+              </div>
+              {locations.length ? (
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  {locations.map((item, index) => (
+                    <div key={item.id} className="flex min-h-[64px] items-center gap-3 rounded-xl border border-[#dbe4ee] bg-white p-3">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#eaf3fc] text-[#0f4c81]"><MapPin className="h-4 w-4" /></span>
+                      <div className="min-w-0 flex-1"><p className="break-words text-sm font-black text-[#0f172a]">{item.location}</p><p className="mt-0.5 text-[10px] font-semibold text-[#64748b]">Location {index + 1}</p></div>
+                      <PackageCheck className="h-4 w-4 shrink-0 text-[#17835f]" aria-hidden="true" />
                     </div>
                   ))}
                 </div>
               ) : (
-                <div className="rounded-xl border border-dashed border-[#cbd5e1] bg-[#f8fafc] px-4 py-6 text-center">
-                  <MapPin className="mx-auto h-6 w-6 text-[#94a3b8]" />
-                  <p className="mt-2 text-sm font-black text-[#334155]">No location recorded</p>
-                  <p className="mt-1 text-xs font-semibold text-[#64748b]">This part does not yet have an active physical location in Parts Connect.</p>
-                  {canManage ? <Button type="button" className="mt-3 rounded-lg px-3 py-2 text-xs" onClick={() => navigate(`/parts/location-finder/manage?partNo=${encodeURIComponent(searchedPartNo)}`)}><Plus className="h-4 w-4" />Add Location</Button> : null}
-                </div>
+                <div className="rounded-xl border border-dashed border-[#cbd5e1] bg-[#f8fafc] p-5 text-center"><MapPin className="mx-auto h-6 w-6 text-[#94a3b8]" /><p className="mt-2 text-sm font-bold text-[#334155]">No location mapped</p><p className="mt-1 text-xs text-[#64748b]">This part does not have an active storage location yet.</p>{canManage ? <Button type="button" className="mt-3 rounded-lg px-3 py-2 text-xs" onClick={() => navigate(`/parts/location-finder/manage?partNo=${encodeURIComponent(searchedPartNo)}`)}><Plus className="h-4 w-4" />Add Location</Button> : null}</div>
               )}
+              <p className="mt-3 text-[10px] text-[#64748b]">Jabalpur quantity is the total DBMS stock, not a rack-wise physical count. Other branches are excluded.</p>
             </div>
           </section>
         ) : null}
