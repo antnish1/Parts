@@ -60,13 +60,13 @@ replaceOnce(
 
 // Keep page/section widths untouched. Only the KPI strip scrolls horizontally.
 replaceOnce(
-  '<div className="mb-2 grid grid-cols-2 gap-2 md:grid-cols-7">{[',
+  '<div className="mb-2 grid grid-cols-2 gap-2 md:grid-cols-8">{[',
   '<div className="mb-2 w-full max-w-full min-w-0 overflow-x-auto overscroll-x-contain pb-1" aria-label="Order status cards" tabIndex={0}><div className="flex w-max min-w-full gap-2">{[',
   'horizontal KPI scroll container',
 );
 
 replaceOnce(
-  "['dispatched', 'Dispatched', counts.dispatched, kpiValues.dispatched],\n        ['received', 'Received', counts.received, kpiValues.received],\n        ['rejected', 'Rejected', counts.rejected, kpiValues.rejected],",
+  "['dispatched', 'Dispatched', counts.dispatched, kpiValues.dispatched],\n        ['received', 'Received', counts.received, kpiValues.received],\n        ['issued', 'Issued', counts.issued, kpiValues.issued],\n        ['rejected', 'Rejected', counts.rejected, kpiValues.rejected],",
   "['dispatched', 'Dispatched', counts.dispatched, kpiValues.dispatched],\n        ['partially_dispatched', 'Partially Dispatched', counts.partially_dispatched, kpiValues.partially_dispatched],\n        ['received', 'Received', counts.received, kpiValues.received],\n        ['partially_received', 'Partially Received', counts.partially_received, kpiValues.partially_received],\n        ['issued', 'Issued', counts.issued, kpiValues.issued],\n        ['partially_issued', 'Partially Issued', counts.partially_issued, kpiValues.partially_issued],\n        ['rejected', 'Rejected', counts.rejected, kpiValues.rejected],\n        ['other', 'Other', counts.other, kpiValues.other],",
   'ordered KPI cards',
 );
