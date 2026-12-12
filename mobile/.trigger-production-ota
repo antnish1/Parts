@@ -1,6 +1,7 @@
-publish production Android OTA: Jabalpur-only Part Location Finder inventory and mobile-first cards
-source: babd57d8f952e42249350cf84415a8c98b5f8587
+publish production OTA: premium Part Location Finder UI for Android
+source: 933a0747c7361cff293f2084a11d56d4661b2e29
 requested: 2026-12-12
-reason: user explicitly requested implementation on both web and Android after review and CI
+scope: native screen styling only; Jabalpur stock unchanged
+channel: production
 runtime: 0.2.0
 apk_aab: none
