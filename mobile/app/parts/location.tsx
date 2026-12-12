@@ -147,9 +147,9 @@ export default function PartLocationFinderScreen() {
         <Text style={styles.stockCaption}>{stock?.available?'DBMS · '+reportDate:stock?.warning||'Not in latest Jabalpur report'}</Text>
       </View>
       <View style={styles.locationsCard}>
-        <Text style={styles.stockLabel}>MAPPED LOCATIONS</Text>
-        <Text style={styles.stockCount}>{result.locations.length}</Text>
-        <Text style={styles.stockCaption}>Active location master</Text>
+        <Text style={styles.locationsLabel}>MAPPED LOCATIONS</Text>
+        <Text style={styles.locationsCount}>{result.locations.length}</Text>
+        <Text style={styles.locationsCaption}>Active location master</Text>
       </View>
     </View>:null}
     {result && !loading?<Pressable accessibilityRole="button" onPress={()=>void search(result.part?.part_no||partNo)} style={styles.refresh}><AppIcon name="refresh" size={14} color={colors.navy}/><Text style={styles.refreshText}>Refresh Jabalpur stock & locations</Text></Pressable>:null}
@@ -210,6 +210,10 @@ export default function PartLocationFinderScreen() {
 }
 
 const styles=StyleSheet.create({
+  locationsLabel:{fontSize:10,fontWeight:'900',letterSpacing:.5,color:'#557C98'},
+  locationsCount:{fontSize:44,fontWeight:'900',color:'#0D3557',marginTop:7,letterSpacing:-1.5},
+  locationsCaption:{fontSize:10,fontWeight:'700',color:'#60839B',marginTop:8,lineHeight:15},
+
   introEyebrow:{flexDirection:'row',alignItems:'center',gap:7,marginBottom:10},
   liveDot:{width:7,height:7,borderRadius:4,backgroundColor:'#51E0AD'},
   introKicker:{fontSize:9,fontWeight:'900',letterSpacing:1.15,color:'#BCDDEA'},
