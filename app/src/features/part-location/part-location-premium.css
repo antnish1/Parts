@@ -1,0 +1,85 @@
+
+/* Parts Connect · Warehouse Finder design layer. Visual-only: preserves all lookup and role logic. */
+.pc-locator-premium { --pc-deep:#082b4c; --pc-mid:#155681; --pc-line:#dce8f1; color:#102f49; }
+.pc-locator-premium .pc-locator-search {
+  position:relative; isolation:isolate; border:1px solid #c8deed!important;
+  border-radius:24px!important; padding:18px!important;
+  background:#fff!important; overflow:visible;
+  box-shadow:0 22px 52px -38px rgba(4,49,94,.5),0 1px 5px rgba(15,52,88,.06)!important;
+}
+.pc-locator-premium .pc-locator-intro {
+  position:relative; min-height:116px; padding:21px 22px;
+  margin-bottom:20px!important; overflow:hidden; border-radius:18px;
+  background:linear-gradient(122deg,#082a4b 5%,#124a77 66%,#12779b 115%);
+  color:white!important; isolation:isolate;
+}
+.pc-locator-premium .pc-locator-intro:before { content:"";position:absolute;right:-34px;top:-62px;width:208px;height:208px;border:26px solid rgba(255,255,255,.07);border-radius:100%;pointer-events:none; }
+.pc-locator-premium .pc-locator-intro:after { content:"";position:absolute;right:66px;bottom:-90px;width:180px;height:180px;border-radius:100%;background:rgba(69,190,234,.10);filter:blur(24px);pointer-events:none; }
+.pc-locator-premium .pc-locator-intro>span { background:rgba(215,242,255,.12)!important;color:#c7f0ff!important;border:1px solid rgba(255,255,255,.19);width:55px;height:55px;display:flex;align-items:center;justify-content:center;border-radius:15px!important;flex-shrink:0; }
+.pc-locator-premium .pc-locator-intro>div { z-index:1; }
+.pc-locator-premium .pc-locator-intro p:first-child {color:#fff!important;font-size:23px!important;font-weight:900!important;letter-spacing:-.6px}
+.pc-locator-premium .pc-locator-intro p:last-child {color:#c7dfeb!important;font-size:12px!important;margin-top:4px}
+.pc-locator-premium label[for="part-location-search"] { color:#648096!important; letter-spacing:.16em!important; }
+.pc-locator-premium .pc-locator-input-row {align-items:stretch;}
+.pc-locator-premium .pc-locator-input {height:55px!important; background:#f7fbfe!important; border:1px solid #cbddeb!important; border-radius:15px!important; padding-left:43px!important;font-size:15px!important;letter-spacing:.3px!important;box-shadow:0 3px 12px -10px #184c78!important; }
+.pc-locator-premium .pc-locator-input:focus { background:white!important;border-color:#49a5ce!important;box-shadow:0 0 0 4px rgba(75,175,214,.13)!important}
+.pc-locator-premium .pc-locator-scan {width:55px!important;height:55px!important;border-radius:15px!important;background:#e9f5fb!important;border:1px solid #c0dce9!important;color:#135780!important;transition:transform .2s,background .2s;}
+.pc-locator-premium .pc-locator-scan:hover {transform:translateY(-2px);background:#d5edf9!important;}
+.pc-locator-premium .pc-locator-submit {height:55px!important;border-radius:15px!important;background:linear-gradient(125deg,#0b3558,#195d87)!important;color:white!important;font-size:13px!important;font-weight:800!important;padding:0 28px!important;box-shadow:0 8px 18px -10px #0b4269!important;transition:transform .2s!important;}
+.pc-locator-premium .pc-locator-submit:hover:not(:disabled) {transform:translateY(-2px);}
+.pc-locator-premium .pc-locator-search button:not(.pc-locator-scan):not(.pc-locator-submit) { transition:background .2s; }
+.pc-locator-premium .pc-locator-search .mt-3 button {border-radius:999px!important;background:#eef6fb!important;border-color:#c9deed!important;color:#285777!important}
+.pc-locator-premium .pc-locator-results {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.86fr);grid-template-areas:"head head" "metrics storage";gap:0 0;border:1px solid #dbe8f0!important;border-radius:24px!important;box-shadow:0 24px 64px -40px rgba(11,48,81,.45)!important; background:#fff!important;}
+.pc-locator-premium .pc-locator-part-head {grid-area:head;padding:22px!important;background:linear-gradient(102deg,#f5faff,#fff)!important;border-color:#e4edf5!important;}
+.pc-locator-premium .pc-locator-part-head h2 {color:#0b2f50!important;font-size:clamp(23px,2.2vw,32px)!important;letter-spacing:-.7px!important;}
+.pc-locator-premium .pc-locator-part-head p:first-child {color:#289d75!important;letter-spacing:.15em!important;}
+.pc-locator-premium .pc-locator-part-head>div:last-child button {border-radius:12px!important;}
+.pc-locator-premium .pc-locator-metrics {grid-area:metrics;display:flex!important;flex-direction:column!important;gap:12px!important;padding:18px!important;}
+.pc-locator-premium .pc-locator-metrics>div:first-child {
+   position:relative;min-height:218px;display:flex;flex-direction:column;justify-content:space-between;
+   overflow:hidden; isolation:isolate;padding:22px!important;border-radius:20px!important;
+   border:0!important;background:linear-gradient(125deg,#092a49,#164971 65%,#146d93)!important;
+   box-shadow:0 16px 28px -21px rgba(6,44,91,.75)!important;
+}
+.pc-locator-premium .pc-locator-metrics>div:first-child:before {content:"";position:absolute;width:225px;height:225px;right:-55px;top:-75px;border-radius:100%;border:29px solid rgba(255,255,255,.06);}
+.pc-locator-premium .pc-locator-metrics>div:first-child:after {content:"";position:absolute;right:30px;bottom:-50px;width:110px;height:110px;background:#42b3db24;border-radius:50%;filter:blur(12px);}
+.pc-locator-premium .pc-locator-metrics>div:first-child p:first-child {color:#c0e0ee!important;font-size:11px!important;letter-spacing:.14em!important;}
+.pc-locator-premium .pc-locator-metrics>div:first-child .pc-locator-qty {font-size:clamp(50px,5vw,68px)!important;line-height:1!important;color:white!important;letter-spacing:-2px;}
+.pc-locator-premium .pc-locator-metrics>div:first-child p:last-child {color:#c3e3ef!important;font-size:11px!important;z-index:1;}
+.pc-locator-premium .pc-locator-metrics>div:nth-child(2) {min-height:108px;border:1px solid #dceaf3!important;border-radius:19px!important;padding:18px!important;display:grid;grid-template-columns:1fr auto;align-items:center;background:linear-gradient(120deg,#f4f9fd,#eaf4fb)!important;}
+.pc-locator-premium .pc-locator-metrics>div:nth-child(2)>p:first-child {font-weight:900!important;font-size:12px!important;letter-spacing:.1em!important;}
+.pc-locator-premium .pc-locator-metrics>div:nth-child(2)>p:nth-child(2) {grid-column:2;grid-row:1 / span 2;font-size:39px!important;letter-spacing:-1px; color:#123b60!important;}
+.pc-locator-premium .pc-locator-metrics>div:nth-child(2)>p:last-child {grid-column:1;grid-row:2;color:#607f97!important;}
+.pc-locator-premium .pc-locator-storage {grid-area:storage;min-width:0;margin:18px 18px 18px 0;padding:20px!important;border:1px solid #e2ecf4;border-radius:20px!important;background:linear-gradient(180deg,#f9fcff,#f6fafd);}
+.pc-locator-premium .pc-locator-storage>div:first-child {margin-bottom:18px!important;}
+.pc-locator-premium .pc-locator-storage>div:first-child p {color:#102f4d!important;font-size:14px!important;}
+.pc-locator-premium .pc-locator-location-list {display:flex!important;flex-direction:column!important;gap:11px!important;}
+.pc-locator-premium .pc-locator-location {min-height:80px!important;border:1px solid #d9e8f1!important;border-radius:16px!important;background:white!important;padding:13px!important;box-shadow:0 10px 21px -19px rgba(9,52,86,.4);transition:transform .2s,border-color .2s,box-shadow .2s;}
+.pc-locator-premium .pc-locator-location:hover {transform:translateY(-2px);border-color:#95c6df!important;box-shadow:0 12px 24px -18px rgba(9,52,86,.5);}
+.pc-locator-premium .pc-locator-location>span {height:46px!important;width:46px!important;border-radius:13px!important;background:#e7f4fb!important;}
+.pc-locator-premium .pc-locator-location p:first-child {font-size:14px!important;color:#0d2c46!important}
+.pc-locator-premium .pc-locator-location p:last-child {font-size:10px!important;letter-spacing:.12em!important;}
+.pc-locator-premium .pc-locator-storage>p:last-child {margin-top:22px!important;border-top:1px solid #e2eaf1;padding-top:14px;font-size:11px!important;line-height:1.6}
+@media(max-width:920px) {
+ .pc-locator-premium .pc-locator-results {grid-template-columns:1fr;grid-template-areas:"head" "metrics" "storage";}
+ .pc-locator-premium .pc-locator-metrics {display:grid!important;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px!important;padding:12px!important}
+ .pc-locator-premium .pc-locator-metrics>div:first-child {min-height:145px;padding:16px!important}
+ .pc-locator-premium .pc-locator-metrics>div:nth-child(2) {display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;min-height:145px;padding:16px!important}
+ .pc-locator-premium .pc-locator-storage {margin:0 12px 12px!important;padding:15px!important}
+}
+@media(max-width:520px) {
+ .pc-locator-premium .pc-locator-search {padding:10px!important;border-radius:20px!important}
+ .pc-locator-premium .pc-locator-intro {padding:20px 16px;min-height:103px;border-radius:16px!important}
+ .pc-locator-premium .pc-locator-intro p:first-child {font-size:20px!important}
+ .pc-locator-premium .pc-locator-input-row {display:grid!important;grid-template-columns:minmax(0,1fr) 55px!important;gap:8px!important}
+ .pc-locator-premium .pc-locator-input-row>div {grid-column:1;}
+ .pc-locator-premium .pc-locator-scan {grid-column:2;grid-row:1}
+ .pc-locator-premium .pc-locator-submit {grid-column:1/-1;width:100%!important}
+ .pc-locator-premium .pc-locator-part-head {padding:15px!important}
+ .pc-locator-premium .pc-locator-metrics>div:first-child .pc-locator-qty {font-size:49px!important}
+ .pc-locator-premium .pc-locator-metrics>div:nth-child(2)>p:nth-child(2) {font-size:33px!important}
+ .pc-locator-premium .pc-locator-storage {margin:0 10px 10px!important}
+}
+@media(prefers-reduced-motion:reduce) {
+ .pc-locator-premium *, .pc-locator-premium *:before,.pc-locator-premium *:after {transition:none!important;animation:none!important;}
+}
