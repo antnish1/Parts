@@ -74,7 +74,49 @@ serve(async (req) => {
         .order('location', { ascending: true });
 
       if (error) throw error;
-      return json({ ok: true, partNo: partNoNormalized, locations: data ?? [] });
+
+      // This finder intentionally shows JABALPUR_PARTS stock to every authorized
+      // portal user, independent of the login's own branch. A location mapping
+      // has no per-bin quantity; do not multiply stock across mapped locations.
+      // portal_inventory_current is an upsert history, so only the newest
+      // Jabalpur report is a valid current stock snapshot.
+      const inventory = {
+        branch: 'JABALPUR_PARTS',
+        reportDate: null as string | null,
+        quantity: null as number | null,
+        available: false,
+        warning: null as string | null,
+      };
+      try {
+        const { data: latest, error: latestError } = await adminClient
+          .from('portal_inventory_current')
+          .select('report_date')
+          .eq('branch_key', 'JABALPUR_PARTS')
+          .order('report_date', { ascending: false })
+          .limit(1)
+          .maybeSingle();
+        if (latestError) throw latestError;
+        inventory.reportDate = latest?.report_date ?? null;
+        if (inventory.reportDate) {
+          const { data: stockRows, error: stockError } = await adminClient
+            .from('portal_inventory_current')
+            .select('qty')
+            .eq('branch_key', 'JABALPUR_PARTS')
+            .eq('report_date', inventory.reportDate)
+            .eq('item_code', partNoNormalized);
+          if (stockError) throw stockError;
+          if (stockRows?.length) {
+            inventory.quantity = stockRows.reduce((total, row) => total + Number(row.qty ?? 0), 0);
+            inventory.available = true;
+          }
+        }
+      } catch (stockError) {
+        // A failed inventory lookup must not hide valid physical locations.
+        inventory.warning = 'Jabalpur inventory is temporarily unavailable.';
+        console.error('Part Location Jabalpur stock lookup:', errorMessage(stockError));
+      }
+
+      return json({ ok: true, partNo: partNoNormalized, locations: data ?? [], inventory });
     }
 
     if (action === 'suggest') {
