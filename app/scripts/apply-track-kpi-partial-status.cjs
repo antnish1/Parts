@@ -1,0 +1,88 @@
+const fs = require('fs');
+const path = require('path');
+
+// This runs AFTER the existing Track Orders KPI generation/formatting scripts.
+// Keep it idempotent so predev / prebuild can be run repeatedly.
+const filePath = path.resolve(__dirname, '../src/features/tracking/TrackOrdersPage.tsx');
+let source = fs.readFileSync(filePath, 'utf8');
+
+function replaceOnce(from, to, label) {
+  if (source.includes(to)) return;
+  if (!source.includes(from)) throw new Error('Track KPI partial-status patch: missing ' + label);
+  source = source.replace(from, to);
+}
+
+replaceOnce(
+  "import { useAuth } from '../../auth/useAuth';",
+  "import { useAuth } from '../../auth/useAuth';\nimport { trackKpiBucket } from '../../lib/trackKpiBucket';",
+  'bucket import',
+);
+
+const countsStart = '  const counts = useMemo(() => {';
+const valuesStart = '  const kpiValues = useMemo(() => {';
+const listsEnd = '\n\n  const filteredOrders = useMemo(() => {';
+if (!source.includes('const { counts, kpiValues } = useMemo(')) {
+  const start = source.indexOf(countsStart);
+  const end = source.indexOf(listsEnd, start);
+  if (start === -1 || end === -1 || source.indexOf(valuesStart, start) < 0 || source.indexOf(valuesStart, start) > end) {
+    throw new Error('Track KPI partial-status patch: cannot locate KPI computations');
+  }
+
+  const calculation = [
+    '  const { counts, kpiValues } = useMemo(() => {',
+    '    const counts = { total: orders.length, pending: 0, approved: 0, processed: 0, dispatched: 0, partially_dispatched: 0, received: 0, partially_received: 0, issued: 0, partially_issued: 0, rejected: 0, other: 0 };',
+    '    const kpiValues = { all: 0, pending: 0, approved: 0, processed: 0, dispatched: 0, partially_dispatched: 0, received: 0, partially_received: 0, issued: 0, partially_issued: 0, rejected: 0, other: 0 };',
+    '    for (const order of orders) {',
+    '      const meta = getTrackingMeta(order, metaMap[order.id]);',
+    '      const category = trackKpiBucket(meta.resolvedStatus || order.status);',
+    '      counts[category] += 1;',
+    '      kpiValues[category] += meta.totalValue;',
+    '      kpiValues.all += meta.totalValue;',
+    '    }',
+    '    return { counts, kpiValues };',
+    '  }, [orders, metaMap]);',
+  ].join('\n');
+  source = source.slice(0, start) + calculation + source.slice(end);
+}
+
+// The native status dropdown must support all new cards and the catch-all.
+replaceOnce(
+  '<option value="received">Received</option><option value="rejected">Rejected</option>',
+  '<option value="received">Received</option><option value="partially_received">Partially Received</option><option value="rejected">Rejected</option><option value="other">Other / Unclassified</option>',
+  'dropdown partial received / other',
+);
+
+replaceOnce(
+  "statusFilter === 'pending' ? resolvedStatus.includes('pending') : resolvedStatus === statusFilter",
+  "(statusFilter === 'pending' || statusFilter === 'other') ? trackKpiBucket(resolvedStatus) === statusFilter : resolvedStatus === statusFilter",
+  'other status filter',
+);
+
+// Keep page/section widths untouched. Only the KPI strip scrolls horizontally.
+replaceOnce(
+  '<div className="mb-2 grid grid-cols-2 gap-2 md:grid-cols-8">{[',
+  '<div className="mb-2 w-full max-w-full min-w-0 overflow-x-auto overscroll-x-contain pb-1" aria-label="Order status cards" tabIndex={0}><div className="flex w-max min-w-full gap-2">{[',
+  'horizontal KPI scroll container',
+);
+
+replaceOnce(
+  "['dispatched', 'Dispatched', counts.dispatched, kpiValues.dispatched],\n        ['received', 'Received', counts.received, kpiValues.received],\n        ['issued', 'Issued', counts.issued, kpiValues.issued],\n        ['rejected', 'Rejected', counts.rejected, kpiValues.rejected],",
+  "['dispatched', 'Dispatched', counts.dispatched, kpiValues.dispatched],\n        ['partially_dispatched', 'Partially Dispatched', counts.partially_dispatched, kpiValues.partially_dispatched],\n        ['received', 'Received', counts.received, kpiValues.received],\n        ['partially_received', 'Partially Received', counts.partially_received, kpiValues.partially_received],\n        ['issued', 'Issued', counts.issued, kpiValues.issued],\n        ['partially_issued', 'Partially Issued', counts.partially_issued, kpiValues.partially_issued],\n        ['rejected', 'Rejected', counts.rejected, kpiValues.rejected],\n        ['other', 'Other', counts.other, kpiValues.other],",
+  'ordered KPI cards',
+);
+
+replaceOnce(
+  'pc-kpi-card rounded-md px-2 py-1.5 text-left',
+  'pc-kpi-card w-[160px] shrink-0 rounded-md px-2 py-1.5 text-left sm:w-[180px] xl:w-[190px]',
+  'fixed card width within scroller',
+);
+
+// Scope the extra closing tag to the KPI strip, not the search form.
+if (!source.includes('))}</div></div>\n      <div className="mb-2 grid grid-cols-2 gap-2 lg:grid-cols-')) {
+  const marker = '))}</div>\n      <div className="mb-2 grid grid-cols-2 gap-2 lg:grid-cols-';
+  if (!source.includes(marker)) throw new Error('Track KPI partial-status patch: KPI strip closing marker missing');
+  source = source.replace(marker, '))}</div></div>\n      <div className="mb-2 grid grid-cols-2 gap-2 lg:grid-cols-');
+}
+
+fs.writeFileSync(filePath, source);
+console.log('Track Orders partial-status KPI cards and horizontal scrolling applied.');
