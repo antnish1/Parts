@@ -3,73 +3,70 @@ import type { TestOrder } from './testData.service';
 import { getCurrentBranchScopeValues, getCurrentPortalProfile, isSpecialCrossBranchTrackViewer, normalizeBranchKey } from './branchScope.service';
 
 const ORDER_COLUMNS = 'id, order_no, branch, order_type, order_for, machine_no, customer_name, status, approval_status, approver_id, approver:portal_profiles!portal_orders_approver_id_fkey(full_name, role), processing_reference, processed_notes, processed_date, final_order_no, dbms_invoice_no, dbms_invoice_date, received_date, docket_no, transport_name, total_qty, total_value, comment_count, created_at';
-const DEFAULT_LIST_LIMIT = 1000;
-const APPROVAL_LIST_LIMIT = 500;
+const ORDER_PAGE_SIZE = 500;
 const PENDING_APPROVAL_STATUSES = ['pending_approval', 'pending_manager_approval'];
 
 type OrderListOptions = {
-  limit?: number;
   pendingOnly?: boolean;
+  crossBranch?: boolean;
 };
 
-async function fetchPortalOrders(options: OrderListOptions = {}): Promise<TestOrder[]> {
-  const profile = await getCurrentPortalProfile();
-  const branchValues = await getCurrentBranchScopeValues();
-  const limit = options.limit ?? DEFAULT_LIST_LIMIT;
-
-  let query = supabase
-    .from('portal_orders')
-    .select(ORDER_COLUMNS)
-    .order('created_at', { ascending: false })
-    .limit(limit);
-
-  if (options.pendingOnly) {
-    query = query.in('approval_status', PENDING_APPROVAL_STATUSES);
-  }
-
-  if (branchValues !== null) {
-    query = query.in('branch', branchValues.length ? branchValues : ['__NO_BRANCH_SCOPE__']);
-  }
-
-  if (profile?.role === 'super') {
-    query = query.eq('approver_id', profile.id || '__NO_APPROVER__');
-  }
-
-  const { data, error } = await query;
-  if (error) throw error;
-  return (data ?? []) as unknown as TestOrder[];
-}
-
 /**
- * Only the verified Saloni and Shubham logins get all-branch Track Orders visibility.
- * Do not apply this exception to getOrderList/getApprovalOrderList or other modules.
+ * Read every matching order in bounded, consistently sorted Supabase pages.
+ * A fixed total-row limit silently hides older orders as the portal grows.
+ * Each page remains below the PostgREST max-rows limit.
  */
-export async function getTrackOrderList(): Promise<TestOrder[]> {
-  const isAllowedCrossBranchViewer = await isSpecialCrossBranchTrackViewer();
-  if (!isAllowedCrossBranchViewer) return getOrderList();
-
-  // Use bounded pages: the default 1,000-row list cannot show all branches' orders.
-  const pageSize = 500;
+async function fetchPortalOrders(options: OrderListOptions = {}): Promise<TestOrder[]> {
+  const [profile, branchValues] = await Promise.all([
+    getCurrentPortalProfile(),
+    options.crossBranch ? Promise.resolve(null) : getCurrentBranchScopeValues(),
+  ]);
   const orders: TestOrder[] = [];
-  for (let from = 0; ; from += pageSize) {
-    const { data, error } = await supabase
+
+  for (let from = 0; ; from += ORDER_PAGE_SIZE) {
+    let query = supabase
       .from('portal_orders')
       .select(ORDER_COLUMNS)
       .order('created_at', { ascending: false })
       .order('id', { ascending: false })
-      .range(from, from + pageSize - 1);
+      .range(from, from + ORDER_PAGE_SIZE - 1);
+
+    if (options.pendingOnly) {
+      query = query.in('approval_status', PENDING_APPROVAL_STATUSES);
+    }
+
+    if (branchValues !== null) {
+      query = query.in('branch', branchValues.length ? branchValues : ['__NO_BRANCH_SCOPE__']);
+    }
+
+    if (!options.crossBranch && profile?.role === 'super') {
+      query = query.eq('approver_id', profile.id || '__NO_APPROVER__');
+    }
+
+    const { data, error } = await query;
     if (error) throw error;
+
     const page = (data ?? []) as unknown as TestOrder[];
     orders.push(...page);
-    if (page.length < pageSize) break;
+    if (page.length < ORDER_PAGE_SIZE) break;
   }
+
   return orders;
 }
 
+/**
+ * Only verified special logins get all-branch Track Orders visibility.
+ * Do not apply this exception to approvals or other modules.
+ */
+export async function getTrackOrderList(): Promise<TestOrder[]> {
+  const crossBranch = await isSpecialCrossBranchTrackViewer();
+  return fetchPortalOrders({ crossBranch });
+}
+
 export async function getOrderList(): Promise<TestOrder[]> {
-  return fetchPortalOrders({ limit: DEFAULT_LIST_LIMIT });
+  return fetchPortalOrders();
 }
 
 export async function getApprovalOrderList(): Promise<TestOrder[]> {
-  return fetchPortalOrders({ limit: APPROVAL_LIST_LIMIT, pendingOnly: true });
+  return fetchPortalOrders({ pendingOnly: true });
 }
