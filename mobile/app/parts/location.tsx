@@ -32,6 +32,8 @@ export default function PartLocationFinderScreen() {
   const [loading,setLoading] = useState(false);
   const [message,setMessage] = useState('');
   const [result,setResult] = useState<Awaited<ReturnType<typeof getPartLocationResult>> | null>(null);
+  const [recent,setRecent] = useState<string[]>([]);
+  const requestRef = useRef(0);
   const [scannerOpen,setScannerOpen] = useState(false);
   const [torch,setTorch] = useState(false);
   const [permission,requestPermission] = useCameraPermissions();
@@ -63,7 +65,7 @@ export default function PartLocationFinderScreen() {
       if(requestId!==requestRef.current)return;
       setResult(data);
       setRecent(previous=>[normalized,...previous.filter(part=>part!==normalized)].slice(0,5));
-      if(!data.part)setMessage('Part was not found in Part Master.');
+      if(!data.part && !data.locations.length)setMessage('Part details and location were not found.');
       else if(!data.locations.length)setMessage('No active storage location is mapped for this part.');
     } catch(error) {
       if(requestId!==requestRef.current)return;
@@ -119,7 +121,7 @@ export default function PartLocationFinderScreen() {
     <View style={styles.searchRow}>
       <View style={styles.search}>
         <AppIcon name="search" size={16} color={colors.textMuted}/>
-        <TextInput autoCapitalize="characters" autoCorrect={false} value={partNo} onChangeText={value=>{setPartNo(value);setResult(null);setMessage('');}} onSubmitEditing={()=>void search()} returnKeyType="search" placeholder="Part No." placeholderTextColor={colors.textMuted} style={styles.input}/>
+        <TextInput autoCapitalize="characters" autoCorrect={false} value={partNo} onChangeText={value=>{requestRef.current+=1;setLoading(false);setPartNo(value);setResult(null);setMessage('');}} onSubmitEditing={()=>void search()} returnKeyType="search" placeholder="Part No." placeholderTextColor={colors.textMuted} style={styles.input}/>
         <Pressable accessibilityRole="button" accessibilityLabel="Scan part barcode" onPress={()=>void openScanner()} style={styles.scanButton}>
           <AppIcon name="scan" size={20} color={colors.blue}/>
         </Pressable>
