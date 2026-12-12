@@ -1,4 +1,6 @@
-publish production Android OTA: Inventory summary blue KPI, selected CSV, motion effects
-source: ff3c360de63b44c63848aefd5137a9432a34f84d
-requested: 2026-11-25
-reason: user explicitly approved merge and deploy for PR #347
+publish production Android OTA: Jabalpur-only Part Location Finder inventory and mobile-first cards
+source: babd57d8f952e42249350cf84415a8c98b5f8587
+requested: 2026-12-12
+reason: user explicitly requested implementation on both web and Android after review and CI
+runtime: 0.2.0
+apk_aab: none
