@@ -35,7 +35,7 @@ function StockSummary({stock,loading=false}:{stock:DiaryStock|null|undefined;loa
   </button>
   {expanded && <div className="overflow-hidden rounded-xl border border-slate-200 text-xs">
     {stock.branches.map(row=><div key={row.branch} className="flex items-center justify-between gap-3 border-b border-slate-100 px-3 py-2 last:border-0">
-     <div className="min-w-0"><div className="truncate font-bold text-slate-700">{row.branch.replaceAll('_',' ')}</div><div className="text-[10px] text-slate-400">{formatDate(row.reportDate)}</div></div>
+     <div className="min-w-0"><div className="truncate font-bold text-slate-700">{row.branch.replace(/_/g,' ')}</div><div className="text-[10px] text-slate-400">{formatDate(row.reportDate)}</div></div>
      <span className="font-black tabular-nums text-slate-800">{fmt(row.qty)}</span>
     </div>)}
   </div>}
