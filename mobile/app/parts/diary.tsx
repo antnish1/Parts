@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { router } from 'expo-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { ActivityIndicator, Alert, Modal, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Alert, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Screen } from '@/components/Screen';
 import { AppIcon } from '@/components/AppIcon';
 import { useAuth } from '@/auth/AuthProvider';
@@ -114,7 +114,7 @@ export default function PartsDiaryScreen() {
       <Pressable onPress={createOrder} style={styles.convertButton}><AppIcon name="package" color="#fff" size={16}/><Text style={styles.convertText}>Create New Order</Text></Pressable>
     </View>:null}
     <Modal visible={addOpen} transparent animationType="slide" onRequestClose={()=>setAddOpen(false)}>
-      <View style={styles.modalBackdrop}><View style={styles.modalCard}>
+      <View style={styles.modalBackdrop}><ScrollView style={{maxHeight:"90%", width:"100%"}} contentContainerStyle={styles.modalCard} keyboardShouldPersistTaps="handled">
         <View style={styles.modalHead}><Text style={styles.modalTitle}>Add Physical Shortage</Text><Pressable onPress={()=>setAddOpen(false)}><AppIcon name="x" color="#64748B" size={22}/></Pressable></View>
         <Field label="Part Number" value={part} onChangeText={setPart} autoCapitalize="characters" placeholder="Part Master number"/>
         {duplicates.length>0?<Text style={styles.warning}>This part already has {duplicates.length} open shortage(s). Save only if this is an additional requirement.</Text>:null}
@@ -127,10 +127,10 @@ export default function PartsDiaryScreen() {
         <Field label="Remarks (optional)" value={remarks} onChangeText={setRemarks} placeholder="Reason for shortage"/>
         <Pressable disabled={add.isPending||!part.trim()} onPress={()=>add.mutate()} style={[styles.primaryBtn,(add.isPending||!part.trim())&&styles.disabled]}>
           <Text style={styles.primaryText}>{add.isPending?'Saving…':'Save to Shared Diary'}</Text></Pressable>
-      </View></View>
+      </ScrollView></View>
     </Modal>
     <Modal visible={!!editing} transparent animationType="slide" onRequestClose={()=>setEditing(null)}>
-      <View style={styles.modalBackdrop}><View style={styles.modalCard}>
+      <View style={styles.modalBackdrop}><ScrollView style={{maxHeight:"90%", width:"100%"}} contentContainerStyle={styles.modalCard} keyboardShouldPersistTaps="handled">
         <View style={styles.modalHead}><Text style={styles.modalTitle}>Edit {editing?.part_no}</Text><Pressable onPress={()=>setEditing(null)}><AppIcon name="x" color="#64748B" size={22}/></Pressable></View>
         <Field label="Physical Shortage Qty" value={editQty} onChangeText={(v)=>setEditQty(v.replace(/[^0-9]/g,''))} keyboardType="number-pad"/>
         <Field label="Remarks" value={editRemark} onChangeText={setEditRemark}/>
@@ -138,7 +138,7 @@ export default function PartsDiaryScreen() {
         {editing?.converted_qty===0?<Pressable onPress={()=>Alert.alert('Cancel shortage','Cancel this diary requirement?',[
           {text:'Keep',style:'cancel'},{text:'Cancel requirement',onPress:()=>update.mutate(true)}])}>
           <Text style={styles.cancelText}>Cancel requirement</Text></Pressable>:null}
-      </View></View>
+      </ScrollView></View>
     </Modal>
   </Screen>;
 }
