@@ -24,7 +24,7 @@ function expandItems(items: NavItem[]): NavItem[] {
 function primaryItems(items: NavItem[], role?: UserRole) {
   const visible = expandItems(items).filter((item) => shouldShowNavItem(role, item));
   const preferred = role === 'branch'
-    ? ['/orders/new', '/orders/track', '/parts/location-finder', '/docket-scanner']
+    ? ['/orders/new', '/parts/diary', '/orders/track', '/docket-scanner']
     : role === 'admin'
       ? ['/', '/orders/track', '/parts/location-finder', '/docket-scanner']
       : (role === 'manager' || role === 'director')
