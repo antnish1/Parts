@@ -20,8 +20,8 @@ export async function suggestDiaryParts(query:string):Promise<PartLookup[]> {
  const response=await diaryPartAction<{suggestions:PartLookup[]}>({action:'suggest',query:term});
  return response.suggestions||[];
 }
-export async function lookupDiaryPart(partNo:string):Promise<{part:PartLookup|null;stock:DiaryStock|null}> {
- const response=await diaryPartAction<{part:PartLookup|null;stock:DiaryStock|null}>({action:'lookup',partNo:normalizePartNo(partNo)});
+export async function lookupDiaryPart(partNo:string,branch?:string):Promise<{part:PartLookup|null;stock:DiaryStock|null}> {
+ const response=await diaryPartAction<{part:PartLookup|null;stock:DiaryStock|null}>({action:'lookup',partNo:normalizePartNo(partNo),branch});
  return {part:response.part||null,stock:response.stock||null};
 }
 
