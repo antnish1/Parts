@@ -13,6 +13,8 @@ export type NewOrderInput = {
   callId?: string;
   warrantyStatus?: string;
   items: NewOrderItem[];
+  diaryLinks?: Array<{ id: string; partNo: string; qty: number }>;
+  diaryConversionKey?: string;
 };
 
 export function normalizePartNo(value: string | null | undefined) {
