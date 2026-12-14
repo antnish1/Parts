@@ -54,7 +54,7 @@ export default function PartsDiaryScreen() {
   const rows = query.data || [];
   const pending = rows.filter((item) => !item.cancelled_at && item.unresolved_qty>0);
   const visible = useMemo(() => rows.filter((item) => {
-    if (tab==='Today' && item.entry_date!==today) return false;
+    if (tab==='Today' && (item.entry_date!==today||!!item.cancelled_at)) return false;
     if (tab==='Pending' && (item.cancelled_at || item.unresolved_qty<=0)) return false;
     const s=search.trim().toLowerCase();
     return !s || [item.part_no,item.description,item.customer_name,item.machine_no,item.remarks]
@@ -93,7 +93,7 @@ export default function PartsDiaryScreen() {
     </View>
     <Text style={styles.caption}>{diaryLabel(branch)}  ·  Shared diary  ·  {today.split('-').reverse().join('/')}</Text>
     <View style={styles.stats}>
-      <Stat label="Today" value={rows.filter((r)=>r.entry_date===today).length}/>
+      <Stat label="Today" value={rows.filter((r)=>r.entry_date===today&&!r.cancelled_at).length}/>
       <Stat label="Pending" value={pending.length}/>
       <Stat label="Ordered" value={rows.filter((r)=>r.converted_qty>0).length}/>
     </View>
