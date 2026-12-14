@@ -152,7 +152,7 @@ export default function NewOrderScreen() {
 
     mutation.mutate({
       ...(activeDiaryDraft ? {diaryLinks:activeDiaryDraft.links, diaryConversionKey:activeDiaryDraft.conversionKey} : {}),
-      branch,
+      branch:activeDiaryDraft?.branch || branch,
       orderType,
       orderFor,
       approverId: approver.id,
