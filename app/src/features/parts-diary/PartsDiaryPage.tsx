@@ -11,7 +11,9 @@ const labelClass = 'mb-1 block text-xs font-bold text-slate-600';
 
 export function PartsDiaryPage() {
   const { profile } = useAuth();
-  const branch = profile?.branch || '';
+  const canViewAll = ['admin', 'director', 'developer'].includes(profile?.role || '');
+  const [viewBranch, setViewBranch] = useState('');
+  const branch = canViewAll ? viewBranch : profile?.branch || '';
   const canEdit = profile?.role === 'branch' && profile?.isActive && !!branch && branch !== 'Unassigned';
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -33,7 +35,7 @@ export function PartsDiaryPage() {
 
   const query = useQuery({
     queryKey: ['parts-diary', branch], queryFn: () => getDiaryItems(branch),
-    enabled: !!branch && branch !== 'Unassigned', refetchInterval: 30000,
+    enabled: (canViewAll || (!!branch && branch !== 'Unassigned')), refetchInterval: 30000,
   });
   const entries = query.data || [];
   const today = diaryToday();
@@ -97,6 +99,13 @@ export function PartsDiaryPage() {
         </div>
         {canEdit && <button type="button" onClick={() => { setShowAdd(true); setMessage(''); }} className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-[#173b72] px-4 text-sm font-bold text-white hover:bg-[#245596]"><Plus className="h-4 w-4" /> Add Shortage</button>}
       </div>
+      {canViewAll && <label className="mt-3 block text-xs font-bold text-slate-600">Branch view
+        <select className={inputClass} value={viewBranch} onChange={(event) => setViewBranch(event.target.value)}>
+          <option value="">All branches</option>
+          {[...new Set(entries.map((item) => item.branch))].sort().map((value) => <option key={value} value={value}>{value}</option>)}
+          {viewBranch && !entries.some((item) => item.branch === viewBranch) && <option value={viewBranch}>{viewBranch}</option>}
+        </select>
+      </label>}
       <div className="mt-4 grid grid-cols-3 gap-2 sm:gap-3">
         {[{ label: 'Today', value: tabs[0].count, Icon: NotebookPen }, { label: 'Pending', value: pending.length, Icon: Clock3 },
           { label: 'Converted', value: entries.filter((item) => item.converted_qty > 0).length, Icon: CheckCircle2 }].map(({ label, value, Icon }) =>
