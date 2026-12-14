@@ -68,6 +68,8 @@ export type CreateTestOrderInput = {
   dnp?: number;
   qty?: number;
   items?: CreateTestOrderItemInput[];
+  diaryLinks?: Array<{ id: string; partNo: string; qty: number }>;
+  diaryConversionKey?: string;
 };
 
 function friendlyOrderError(message: string) {

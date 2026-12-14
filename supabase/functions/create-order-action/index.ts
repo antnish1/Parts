@@ -117,6 +117,9 @@ serve(async (req) => {
   const warrantyStatus = clean(body.warrantyStatus) || (orderFor === 'Stock' ? 'NA' : 'UW');
   const initialComment = clean(body.comment).replace(/\s+/g, ' ');
   const items = Array.isArray(body.items) ? body.items : [];
+  const diaryLinks = Array.isArray(body.diaryLinks) ? body.diaryLinks : null;
+  const diaryConversionKey = clean(body.diaryConversionKey);
+  if ((diaryLinks !== null) !== Boolean(diaryConversionKey)) return fail('Diary order requires both selected items and an idempotency key', 'DIARY_INVALID');
 
   if (!branch || !orderType || !orderFor) return fail('Branch, order type and order for are required');
   if (initialComment.length > 2000) return fail('Order comment must be 2000 characters or fewer.', 'COMMENT_TOO_LONG');
@@ -164,6 +167,35 @@ serve(async (req) => {
   try {
     const machineMasterResult = orderFor === 'Customer' ? await saveMissingMachine(adminClient, machineNo, customerName) : null;
     const initialStatus = ['manager', 'director'].includes(approver.role) ? 'pending_manager_approval' : 'pending_approval';
+    // Diary orders are created atomically by the database: order header, order lines
+    // and shortage allocations commit together or all roll back. Ordinary orders
+    // intentionally continue through the existing path below.
+    if (diaryLinks) {
+      if (profile.role !== 'branch') return fail('Only authorized branch users may convert diaries', 'DIARY_FORBIDDEN');
+      if (diaryLinks.length === 0 || !/^[0-9a-f]{8}-[0-9a-f-]{27,}$/i.test(diaryConversionKey)) {
+        return fail('Invalid diary conversion request', 'DIARY_INVALID');
+      }
+      const { data: linkedOrder, error: diaryError } = await adminClient.rpc('portal_create_order_from_diary', {
+        p_actor: profile.id, p_branch: canonicalBranch, p_order_type: orderType,
+        p_order_for: orderFor, p_approver: approverId, p_machine: machineNo,
+        p_customer: customerName, p_call_id: callId, p_warranty: warrantyStatus,
+        p_status: initialStatus, p_items: parsedItems, p_links: diaryLinks,
+        p_key: diaryConversionKey,
+      });
+      if (diaryError) return fail(diaryError.message, 'DIARY_CONVERSION_FAILED');
+      if (!linkedOrder?.id || !linkedOrder?.order_no) return fail('Diary conversion returned no order', 'DIARY_CONVERSION_FAILED');
+      let commentSaved: boolean | null = null;
+      if (initialComment && !linkedOrder.replayed) {
+        const { error: commentError } = await adminClient.from('portal_order_comments').insert({
+          order_id: linkedOrder.id, author_id: profile.id, comment_type: 'user', body: initialComment,
+        });
+        commentSaved = !commentError;
+        if (commentError) console.error('Diary order created; initial comment could not be saved', linkedOrder.id, errorMessage(commentError));
+      }
+      return json({ ok: true, id: linkedOrder.id, order_no: linkedOrder.order_no,
+        branch: canonicalBranch, initial_comment_saved: commentSaved, diary_replayed: Boolean(linkedOrder.replayed) });
+    }
+
 
     const orderNo = `PORTAL-${Date.now()}-${Math.floor(Math.random() * 900 + 100)}`;
     const { data: order, error: orderError } = await adminClient.from('portal_orders').insert({

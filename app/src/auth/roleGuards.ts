@@ -21,6 +21,7 @@ function isPartLocationWorkspace(path: string) { return path === '/parts/locatio
 
 export function canAccessRoute(role: UserRole, path: string) {
   if (path === '/') return true;
+  if (path === '/parts/diary') return ['branch','admin','director','developer','manager','super'].includes(role);
   // Directors may navigate every portal module; server-side authorization remains enforced.
   if (role === 'director') return !path.startsWith('/reports');
   if (path === '/parts/location-finder/manage') return ['manager', 'director', 'admin', 'developer'].includes(role);

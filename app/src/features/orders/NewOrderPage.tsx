@@ -1,4 +1,6 @@
 import { ChangeEvent, FormEvent, useEffect, useMemo, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import type { DiaryOrderDraft } from '../../services/partsDiary.service';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { PageCard } from '../../components/ui/PageCard';
 import { Button } from '../../components/ui/Button';
@@ -60,6 +62,10 @@ function buildInitialForm(branch: string): OrderFormState {
 
 export function NewOrderPage() {
   const queryClient = useQueryClient();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [activeDiaryDraft, setActiveDiaryDraft] = useState<DiaryOrderDraft | null>(() => (location.state as { diaryDraft?: DiaryOrderDraft } | null)?.diaryDraft ?? null);
+  const [diaryLoaded, setDiaryLoaded] = useState(false);
   const { profile, role } = useAuth();
   const { data: branches = [] } = useQuery({ queryKey: ['test-branches'], queryFn: getTestBranches });
   const { data: approvers = [] } = useQuery({ queryKey: ['test-approvers'], queryFn: getTestApprovers });
@@ -111,6 +117,11 @@ export function NewOrderPage() {
       setForm(buildInitialForm(resetBranch));
       setItems([createDefaultItem()]);
       setOrderComment('');
+      if (activeDiaryDraft) {
+        setActiveDiaryDraft(null);
+        navigate('/orders/new', { replace: true, state: null });
+        queryClient.invalidateQueries({ queryKey: ['parts-diary'] });
+      }
       queryClient.invalidateQueries({ queryKey: ['test-orders'] });
       queryClient.invalidateQueries({ queryKey: ['test-dashboard-summary'] });
       queryClient.invalidateQueries({ queryKey: ['order-list-paged'] });
@@ -120,6 +131,20 @@ export function NewOrderPage() {
       setMessage(error instanceof Error ? error.message : 'Order creation failed. Check write policies.');
     },
   });
+
+  useEffect(() => {
+    if (!activeDiaryDraft || diaryLoaded) return;
+    setForm((current) => ({ ...current, branch: resolveBranchName(branchOptions, activeDiaryDraft.branch),
+      orderType: activeDiaryDraft.orderFor === 'Stock' ? 'SOP' : '',
+      orderFor: activeDiaryDraft.orderFor, machineNo: activeDiaryDraft.machineNo,
+      customerName: activeDiaryDraft.customerName }));
+    setItems(activeDiaryDraft.items.map((item, index) => ({ lineId: Date.now()+index, partNo: item.partNo,
+      description: item.description, dnp: String(item.dnp), qty: String(item.qty), previous30dQty: 0 })));
+    setPartCache(Object.fromEntries(activeDiaryDraft.items.map((item) => [item.partNo, {
+      part_no: item.partNo, description: item.description, dnp: item.dnp, cat1: null, cat2: null,
+    }])));
+    setDiaryLoaded(true);
+  }, [activeDiaryDraft, branchOptions, diaryLoaded]);
 
   const isOrderSubmitting = submitStarted || mutation.isPending;
   const isFormBusy = isOrderSubmitting || machineLookupLoading;
@@ -279,12 +304,16 @@ export function NewOrderPage() {
     if (partLookupLineId !== null) return stopWithMessage('Please wait for part lookup to finish.');
     if (duplicatePart) return stopWithMessage(`Duplicate item not allowed: ${duplicatePart.partNo}`);
     if (invalidItem) return stopWithMessage('Each item must have valid master part, Qty, Description, and DNP. Qty must be a whole number above zero.');
-    const payload = { branch: form.branch, orderType: form.orderType, orderFor: form.orderFor, approverId: form.approverId, machineNo: form.orderFor === 'Stock' ? '' : normalizeMachineNo(form.machineNo), customerName: form.orderFor === 'Stock' ? '' : form.customerName, callId: form.callId, warrantyStatus: form.orderFor === 'Stock' ? 'NA' : form.warrantyStatus, items: parsedItems, comment: orderComment.trim() };
+    const payload = { ...(activeDiaryDraft ? { diaryLinks: activeDiaryDraft.links, diaryConversionKey: activeDiaryDraft.conversionKey } : {}), branch: form.branch, orderType: form.orderType, orderFor: form.orderFor, approverId: form.approverId, machineNo: form.orderFor === 'Stock' ? '' : normalizeMachineNo(form.machineNo), customerName: form.orderFor === 'Stock' ? '' : form.customerName, callId: form.callId, warrantyStatus: form.orderFor === 'Stock' ? 'NA' : form.warrantyStatus, items: parsedItems, comment: orderComment.trim() };
     window.setTimeout(() => mutation.mutate(payload), 0);
   }
 
   return (
     <PageCard eyebrow="Orders" title="New Order" description="Create branch order.">
+      {activeDiaryDraft && <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 text-xs font-bold text-blue-900">
+        <span>Prepared from Parts Diary · {activeDiaryDraft.links.length} shortage(s). Review the quantities and complete all required order details.</span>
+        <button type="button" className="rounded-lg border border-blue-200 bg-white px-3 py-2" onClick={() => navigate('/parts/diary')}>Back to Diary</button>
+      </div>}
       <form onSubmit={handleSubmit} className="space-y-3" aria-busy={isFormBusy}>
         <div className="grid gap-3 xl:grid-cols-2">
           <section className="rounded-xl border border-[#334155] bg-[#0b1020] p-3 shadow-sm shadow-black/10">
