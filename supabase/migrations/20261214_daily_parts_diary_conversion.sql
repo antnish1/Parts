@@ -106,6 +106,6 @@ begin
  insert into public.portal_order_events(order_id,event_type,old_status,new_status,actor_id,notes)
  values(v_order.id,'ORDER_CREATED',null,p_status,p_actor,'Created from Parts Diary with '||v_line_count||' line(s).');
  return jsonb_build_object('id',v_order.id,'order_no',v_order.order_no,'replayed',false);
-end $$;
+end; $;
 revoke all on function public.portal_create_order_from_diary(uuid,text,text,text,uuid,text,text,text,text,text,jsonb,jsonb,uuid) from public,anon,authenticated;
 grant execute on function public.portal_create_order_from_diary(uuid,text,text,text,uuid,text,text,text,text,text,jsonb,jsonb,uuid) to service_role;
