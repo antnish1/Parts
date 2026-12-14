@@ -171,7 +171,7 @@ serve(async (req) => {
     // and shortage allocations commit together or all roll back. Ordinary orders
     // intentionally continue through the existing path below.
     if (diaryLinks) {
-      if (profile.role !== 'branch') return fail('Only authorized branch users may convert diaries', 'DIARY_FORBIDDEN');
+      if (!['branch','manager','admin','developer'].includes(profile.role)) return fail('You are not authorized to convert this diary', 'DIARY_FORBIDDEN');
       if (diaryLinks.length === 0 || !/^[0-9a-f]{8}-[0-9a-f-]{27,}$/i.test(diaryConversionKey)) {
         return fail('Invalid diary conversion request', 'DIARY_INVALID');
       }
