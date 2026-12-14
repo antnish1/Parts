@@ -12,6 +12,7 @@ function lazyNamed<T extends ComponentType<object>>(loader: () => Promise<Record
   return lazy(async () => { const module = await loader(); return { default: module[exportName] }; });
 }
 
+const PartsDiaryPage = lazyNamed(() => import('../features/parts-diary/PartsDiaryPage'), 'PartsDiaryPage');
 const NewOrderPage = lazyNamed(() => import('../features/orders/NewOrderPage'), 'NewOrderPage');
 const OrderDetailPage = lazyNamed(() => import('../features/orders/OrderDetailPage'), 'OrderDetailPage');
 const OrderDataCorrectionPage = lazyNamed(() => import('../features/orders/OrderDataCorrectionPage'), 'OrderDataCorrectionPage');
@@ -55,6 +56,7 @@ export function AppRouter() {
         <Route element={<RequireAuth />}><Route element={<AppLayout />}>
           <Route index element={<RoleLanding />} />
           <Route path="/orders/new" element={<NewOrderPage />} />
+          <Route path="/parts/diary" element={<PartsDiaryPage />} />
           <Route path="/orders/track" element={<TrackOrdersPage />} />
           <Route path="/orders/delayed-vor" element={<DelayedVorPage />} />
           <Route path="/orders/pending-issue" element={<PendingIssueOrdersPage />} />
