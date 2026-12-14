@@ -44,9 +44,11 @@ export function diaryToday() {
 }
 
 export async function getDiaryItems(branch: string): Promise<DiaryItem[]> {
-  const { data, error } = await supabase.from('portal_parts_diary_status')
+  let request = supabase.from('portal_parts_diary_status')
     .select('id,branch,entry_date,part_no,description,dnp,requirement_for,customer_name,machine_no,shortage_qty,resolved_qty,converted_qty,unresolved_qty,remarks,created_by,created_at,cancelled_at')
-    .eq('branch', branch).order('created_at', { ascending: false }).limit(1000);
+    .order('created_at', { ascending: false }).limit(1000);
+  if (branch) request = request.eq('branch', branch);
+  const { data, error } = await request;
   if (error) throw error;
   return (data || []) as DiaryItem[];
 }
