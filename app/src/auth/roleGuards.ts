@@ -21,7 +21,7 @@ function isPartLocationWorkspace(path: string) { return path === '/parts/locatio
 
 export function canAccessRoute(role: UserRole, path: string) {
   if (path === '/') return true;
-  if (path === '/parts/diary') return ['branch','admin','director','developer','manager','super'].includes(role);
+  if (path === '/parts/diary') return ['branch','admin','director','developer','manager','super','viewer'].includes(role);
   // Directors may navigate every portal module; server-side authorization remains enforced.
   if (role === 'director') return !path.startsWith('/reports');
   if (path === '/parts/location-finder/manage') return ['manager', 'director', 'admin', 'developer'].includes(role);
@@ -38,7 +38,7 @@ export function canAccessRoute(role: UserRole, path: string) {
   if (path === '/orders/pending-issue') return ['branch', 'admin', 'manager', 'director', 'developer', 'hq'].includes(role);
   if (role === 'hq') return false;
   if (/^\/orders\/[^/]+\/correct$/.test(path)) return ['manager', 'director', 'developer'].includes(role);
-  if (path === '/orders/new') return role === 'branch';
+  if (path === '/orders/new') return ['branch','manager','admin','developer'].includes(role);
   if (isUploadsWorkspace(path)) return ['admin', 'manager', 'director', 'developer'].includes(role);
   // Manager inventory viewing is separate from restricted inventory-upload actions.
   if (path === '/inventory') return ['manager', 'director', 'developer'].includes(role);
