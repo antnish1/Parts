@@ -923,3 +923,17 @@ A future agent entering this repository should act as though it has received thi
 
 - For an order item, a nonblank invoice number and delivery number together identify a single billing chunk. Reuploads update the earliest matching chunk, including corrected billed quantity and dispatch metadata, rather than creating another chunk. Billing date, quantity, docket and transport are not identity fields.
 - A different invoice or delivery number may create a distinct chunk. Preserve the legacy fallback for missing identifiers and existing receipt information; reject a correction below already received quantity. Do not reconcile existing duplicate rows or change database schema without separate approval.
+
+
+## Parts Diary — branch shortage-to-order workflow (2026-12-14)
+
+- The Parts Diary lives at `/parts/diary` under the current React app. Do not modify legacy root `index.html` for this feature.
+- Each branch uses one shared daily shortage queue; entries retain their original entry date in Asia/Kolkata even when carried forward.
+- Both STOCK and CUSTOMER requirements are supported. Physical shortage quantity and final order quantity are distinct.
+- Branch users with existing New Order permission can create and convert diary entries. Other roles must not gain unintended order creation permissions.
+- Unresolved requirements appear in Pending on later days without being copied as new entries.
+- Diary order creation must remain idempotent and atomic: create existing `portal_orders` and `portal_order_items` together with `portal_parts_diary_allocations` through `portal_create_order_from_diary`. Do not mark a diary item converted merely on page navigation.
+- Normal non-diary orders continue through the existing protected `create-order-action` workflow. Manager-first approval and original/edited quantity semantics are unchanged.
+- Diary DB migration lives in `supabase/migrations/20261214_daily_parts_diary*.sql`. Android native implementation is on a separate Expo mobile branch.
+- Never silently merge duplicate shortage entries or mix STOCK and CUSTOMER/machine-specific requirements in one order.
+- See `docs/parts-diary-rollout-2026-12-14.md` for compatibility and rollback guidance.
