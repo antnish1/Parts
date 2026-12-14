@@ -24,7 +24,7 @@ serve(async (req) => {
     const {data: {user},error:userError} = await userClient.auth.getUser();
     if(userError || !user) return respond({ok:false,error:'Sign in required'},401);
     const {data:profile,error:profileError} = await admin.from('portal_profiles')
-      .select('id,role,is_active').eq('auth_user_id',user.id).maybeSingle();
+      .select('id,role,is_active,branch').eq('auth_user_id',user.id).maybeSingle();
     if(profileError || !profile?.is_active || !VALID.has(String(profile.role).toLowerCase()))
       return respond({ok:false,error:'You do not have permission to look up parts'},403);
     const body = await req.json().catch(()=>({}));
@@ -58,8 +58,19 @@ serve(async (req) => {
     }));
     const jabalpur=branches.find((b: {branch:string})=>b.branch==='JABALPUR_PARTS') || null;
     const totals=branches.reduce((a: number,b: {qty:number})=>a+b.qty,0);
+    const profileBranch=String(profile.branch||'');
+    const group=normalise(profileBranch).replace(/[^A-Z0-9]/g,'').startsWith('JABALPUR') ? 'JABALPUR' : profileBranch;
+    const requestBranch=String(body.branch||'').trim();
+    const scope=profile.role==='admin'||profile.role==='developer'||profile.role==='director'
+      ? (requestBranch||group) : group;
+    const pipeline=await admin.rpc('portal_diary_order_pipeline',{p_part:partNo,p_branch:scope});
+    if(pipeline.error) throw pipeline.error;
+    const lineRows=(pipeline.data||[]) as Array<{branch:string;pending_qty:number|string;transit_qty:number|string}>;
+    const transitQty=lineRows.reduce((s,r)=>s+Number(r.transit_qty||0),0);
+    const pendingQty=lineRows.reduce((s,r)=>s+Number(r.pending_qty||0),0);
     return respond({ok:true,part:mapPart(part.data as Master),stock:{
       jabalpur:jabalpur?{qty:jabalpur.qty,reportDate:jabalpur.reportDate,reported:jabalpur.reported}:null,
+      pendingQty,transitQty,pipelineBranches:lineRows.map(r=>({branch:r.branch,pendingQty:Number(r.pending_qty||0),transitQty:Number(r.transit_qty||0)})),
       totalQty:totals, branches, branchCount:branches.length, datesDiffer:new Set(branches.map((b: {reportDate:string})=>b.reportDate)).size>1,
     }});
   } catch(error) {
