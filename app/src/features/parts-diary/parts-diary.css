@@ -19,3 +19,19 @@
 .pd-root .pd-dialog { width:100%; max-width:720px; max-height:min(92vh,850px); overflow:auto; background:#fff; border-radius:22px; box-shadow:0 26px 90px #041d4655; }
 .pd-root .pd-head { background:linear-gradient(110deg,#102e58,#20518a); }
 @media (max-width:640px) { .pd-root .pd-dialog { border-radius:19px; } .pd-root .pd-modal {align-items:flex-end;padding:0;} .pd-root .pd-dialog {border-radius:22px 22px 0 0;max-height:94vh;} }
+
+/* Dense, operations-first desktop and mobile diary. */
+.pd-root .pd-dialog { max-width:600px; max-height:min(90vh,740px); border-radius:16px; }
+.pd-root .pd-dialog > div { padding-top:12px; padding-bottom:12px; }
+.pd-root .pd-dialog .pd-field { min-height:38px; padding:7px 11px; border-radius:9px; }
+.pd-root .pd-head { border-radius:0; }
+.pd-root .pd-head .relative { gap:8px; }
+.pd-root .pd-caption { margin-bottom:4px; }
+.pd-root .pd-root button { font-size:12px; }
+.pd-root table td { padding-top:9px; padding-bottom:9px; }
+.pd-root table th { padding-top:9px; padding-bottom:9px; }
+.pd-root .pd-suggestion { padding:8px 10px; }
+@media (max-width:640px) {
+ .pd-root .pd-dialog { max-height:94vh; border-radius:17px 17px 0 0; }
+ .pd-root .pd-dialog > div { padding:12px 14px; }
+}
