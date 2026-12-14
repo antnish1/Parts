@@ -1,5 +1,27 @@
 import { supabase } from '@/lib/supabase';
-import { lookupPart, normalizePartNo } from '@/services/newOrder';
+import { normalizePartNo, type PartLookup } from '@/services/newOrder';
+
+export type DiaryStock = {
+  jabalpur: {qty:number;reportDate:string;reported:boolean}|null;
+  totalQty:number;branchCount:number;datesDiffer:boolean;
+  branches:Array<{branch:string;reportDate:string;qty:number;reported:boolean}>;
+};
+async function diaryPartAction<T>(body:Record<string,unknown>):Promise<T> {
+ const {data,error}=await supabase.functions.invoke('diary-part-action',{body});
+ if(error) throw new Error(error.message || 'Part lookup unavailable.');
+ if(data?.ok===false||data?.error)throw new Error(String(data?.error||'Part lookup failed.'));
+ return data as T;
+}
+export async function suggestDiaryParts(query:string):Promise<PartLookup[]> {
+ const term=normalizePartNo(query);
+ if(term.length<2) return [];
+ const response=await diaryPartAction<{suggestions:PartLookup[]}>({action:'suggest',query:term});
+ return response.suggestions||[];
+}
+export async function lookupDiaryPart(partNo:string):Promise<{part:PartLookup|null;stock:DiaryStock|null}> {
+ const response=await diaryPartAction<{part:PartLookup|null;stock:DiaryStock|null}>({action:'lookup',partNo:normalizePartNo(partNo)});
+ return {part:response.part||null,stock:response.stock||null};
+}
 
 export type DiaryItem = {
   id: string; branch: string; entry_date: string; part_no: string; description: string; dnp: number;
@@ -41,7 +63,7 @@ export async function addShortage(input: { branch: string; profileId: string; pa
   requirementFor: 'Stock'|'Customer'; qty: number; customer: string; machine: string; remarks: string; }) {
   if (!Number.isSafeInteger(input.qty) || input.qty < 1) throw new Error('Physical shortage must be a whole number above zero.');
   if (input.requirementFor === 'Customer' && !input.customer.trim()) throw new Error('Customer name is required.');
-  const part = await lookupPart(input.partNo);
+  const {part} = await lookupDiaryPart(input.partNo);
   if (!part?.description || part.dnp == null) throw new Error('Part number was not found in Part Master.');
   const { error } = await supabase.from('portal_parts_diary_items').insert({
     branch: input.branch, part_no: normalizePartNo(input.partNo), description: part.description, dnp: part.dnp,
