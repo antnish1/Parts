@@ -44,7 +44,8 @@ begin
  if p_order_type='VOR' and p_order_for<>'Customer' then raise exception 'VOR must be for Customer'; end if;
  if p_order_for='Customer' and (nullif(trim(p_machine),'') is null or nullif(trim(p_customer),'') is null)
  then raise exception 'Machine and customer required'; end if;
- if p_status<>case when v_approver.role in ('manager','director') then 'pending_manager_approval' else 'pending_approval' end
+ if (v_approver.role in ('manager','director') and p_status <> 'pending_manager_approval')
+    or (v_approver.role not in ('manager','director') and p_status <> 'pending_approval')
  then raise exception 'Approval status mismatch'; end if;
  -- Lock all source rows in deterministic order to prevent simultaneous over-allocation.
  perform 1 from public.portal_parts_diary_items d
