@@ -1,7 +1,6 @@
 /* Parts Diary styles are scoped so global portal button rules cannot hide actions. */
-.pd-root button.pd-primary,
-.pd-root button.pd-primary *,
-.pd-root .pd-primary { color: #fff !important; background-color: #153e75 !important; }
+.pd-root button.pd-primary { color: #fff !important; background-color: #153e75 !important; }
+.pd-root button.pd-primary *, .pd-root .pd-primary { color: #fff !important; }
 .pd-root button.pd-primary:hover { background-color: #245aa0 !important; }
 .pd-root button.pd-primary:disabled { opacity: .5; cursor: not-allowed; }
 .pd-root button.pd-tab-active { color: #143e75 !important; background: #fff !important; box-shadow: 0 1px 5px #002c5819; }
