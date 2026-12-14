@@ -1,0 +1,20 @@
+/* Parts Diary styles are scoped so global portal button rules cannot hide actions. */
+.pd-root button.pd-primary,
+.pd-root button.pd-primary *,
+.pd-root .pd-primary { color: #fff !important; background-color: #153e75 !important; }
+.pd-root button.pd-primary:hover { background-color: #245aa0 !important; }
+.pd-root button.pd-primary:disabled { opacity: .5; cursor: not-allowed; }
+.pd-root button.pd-tab-active { color: #143e75 !important; background: #fff !important; box-shadow: 0 1px 5px #002c5819; }
+.pd-root button.pd-tab { color: #52647d; }
+.pd-root button.pd-outline { color: #153e75 !important; background-color: #fff !important; border: 1px solid #cfdff1; }
+.pd-root button.pd-quiet { color: #46617f !important; background: transparent !important; }
+.pd-root .pd-field { width:100%; min-height:44px; border:1px solid #dbe4ef; background:#fff; border-radius:11px; padding:10px 13px; color:#152a43 !important; font-size:13px; outline:none; }
+.pd-root .pd-field:focus { border-color:#3f78c3; box-shadow:0 0 0 3px #dceafd; }
+.pd-root .pd-field::placeholder { color:#93a0b2; }
+.pd-root .pd-caption { display:block; margin-bottom:6px; font-size:11px; font-weight:750; color:#425774; }
+.pd-root .pd-suggestion { width:100%; text-align:left; padding:10px 12px; display:flex; justify-content:space-between; align-items:center; gap:10px; background:#fff; border-bottom:1px solid #eef3f8; color:#173553 !important; }
+.pd-root .pd-suggestion:hover, .pd-root .pd-suggestion:focus { background:#eef5ff !important; }
+.pd-root .pd-modal { position:fixed; inset:0; z-index:90; display:flex; align-items:center; justify-content:center; padding:14px; background:rgba(7,27,56,.68); backdrop-filter:blur(4px); }
+.pd-root .pd-dialog { width:100%; max-width:720px; max-height:min(92vh,850px); overflow:auto; background:#fff; border-radius:22px; box-shadow:0 26px 90px #041d4655; }
+.pd-root .pd-head { background:linear-gradient(110deg,#102e58,#20518a); }
+@media (max-width:640px) { .pd-root .pd-dialog { border-radius:19px; } .pd-root .pd-modal {align-items:flex-end;padding:0;} .pd-root .pd-dialog {border-radius:22px 22px 0 0;max-height:94vh;} }
