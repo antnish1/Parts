@@ -1,5 +1,27 @@
 import { supabase } from '../lib/supabase';
-import { lookupTestPartByNo } from './testPart.service';
+import type { TestPart } from './testPart.service';
+
+export type DiaryStock = {
+ jabalpur: {qty:number;reportDate:string;reported:boolean} | null;
+ totalQty:number;branchCount:number;datesDiffer:boolean;
+ branches:Array<{branch:string;reportDate:string;qty:number;reported:boolean}>;
+};
+async function diaryPartAction<T>(body:Record<string,unknown>):Promise<T> {
+ const {data,error}=await supabase.functions.invoke('diary-part-action',{body});
+ if(error) throw new Error(error.message || 'Part lookup temporarily unavailable.');
+ if(data?.ok===false || data?.error) throw new Error(String(data?.error || 'Part lookup failed.'));
+ return data as T;
+}
+export async function suggestDiaryParts(query:string):Promise<TestPart[]> {
+ const term=normalizeDiaryPart(query);
+ if(term.length<2) return [];
+ const result=await diaryPartAction<{suggestions:TestPart[]}>({action:'suggest',query:term});
+ return result.suggestions ?? [];
+}
+export async function lookupDiaryPart(partNo:string):Promise<{part:TestPart|null;stock:DiaryStock|null}> {
+ const result=await diaryPartAction<{part:TestPart|null;stock:DiaryStock|null}>({action:'lookup',partNo:normalizeDiaryPart(partNo)});
+ return {part:result.part||null,stock:result.stock||null};
+}
 
 export type DiaryItem = {
   id: string;
@@ -58,7 +80,7 @@ export async function addDiaryShortage(input: {
   shortageQty: number; customerName?: string; machineNo?: string; remarks?: string;
 }) {
   const partNo = normalizeDiaryPart(input.partNo);
-  const part = await lookupTestPartByNo(partNo);
+  const {part} = await lookupDiaryPart(partNo);
   if (!part?.description || part.dnp == null) throw new Error('Part not found in Part Master. Please verify the part number.');
   if (!Number.isSafeInteger(input.shortageQty) || input.shortageQty < 1) throw new Error('Physical shortage must be a whole number greater than zero.');
   if (input.requirementFor === 'Customer' && !input.customerName?.trim()) throw new Error('Customer name is required.');
