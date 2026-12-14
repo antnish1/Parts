@@ -4,6 +4,8 @@ import type { TestPart } from './testPart.service';
 export type DiaryStock = {
  jabalpur: {qty:number;reportDate:string;reported:boolean} | null;
  totalQty:number;branchCount:number;datesDiffer:boolean;
+ pendingQty:number;transitQty:number;
+ pipelineBranches:Array<{branch:string;pendingQty:number;transitQty:number}>;
  branches:Array<{branch:string;reportDate:string;qty:number;reported:boolean}>;
 };
 async function diaryPartAction<T>(body:Record<string,unknown>):Promise<T> {
