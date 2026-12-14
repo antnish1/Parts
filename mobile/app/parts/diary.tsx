@@ -38,6 +38,7 @@ export default function PartsDiaryScreen() {
   const partVerified=!!confirmedPart&&confirmedPart.part_no===part.trim().replace(/\\s+/g,'').toUpperCase();
   function chooseSuggestion(p:PartLookup){setPart(p.part_no);setChosenPart(p.part_no);setListOpen(false);}
   function changePart(v:string){setPart(v.toUpperCase());setChosenPart('');setListOpen(true);setStockExpanded(false);}
+  const [inspection,setInspection] = useState<DiaryItem|null>(null);
   const inspectQuery=useQuery({queryKey:['diary-row-stock',inspection?.part_no,inspection?.branch],queryFn:()=>lookupDiaryPart(inspection!.part_no,inspection!.branch),enabled:!!inspection,staleTime:30000});
   const [kind,setKind] = useState<'Stock'|'Customer'>('Stock');
   const [shortage,setShortage] = useState('1');
@@ -47,7 +48,6 @@ export default function PartsDiaryScreen() {
   const [selected,setSelected] = useState<Record<string,boolean>>({});
   const [orderQty,setOrderQty] = useState<Record<string,string>>({});
   const [editing,setEditing] = useState<DiaryItem|null>(null);
-  const [inspection,setInspection] = useState<DiaryItem|null>(null);
   const [editQty,setEditQty] = useState('');
   const [editRemark,setEditRemark] = useState('');
   const today = diaryToday();
