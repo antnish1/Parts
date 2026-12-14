@@ -33,11 +33,12 @@ export default function PartsDiaryScreen() {
   const suggestionQuery=useQuery({queryKey:['diary-suggestions',debounced],queryFn:()=>suggestDiaryParts(debounced),enabled:addOpen&&debounced.length>=2,staleTime:60000,retry:1});
   const suggestions=suggestionQuery.data||[];
   useEffect(()=>{if(!addOpen||chosenPart||!debounced)return;const exact=suggestions.find(p=>p.part_no===debounced.replace(/\\s+/g,''));if(exact)setChosenPart(exact.part_no);},[suggestions,debounced,chosenPart,addOpen]);
-  const partDetailQuery=useQuery({queryKey:['diary-part-detail',chosenPart],queryFn:()=>lookupDiaryPart(chosenPart),enabled:addOpen&&!!chosenPart,staleTime:30000,retry:1});
+  const partDetailQuery=useQuery({queryKey:['diary-part-detail',chosenPart,branch],queryFn:()=>lookupDiaryPart(chosenPart,branch),enabled:addOpen&&!!chosenPart,staleTime:30000,retry:1});
   const confirmedPart=partDetailQuery.data?.part;
   const partVerified=!!confirmedPart&&confirmedPart.part_no===part.trim().replace(/\\s+/g,'').toUpperCase();
   function chooseSuggestion(p:PartLookup){setPart(p.part_no);setChosenPart(p.part_no);setListOpen(false);}
   function changePart(v:string){setPart(v.toUpperCase());setChosenPart('');setListOpen(true);setStockExpanded(false);}
+  const inspectQuery=useQuery({queryKey:['diary-row-stock',inspection?.part_no,inspection?.branch],queryFn:()=>lookupDiaryPart(inspection!.part_no,inspection!.branch),enabled:!!inspection,staleTime:30000});
   const [kind,setKind] = useState<'Stock'|'Customer'>('Stock');
   const [shortage,setShortage] = useState('1');
   const [customer,setCustomer] = useState('');
@@ -46,6 +47,7 @@ export default function PartsDiaryScreen() {
   const [selected,setSelected] = useState<Record<string,boolean>>({});
   const [orderQty,setOrderQty] = useState<Record<string,string>>({});
   const [editing,setEditing] = useState<DiaryItem|null>(null);
+  const [inspection,setInspection] = useState<DiaryItem|null>(null);
   const [editQty,setEditQty] = useState('');
   const [editRemark,setEditRemark] = useState('');
   const today = diaryToday();
@@ -130,6 +132,7 @@ export default function PartsDiaryScreen() {
           <View style={styles.footer}>
             <Text style={styles.date}>{item.entry_date}</Text>
             <Text style={[styles.status,item.unresolved_qty<=0&&styles.covered]}>{item.cancelled_at?'Cancelled':item.unresolved_qty>0?'Pending':'Covered'}</Text>
+            <Pressable onPress={()=>setInspection(item)}><Text style={styles.editLink}>Stock</Text></Pressable>
             {canMaintain(item)&&!item.cancelled_at?<Pressable onPress={()=>{setEditing(item);setEditQty(String(item.shortage_qty));setEditRemark(item.remarks);}}><Text style={styles.editLink}>Edit</Text></Pressable>:null}
             {canMaintain(item)&&canSelect&&item.converted_qty===0&&item.resolved_qty===0?<Pressable onPress={()=>Alert.alert('Delete shortage','Remove this entry from active diary? Audit history is preserved.',[{text:'Cancel',style:'cancel'},{text:'Delete',style:'destructive',onPress:()=>{void editShortage(item.id,item.shortage_qty,item.remarks,true).then(()=>void invalidate()).catch(e=>Alert.alert('Cannot delete',String(e.message||e)));}}])}><Text style={styles.editLink}>Delete</Text></Pressable>:null}
             {canSelect?<Pressable onPress={()=>createOrder([item])}><Text style={styles.editLink}>Convert</Text></Pressable>:null}
@@ -140,6 +143,13 @@ export default function PartsDiaryScreen() {
       <Text style={styles.selectedLabel}>{selection.length} selected</Text>
       <Pressable onPress={()=>createOrder()} style={styles.convertButton}><AppIcon name="package" color="#fff" size={16}/><Text style={styles.convertText}>Create New Order</Text></Pressable>
     </View>:null}
+    <Modal visible={!!inspection} transparent animationType="slide" onRequestClose={()=>setInspection(null)}>
+      <View style={styles.modalBackdrop}><ScrollView style={{maxHeight:'90%',width:'100%'}} contentContainerStyle={styles.modalCard}>
+        <View style={styles.modalHead}><View style={{flex:1}}><Text style={styles.modalKicker}>STOCK & ORDER PIPELINE</Text><Text style={styles.modalTitle}>{inspection?.part_no}</Text><Text style={styles.modalSubtitle}>{inspection?.description}</Text></View><Pressable onPress={()=>setInspection(null)}><AppIcon name="x" color="#64748B" size={20}/></Pressable></View>
+        {inspectQuery.isFetching?<ActivityIndicator color={navy}/>:inspectQuery.data?.stock?<StockPanel stock={inspectQuery.data.stock} expanded={stockExpanded} onToggle={()=>setStockExpanded(v=>!v)}/>:<Text style={styles.suggestionInfo}>Stock not available.</Text>}
+        <Pressable style={styles.primaryBtn} onPress={()=>setInspection(null)}><Text style={styles.primaryText}>Close</Text></Pressable>
+      </ScrollView></View>
+    </Modal>
     <Modal visible={addOpen} transparent animationType="slide" onRequestClose={()=>setAddOpen(false)}>
       <View style={styles.modalBackdrop}><ScrollView style={{maxHeight:"90%", width:"100%"}} contentContainerStyle={styles.modalCard} keyboardShouldPersistTaps="handled">
         <View style={styles.modalHead}><View style={{flex:1}}><Text style={styles.modalKicker}>NEW BRANCH REQUIREMENT</Text><Text style={styles.modalTitle}>Record Part Shortage</Text><Text style={styles.modalSubtitle}>Search the part master and verify stock.</Text></View><Pressable onPress={()=>setAddOpen(false)} style={styles.closeIcon}><AppIcon name="x" color="#64748B" size={21}/></Pressable></View>
