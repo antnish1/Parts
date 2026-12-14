@@ -60,8 +60,8 @@ alter table public.portal_parts_diary_events enable row level security;
 
 create policy diary_read on public.portal_parts_diary_items for select to authenticated
  using (exists(select 1 from public.portal_diary_profile() p where
-   p.profile_role in ('admin','developer','director','manager','super')
-   or (p.profile_role='branch' and regexp_replace(upper(p.profile_branch),'[^A-Z0-9]','','g')=regexp_replace(upper(branch),'[^A-Z0-9]','','g'))));
+   p.profile_role in ('admin','developer','director')
+   or (p.profile_role in ('branch','manager','super') and regexp_replace(upper(p.profile_branch),'[^A-Z0-9]','','g')=regexp_replace(upper(branch),'[^A-Z0-9]','','g'))));
 create policy diary_add on public.portal_parts_diary_items for insert to authenticated
  with check (exists(select 1 from public.portal_diary_profile() p where
    p.profile_role='branch' and created_by=p.profile_id and resolved_qty=0 and cancelled_at is null
