@@ -1,5 +1,6 @@
-import { useMemo, useRef, useState } from 'react';
-import { router } from 'expo-router';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { router, useLocalSearchParams } from 'expo-router';
+import { clearDiaryDraft, getDiaryDraft, type DiaryDraft } from '@/services/partsDiary';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ActivityIndicator, Keyboard, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -21,6 +22,8 @@ function blankItem(): ItemLine {
 
 export default function NewOrderScreen() {
   const { profile, role } = useAuth();
+  const params = useLocalSearchParams<{fromDiary?: string}>();
+  const [activeDiaryDraft] = useState<DiaryDraft | null>(() => params.fromDiary === '1' ? getDiaryDraft() : null);
   const queryClient = useQueryClient();
   const approvers = useQuery({ queryKey: ['mobile-approvers'], queryFn: getApprovers });
   const [orderType, setOrderType] = useState('');
@@ -51,9 +54,22 @@ export default function NewOrderScreen() {
     onSuccess: (result) => {
       setSuccess({ orderNo: result.order_no, warning: result.warning });
       void queryClient.invalidateQueries({ queryKey: ['orders'] });
+      if (activeDiaryDraft) { clearDiaryDraft(); void queryClient.invalidateQueries({ queryKey: ['mobile-diary'] }); }
     },
     onError: (error) => setMessage(error instanceof Error ? error.message : 'Order creation failed.'),
   });
+
+  useEffect(() => {
+    if (!activeDiaryDraft) return;
+    setOrderFor(activeDiaryDraft.orderFor);
+    setOrderType(activeDiaryDraft.orderFor === 'Stock' ? 'SOP' : '');
+    setMachineNo(activeDiaryDraft.machineNo);
+    setCustomerName(activeDiaryDraft.customerName);
+    setItems(activeDiaryDraft.items.map((item, index) => ({
+      id: 'diary-'+index, partNo:item.partNo, description:item.description, dnp:item.dnp,
+      qty:String(item.qty), category:'', inTransitQty:0, loading:false,
+    })));
+  }, [activeDiaryDraft]);
 
   if (role !== 'branch') {
     return <SafeAreaView style={styles.center}><Text style={styles.error}>New Order is available to Branch users.</Text><Pressable onPress={() => router.back()}><Text style={styles.link}>Go back</Text></Pressable></SafeAreaView>;
@@ -135,6 +151,7 @@ export default function NewOrderScreen() {
     if (invalid) return setMessage('Every part must be looked up and have a whole quantity above zero.');
 
     mutation.mutate({
+      ...(activeDiaryDraft ? {diaryLinks:activeDiaryDraft.links, diaryConversionKey:activeDiaryDraft.conversionKey} : {}),
       branch,
       orderType,
       orderFor,
@@ -153,6 +170,7 @@ export default function NewOrderScreen() {
       <View style={styles.orderBackdrop}>
       <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.content}>
+          {activeDiaryDraft ? <View style={{padding:11,backgroundColor:'#EAF2FF',borderRadius:11,marginBottom:10}}><Text style={{color:'#173B72',fontSize:11,fontWeight:'800'}}>Prepared from Parts Diary · {activeDiaryDraft.links.length} shortage(s). Review quantities and complete all mandatory details.</Text></View> : null}
           <View style={styles.titleRow}><Text style={styles.title}>New Order</Text><Text style={styles.subtitleRight} numberOfLines={1}>{branch} · {profile?.fullName}</Text></View>
 
           <Section title="Order setup">
@@ -226,7 +244,7 @@ export default function NewOrderScreen() {
             <View style={styles.totalCard}><Text numberOfLines={1} style={styles.totalLabel}>{items.length} item(s)</Text><Text numberOfLines={1} style={styles.totalValue}>₹{total.toLocaleString('en-IN')}</Text></View>
           </View>
           <View style={styles.actionRow}>
-            <Pressable accessibilityRole="button" onPress={() => router.replace('/(tabs)/work')} disabled={mutation.isPending} style={({ pressed }) => [styles.cancelOrder, pressed && styles.pressed]}><Text style={styles.cancelOrderText}>Cancel</Text></Pressable>
+            <Pressable accessibilityRole="button" onPress={() => { if (activeDiaryDraft) { clearDiaryDraft(); router.replace('/parts/diary'); } else router.replace('/(tabs)/work'); }} disabled={mutation.isPending} style={({ pressed }) => [styles.cancelOrder, pressed && styles.pressed]}><Text style={styles.cancelOrderText}>Cancel</Text></Pressable>
             <Pressable accessibilityRole="button" disabled={mutation.isPending || machineBusy || busyPart} onPress={validateAndSubmit} style={({ pressed }) => [styles.submit, (pressed || mutation.isPending) && styles.pressed]}>{mutation.isPending ? <ActivityIndicator color="#fff" /> : <Text style={styles.submitText}>Submit Order</Text>}</Pressable>
           </View>
         </ScrollView>
