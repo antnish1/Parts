@@ -30,6 +30,17 @@ function StockSummary({stock,loading=false}:{stock:DiaryStock|null|undefined;loa
     <p className="mt-1 text-[10px] font-semibold text-[#4b836f]">Latest report for each of {stock.branchCount} branches</p>
    </div>
   </div>
+  <div className="grid grid-cols-2 gap-2">
+   <div className="rounded-xl border border-amber-100 bg-amber-50 px-3 py-2">
+    <p className="text-[10px] font-extrabold uppercase tracking-wide text-amber-800">Pending Approval Qty</p>
+    <p className="mt-1 text-xl font-black tabular-nums text-amber-900">{fmt(stock.pendingQty||0)}</p>
+   </div>
+   <div className="rounded-xl border border-violet-100 bg-violet-50 px-3 py-2">
+    <p className="text-[10px] font-extrabold uppercase tracking-wide text-violet-800">In-Transit Qty</p>
+    <p className="mt-1 text-xl font-black tabular-nums text-violet-900">{fmt(stock.transitQty||0)}</p>
+   </div>
+  </div>
+  <p className="text-[10px] text-slate-500">Pending = orders awaiting approval; transit uses existing Parts Connect dispatch and receipt rules. For Jabalpur, quantities include BHL, HL and Parts.</p>
   <button className="pd-quiet inline-flex items-center gap-1.5 text-xs font-bold" type="button" onClick={()=>setExpanded(x=>!x)}>
     {expanded?'Hide':'View'} branch-wise stock <ChevronDown className={`h-3.5 w-3.5 transition-transform ${expanded?'rotate-180':''}`}/>
   </button>
@@ -39,6 +50,7 @@ function StockSummary({stock,loading=false}:{stock:DiaryStock|null|undefined;loa
      <span className="font-black tabular-nums text-slate-800">{fmt(row.qty)}</span>
     </div>)}
   </div>}
+  {expanded && stock.pipelineBranches?.length>0 && <div className="rounded-xl bg-indigo-50 p-2 text-[11px] text-indigo-900">{stock.pipelineBranches.map(p=><p key={p.branch}>{p.branch.replace(/_/g,' ')} · Pending {fmt(p.pendingQty)} · Transit {fmt(p.transitQty)}</p>)}</div>}
   <p className="text-[10px] leading-relaxed text-slate-500">DBMS uploaded stock, not live physical inventory. Totals use each reporting branch's latest upload{stock.datesDiffer?' (upload dates differ)':''}; unmapped branches are excluded.</p>
  </div>;
 }
