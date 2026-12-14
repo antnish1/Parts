@@ -4,7 +4,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type' };
 const respond = (payload: unknown, status = 200) => new Response(JSON.stringify(payload), { status, headers: { ...cors, 'Content-Type': 'application/json' } });
 const normalise = (value: unknown) => String(value ?? '').trim().replace(/\s+/g,'').toUpperCase();
-const VALID = new Set(['branch','admin','manager','super','director','developer','hq']);
+const VALID = new Set(['branch','admin','manager','super','director','developer','hq','viewer']);
 
 type Master = { PartNo: string; Description: string | null; DNP: number | string | null; Cat1: string | null; Cat2: string | null };
 const columns = 'PartNo,Description,DNP,Cat1,Cat2,PartNoNormalized';
