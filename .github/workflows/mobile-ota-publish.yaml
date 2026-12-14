@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - agent/expo-android-foundation
+      - feat/part-finder-jabalpur-stock-mobile-20261212
     paths:
       - 'mobile/**'
       - '.github/workflows/mobile-ota-publish.yaml'
@@ -27,7 +28,7 @@ permissions:
 
 jobs:
   publish:
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/agent/expo-android-foundation')
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (github.ref == 'refs/heads/agent/expo-android-foundation' || github.ref == 'refs/heads/feat/part-finder-jabalpur-stock-mobile-20261212'))
     name: Validate and publish preview OTA
     runs-on: ubuntu-latest
     timeout-minutes: 20
