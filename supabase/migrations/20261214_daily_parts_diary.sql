@@ -64,13 +64,9 @@ create policy diary_read on public.portal_parts_diary_items for select to authen
    or (p.profile_role='branch' and regexp_replace(upper(p.profile_branch),'[^A-Z0-9]','','g')=regexp_replace(upper(branch),'[^A-Z0-9]','','g'))));
 create policy diary_add on public.portal_parts_diary_items for insert to authenticated
  with check (exists(select 1 from public.portal_diary_profile() p where
-   p.profile_role='branch' and created_by=p.profile_id
+   p.profile_role='branch' and created_by=p.profile_id and resolved_qty=0 and cancelled_at is null
    and regexp_replace(upper(p.profile_branch),'[^A-Z0-9]','','g')=regexp_replace(upper(branch),'[^A-Z0-9]','','g')));
-create policy diary_edit on public.portal_parts_diary_items for update to authenticated
- using (created_by in (select profile_id from public.portal_diary_profile() where profile_role='branch')
-   and exists(select 1 from public.portal_diary_profile() p where regexp_replace(upper(p.profile_branch),'[^A-Z0-9]','','g')=regexp_replace(upper(branch),'[^A-Z0-9]','','g')))
- with check (created_by in (select profile_id from public.portal_diary_profile() where profile_role='branch')
-   and exists(select 1 from public.portal_diary_profile() p where regexp_replace(upper(p.profile_branch),'[^A-Z0-9]','','g')=regexp_replace(upper(branch),'[^A-Z0-9]','','g')));
+-- All diary edits go through the audited RPC; direct authenticated UPDATE is denied.
 create policy diary_alloc_read on public.portal_parts_diary_allocations for select to authenticated
  using (exists(select 1 from public.portal_parts_diary_items i where i.id=diary_item_id));
 create policy diary_events_read on public.portal_parts_diary_events for select to authenticated
@@ -92,6 +88,8 @@ begin
  select coalesce(sum(a.qty),0) into v_allocated from public.portal_parts_diary_allocations a
  join public.portal_orders o on o.id=a.order_id
  where a.diary_item_id=p_id and lower(o.status) not like '%reject%' and lower(o.status) not like '%cancel%';
+ if v_item.cancelled_at is not null then raise exception 'Cancelled shortage cannot be edited'; end if;
+ if p_cancel and (v_allocated>0 or v_item.resolved_qty>0) then raise exception 'Linked or resolved shortage cannot be cancelled'; end if;
  if p_shortage is null or p_shortage<1 or p_shortage<v_allocated+v_item.resolved_qty then
  raise exception 'Shortage cannot be below quantities already covered'; end if;
  update public.portal_parts_diary_items set shortage_qty=p_shortage,remarks=coalesce(p_remarks,''),
@@ -115,5 +113,18 @@ left join lateral (
  where a.diary_item_id=d.id and lower(o.status) not like '%reject%' and lower(o.status) not like '%cancel%'
 ) x on true;
 grant select on public.portal_parts_diary_status to authenticated;
-grant select,insert,update on public.portal_parts_diary_items to authenticated;
+grant select,insert on public.portal_parts_diary_items to authenticated;
+revoke update,delete on public.portal_parts_diary_items from authenticated;
 grant select on public.portal_parts_diary_allocations,public.portal_parts_diary_events to authenticated;
+
+-- Record entry creation without exposing client-controlled event writes.
+create or replace function public.portal_diary_record_create()
+returns trigger language plpgsql security definer set search_path=public as $$
+begin
+ insert into public.portal_parts_diary_events(diary_item_id,actor_id,action,next_value)
+ values(new.id,new.created_by,'CREATE',jsonb_build_object('shortage',new.shortage_qty,'part',new.part_no,'purpose',new.requirement_for));
+ return new;
+end $$;
+drop trigger if exists trg_portal_diary_created on public.portal_parts_diary_items;
+create trigger trg_portal_diary_created after insert on public.portal_parts_diary_items
+for each row execute function public.portal_diary_record_create();
