@@ -109,11 +109,11 @@ export function PartsDiaryPage() {
  const today=diaryToday();
  const pending=entries.filter(r=>!r.cancelled_at&&r.unresolved_qty>0);
  const filtered=useMemo(()=>{
-  const src=tab==='today'?entries.filter(r=>r.entry_date===today):tab==='pending'?pending:entries;
+  const src=tab==='today'?entries.filter(r=>r.entry_date===today&&!r.cancelled_at):tab==='pending'?pending:entries;
   const q=search.trim().toLowerCase();
   return src.filter(r=>!q||[r.part_no,r.description,r.customer_name,r.machine_no,r.remarks].some(v=>String(v||'').toLowerCase().includes(q)));
  },[entries,pending,tab,search,today]);
- const countToday=entries.filter(r=>r.entry_date===today).length;
+ const countToday=entries.filter(r=>r.entry_date===today&&!r.cancelled_at).length;
  const countConverted=entries.filter(r=>r.converted_qty>0).length;
  const activeSelection=pending.filter(r=>selected[r.id]&&canConvert(r));
  const duplicates=pending.filter(r=>r.part_no===normalizeDiaryPart(partNo)&&r.requirement_for===kind&&(kind==='Stock'||(r.customer_name||'').trim().toLowerCase()===customer.trim().toLowerCase()));
