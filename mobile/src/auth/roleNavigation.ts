@@ -1,6 +1,7 @@
 import type { UserRole } from '@/types/auth';
 
 export type WorkAction = { key:string; label:string; description:string; href?:string; badgeKey?:'orders'|'pendingApproval' };
+const partsDiary:WorkAction={key:'parts-diary',label:'Parts Diary',description:'Record daily shortages and convert requirements to orders.',href:'/parts/diary'};
 const trackOrders:WorkAction={key:'track-orders',label:'Track Orders',description:'Search and follow order status, parts and activity.',href:'/orders',badgeKey:'orders'};
 const pendingIssue:WorkAction={key:'pending-issue',label:'Pending Issue',description:'Receive-complete customer orders waiting for final issue.',href:'/orders/pending-issue'};
 const delayedVor:WorkAction={key:'delayed-vor',label:'Delayed VOR',description:'Monitor processed/partially dispatched VOR aging.',href:'/orders/delayed-vor'};
@@ -15,7 +16,7 @@ const inventory:WorkAction={key:'inventory',label:'Inventory',description:'Searc
 const uploads:WorkAction={key:'uploads',label:'Uploads',description:'Inventory, Order Status and Dealer Price protected imports.',href:'/uploads'};
 const developerWorkspace:WorkAction={key:'developer',label:'Developer Workspace',description:'Protected user management, diagnostics and comment inbox.',href:'/developer'};
 export const roleWorkActions:Record<UserRole,WorkAction[]>={
- branch:[{key:'new-order',label:'New Order',description:'Create a parts order with machine and part master lookup.',href:'/orders/new'},trackOrders,pendingIssue,delayedVor,docket,partLocation,installations,credit,tada],
+ branch:[{key:'new-order',label:'New Order',description:'Create a parts order with machine and part master lookup.',href:'/orders/new'},partsDiary,trackOrders,pendingIssue,delayedVor,docket,partLocation,installations,credit,tada],
  admin:[{key:'admin-queue',label:'Approved Orders',description:'Process approved orders or reject them with the protected admin workflow.',href:'/admin/approved'},trackOrders,pendingIssue,delayedVor,docket,partLocation,installations,credit,reports,uploads],
  super:[{key:'approval-queue',label:'Approval Queue',description:'Review orders assigned for approval.',href:'/approvals',badgeKey:'pendingApproval'},trackOrders,delayedVor,docket,partLocation,installations,credit,reports],
  manager:[{key:'approval-queue',label:'Manager Approvals',description:'Review escalated approvals.',href:'/approvals',badgeKey:'pendingApproval'},trackOrders,pendingIssue,delayedVor,managerDashboard,inventory,docket,partLocation,installations,credit,tada,reports],

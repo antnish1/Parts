@@ -14,6 +14,7 @@ function iconColor(action: WorkAction): string {
   if (action.key.includes('tada')) return '#7456A7';
   if (action.key.includes('docket')) return '#277C94';
   if (action.key.includes('part-location')) return '#23836F';
+  if (action.key.includes('parts-diary')) return '#173B72';
   if (action.key.includes('installations')) return '#6177A0';
   return '#245BAD';
 }
@@ -25,6 +26,7 @@ function iconFor(action: WorkAction): AppIconName {
   if (action.key.includes('vor')) return 'timer';
   if (action.key.includes('docket')) return 'scan';
   if (action.key.includes('part-location')) return 'mapPin';
+  if (action.key.includes('parts-diary')) return 'clipboardCheck';
   if (action.key.includes('credit')) return 'wallet';
   if (action.key.includes('tada')) return 'work';
   if (action.key.includes('installations')) return 'package';
