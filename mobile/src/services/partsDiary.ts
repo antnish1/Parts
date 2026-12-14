@@ -4,6 +4,8 @@ import { normalizePartNo, type PartLookup } from '@/services/newOrder';
 export type DiaryStock = {
   jabalpur: {qty:number;reportDate:string;reported:boolean}|null;
   totalQty:number;branchCount:number;datesDiffer:boolean;
+  pendingQty:number;transitQty:number;
+  pipelineBranches:Array<{branch:string;pendingQty:number;transitQty:number}>;
   branches:Array<{branch:string;reportDate:string;qty:number;reported:boolean}>;
 };
 async function diaryPartAction<T>(body:Record<string,unknown>):Promise<T> {
@@ -22,6 +24,10 @@ export async function lookupDiaryPart(partNo:string):Promise<{part:PartLookup|nu
  const response=await diaryPartAction<{part:PartLookup|null;stock:DiaryStock|null}>({action:'lookup',partNo:normalizePartNo(partNo)});
  return {part:response.part||null,stock:response.stock||null};
 }
+
+export const JABALPUR_DIARY_BRANCHES=['JABALPUR_BHL','JABALPUR_HL','JABALPUR_PARTS'] as const;
+export function diaryGroup(branch:string) {return /^JABALPUR(?:_BHL|_HL|_PARTS)?$/i.test(branch.trim().replace(/\s+/g,'_'))?'JABALPUR':branch;}
+export function diaryLabel(branch:string) {return diaryGroup(branch)==='JABALPUR'?'Jabalpur':branch.replace(/_/g,' ');}
 
 export type DiaryItem = {
   id: string; branch: string; entry_date: string; part_no: string; description: string; dnp: number;
@@ -53,9 +59,11 @@ export function diaryToday() {
     month: '2-digit', day: '2-digit' }).format(new Date());
 }
 export async function getDiary(branch: string): Promise<DiaryItem[]> {
-  const { data, error } = await supabase.from('portal_parts_diary_status')
+  let request = supabase.from('portal_parts_diary_status')
     .select('id,branch,entry_date,part_no,description,dnp,requirement_for,customer_name,machine_no,shortage_qty,resolved_qty,converted_qty,unresolved_qty,remarks,created_by,created_at,cancelled_at')
-    .eq('branch', branch).order('created_at', { ascending: false }).limit(1000);
+    .order('created_at', { ascending: false }).limit(1000);
+  request=diaryGroup(branch)==='JABALPUR'?request.in('branch',[...JABALPUR_DIARY_BRANCHES]):request.eq('branch',branch);
+  const {data,error}=await request;
   if (error) throw error;
   return (data || []) as DiaryItem[];
 }
@@ -83,7 +91,7 @@ export async function editShortage(id: string, qty: number, remarks: string, can
 export function makeDraft(branch: string, entries: DiaryItem[], quantities: Record<string,string>): DiaryDraft {
   if (!entries.length) throw new Error('Select shortage entries to convert.');
   const first = entries[0];
-  if (entries.some((item) => item.requirement_for !== first.requirement_for ||
+  if (entries.some((item) => diaryGroup(item.branch)!==diaryGroup(first.branch)||item.requirement_for !== first.requirement_for ||
     (first.requirement_for === 'Customer' && (item.customer_name !== first.customer_name || item.machine_no !== first.machine_no)))) {
     throw new Error('Create separate orders for Stock and each customer/machine.');
   }
