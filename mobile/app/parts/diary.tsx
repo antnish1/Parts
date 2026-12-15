@@ -170,12 +170,14 @@ export default function PartsDiaryScreen() {
           {partDetailQuery.isFetching?<ActivityIndicator color={navy}/>:partDetailQuery.data?.stock?<StockPanel stock={partDetailQuery.data.stock} expanded={stockExpanded} onToggle={()=>setStockExpanded(v=>!v)}/>:<Text style={styles.suggestionInfo}>Stock report not available.</Text>}
         </View>:null}
         {duplicates.length>0?<Text style={styles.warning}>This part already has {duplicates.length} open shortage(s). Save only if this is an additional requirement.</Text>:null}
-        <Text style={styles.fieldLabel}>Requirement For</Text><View style={styles.segment}>
-          {(['Stock','Customer'] as const).map((value)=><Pressable key={value} onPress={()=>setKind(value)} style={[styles.segmentBtn,kind===value&&styles.segmentActive]}>
-            <Text style={[styles.segmentText,kind===value&&styles.segmentTextActive]}>{value.toUpperCase()}</Text></Pressable>)}
+        <View style={styles.compactFormRow}>
+          <View style={{flex:1.8}}><Text style={styles.fieldLabel}>Requirement For</Text><View style={styles.segment}>
+            {(['Stock','Customer'] as const).map((value)=><Pressable key={value} onPress={()=>setKind(value)} style={[styles.segmentBtn,kind===value&&styles.segmentActive]}>
+              <Text style={[styles.segmentText,kind===value&&styles.segmentTextActive]}>{value.toUpperCase()}</Text></Pressable>)}
+          </View></View>
+          <View style={{flex:1}}><Field label="Shortage Qty" value={shortage} onChangeText={(v)=>setShortage(v.replace(/[^0-9]/g,''))} keyboardType="number-pad"/></View>
         </View>
-        {kind==='Customer'?<><Field label="Customer Name" value={customer} onChangeText={setCustomer} placeholder="Customer name"/><Field label="Machine Number" value={machine} onChangeText={setMachine} autoCapitalize="characters" placeholder="Machine number"/></>:null}
-        <Field label="Physical Shortage Qty" value={shortage} onChangeText={(v)=>setShortage(v.replace(/[^0-9]/g,''))} keyboardType="number-pad"/>
+        {kind==='Customer'?<View style={styles.compactFormRow}><View style={{flex:1}}><Field label="Customer Name" value={customer} onChangeText={setCustomer} placeholder="Customer name"/></View><View style={{flex:1}}><Field label="Machine Number" value={machine} onChangeText={setMachine} autoCapitalize="characters" placeholder="Machine number"/></View></View>:null}
         <Field label="Remarks (optional)" value={remarks} onChangeText={setRemarks} placeholder="Reason for shortage"/>
         
         <Pressable disabled={add.isPending||!partVerified||!Number.isInteger(Number(shortage))||Number(shortage)<1||kind==='Customer'&&!customer.trim()} onPress={()=>add.mutate()} style={[styles.primaryBtn,(add.isPending||!partVerified||!Number.isInteger(Number(shortage))||Number(shortage)<1||kind==='Customer'&&!customer.trim())&&styles.disabled]}>
@@ -293,6 +295,7 @@ const styles=StyleSheet.create({
   convertText:{color:'#fff',fontSize:11,fontWeight:'800'},
   modalBackdrop:{flex:1,justifyContent:'center',backgroundColor:'rgba(2,6,23,.65)',padding:14},
   modalCard:{backgroundColor:'#fff',borderRadius:12,padding:10,gap:5,maxHeight:'92%'}, 
+  compactFormRow:{flexDirection:'row',alignItems:'flex-end',gap:7},
   modalHead:{flexDirection:'row',justifyContent:'space-between',alignItems:'center',gap:10,marginBottom:2},
   modalTitle:{fontSize:15,color:'#0F172A',fontWeight:'900',flex:1},
   fieldLabel:{fontSize:10,fontWeight:'800',color:'#475569',marginBottom:2},
