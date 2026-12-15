@@ -5,7 +5,7 @@ import { ActivityIndicator, Alert, Modal, Pressable, ScrollView, StyleSheet, Tex
 import { Screen } from '@/components/Screen';
 import { AppIcon } from '@/components/AppIcon';
 import { useAuth } from '@/auth/AuthProvider';
-import { addShortage, diaryToday, editShortage, getDiary, lookupDiaryPart, suggestDiaryParts, makeDraft, storeDiaryDraft, diaryGroup, diaryLabel, type DiaryItem, type DiaryStock } from '@/services/partsDiary';
+import { addShortage, diaryToday, editShortage, getDiary, getDiaryEntryBranches, lookupDiaryPart, suggestDiaryParts, makeDraft, storeDiaryDraft, diaryGroup, diaryLabel, type DiaryItem, type DiaryStock } from '@/services/partsDiary';
 import type { PartLookup } from '@/services/newOrder';
 
 type Tab = 'Today' | 'Pending' | 'History';
@@ -16,7 +16,17 @@ export default function PartsDiaryScreen() {
   const branch = allBranches ? '' : profile?.branch || '';
   const client = useQueryClient();
   const allowed=['branch','manager','admin','developer','viewer','director','super'].includes(role||'');
-  const canAdd=role==='branch';
+  const canAdd=allowed && !!profile?.isActive;
+  const [addBranch,setAddBranch]=useState('');
+  const [branchChoicesOpen,setBranchChoicesOpen]=useState(false);
+  const entryBranch=allBranches?addBranch:profile?.branch||'';
+  const branchesQuery=useQuery({queryKey:['diary-branch-options'],queryFn:getDiaryEntryBranches,enabled:allBranches&&canAdd,staleTime:120000,retry:1});
+  function openAdd(){
+    if(!canAdd)return;
+    setAddBranch(!allBranches ? (profile?.branch||'') :
+      (profile?.branch && !['ALL_BRANCHES','UNASSIGNED'].includes(profile.branch.toUpperCase()) ? profile.branch : ''));
+    setBranchChoicesOpen(false);setAddOpen(true);
+  }
   const canMaintain=(item:DiaryItem)=>item.created_by===profile?.id || role==='developer' || role==='admin' ||
     (role==='manager'&&diaryGroup(item.branch)===diaryGroup(branch));
   const canConvert=(item:DiaryItem)=>['branch','manager','admin','developer'].includes(role||'') &&
@@ -34,7 +44,7 @@ export default function PartsDiaryScreen() {
   const suggestionQuery=useQuery({queryKey:['diary-suggestions',debounced],queryFn:()=>suggestDiaryParts(debounced),enabled:addOpen&&debounced.length>=2,staleTime:60000,retry:1});
   const suggestions=suggestionQuery.data||[];
   useEffect(()=>{if(!addOpen||chosenPart||!debounced)return;const exact=suggestions.find(p=>p.part_no===debounced.replace(/\\s+/g,''));if(exact)setChosenPart(exact.part_no);},[suggestions,debounced,chosenPart,addOpen]);
-  const partDetailQuery=useQuery({queryKey:['diary-part-detail',chosenPart,branch],queryFn:()=>lookupDiaryPart(chosenPart,branch),enabled:addOpen&&!!chosenPart,staleTime:30000,retry:1});
+  const partDetailQuery=useQuery({queryKey:['diary-part-detail',chosenPart,entryBranch],queryFn:()=>lookupDiaryPart(chosenPart,entryBranch),enabled:addOpen&&!!chosenPart,staleTime:30000,retry:1});
   const confirmedPart=partDetailQuery.data?.part;
   const partVerified=!!confirmedPart&&confirmedPart.part_no===part.trim().replace(/\\s+/g,'').toUpperCase();
   function chooseSuggestion(p:PartLookup){setPart(p.part_no);setChosenPart(p.part_no);setListOpen(false);}
@@ -64,9 +74,9 @@ export default function PartsDiaryScreen() {
   const selection=pending.filter((item)=>selected[item.id]&&canConvert(item));
   const invalidate=()=>client.invalidateQueries({queryKey:['mobile-diary',branch]});
   const add=useMutation({
-    mutationFn:()=>addShortage({ branch, profileId: profile!.id, partNo:part, requirementFor:kind,
+    mutationFn:()=>addShortage({ branch:entryBranch, profileId: profile!.id, partNo:part, requirementFor:kind,
       qty:Number(shortage), customer, machine, remarks }),
-    onSuccess:()=>{ setAddOpen(false);setPart('');setChosenPart('');setShortage('1');setCustomer('');setMachine('');setRemarks('');void invalidate(); },
+    onSuccess:()=>{ setAddOpen(false);setPart('');setChosenPart('');setShortage('1');setCustomer('');setMachine('');setRemarks('');setTab('Today');void invalidate();Alert.alert('Shortage saved','The part was recorded in the shared diary for '+diaryLabel(entryBranch)+'.'); },
     onError:(error)=>Alert.alert('Could not save diary', error instanceof Error?error.message:'Please try again.'),
   });
   const update=useMutation({
@@ -79,7 +89,7 @@ export default function PartsDiaryScreen() {
     try {
       if(!items.length||items.some(item=>!canConvert(item)))throw new Error('Order conversion not permitted.');
       const orderBranch=['admin','developer'].includes(role||'')?items[0].branch:branch;
-      const draft=makeDraft(orderBranch,items,Object.fromEntries(selection.map((item)=>[item.id,orderQty[item.id]||String(item.unresolved_qty)])));
+      const draft=makeDraft(orderBranch,items,Object.fromEntries(items.map((item)=>[item.id,orderQty[item.id]||String(item.unresolved_qty)])));
       storeDiaryDraft(draft);
       router.push({ pathname:'/orders/new',params:{fromDiary:'1'} });
     } catch(error) {
@@ -87,10 +97,11 @@ export default function PartsDiaryScreen() {
     }
   }
   if(!allowed) return <Screen title="Parts Diary"><Text style={styles.muted}>You do not have access to the shared diary.</Text></Screen>;
-  return <Screen brandHeader title="Daily Parts Diary" right={canAdd?<Pressable style={styles.addTop} onPress={()=>setAddOpen(true)}><AppIcon name="package" color="#fff" size={16}/><Text style={styles.addTopText}>Add</Text></Pressable>:undefined}>
+  return <Screen brandHeader title="Daily Parts Diary" right={canAdd?<Pressable accessibilityRole="button" accessibilityLabel="Add new diary shortage" style={styles.addTop} onPress={openAdd}><AppIcon name="package" color="#fff" size={16}/><Text style={styles.addTopText}>Add</Text></Pressable>:undefined}>
     <View style={styles.hero}>
       <View style={styles.heroIcon}><AppIcon name="clipboardCheck" size={17} color="#D7E9FF"/></View>
       <View style={{flex:1}}><Text style={styles.heroTitle}>Parts Diary</Text><Text style={styles.heroSubtitle}>Shared branch shortage register</Text></View>
+      {canAdd?<Pressable accessibilityRole="button" accessibilityLabel="Add new shortage" onPress={openAdd} style={styles.heroNewBtn}><AppIcon name="plus" size={16} color="#0B4073"/><Text style={styles.heroNewText}>New</Text></Pressable>:null}
     </View>
     <Text style={styles.caption}>{branch?diaryLabel(branch):'All branches'}  ·  Shared diary  ·  {today.split('-').reverse().join('/')}</Text>
     <View style={styles.stats}>
@@ -106,7 +117,7 @@ export default function PartsDiaryScreen() {
     <TextInput accessibilityLabel="Search parts diary" value={search} onChangeText={setSearch} style={styles.search} placeholder="Search part, customer or machine" placeholderTextColor="#94A3B8" />
     {query.isLoading?<ActivityIndicator color={navy} style={{marginTop:24}}/>:query.isError?
       <Text style={styles.error}>Diary unavailable. {query.error instanceof Error?query.error.message:'Check the database migration and connection.'}</Text>:
-      visible.length===0?<View style={styles.emptyCard}><View style={styles.emptyIcon}><AppIcon name="clipboardCheck" size={26} color={navy}/></View><Text style={styles.emptyTitle}>{tab==='Today'?'Diary ready for entries':tab==='Pending'?'No outstanding shortages':'No matching diary records'}</Text><Text style={styles.empty}>Record parts as they become short. All authorized users in your branch share this register.</Text>{canAdd&&tab==='Today'?<Pressable style={styles.emptyAction} onPress={()=>setAddOpen(true)}><Text style={styles.emptyActionText}>+ Record first shortage</Text></Pressable>:null}</View>:
+      visible.length===0?<View style={styles.emptyCard}><View style={styles.emptyIcon}><AppIcon name="clipboardCheck" size={26} color={navy}/></View><Text style={styles.emptyTitle}>{tab==='Today'?'Diary ready for entries':tab==='Pending'?'No outstanding shortages':'No matching diary records'}</Text><Text style={styles.empty}>Record parts as they become short. All authorized users in your branch share this register.</Text>{canAdd&&tab==='Today'?<Pressable style={styles.emptyAction} onPress={openAdd}><Text style={styles.emptyActionText}>+ Record first shortage</Text></Pressable>:null}</View>:
       visible.map((item)=>{
         const canSelect=canConvert(item)&&!item.cancelled_at&&item.unresolved_qty>0;
         return <View key={item.id} style={styles.card}>
@@ -154,6 +165,20 @@ export default function PartsDiaryScreen() {
     <Modal visible={addOpen} transparent animationType="slide" onRequestClose={()=>setAddOpen(false)}>
       <View style={styles.modalBackdrop}><ScrollView style={{maxHeight:"90%", width:"100%"}} contentContainerStyle={styles.modalCard} keyboardShouldPersistTaps="handled">
         <View style={styles.modalHead}><View style={{flex:1}}><Text style={styles.modalKicker}>NEW BRANCH REQUIREMENT</Text><Text style={styles.modalTitle}>Add Shortage</Text></View><Pressable onPress={()=>setAddOpen(false)} style={styles.closeIcon}><AppIcon name="x" color="#64748B" size={21}/></Pressable></View>
+        {allBranches?<View style={styles.branchForm}>
+          <Text style={styles.fieldLabel}>ENTRY BRANCH *</Text>
+          <Pressable accessibilityRole="button" accessibilityLabel="Choose branch for shortage" style={styles.branchButton} onPress={()=>setBranchChoicesOpen(v=>!v)}>
+            <Text style={styles.branchValue}>{entryBranch?entryBranch.replace(/_/g,' '):'Select a branch'}</Text>
+            <AppIcon name="chevronDown" size={17} color="#164D80"/>
+          </Pressable>
+          {branchChoicesOpen?<View style={styles.branchOptions}>
+            {branchesQuery.isLoading?<ActivityIndicator color={navy} style={{padding:10}}/>:
+             branchesQuery.isError?<Text style={styles.lookupError}>Could not load branches. Close and reopen this form to retry.</Text>:
+             (branchesQuery.data||[]).map(name=><Pressable key={name} onPress={()=>{setAddBranch(name);setBranchChoicesOpen(false);setChosenPart('');}} style={[styles.branchChip,addBranch===name&&styles.branchChipSelected]}>
+               <Text style={[styles.branchChipText,addBranch===name&&styles.branchChipTextSelected]}>{name.replace(/_/g,' ')}</Text>
+             </Pressable>)}
+          </View>:null}
+        </View>:<Text style={styles.branchHint}>Entry branch: {entryBranch?diaryLabel(entryBranch):'Unassigned'}</Text>}
         <View><Text style={styles.fieldLabel}>PART NUMBER *</Text>
           <View style={styles.partSearchRow}><AppIcon name="search" size={18} color="#376b9f"/><TextInput value={part} onChangeText={changePart} autoCapitalize="characters" autoCorrect={false} placeholder="Type part number (e.g. 400/22222)" placeholderTextColor="#94A3B8" style={styles.partSearchInput}/>{part.length>0?<Pressable onPress={()=>changePart('')}><AppIcon name="x" color="#94A3B8" size={16}/></Pressable>:null}</View>
           {listOpen&&part.trim().length>=2&&!partVerified?<View style={styles.suggestionPanel}>
@@ -181,7 +206,7 @@ export default function PartsDiaryScreen() {
         {kind==='Customer'?<View style={styles.compactFormRow}><View style={{flex:1}}><Field label="Customer Name" value={customer} onChangeText={setCustomer} placeholder="Customer name"/></View><View style={{flex:1}}><Field label="Machine Number" value={machine} onChangeText={setMachine} autoCapitalize="characters" placeholder="Machine number"/></View></View>:null}
         <Field label="Remarks (optional)" value={remarks} onChangeText={setRemarks} placeholder="Reason for shortage"/>
         
-        <Pressable disabled={add.isPending||!partVerified||!Number.isInteger(Number(shortage))||Number(shortage)<1||kind==='Customer'&&!customer.trim()} onPress={()=>add.mutate()} style={[styles.primaryBtn,(add.isPending||!partVerified||!Number.isInteger(Number(shortage))||Number(shortage)<1||kind==='Customer'&&!customer.trim())&&styles.disabled]}>
+        <Pressable disabled={add.isPending||!entryBranch||['ALL_BRANCHES','UNASSIGNED'].includes(entryBranch.toUpperCase())||!partVerified||!Number.isInteger(Number(shortage))||Number(shortage)<1||kind==='Customer'&&!customer.trim()} onPress={()=>add.mutate()} style={[styles.primaryBtn,(add.isPending||!entryBranch||['ALL_BRANCHES','UNASSIGNED'].includes(entryBranch.toUpperCase())||!partVerified||!Number.isInteger(Number(shortage))||Number(shortage)<1||kind==='Customer'&&!customer.trim())&&styles.disabled]}>
           <AppIcon name="check" size={17} color="#fff"/><Text style={styles.primaryText}>{add.isPending?'Saving…':'Save Shortage'}</Text></Pressable>
       </ScrollView></View>
     </Modal>
@@ -220,6 +245,17 @@ function Field({label,...props}:{label:string;value:string;onChangeText:(v:strin
   return <View><Text style={styles.fieldLabel}>{label}</Text><TextInput {...props} style={styles.field} placeholderTextColor="#94A3B8"/></View>;
 }
 const styles=StyleSheet.create({
+  heroNewBtn:{backgroundColor:'#E7F6FF',borderRadius:9,paddingHorizontal:12,minHeight:35,flexDirection:'row',alignItems:'center',justifyContent:'center',gap:5},
+  heroNewText:{color:'#0B4073',fontSize:12,fontWeight:'900'},
+  branchForm:{gap:4},
+  branchButton:{height:37,borderColor:'#BDD5E9',borderWidth:1,borderRadius:8,paddingHorizontal:11,flexDirection:'row',justifyContent:'space-between',alignItems:'center',backgroundColor:'#F5FAFF'},
+  branchValue:{fontSize:12,fontWeight:'800',color:'#164D80'},
+  branchOptions:{flexDirection:'row',flexWrap:'wrap',gap:5,maxHeight:210,overflow:'hidden',paddingVertical:5},
+  branchChip:{borderWidth:1,borderColor:'#D2DFEB',borderRadius:8,backgroundColor:'#F7FAFF',paddingHorizontal:9,paddingVertical:7},
+  branchChipSelected:{backgroundColor:'#173B72',borderColor:'#173B72'},
+  branchChipText:{color:'#355875',fontWeight:'800',fontSize:10},
+  branchChipTextSelected:{color:'#FFFFFF'},
+  branchHint:{fontSize:10,fontWeight:'700',color:'#52759B',marginBottom:1},
   hero:{backgroundColor:'#103b70',borderRadius:10,flexDirection:'row',alignItems:'center',gap:7,paddingHorizontal:10,paddingVertical:6,marginTop:2,marginBottom:2},
   heroIcon:{backgroundColor:'#285a90',padding:6,borderRadius:8},
   heroKicker:{color:'#bbd7f6',fontSize:9,fontWeight:'900',letterSpacing:1.3},
