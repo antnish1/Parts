@@ -19,6 +19,7 @@ export default function MoreScreen() {
     const action = actions.find(a => a.key === item.key && a.href);
     return action?.href ? [{ ...item, href: action.href }] : [];
   });
+  const diaryShortcut = actions.find(a => a.key === 'parts-diary' && a.href);
   const [busy, setBusy] = useState(false);
   const [preview, setPreview] = useState<string | null>(null);
   const [switchOpen, setSwitchOpen] = useState(false);
@@ -147,6 +148,11 @@ export default function MoreScreen() {
         <View style={styles.shortcuts}>{shortcuts.map((item,index) => <MotionView key={item.key} delay={Math.min(index*35,120)} style={{ flex: 1 }}><Shortcut icon={item.icon} tone={item.tone} title={item.title} onPress={() => router.push(item.href)} /></MotionView>)}</View>
       </> : null}
 
+      {diaryShortcut?.href ? <Pressable accessibilityRole="button" accessibilityLabel="Open Parts Diary" style={styles.diaryShortcut} onPress={() => router.push(diaryShortcut.href!)}>
+        <View style={styles.diaryShortcutIcon}><AppIcon name="clipboardCheck" size={20} color="#FFFFFF" /></View>
+        <View style={{ flex: 1 }}><Text style={styles.diaryShortcutTitle}>Parts Diary</Text><Text style={styles.diaryShortcutMeta}>Shared shortages · Pending · Stock</Text></View>
+        <AppIcon name="chevronRight" size={18} color="#0D457A" />
+      </Pressable> : null}
       <Text style={styles.section}>APP INFORMATION</Text>
       <MotionView delay={100}>
       <View style={styles.card}>
@@ -229,6 +235,10 @@ function Shortcut({ icon, tone, title, onPress }: { icon: 'clipboardCheck' | 'ro
   </Pressable>;
 }
 const styles = StyleSheet.create({
+  diaryShortcut:{flexDirection:'row',alignItems:'center',gap:12,padding:12,borderWidth:1,borderColor:'#B8DFF7',backgroundColor:'#ECF7FF',borderRadius:14},
+  diaryShortcutIcon:{height:38,width:38,borderRadius:11,alignItems:'center',justifyContent:'center',backgroundColor:'#1767A8'},
+  diaryShortcutTitle:{fontSize:13,fontWeight:'900',color:'#103E73'},
+  diaryShortcutMeta:{fontSize:10,fontWeight:'600',color:'#54728F',marginTop:2},
   hero: { backgroundColor: '#082B5B', borderRadius: 16, padding: 18, alignItems: 'center', gap: 6 },
   photoWrap: { width: 110, height: 110, marginBottom: 5 },
   photo: { width: 104, height: 104, borderRadius: 52, borderWidth: 2, borderColor: '#FFFFFF' },
