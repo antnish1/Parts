@@ -19,10 +19,17 @@ serve(async (req) => {
     const url = Deno.env.get('SUPABASE_URL') || '';
     const anon = Deno.env.get('SUPABASE_ANON_KEY') || '';
     const service = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || '';
-    const userClient = createClient(url,anon,{global:{headers:{Authorization:req.headers.get('Authorization')||''}}});
-    const admin = createClient(url,service);
-    const {data: {user},error:userError} = await userClient.auth.getUser();
+    // This project's user access tokens use ES256 signing keys. The legacy
+    // Edge gateway verify_jwt check rejects these tokens before code runs.
+    // verify_jwt=false is safe here ONLY because every request must pass
+    // GoTrue's signed-token validation below, before service-role access.
+    const authorization = req.headers.get('Authorization') || '';
+    const bearer = /^Bearer\s+(\S+)$/i.exec(authorization);
+    if (!bearer) return respond({ok:false,error:'Sign in required'},401);
+    const userClient = createClient(url,anon);
+    const {data: {user},error:userError} = await userClient.auth.getUser(bearer[1]);
     if(userError || !user) return respond({ok:false,error:'Sign in required'},401);
+    const admin = createClient(url,service);
     const {data:profile,error:profileError} = await admin.from('portal_profiles')
       .select('id,role,is_active,branch').eq('auth_user_id',user.id).maybeSingle();
     if(profileError || !profile?.is_active || !VALID.has(String(profile.role).toLowerCase()))
