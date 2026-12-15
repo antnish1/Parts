@@ -25,7 +25,7 @@ export default function PartsDiaryScreen() {
     if(!canAdd)return;
     setAddBranch(!allBranches ? (profile?.branch||'') :
       (profile?.branch && !['ALL_BRANCHES','UNASSIGNED'].includes(profile.branch.toUpperCase()) ? profile.branch : ''));
-    setBranchChoicesOpen(false);setAddOpen(true);
+    setBranchChoicesOpen(false);setNotesExpanded(false);setStockExpanded(false);setAddOpen(true);
   }
   const canMaintain=(item:DiaryItem)=>item.created_by===profile?.id || role==='developer' || role==='admin' ||
     (role==='manager'&&diaryGroup(item.branch)===diaryGroup(branch));
@@ -56,6 +56,7 @@ export default function PartsDiaryScreen() {
   const [customer,setCustomer] = useState('');
   const [machine,setMachine] = useState('');
   const [remarks,setRemarks] = useState('');
+  const [notesExpanded,setNotesExpanded]=useState(false);
   const [selected,setSelected] = useState<Record<string,boolean>>({});
   const [orderQty,setOrderQty] = useState<Record<string,string>>({});
   const [editing,setEditing] = useState<DiaryItem|null>(null);
@@ -76,7 +77,7 @@ export default function PartsDiaryScreen() {
   const add=useMutation({
     mutationFn:()=>addShortage({ branch:entryBranch, profileId: profile!.id, partNo:part, requirementFor:kind,
       qty:Number(shortage), customer, machine, remarks }),
-    onSuccess:()=>{ setAddOpen(false);setPart('');setChosenPart('');setShortage('1');setCustomer('');setMachine('');setRemarks('');setTab('Today');void invalidate();Alert.alert('Shortage saved','The part was recorded in the shared diary for '+diaryLabel(entryBranch)+'.'); },
+    onSuccess:()=>{ setAddOpen(false);setPart('');setChosenPart('');setShortage('1');setCustomer('');setMachine('');setRemarks('');setNotesExpanded(false);setTab('Today');void invalidate();Alert.alert('Shortage saved','The part was recorded in the shared diary for '+diaryLabel(entryBranch)+'.'); },
     onError:(error)=>Alert.alert('Could not save diary', error instanceof Error?error.message:'Please try again.'),
   });
   const update=useMutation({
@@ -223,8 +224,32 @@ export default function PartsDiaryScreen() {
     </Modal>
   </Screen>;
 }
-function StockPanel({stock,expanded,onToggle}:{stock:DiaryStock;expanded:boolean;onToggle:()=>void}) {
+function StockPanel({stock,expanded,onToggle,compact=false}:{stock:DiaryStock;expanded:boolean;onToggle:()=>void;compact?:boolean}) {
  const date=(value:string|null|undefined)=>value?value.split('-').reverse().join('/'):'No upload';
+ if(compact) {
+  const tiles=[
+   {label:'JP Parts',value:stock.jabalpur?stock.jabalpur.qty.toLocaleString('en-IN'):'—',tone:'blue'},
+   {label:'All Stock',value:stock.totalQty.toLocaleString('en-IN'),tone:'mint'},
+   {label:'Pending',value:Number(stock.pendingQty||0).toLocaleString('en-IN'),tone:'amber'},
+   {label:'Transit',value:Number(stock.transitQty||0).toLocaleString('en-IN'),tone:'violet'},
+  ] as const;
+  return <View style={styles.miniStockWrap}>
+   <View style={styles.miniStockRow}>{tiles.map(tile=><View key={tile.label} style={[styles.miniStockTile,tile.tone==='blue'?styles.miniBlue:tile.tone==='mint'?styles.miniMint:tile.tone==='amber'?styles.miniAmber:styles.miniViolet]}>
+    <Text style={styles.miniStockLabel} numberOfLines={1}>{tile.label}</Text><Text style={styles.miniStockValue}>{tile.value}</Text>
+   </View>)}</View>
+   <View style={styles.miniStockMeta}>
+    <Text style={styles.miniStockDate}>Stock {date(stock.jabalpur?.reportDate)} · DBMS</Text>
+    <Pressable accessibilityRole="button" accessibilityState={{expanded}} onPress={onToggle} style={styles.miniExpand}><Text style={styles.miniExpandText}>Branch details</Text><AppIcon name="chevronDown" size={13} color="#205A90"/></Pressable>
+   </View>
+   {expanded?<View style={styles.miniDetail}>
+    <Text style={styles.miniDetailTitle}>Uploaded stock</Text>
+    {stock.branches.map(row=><View style={styles.miniDetailRow} key={row.branch}><Text style={styles.miniDetailLabel}>{row.branch.replace(/_/g,' ')} · {date(row.reportDate)}</Text><Text style={styles.miniDetailQty}>{row.qty.toLocaleString('en-IN')}</Text></View>)}
+    <Text style={styles.miniDetailTitle}>Pending / Transit</Text>
+    {(stock.pipelineBranches||[]).map(row=><View style={styles.miniDetailRow} key={row.branch}><Text style={styles.miniDetailLabel}>{row.branch.replace(/_/g,' ')}</Text><Text style={styles.miniDetailQty}>{row.pendingQty} / {row.transitQty}</Text></View>)}
+    <Text style={styles.miniDisclaimer}>Uploaded stock is not a live count. Pending and transit use existing Parts Connect rules for BHL, HL, Parts and Warranty.</Text>
+   </View>:null}
+  </View>;
+ }
  return <View>
   <View style={styles.stockGrid}>
    <View style={[styles.stockTile,styles.stockJabalpur]}><Text style={styles.stockTileLabel}>JABALPUR AVAILABLE</Text><Text style={[styles.stockQty,{color:'#194a81'}]}>{stock.jabalpur?stock.jabalpur.qty.toLocaleString('en-IN',{maximumFractionDigits:2}):'—'}</Text><Text style={styles.stockTileMeta}>DBMS · {date(stock.jabalpur?.reportDate)}</Text></View>
