@@ -1,0 +1,64 @@
+name: Inspect Parts Connect Android production OTA compatibility
+
+on:
+  push:
+    branches:
+      - feat/part-finder-jabalpur-stock-mobile-20261212
+    paths:
+      - '.github/workflows/android-production-compatibility.yaml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    name: Read-only Expo Android build and channel audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Checkout maintained Android branch
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Setup EAS
+        uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - name: Inspect production channel and native builds
+        working-directory: mobile
+        shell: bash
+        run: |
+          set -euo pipefail
+          eas channel:list --json > /tmp/channels.json
+          eas build:list --platform android --status finished --limit 30 --json > /tmp/builds.json
+          node - <<'NODE'
+          const fs=require('fs');
+          const cfg=JSON.parse(fs.readFileSync('app.json','utf8')).expo;
+          const channels=JSON.parse(fs.readFileSync('/tmp/channels.json','utf8'));
+          const builds=JSON.parse(fs.readFileSync('/tmp/builds.json','utf8'));
+          const list=Array.isArray(builds)?builds:builds.builds||builds.items||[];
+          const chanList=Array.isArray(channels)?channels:channels.channels||channels.items||[];
+          const simplify=b=>({
+            id:b.id,version:b.appVersion||b.version,
+            buildNumber:b.appBuildVersion||b.versionCode,
+            status:b.status,profile:b.buildProfile||b.buildProfileName||b.profile,
+            channel:b.updateChannel?.name||b.channel?.name||b.channel,
+            runtime:b.runtime?.version||b.runtimeVersion,
+            distribution:b.distribution,createdAt:b.createdAt
+          });
+          const summary={
+            configRuntimePolicy:cfg.runtimeVersion,configVersion:cfg.version,
+            expoUpdateUrl:cfg.updates?.url,
+            channels:chanList.map(c=>({name:c.name,branch:c.branchMapping?.name||c.branch?.name||c.branch,paused:c.isPaused||false})),
+            androidBuilds:list.map(simplify)
+          };
+          console.log(JSON.stringify(summary,null,2));
+          if(!list.length) console.log('No EAS hosted builds found: installed binaries may have been built externally.');
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,
+            '## Android OTA compatibility preflight (read only)\n\n'+
+            '```json\n'+JSON.stringify(summary,null,2)+'\n```\n');
+          NODE
