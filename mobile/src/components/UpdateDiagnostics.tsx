@@ -37,8 +37,15 @@ export function UpdateDiagnostics() {
     }
   }
 
+  const channel = Updates.channel || 'not set';
+  const runtime = Updates.runtimeVersion || 'unknown';
   return (
     <View style={styles.container}>
+      <View style={styles.channelInfo}>
+        <Text style={styles.channelText}>Update channel: {channel}</Text>
+        <Text style={styles.runtimeText}>Runtime {runtime} · {Updates.isEnabled ? 'OTA enabled' : 'OTA unavailable'}</Text>
+        {channel === 'production' && <Text style={styles.channelHelp}>This build receives Production updates, not Preview-channel releases.</Text>}
+      </View>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel="Check for updates"
@@ -58,6 +65,10 @@ export function UpdateDiagnostics() {
 }
 
 const styles = StyleSheet.create({
+  channelInfo:{backgroundColor:'#F0F6FC',borderColor:'#D5E5F7',borderWidth:1,borderRadius:11,paddingHorizontal:12,paddingVertical:9,gap:2},
+  channelText:{color:'#143E70',fontSize:11,fontWeight:'900'},
+  runtimeText:{color:'#526A85',fontSize:10},
+  channelHelp:{color:'#825515',fontSize:10,lineHeight:15,marginTop:4},
   container: { marginTop: 7 },
   row: {
     minHeight: 56,
