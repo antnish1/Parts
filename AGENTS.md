@@ -940,9 +940,11 @@ A future agent entering this repository should act as though it has received thi
 
 
 ## Parts Diary shared Jabalpur and row operations (2026-12-14)
-- JABALPUR_BHL, JABALPUR_HL and JABALPUR_PARTS **share one virtual daily diary** labeled "Jabalpur". Original entry.branch stays unchanged for audit and creating an order in its proper canonical branch. Other branches remain isolated.
-- Branch users of these three branches can view the shared current/history/pending entries and add entries to their own originating branch. Authenticated viewers may read only.
+- JABALPUR_BHL, JABALPUR_HL, JABALPUR_PARTS and WARRANTY **share one virtual daily diary** labeled "Jabalpur". Original entry.branch stays unchanged for audit and creating an order in its proper canonical branch. Other branches remain isolated.
+- Branch users of these four branches can view the shared current/history/pending entries and add entries to their own originating branch. Authenticated viewers may read only.
 - The entry creator, developer, admin and an authorized manager of that diary group may **edit** and **soft-delete** diary rows. Order-linked or resolved rows must never be deleted, and edits cannot lower shortage below covered qty. Always write through `portal_diary_update`; retain `portal_parts_diary_events` audit records.
 - Authorized branch, manager, admin and developer users can initiate selected-row conversion to the existing New Order form. Use the existing idempotent atomic RPC; preserve per-branch order ownership, approval rules and allocation linking. Do not create a merged JABALPUR order branch.
-- The diary part lookup now displays per latest uploaded stock snapshot: JABALPUR_PARTS available qty and all reporting branches total. It also shows (i) outstanding **pending-approval order qty** and (ii) **in-transit qty** from the protected `portal_get_in_transit_qty` routine. For the shared Jabalpur diary these pipeline quantities sum BHL, HL and Parts. Don't conflate these with physical shortage, received qty or report inventory.
+- The diary part lookup now displays per latest uploaded stock snapshot: JABALPUR_PARTS available qty and all reporting branches total. It also shows (i) outstanding **pending-approval order qty** and (ii) **in-transit qty** from the protected `portal_get_in_transit_qty` routine. For the shared Jabalpur diary these pipeline quantities sum BHL, HL, Parts and Warranty. Don't conflate these with physical shortage, received qty or report inventory.
 - Web UI and Expo Android diary must stay synchronized on these group permissions and calculations. Maintain compact form and action buttons with clearly legible contrast.
+
+- 2026-12-15: WARRANTY is included in the JABALPUR virtual diary group (four locations). Keep WARRANTY as the real branch on its orders and entries. Query Jabalpur pipeline for all four; do not reclassify existing orders, inventory locations or other non-Jabalpur branches.
