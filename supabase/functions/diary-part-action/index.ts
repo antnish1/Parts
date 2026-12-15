@@ -59,7 +59,8 @@ serve(async (req) => {
     const jabalpur=branches.find((b: {branch:string})=>b.branch==='JABALPUR_PARTS') || null;
     const totals=branches.reduce((a: number,b: {qty:number})=>a+b.qty,0);
     const profileBranch=String(profile.branch||'');
-    const group=normalise(profileBranch).replace(/[^A-Z0-9]/g,'').startsWith('JABALPUR') ? 'JABALPUR' : profileBranch;
+    const branchTag=normalise(profileBranch).replace(/[^A-Z0-9]/g,'');
+    const group=(branchTag.startsWith('JABALPUR')||branchTag==='WARRANTY') ? 'JABALPUR' : profileBranch;
     const requestBranch=String(body.branch||'').trim();
     const scope=profile.role==='admin'||profile.role==='developer'||profile.role==='director'
       ? (requestBranch||group) : group;
