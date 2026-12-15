@@ -25,8 +25,8 @@ export async function lookupDiaryPart(partNo:string,branch?:string):Promise<{par
  return {part:response.part||null,stock:response.stock||null};
 }
 
-export const JABALPUR_DIARY_BRANCHES=['JABALPUR_BHL','JABALPUR_HL','JABALPUR_PARTS'] as const;
-export function diaryGroup(branch:string) {return /^JABALPUR(?:_BHL|_HL|_PARTS)?$/i.test(branch.trim().replace(/\s+/g,'_'))?'JABALPUR':branch;}
+export const JABALPUR_DIARY_BRANCHES=['JABALPUR_BHL','JABALPUR_HL','JABALPUR_PARTS','WARRANTY'] as const;
+export function diaryGroup(branch:string) {return /^(?:JABALPUR(?:_BHL|_HL|_PARTS)?|WARRANTY)$/i.test(branch.trim().replace(/\s+/g,'_'))?'JABALPUR':branch;}
 export function diaryLabel(branch:string) {return diaryGroup(branch)==='JABALPUR'?'Jabalpur':branch.replace(/_/g,' ');}
 
 export type DiaryItem = {
