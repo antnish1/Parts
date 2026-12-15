@@ -25,7 +25,7 @@ export default function PartsDiaryScreen() {
     if(!canAdd)return;
     setAddBranch(!allBranches ? (profile?.branch||'') :
       (profile?.branch && !['ALL_BRANCHES','UNASSIGNED'].includes(profile.branch.toUpperCase()) ? profile.branch : ''));
-    setBranchChoicesOpen(false);setAddOpen(true);
+    setBranchChoicesOpen(false);setNotesExpanded(false);setStockExpanded(false);setAddOpen(true);
   }
   const canMaintain=(item:DiaryItem)=>item.created_by===profile?.id || role==='developer' || role==='admin' ||
     (role==='manager'&&diaryGroup(item.branch)===diaryGroup(branch));
@@ -56,6 +56,7 @@ export default function PartsDiaryScreen() {
   const [customer,setCustomer] = useState('');
   const [machine,setMachine] = useState('');
   const [remarks,setRemarks] = useState('');
+  const [notesExpanded,setNotesExpanded]=useState(false);
   const [selected,setSelected] = useState<Record<string,boolean>>({});
   const [orderQty,setOrderQty] = useState<Record<string,string>>({});
   const [editing,setEditing] = useState<DiaryItem|null>(null);
@@ -76,7 +77,7 @@ export default function PartsDiaryScreen() {
   const add=useMutation({
     mutationFn:()=>addShortage({ branch:entryBranch, profileId: profile!.id, partNo:part, requirementFor:kind,
       qty:Number(shortage), customer, machine, remarks }),
-    onSuccess:()=>{ setAddOpen(false);setPart('');setChosenPart('');setShortage('1');setCustomer('');setMachine('');setRemarks('');setTab('Today');void invalidate();Alert.alert('Shortage saved','The part was recorded in the shared diary for '+diaryLabel(entryBranch)+'.'); },
+    onSuccess:()=>{ setAddOpen(false);setPart('');setChosenPart('');setShortage('1');setCustomer('');setMachine('');setRemarks('');setNotesExpanded(false);setTab('Today');void invalidate();Alert.alert('Shortage saved','The part was recorded in the shared diary for '+diaryLabel(entryBranch)+'.'); },
     onError:(error)=>Alert.alert('Could not save diary', error instanceof Error?error.message:'Please try again.'),
   });
   const update=useMutation({
@@ -162,53 +163,59 @@ export default function PartsDiaryScreen() {
         <Pressable style={styles.primaryBtn} onPress={()=>setInspection(null)}><Text style={styles.primaryText}>Close</Text></Pressable>
       </ScrollView></View>
     </Modal>
-    <Modal visible={addOpen} transparent animationType="slide" onRequestClose={()=>setAddOpen(false)}>
-      <View style={styles.modalBackdrop}><ScrollView style={{maxHeight:"90%", width:"100%"}} contentContainerStyle={styles.modalCard} keyboardShouldPersistTaps="handled">
-        <View style={styles.modalHead}><View style={{flex:1}}><Text style={styles.modalKicker}>NEW BRANCH REQUIREMENT</Text><Text style={styles.modalTitle}>Add Shortage</Text></View><Pressable onPress={()=>setAddOpen(false)} style={styles.closeIcon}><AppIcon name="x" color="#64748B" size={21}/></Pressable></View>
-        {allBranches?<View style={styles.branchForm}>
-          <Text style={styles.fieldLabel}>ENTRY BRANCH *</Text>
-          <Pressable accessibilityRole="button" accessibilityLabel="Choose branch for shortage" style={styles.branchButton} onPress={()=>setBranchChoicesOpen(v=>!v)}>
-            <Text style={styles.branchValue}>{entryBranch?entryBranch.replace(/_/g,' '):'Select a branch'}</Text>
-            <AppIcon name="chevronDown" size={17} color="#164D80"/>
-          </Pressable>
-          {branchChoicesOpen?<ScrollView nestedScrollEnabled style={{maxHeight:175}} keyboardShouldPersistTaps="handled"><View style={styles.branchOptions}>
-            {branchesQuery.isLoading?<ActivityIndicator color={navy} style={{padding:10}}/>:
-             branchesQuery.isError?<Text style={styles.lookupError}>Could not load branches. Close and reopen this form to retry.</Text>:
-             (branchesQuery.data||[]).map(name=><Pressable key={name} onPress={()=>{setAddBranch(name);setBranchChoicesOpen(false);setChosenPart('');}} style={[styles.branchChip,addBranch===name&&styles.branchChipSelected]}>
-               <Text style={[styles.branchChipText,addBranch===name&&styles.branchChipTextSelected]}>{name.replace(/_/g,' ')}</Text>
-             </Pressable>)}
-          </View></ScrollView>:null}
-        </View>:<Text style={styles.branchHint}>Entry branch: {entryBranch?diaryLabel(entryBranch):'Unassigned'}</Text>}
-        <View><Text style={styles.fieldLabel}>PART NUMBER *</Text>
-          <View style={styles.partSearchRow}><AppIcon name="search" size={18} color="#376b9f"/><TextInput value={part} onChangeText={changePart} autoCapitalize="characters" autoCorrect={false} placeholder="Type part number (e.g. 400/22222)" placeholderTextColor="#94A3B8" style={styles.partSearchInput}/>{part.length>0?<Pressable onPress={()=>changePart('')}><AppIcon name="x" color="#94A3B8" size={16}/></Pressable>:null}</View>
+
+    <Modal visible={addOpen} transparent animationType="fade" onRequestClose={()=>{if(!add.isPending)setAddOpen(false);}}>
+      <View style={styles.modalBackdrop}>
+       <View style={styles.entryDialog}>
+        <View style={styles.entryHead}>
+         <View style={styles.entryHeadText}><Text style={styles.entryTitle}>Add Shortage</Text><Text style={styles.entryBranch} numberOfLines={1}>{entryBranch?diaryLabel(entryBranch):'Choose branch'}</Text></View>
+         <Pressable accessibilityRole="button" accessibilityLabel="Close Add Shortage" onPress={()=>setAddOpen(false)} disabled={add.isPending} style={styles.entryClose}><AppIcon name="x" color="#FFFFFF" size={19}/></Pressable>
+        </View>
+        <ScrollView style={styles.entryScroll} contentContainerStyle={styles.entryBody} keyboardShouldPersistTaps="handled" nestedScrollEnabled>
+         {allBranches?<View style={styles.branchForm}>
+           <Text style={styles.fieldLabel}>ENTRY BRANCH *</Text>
+           <Pressable accessibilityRole="button" accessibilityLabel="Choose entry branch" onPress={()=>setBranchChoicesOpen(v=>!v)} style={styles.branchButton}><Text style={styles.branchValue} numberOfLines={1}>{entryBranch?entryBranch.replace(/_/g,' '):'Select a branch'}</Text><AppIcon name="chevronDown" size={15} color="#164D80"/></Pressable>
+           {branchChoicesOpen?<ScrollView nestedScrollEnabled style={{maxHeight:164}} keyboardShouldPersistTaps="handled"><View style={styles.branchOptions}>
+            {branchesQuery.isLoading?<ActivityIndicator color={navy} style={{padding:10}}/>:branchesQuery.isError?<Text style={styles.lookupError}>Could not load branches. Retry.</Text>:(branchesQuery.data||[]).map(name=><Pressable key={name} onPress={()=>{setAddBranch(name);setBranchChoicesOpen(false);setChosenPart('');}} style={[styles.branchChip,addBranch===name&&styles.branchChipSelected]}><Text style={[styles.branchChipText,addBranch===name&&styles.branchChipTextSelected]}>{name.replace(/_/g,' ')}</Text></Pressable>)}
+           </View></ScrollView>:null}
+         </View>:null}
+         <View>
+          <Text style={styles.fieldLabel}>PART NUMBER *</Text>
+          <View style={styles.partSearchRow}><AppIcon name="search" size={16} color="#376B9F"/><TextInput value={part} onChangeText={changePart} autoCapitalize="characters" autoCorrect={false} placeholder="Search part number" placeholderTextColor="#94A3B8" style={styles.partSearchInput}/>{part?<Pressable accessibilityLabel="Clear part number" onPress={()=>changePart('')}><AppIcon name="x" size={16} color="#69839F"/></Pressable>:null}</View>
           {listOpen&&part.trim().length>=2&&!partVerified?<View style={styles.suggestionPanel}>
-           {suggestionQuery.isFetching?<Text style={styles.suggestionInfo}>Searching Part Master…</Text>:suggestionQuery.isError?<Text style={styles.lookupError}>Lookup temporarily unavailable. Retry your search.</Text>:suggestions.length===0?<Text style={styles.suggestionInfo}>No matching part found.</Text>:
-            suggestions.map(p=><Pressable key={p.part_no} onPress={()=>chooseSuggestion(p)} style={styles.suggestionRow}><View style={{flex:1}}><Text style={styles.suggestionPart}>{p.part_no}</Text><Text style={styles.suggestionDescription} numberOfLines={2}>{p.description||'Description not available'}</Text></View><AppIcon name="chevronRight" size={17} color={navy}/></Pressable>)}
+           {suggestionQuery.isFetching?<Text style={styles.suggestionInfo}>Searching Part Master…</Text>:suggestionQuery.isError?<Text style={styles.lookupError}>Part lookup unavailable. Retry.</Text>:suggestions.length===0?<Text style={styles.suggestionInfo}>No matching part found</Text>:suggestions.map(p=><Pressable key={p.part_no} onPress={()=>chooseSuggestion(p)} style={styles.suggestionRow}><View style={{flex:1}}><Text style={styles.suggestionPart}>{p.part_no}</Text><Text style={styles.suggestionDescription} numberOfLines={1}>{p.description||'No description'}</Text></View><AppIcon name="chevronRight" size={16} color={navy}/></Pressable>)}
           </View>:null}
-        </View>
-        <View style={[styles.verifiedPanel,partVerified&&styles.verifiedPanelActive]}>
-          <View style={styles.verifiedIcon}><AppIcon name={partVerified?'check':'package'} size={18} color={partVerified?'#17835b':navy}/></View>
-          <View style={{flex:1}}>
-           {partVerified?<><Text style={styles.verifiedTitle}>{confirmedPart?.part_no}  ✓ Verified</Text><Text style={styles.verifiedDescription}>{confirmedPart?.description}</Text><Text style={styles.verifiedMeta}>DNP ₹{Number(confirmedPart?.dnp||0).toLocaleString('en-IN')} · {confirmedPart?.cat1||confirmedPart?.cat2||'Part Master'}</Text></>:<><Text style={styles.verifiedTitle}>Part verification</Text><Text style={styles.verifiedMeta}>{partDetailQuery.isFetching?'Fetching description and stock…':'Select a suggested part to see its description.'}</Text></>}
-          </View>
-        </View>
-        {partVerified?<View style={styles.stockWrap}>
-          {partDetailQuery.isFetching?<ActivityIndicator color={navy}/>:partDetailQuery.data?.stock?<StockPanel stock={partDetailQuery.data.stock} expanded={stockExpanded} onToggle={()=>setStockExpanded(v=>!v)}/>:<Text style={styles.suggestionInfo}>Stock report not available.</Text>}
-        </View>:null}
-        {duplicates.length>0?<Text style={styles.warning}>This part already has {duplicates.length} open shortage(s). Save only if this is an additional requirement.</Text>:null}
-        <View style={styles.compactFormRow}>
-          <View style={{flex:1.8}}><Text style={styles.fieldLabel}>Requirement For</Text><View style={styles.segment}>
-            {(['Stock','Customer'] as const).map((value)=><Pressable key={value} onPress={()=>setKind(value)} style={[styles.segmentBtn,kind===value&&styles.segmentActive]}>
-              <Text style={[styles.segmentText,kind===value&&styles.segmentTextActive]}>{value.toUpperCase()}</Text></Pressable>)}
+         </View>
+         {partVerified?<View style={styles.entryVerified}>
+          <View style={styles.entryVerifiedIcon}><AppIcon name="check" size={16} color="#0F9367"/></View>
+          <View style={{flex:1}}><Text style={styles.entryVerifiedTitle} numberOfLines={1}>{confirmedPart?.description||'Part verified'} <Text style={styles.entryVerifiedTag}>  Verified</Text></Text><Text style={styles.entryVerifiedMeta} numberOfLines={1}>{confirmedPart?.part_no} · DNP ₹{Number(confirmedPart?.dnp||0).toLocaleString('en-IN')} · {confirmedPart?.cat1||confirmedPart?.cat2||'Part Master'}</Text></View>
+         </View>:partDetailQuery.isError?<Text style={styles.lookupError}>Part lookup failed. Please choose the part again.</Text>:null}
+         {partVerified?(partDetailQuery.isFetching?<ActivityIndicator color={navy}/>:partDetailQuery.data?.stock?<StockPanel stock={partDetailQuery.data.stock} expanded={stockExpanded} onToggle={()=>setStockExpanded(v=>!v)} compact/>:<Text style={styles.suggestionInfo}>Stock report unavailable.</Text>):null}
+         {duplicates.length>0?<View style={styles.entryDuplicate}><AppIcon name="alert" size={15} color="#95620D"/><Text style={styles.entryDuplicateText}><Text style={{fontWeight:'900'}}>{duplicates.length} open shortage(s)</Text> already exist. Add only if this is another requirement.</Text></View>:null}
+         <View style={styles.compactFormRow}>
+          <View style={{flex:1.35}}><Text style={styles.fieldLabel}>REQUIREMENT FOR</Text><View style={styles.entrySegment}>
+           {(['Stock','Customer'] as const).map(value=><Pressable key={value} accessibilityRole="button" accessibilityState={{selected:kind===value}} onPress={()=>setKind(value)} style={[styles.entrySegmentBtn,kind===value&&styles.entrySegmentActive]}><Text style={[styles.entrySegmentText,kind===value&&styles.entrySegmentTextActive]}>{value.toUpperCase()}</Text></Pressable>)}
           </View></View>
-          <View style={{flex:1}}><Field label="Shortage Qty" value={shortage} onChangeText={(v)=>setShortage(v.replace(/[^0-9]/g,''))} keyboardType="number-pad"/></View>
+          <View style={{flex:1}}><Text style={styles.fieldLabel}>SHORTAGE QTY *</Text><View style={styles.entryQty}>
+           <Pressable accessibilityLabel="Decrease quantity" disabled={Number(shortage)<=1} onPress={()=>setShortage(String(Math.max(1,Number(shortage||1)-1)))} style={styles.entryQtyStep}><Text style={styles.entryQtyStepText}>−</Text></Pressable>
+           <TextInput accessibilityLabel="Physical shortage quantity" value={shortage} onChangeText={v=>setShortage(v.replace(/[^0-9]/g,''))} keyboardType="number-pad" style={styles.entryQtyInput}/>
+           <Pressable accessibilityLabel="Increase quantity" onPress={()=>setShortage(String(Math.max(0,Number(shortage)||0)+1))} style={styles.entryQtyStep}><Text style={styles.entryQtyStepText}>+</Text></Pressable>
+          </View></View>
+         </View>
+         {kind==='Customer'?<View style={styles.compactFormRow}><View style={{flex:1}}><Field label="Customer Name *" value={customer} onChangeText={setCustomer} placeholder="Customer name"/></View><View style={{flex:1}}><Field label="Machine Number" value={machine} onChangeText={setMachine} autoCapitalize="characters" placeholder="Optional"/></View></View>:null}
+         <View>
+          <Pressable accessibilityRole="button" accessibilityState={{expanded:notesExpanded||!!remarks}} onPress={()=>setNotesExpanded(v=>!v)} style={styles.entryNotesToggle}><AppIcon name="pencil" size={14} color="#53779A"/><Text style={styles.entryNotesText}>{remarks?'Edit remarks':'Add remarks (optional)'}</Text><AppIcon name="chevronDown" size={13} color="#53779A"/></Pressable>
+          {notesExpanded||!!remarks?<TextInput style={styles.entryRemarks} value={remarks} onChangeText={setRemarks} multiline placeholder="Shortage reason or notes" placeholderTextColor="#94A3B8"/>:null}
+         </View>
+        </ScrollView>
+        <View style={styles.entryFooter}>
+         <Pressable accessibilityRole="button" disabled={add.isPending} onPress={()=>setAddOpen(false)} style={styles.entryCancel}><Text style={styles.entryCancelText}>Cancel</Text></Pressable>
+         <Pressable accessibilityRole="button" disabled={add.isPending||!entryBranch||['ALL_BRANCHES','UNASSIGNED'].includes(entryBranch.toUpperCase())||!partVerified||!Number.isInteger(Number(shortage))||Number(shortage)<1||kind==='Customer'&&!customer.trim()} onPress={()=>add.mutate()} style={[styles.entrySave,(add.isPending||!entryBranch||['ALL_BRANCHES','UNASSIGNED'].includes(entryBranch.toUpperCase())||!partVerified||!Number.isInteger(Number(shortage))||Number(shortage)<1||kind==='Customer'&&!customer.trim())&&styles.disabled]}>
+           <AppIcon name="check" size={16} color="#FFFFFF"/><Text style={styles.entrySaveText}>{add.isPending?'Saving…':'Save Shortage'}</Text>
+         </Pressable>
         </View>
-        {kind==='Customer'?<View style={styles.compactFormRow}><View style={{flex:1}}><Field label="Customer Name" value={customer} onChangeText={setCustomer} placeholder="Customer name"/></View><View style={{flex:1}}><Field label="Machine Number" value={machine} onChangeText={setMachine} autoCapitalize="characters" placeholder="Machine number"/></View></View>:null}
-        <Field label="Remarks (optional)" value={remarks} onChangeText={setRemarks} placeholder="Reason for shortage"/>
-        
-        <Pressable disabled={add.isPending||!entryBranch||['ALL_BRANCHES','UNASSIGNED'].includes(entryBranch.toUpperCase())||!partVerified||!Number.isInteger(Number(shortage))||Number(shortage)<1||kind==='Customer'&&!customer.trim()} onPress={()=>add.mutate()} style={[styles.primaryBtn,(add.isPending||!entryBranch||['ALL_BRANCHES','UNASSIGNED'].includes(entryBranch.toUpperCase())||!partVerified||!Number.isInteger(Number(shortage))||Number(shortage)<1||kind==='Customer'&&!customer.trim())&&styles.disabled]}>
-          <AppIcon name="check" size={17} color="#fff"/><Text style={styles.primaryText}>{add.isPending?'Saving…':'Save Shortage'}</Text></Pressable>
-      </ScrollView></View>
+       </View>
+      </View>
     </Modal>
     <Modal visible={!!editing} transparent animationType="slide" onRequestClose={()=>setEditing(null)}>
       <View style={styles.modalBackdrop}><ScrollView style={{maxHeight:"90%", width:"100%"}} contentContainerStyle={styles.modalCard} keyboardShouldPersistTaps="handled">
@@ -223,8 +230,32 @@ export default function PartsDiaryScreen() {
     </Modal>
   </Screen>;
 }
-function StockPanel({stock,expanded,onToggle}:{stock:DiaryStock;expanded:boolean;onToggle:()=>void}) {
+function StockPanel({stock,expanded,onToggle,compact=false}:{stock:DiaryStock;expanded:boolean;onToggle:()=>void;compact?:boolean}) {
  const date=(value:string|null|undefined)=>value?value.split('-').reverse().join('/'):'No upload';
+ if(compact) {
+  const tiles=[
+   {label:'JP Parts',value:stock.jabalpur?stock.jabalpur.qty.toLocaleString('en-IN'):'—',tone:'blue'},
+   {label:'All Stock',value:stock.totalQty.toLocaleString('en-IN'),tone:'mint'},
+   {label:'Pending',value:Number(stock.pendingQty||0).toLocaleString('en-IN'),tone:'amber'},
+   {label:'Transit',value:Number(stock.transitQty||0).toLocaleString('en-IN'),tone:'violet'},
+  ] as const;
+  return <View style={styles.miniStockWrap}>
+   <View style={styles.miniStockRow}>{tiles.map(tile=><View key={tile.label} style={[styles.miniStockTile,tile.tone==='blue'?styles.miniBlue:tile.tone==='mint'?styles.miniMint:tile.tone==='amber'?styles.miniAmber:styles.miniViolet]}>
+    <Text style={styles.miniStockLabel} numberOfLines={1}>{tile.label}</Text><Text style={styles.miniStockValue}>{tile.value}</Text>
+   </View>)}</View>
+   <View style={styles.miniStockMeta}>
+    <Text style={styles.miniStockDate}>Stock {date(stock.jabalpur?.reportDate)} · DBMS</Text>
+    <Pressable accessibilityRole="button" accessibilityState={{expanded}} onPress={onToggle} style={styles.miniExpand}><Text style={styles.miniExpandText}>Branch details</Text><AppIcon name="chevronDown" size={13} color="#205A90"/></Pressable>
+   </View>
+   {expanded?<View style={styles.miniDetail}>
+    <Text style={styles.miniDetailTitle}>Uploaded stock</Text>
+    {stock.branches.map(row=><View style={styles.miniDetailRow} key={row.branch}><Text style={styles.miniDetailLabel}>{row.branch.replace(/_/g,' ')} · {date(row.reportDate)}</Text><Text style={styles.miniDetailQty}>{row.qty.toLocaleString('en-IN')}</Text></View>)}
+    <Text style={styles.miniDetailTitle}>Pending / Transit</Text>
+    {(stock.pipelineBranches||[]).map(row=><View style={styles.miniDetailRow} key={row.branch}><Text style={styles.miniDetailLabel}>{row.branch.replace(/_/g,' ')}</Text><Text style={styles.miniDetailQty}>{row.pendingQty} / {row.transitQty}</Text></View>)}
+    <Text style={styles.miniDisclaimer}>Uploaded stock is not a live count. Pending and transit use existing Parts Connect rules for BHL, HL, Parts and Warranty.</Text>
+   </View>:null}
+  </View>;
+ }
  return <View>
   <View style={styles.stockGrid}>
    <View style={[styles.stockTile,styles.stockJabalpur]}><Text style={styles.stockTileLabel}>JABALPUR AVAILABLE</Text><Text style={[styles.stockQty,{color:'#194a81'}]}>{stock.jabalpur?stock.jabalpur.qty.toLocaleString('en-IN',{maximumFractionDigits:2}):'—'}</Text><Text style={styles.stockTileMeta}>DBMS · {date(stock.jabalpur?.reportDate)}</Text></View>
@@ -245,6 +276,59 @@ function Field({label,...props}:{label:string;value:string;onChangeText:(v:strin
   return <View><Text style={styles.fieldLabel}>{label}</Text><TextInput {...props} style={styles.field} placeholderTextColor="#94A3B8"/></View>;
 }
 const styles=StyleSheet.create({
+
+  entryDialog:{width:'100%',maxWidth:520,maxHeight:'91%',backgroundColor:'#FFFFFF',borderRadius:17,overflow:'hidden',elevation:12},
+  entryHead:{minHeight:50,backgroundColor:'#113D70',paddingHorizontal:13,paddingVertical:9,flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:10},
+  entryHeadText:{flexDirection:'row',alignItems:'center',gap:9,flex:1},
+  entryTitle:{fontSize:16,fontWeight:'900',color:'#FFFFFF'},
+  entryBranch:{flexShrink:1,color:'#D8ECFB',fontSize:10,fontWeight:'800',paddingHorizontal:7,paddingVertical:4,backgroundColor:'#255788',borderRadius:7,overflow:'hidden'},
+  entryClose:{padding:7,backgroundColor:'#275784',borderRadius:9},
+  entryScroll:{flexGrow:0},
+  entryBody:{gap:9,padding:12,backgroundColor:'#FFFFFF'},
+  entryVerified:{flexDirection:'row',alignItems:'center',gap:7,minHeight:43,borderRadius:10,borderWidth:1,borderColor:'#BDE9D8',backgroundColor:'#F4FCF9',padding:7},
+  entryVerifiedIcon:{height:27,width:27,borderRadius:8,alignItems:'center',justifyContent:'center',backgroundColor:'#D8F8EB'},
+  entryVerifiedTitle:{color:'#163B5D',fontSize:12,fontWeight:'900'},
+  entryVerifiedTag:{color:'#078962',fontWeight:'800',fontSize:10},
+  entryVerifiedMeta:{fontSize:10,color:'#5A768B',marginTop:2},
+  miniStockWrap:{gap:5},
+  miniStockRow:{flexDirection:'row',flexWrap:'nowrap',gap:5},
+  miniStockTile:{flex:1,justifyContent:'space-between',paddingHorizontal:6,paddingVertical:7,borderRadius:10,borderWidth:1,minHeight:55},
+  miniBlue:{backgroundColor:'#ECF5FF',borderColor:'#D9E9FC'},
+  miniMint:{backgroundColor:'#EAF9F3',borderColor:'#D5F0E4'},
+  miniAmber:{backgroundColor:'#FFF5E5',borderColor:'#FFE5B2'},
+  miniViolet:{backgroundColor:'#F3EFFE',borderColor:'#E6DCFA'},
+  miniStockLabel:{color:'#385873',fontSize:9,fontWeight:'800'},
+  miniStockValue:{fontSize:19,color:'#173D70',fontWeight:'900'},
+  miniStockMeta:{flexDirection:'row',justifyContent:'space-between',alignItems:'center',gap:8,marginTop:1},
+  miniStockDate:{color:'#6D8397',fontSize:9},
+  miniExpand:{flexDirection:'row',alignItems:'center',gap:5,paddingVertical:2},
+  miniExpandText:{fontSize:10,color:'#205A90',fontWeight:'900'},
+  miniDetail:{backgroundColor:'#F7FBFF',borderWidth:1,borderColor:'#D7E6F3',borderRadius:9,padding:8,gap:5},
+  miniDetailTitle:{fontWeight:'900',fontSize:10,color:'#245D8E',marginTop:3},
+  miniDetailRow:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:8,borderBottomWidth:1,borderBottomColor:'#E5F0FA',paddingBottom:4},
+  miniDetailLabel:{fontSize:9,color:'#47647F',flex:1},
+  miniDetailQty:{fontSize:10,fontWeight:'900',color:'#173D70'},
+  miniDisclaimer:{fontSize:9,lineHeight:13,color:'#678299'},
+  entryDuplicate:{flexDirection:'row',alignItems:'flex-start',gap:6,padding:8,borderRadius:9,backgroundColor:'#FFF8E7',borderWidth:1,borderColor:'#F3DEB5'},
+  entryDuplicateText:{flex:1,fontSize:10,lineHeight:14,color:'#83571B'},
+  entrySegment:{flexDirection:'row',gap:2,padding:3,height:38,backgroundColor:'#EAF1F9',borderRadius:9},
+  entrySegmentBtn:{flex:1,alignItems:'center',justifyContent:'center',borderRadius:7},
+  entrySegmentActive:{backgroundColor:'#164677'},
+  entrySegmentText:{fontSize:10,fontWeight:'900',color:'#56728E'},
+  entrySegmentTextActive:{color:'#FFFFFF'},
+  entryQty:{height:38,borderRadius:9,borderWidth:1,borderColor:'#C9D9E9',flexDirection:'row',alignItems:'center',padding:3,gap:2},
+  entryQtyStep:{height:30,width:27,backgroundColor:'#EAF3FC',alignItems:'center',justifyContent:'center',borderRadius:7},
+  entryQtyStepText:{fontSize:17,color:'#1E5D91',fontWeight:'800'},
+  entryQtyInput:{flex:1,minWidth:28,color:'#163D67',fontSize:13,fontWeight:'900',textAlign:'center',padding:0},
+  entryNotesToggle:{flexDirection:'row',alignItems:'center',gap:6,paddingVertical:5},
+  entryNotesText:{fontSize:11,fontWeight:'800',color:'#53779A',flex:1},
+  entryRemarks:{borderRadius:9,borderColor:'#CEDDEA',borderWidth:1,padding:9,minHeight:60,maxHeight:120,textAlignVertical:'top',fontSize:12,color:'#163D67'},
+  entryFooter:{minHeight:58,backgroundColor:'#F7FAFC',borderTopWidth:1,borderTopColor:'#E1EDF6',paddingHorizontal:12,paddingVertical:9,flexDirection:'row',justifyContent:'flex-end',alignItems:'center',gap:8},
+  entryCancel:{minHeight:39,paddingHorizontal:15,justifyContent:'center',alignItems:'center',borderWidth:1,borderColor:'#CADBEA',borderRadius:9,backgroundColor:'#FFFFFF'},
+  entryCancelText:{fontSize:12,fontWeight:'800',color:'#245C85'},
+  entrySave:{minHeight:39,paddingHorizontal:15,flexDirection:'row',alignItems:'center',justifyContent:'center',gap:7,borderRadius:9,backgroundColor:'#163E72'},
+  entrySaveText:{fontSize:12,fontWeight:'900',color:'#FFFFFF'},
+
   heroNewBtn:{backgroundColor:'#E7F6FF',borderRadius:9,paddingHorizontal:12,minHeight:35,flexDirection:'row',alignItems:'center',justifyContent:'center',gap:5},
   heroNewText:{color:'#0B4073',fontSize:12,fontWeight:'900'},
   branchForm:{gap:4},
