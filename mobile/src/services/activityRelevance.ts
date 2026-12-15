@@ -46,6 +46,7 @@ const roleNotificationCategories: Record<UserRole, ReadonlySet<string>> = {
   manager: new Set(['order', 'approval', 'comment']),
   admin: new Set(['approval', 'comment', 'dispatch']),
   viewer: new Set(),
+  director: new Set(),
   developer: new Set(['order', 'approval', 'comment', 'dispatch', 'delayed_vor', 'tada', 'credit_dispatch', 'credit', 'installation', 'engine_breaker']),
   hq: new Set(['tada']),
   accounts: new Set(['tada', 'credit_dispatch', 'credit']),
