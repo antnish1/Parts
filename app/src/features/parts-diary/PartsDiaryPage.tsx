@@ -52,6 +52,35 @@ function StockSummary({stock,loading=false}:{stock:DiaryStock|null|undefined;loa
   <p className="text-[10px] leading-relaxed text-slate-500">DBMS uploaded stock, not live physical inventory. Totals use each reporting branch's latest upload{stock.datesDiffer?' (upload dates differ)':''}; unmapped branches are excluded.</p>
  </div>;
 }
+
+function CompactDiaryStock({stock,loading=false}:{stock:DiaryStock|null|undefined;loading?:boolean}) {
+ const [expanded,setExpanded]=useState(false);
+ if(loading) return <div className="pd-mini-loading" role="status">Checking available stock and orders…</div>;
+ if(!stock) return <div className="pd-mini-loading" role="status">Stock details unavailable</div>;
+ const tiles=[
+  {key:'jabalpur',label:'JP Parts',value:stock.jabalpur?fmt(stock.jabalpur.qty):'—',hint:'Jabalpur Parts uploaded stock',style:'pd-mini-blue'},
+  {key:'all',label:'All Stock',value:fmt(stock.totalQty),hint:'Latest uploaded stock from all reporting branches',style:'pd-mini-mint'},
+  {key:'pending',label:'Pending',value:fmt(stock.pendingQty||0),hint:'Pending approval in the shared Jabalpur group',style:'pd-mini-amber'},
+  {key:'transit',label:'Transit',value:fmt(stock.transitQty||0),hint:'Unreceived dispatches in the shared Jabalpur group',style:'pd-mini-violet'},
+ ];
+ return <section className="pd-stock-compact" aria-label="Part inventory and order pipeline">
+  <div className="pd-mini-grid">{tiles.map(tile=><div className={'pd-mini-tile '+tile.style} key={tile.key} title={tile.hint}>
+   <span className="pd-mini-label">{tile.label}</span><strong className="pd-mini-value">{tile.value}</strong>
+  </div>)}</div>
+  <div className="pd-mini-meta">
+   <span title="DBMS uploaded stock; totals use each reporting branch's latest report, not live physical counts.">Stock {formatDate(stock.jabalpur?.reportDate)} <Info className="inline h-3 w-3" aria-hidden="true"/></span>
+   <button className="pd-mini-expand" type="button" aria-expanded={expanded} onClick={()=>setExpanded(x=>!x)}>Branch details <ChevronDown aria-hidden="true" className={expanded?'h-3.5 w-3.5 rotate-180':'h-3.5 w-3.5'}/></button>
+  </div>
+  {expanded&&<div className="pd-mini-detail">
+   <div className="pd-mini-detail-title">Uploaded stock · {stock.branchCount} branches</div>
+   {stock.branches.map(row=><div className="pd-mini-detail-row" key={row.branch}><span>{row.branch.replace(/_/g,' ')} <small>{formatDate(row.reportDate)}</small></span><strong>{fmt(row.qty)}</strong></div>)}
+   <div className="pd-mini-detail-title pd-mini-detail-divider">Orders awaiting approval / in transit</div>
+   {(stock.pipelineBranches||[]).map(row=><div className="pd-mini-detail-row" key={row.branch}><span>{row.branch.replace(/_/g,' ')}</span><strong>{fmt(row.pendingQty)} / {fmt(row.transitQty)}</strong></div>)}
+   <p className="pd-mini-footnote">Stock is from DBMS uploads, not live physical counts. Pending includes awaiting approval; transit follows dispatch and receiving rules. Jabalpur includes BHL, HL, Parts and Warranty.</p>
+  </div>}
+ </section>;
+}
+
 function HeaderMetric({value,label,icon:Icon,accent}:{value:number;label:string;icon:typeof Package;accent:'cyan'|'amber'|'mint'}) {
  return <div className={'pd-header-metric pd-header-metric--'+accent+' inline-flex min-w-[94px] items-center gap-2 rounded-xl border border-white/15 bg-white/10 px-3 py-2 backdrop-blur-sm'}>
   <span className="pd-header-metric-icon rounded-lg p-1.5"><Icon className="h-4 w-4"/></span>
@@ -82,6 +111,8 @@ export function PartsDiaryPage() {
  const [customer,setCustomer]=useState('');
  const [machine,setMachine]=useState('');
  const [remarks,setRemarks]=useState('');
+ const [showRemarks,setShowRemarks]=useState(false);
+ const [entryError,setEntryError]=useState('');
  const [selected,setSelected]=useState<Record<string,boolean>>({});
  const [orderQty,setOrderQty]=useState<Record<string,string>>({});
  const [editing,setEditing]=useState<DiaryItem|null>(null);
@@ -118,8 +149,8 @@ export function PartsDiaryPage() {
  const invalidate=()=>qc.invalidateQueries({queryKey:['parts-diary']});
  const add=useMutation({
   mutationFn:()=>addDiaryShortage({branch,profileId:profile!.id,partNo:item!.part_no,requirementFor:kind,shortageQty:Number(shortage),customerName:customer,machineNo:machine,remarks}),
-  onSuccess:()=>{setShowAdd(false);setPartNo('');setSelectedPartNo('');setKind('Stock');setShortage('1');setCustomer('');setMachine('');setRemarks('');setMessage('Shortage added to the shared branch diary.');setTab('today');void invalidate();},
-  onError:(error)=>setMessage(error instanceof Error?error.message:'Unable to save shortage.'),
+  onSuccess:()=>{setShowAdd(false);setPartNo('');setSelectedPartNo('');setKind('Stock');setShortage('1');setCustomer('');setMachine('');setRemarks('');setShowRemarks(false);setEntryError('');setMessage('Shortage added to the shared branch diary.');setTab('today');void invalidate();},
+  onError:(error)=>setEntryError(error instanceof Error?error.message:'Unable to save shortage.'),
  });
  const edit=useMutation({
   mutationFn:(cancel:boolean)=>updateDiaryShortage(editing!.id,Number(editQty),editRemarks,cancel),
@@ -128,7 +159,7 @@ export function PartsDiaryPage() {
  });
  function selectPart(p:TestPart){setPartNo(p.part_no);setSelectedPartNo(p.part_no);setShowSuggestions(false);}
  function setPartInput(s:string){setPartNo(s.toUpperCase());setSelectedPartNo('');setShowSuggestions(true);}
- function submit(e:FormEvent){e.preventDefault();setMessage('');if(!match)return setMessage('Select a valid Part Master suggestion before saving.');if(!Number.isInteger(Number(shortage))||Number(shortage)<1)return setMessage('Enter a whole-number physical shortage greater than zero.');add.mutate();}
+ function submit(e:FormEvent){e.preventDefault();setEntryError('');if(!match)return setEntryError('Select a valid Part Master suggestion before saving.');if(!Number.isInteger(Number(shortage))||Number(shortage)<1)return setEntryError('Enter a whole-number physical shortage greater than zero.');add.mutate();}
  function orderBranch(row:DiaryItem) { return ['branch','manager'].includes(profile?.role||'') ? profile?.branch||row.branch : row.branch; }
  function convertRows(rows:DiaryItem[]) {
   setMessage('');
@@ -166,7 +197,7 @@ export function PartsDiaryPage() {
        <HeaderMetric value={pending.length} label="Pending" icon={Clock3} accent="amber"/>
        <HeaderMetric value={countConverted} label="Ordered" icon={CheckCircle2} accent="mint"/>
       </div>
-      {canEdit&&<button type="button" className="pd-primary pd-add-btn inline-flex h-10 items-center gap-1.5 rounded-xl border border-white/25 px-4 text-xs font-black" onClick={()=>{setMessage('');setShowAdd(true);}}><Plus className="h-4 w-4"/> Add Shortage</button>}
+      {canEdit&&<button type="button" className="pd-primary pd-add-btn inline-flex h-10 items-center gap-1.5 rounded-xl border border-white/25 px-4 text-xs font-black" onClick={()=>{setMessage('');setEntryError('');setShowAdd(true);}}><Plus className="h-4 w-4"/> Add Shortage</button>}
      </div>
     </div>
    </div>
@@ -201,23 +232,49 @@ export function PartsDiaryPage() {
     <div className="grid gap-2 p-2 sm:grid-cols-2 lg:hidden">{filtered.map(row=>{const active=!row.cancelled_at&&row.unresolved_qty>0;return <article key={row.id} className="rounded-lg border border-slate-200 p-2.5"><div className="flex items-start gap-2.5">{canConvert(row)&&active&&<input type="checkbox" aria-label={`Select ${row.part_no}`} checked={!!selected[row.id]} onChange={e=>{setSelected(o=>({...o,[row.id]:e.target.checked}));setOrderQty(o=>({...o,[row.id]:o[row.id]||String(row.unresolved_qty)}));}} className="mt-1 h-4 w-4 accent-[#153e75]"/>}<div className="min-w-0 flex-1"><p className="font-black text-[#153e75]">{row.part_no}</p><p className="text-xs text-slate-500">{row.description}</p><p className="mt-1 flex items-center gap-1 text-[10px] font-bold text-[#4a759b]"><UserRound className="h-3 w-3"/>{row.entered_by_name||"Unknown user"}</p></div><span className="rounded-lg bg-slate-100 px-2 py-1 text-[10px] font-bold">{row.requirement_for.toUpperCase()}</span></div>{row.customer_name&&<p className="mt-2 text-[11px] text-violet-700">{row.customer_name} · {row.machine_no||'Machine pending'}</p>}<div className="mt-1.5 grid grid-cols-3 gap-1 rounded-md bg-slate-50 py-1 text-center">{[['Shortage',row.shortage_qty],['Ordered',row.converted_qty],['Pending',row.unresolved_qty]].map(([label,n])=><div key={label}><p className="text-lg font-black tabular-nums">{fmt(Number(n))}</p><p className="text-[10px] text-slate-500">{label}</p></div>)}</div>{selected[row.id]&&active&&<label className="mt-2 block"><span className="pd-caption">Order Quantity</span><input className="pd-field" type="number" min="1" step="1" value={orderQty[row.id]??String(row.unresolved_qty)} onChange={e=>setOrderQty(o=>({...o,[row.id]:e.target.value}))}/></label>}<div className="mt-1.5 flex items-center justify-between gap-2 text-[11px]"><span className="text-slate-500">{formatDate(row.entry_date)}</span><span className={active?'font-bold text-amber-700':'font-bold text-emerald-700'}>{row.cancelled_at?'Cancelled':active?'Pending':'Covered'}</span><span className="flex flex-wrap gap-2"><button type="button" className="pd-quiet font-bold underline" onClick={()=>setInspection(row)}>Stock</button>{canMaintain(row)&&!row.cancelled_at&&<button type="button" className="pd-quiet font-bold underline" onClick={()=>openEdit(row)}>Edit</button>}{canMaintain(row)&&active&&row.converted_qty===0&&row.resolved_qty===0&&<button type="button" className="pd-quiet font-bold underline" onClick={()=>deleteRow(row)}>Delete</button>}{canConvert(row)&&active&&<button type="button" className="pd-quiet font-bold underline" onClick={()=>convertRows([row])}>Convert</button>}</span></div></article>})}</div>
    </div>}
   {activeSelection.length>0&&<div className="sticky bottom-16 z-30 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-blue-200 bg-white px-4 py-3 shadow-xl sm:bottom-3"><div><p className="text-sm font-black">{activeSelection.length} requirement{activeSelection.length===1?'':'s'} selected</p><p className="text-[11px] text-slate-500">Review Order Qty and complete New Order details</p></div><button type="button" className="pd-primary inline-flex min-h-11 items-center gap-2 rounded-xl px-5 text-sm font-extrabold" onClick={previewOrder}><ShoppingCart className="h-4 w-4"/> Review & Create Order <ArrowRight className="h-4 w-4"/></button></div>}
-  {showAdd&&<div className="pd-modal" onMouseDown={e=>{if(e.target===e.currentTarget)setShowAdd(false);}} role="presentation"><form className="pd-dialog" onSubmit={submit} aria-label="Add shortage to Parts Diary">
-   <div className="flex items-start justify-between gap-2 border-b border-slate-100 px-4 py-2.5"><div><p className="text-[10px] font-extrabold uppercase tracking-[.12em] text-blue-600">Shared Branch Diary · {branch}</p><h2 className="text-base font-black">Add Shortage</h2><p className="text-[10px] text-slate-500">Search part · Check stock · Save shortage</p></div><button className="pd-quiet rounded-lg p-2" type="button" aria-label="Close entry" onClick={()=>setShowAdd(false)}><X className="h-5 w-5"/></button></div>
-   <div className="space-y-2.5 px-4 py-3 sm:px-4">
-    <div className="relative"><label htmlFor="pd-part" className="pd-caption">Part number <span className="text-rose-500">*</span></label><div className="relative"><input id="pd-part" autoFocus required autoComplete="off" className="pd-field pr-10 text-base font-bold" placeholder="Start typing e.g. 400/22222" value={partNo} onChange={e=>setPartInput(e.target.value)} onFocus={()=>setShowSuggestions(true)} onKeyDown={e=>{if(e.key==='Enter'&&suggestions.length){e.preventDefault();selectPart(suggestions.find(x=>normalizeDiaryPart(x.part_no)===normalizeDiaryPart(partNo))||suggestions[0]);}}}/>{partNo&&<button type="button" className="pd-quiet absolute right-2 top-2.5 rounded-md p-1" aria-label="Clear part" onClick={()=>setPartInput('')}><X className="h-4 w-4"/></button>}</div>
-     {showSuggestions&&partNo.trim().length>=2&&!match&&<div className="absolute left-0 right-0 top-full z-20 mt-1 max-h-56 overflow-y-auto rounded-xl border border-blue-100 bg-white shadow-xl" role="listbox">{suggestionsQuery.isFetching?<div className="p-3 text-xs font-semibold text-blue-600">Searching Part Master…</div>:suggestionsQuery.isError?<div className="p-3 text-xs text-rose-600">Lookup unavailable. Please retry.</div>:suggestions.length===0?<div className="p-3 text-xs text-slate-500">No matching parts. Check the number.</div>:suggestions.map(p=><button className="pd-suggestion" type="button" role="option" aria-selected={false} key={p.part_no} onClick={()=>selectPart(p)}><span><strong className="block text-sm">{p.part_no}</strong><small className="block text-[11px] text-slate-500">{p.description||'Description unavailable'}</small></span><ArrowRight className="h-4 w-4 shrink-0 text-blue-600"/></button>)}</div>}
+
+  {showAdd&&<div className="pd-modal" onMouseDown={e=>{if(e.target===e.currentTarget&&!add.isPending)setShowAdd(false);}} role="presentation">
+   <form className="pd-dialog pd-entry-dialog" onSubmit={submit} role="dialog" aria-modal="true" aria-labelledby="pd-entry-heading" aria-label="Add shortage to Parts Diary">
+    <header className="pd-entry-header">
+     <div className="pd-entry-heading"><h2 id="pd-entry-heading">Add Shortage</h2><span className="pd-entry-branch" title={branch}>{diaryLabel(branch)}</span></div>
+     <button type="button" className="pd-entry-close" aria-label="Close entry" disabled={add.isPending} onClick={()=>setShowAdd(false)}><X className="h-4 w-4"/></button>
+    </header>
+    <div className="pd-entry-body">
+     <div className="pd-entry-field">
+      <label htmlFor="pd-part" className="pd-caption">Part number <span className="text-rose-500">*</span></label>
+      <div className="pd-entry-search"><Search aria-hidden="true" className="h-4 w-4 text-[#5b789c]"/><input id="pd-part" autoFocus required autoComplete="off" className="pd-field" placeholder="Search part number" value={partNo} onChange={e=>setPartInput(e.target.value)} onFocus={()=>setShowSuggestions(true)} onKeyDown={e=>{if(e.key==='Enter'&&suggestions.length){e.preventDefault();selectPart(suggestions.find(x=>normalizeDiaryPart(x.part_no)===normalizeDiaryPart(partNo))||suggestions[0]);}}}/>{partNo&&<button type="button" className="pd-entry-clear" aria-label="Clear part number" onClick={()=>setPartInput('')}><X className="h-4 w-4"/></button>}</div>
+      {showSuggestions&&partNo.trim().length>=2&&!match&&<div className="pd-entry-suggestions" role="listbox">{suggestionsQuery.isFetching?<div className="pd-entry-hint">Searching Part Master…</div>:suggestionsQuery.isError?<div className="pd-entry-hint text-rose-700">Lookup unavailable. Retry your search.</div>:suggestions.length===0?<div className="pd-entry-hint">No matching parts</div>:suggestions.map(p=><button className="pd-suggestion" type="button" role="option" aria-selected={false} key={p.part_no} onClick={()=>selectPart(p)}><span><strong className="block text-xs">{p.part_no}</strong><small className="block text-[10px] text-slate-500">{p.description||'Description unavailable'}</small></span><ArrowRight className="h-3.5 w-3.5 shrink-0 text-blue-600"/></button>)}</div>}
+     </div>
+     {match?<div className="pd-entry-verified">
+      <span className="pd-entry-check"><Check className="h-4 w-4"/></span>
+      <div className="pd-entry-partdata"><div className="pd-entry-parttitle"><strong>{item?.description||'No description on master'}</strong><span>Verified</span></div><p>{item?.part_no} · DNP ₹{fmt(Number(item?.dnp||0))} · {item?.cat1||item?.cat2||'Part Master'}</p></div>
+     </div>:detailQuery.isError?<p className="pd-entry-error">Part lookup failed. Please select the part again.</p>:null}
+     {match&&<CompactDiaryStock stock={detailQuery.data?.stock} loading={detailQuery.isFetching}/>}
+     {duplicates.length>0&&<div className="pd-entry-duplicate" role="alert"><Info className="h-4 w-4 shrink-0"/><p><strong>{duplicates.length} open shortage(s)</strong> for this part. Add only if this is a new requirement.</p></div>}
+     <div className="pd-entry-control-grid">
+      <div><span className="pd-caption">Requirement for</span><div className="pd-entry-kind" role="group" aria-label="Requirement for">
+       <button type="button" aria-pressed={kind==='Stock'} className={kind==='Stock'?'pd-entry-kind-btn pd-entry-kind-on':'pd-entry-kind-btn'} onClick={()=>setKind('Stock')}>Stock</button>
+       <button type="button" aria-pressed={kind==='Customer'} className={kind==='Customer'?'pd-entry-kind-btn pd-entry-kind-on':'pd-entry-kind-btn'} onClick={()=>setKind('Customer')}>Customer</button>
+      </div></div>
+      <div><label htmlFor="pd-shortage-qty" className="pd-caption">Shortage Qty <span className="text-rose-500">*</span></label><div className="pd-entry-qty">
+       <button type="button" aria-label="Decrease shortage quantity" disabled={Number(shortage)<=1} onClick={()=>setShortage(String(Math.max(1,Number(shortage||1)-1)))}>−</button>
+       <input id="pd-shortage-qty" type="number" inputMode="numeric" min="1" step="1" required value={shortage} onChange={e=>setShortage(e.target.value)}/>
+       <button type="button" aria-label="Increase shortage quantity" onClick={()=>setShortage(String(Math.max(0,Number(shortage)||0)+1))}>+</button>
+      </div></div>
+     </div>
+     {kind==='Customer'&&<div className="pd-entry-customer-grid">
+      <label><span className="pd-caption">Customer Name <span className="text-rose-500">*</span></span><input className="pd-field" required placeholder="Customer name" value={customer} onChange={e=>setCustomer(e.target.value)}/></label>
+      <label><span className="pd-caption">Machine Number</span><input className="pd-field" placeholder="Optional" value={machine} onChange={e=>setMachine(e.target.value)}/></label>
+     </div>}
+     <div className="pd-entry-notes">
+      <button className="pd-entry-note-toggle" type="button" aria-expanded={showRemarks||!!remarks} onClick={()=>setShowRemarks(v=>!v)}><Plus aria-hidden="true" className="h-3.5 w-3.5"/> {remarks?'Edit remarks':'Add remarks (optional)'} <ChevronDown aria-hidden="true" className={showRemarks?'h-3.5 w-3.5 rotate-180':'h-3.5 w-3.5'}/></button>
+      {(showRemarks||!!remarks)&&<textarea rows={2} className="pd-field pd-entry-textarea" placeholder="Shortage reason or additional notes" value={remarks} onChange={e=>setRemarks(e.target.value)}/>}
+     </div>
+     {entryError&&<div className="pd-entry-error" role="alert">{entryError}</div>}
     </div>
-    <div className={`rounded-lg border p-2.5 ${match?'border-emerald-200 bg-[#f5fcf8]':'border-slate-200 bg-slate-50'}`}>
-     <div className="flex items-start gap-2"><div className={`rounded-md p-1.5 ${match?'bg-emerald-100 text-emerald-700':'bg-slate-200 text-slate-500'}`}>{match?<Check className="h-5 w-5"/>:<Package className="h-5 w-5"/>}</div><div className="min-w-0 flex-1">{match?<><p className="text-sm font-black text-[#153e75]">{item?.part_no} <span className="ml-1 text-[10px] font-semibold text-emerald-700">Verified</span></p><p className="mt-1 text-xs font-semibold text-slate-700">{item?.description||'No description on master'}</p><p className="mt-1 text-[11px] text-slate-500">DNP ₹{fmt(Number(item?.dnp||0))} · {item?.cat1||item?.cat2||'Parts Master'}</p></>:<><p className="text-sm font-black text-slate-700">Part verification</p><p className="mt-1 text-xs text-slate-500">{detailQuery.isFetching?'Fetching description & stock…':'Choose a part from suggestions to display its description and stock.'}</p></>}{detailQuery.isError&&<p className="mt-1 text-xs font-bold text-rose-600">Part lookup failed. Please select again.</p>}</div></div>
-    </div>
-    {match&&<StockSummary stock={detailQuery.data?.stock} loading={detailQuery.isFetching}/>}
-    {duplicates.length>0&&<div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900"><strong>{duplicates.length} existing open shortage(s)</strong> for this part and requirement. Confirm that this is an additional shortage; do not record the same requirement twice.</div>}
-    <div className="grid grid-cols-2 gap-2"><label><span className="pd-caption">Requirement for</span><select className="pd-field font-bold" value={kind} onChange={e=>setKind(e.target.value as 'Stock'|'Customer')}><option value="Stock">STOCK REPLENISHMENT</option><option value="Customer">CUSTOMER REQUIREMENT</option></select></label><label><span className="pd-caption">Physical Shortage Qty <span className="text-rose-500">*</span></span><input className="pd-field font-bold" type="number" min="1" step="1" required value={shortage} onChange={e=>setShortage(e.target.value)}/></label></div>
-    {kind==='Customer'&&<div className="grid grid-cols-1 gap-3 sm:grid-cols-2"><label><span className="pd-caption">Customer Name *</span><input className="pd-field" required placeholder="Enter customer name" value={customer} onChange={e=>setCustomer(e.target.value)}/></label><label><span className="pd-caption">Machine Number</span><input className="pd-field" placeholder="Optional until order review" value={machine} onChange={e=>setMachine(e.target.value)}/></label></div>}
-    <label className="block"><span className="pd-caption">Remarks (optional)</span><textarea rows={2} className="pd-field resize-y" placeholder="Shortage reason, customer urgency or additional notes…" value={remarks} onChange={e=>setRemarks(e.target.value)}/></label>
-   </div>
-   <div className="flex items-center justify-end gap-2 border-t border-slate-100 bg-[#f8fafc] px-4 py-2"><button className="pd-outline min-h-9 rounded-lg px-3 text-xs font-bold" type="button" onClick={()=>setShowAdd(false)}>Cancel</button><button className="pd-primary inline-flex min-h-9 items-center gap-1.5 rounded-lg px-3 text-xs font-black" type="submit" disabled={!match||add.isPending}>{add.isPending?'Saving…':<><Check className="h-4 w-4"/> Save Shortage</>}</button></div>
-  </form></div>}
+    <footer className="pd-entry-footer"><button className="pd-outline pd-entry-cancel" type="button" disabled={add.isPending} onClick={()=>setShowAdd(false)}>Cancel</button><button className="pd-primary pd-entry-save" type="submit" disabled={!match||add.isPending}>{add.isPending?'Saving…':<><Check className="h-4 w-4"/> Save Shortage</>}</button></footer>
+   </form>
+  </div>}
   {inspection&&<div className="pd-modal" onMouseDown={e=>{if(e.target===e.currentTarget)setInspection(null);}}><div className="pd-dialog max-w-lg">
     <div className="flex items-center justify-between gap-3 border-b border-slate-100 px-4 py-3">
       <div><p className="text-[10px] font-bold uppercase tracking-wide text-slate-400">Part availability & order pipeline</p><h2 className="text-lg font-black text-[#173b72]">{inspection.part_no}</h2><p className="text-xs text-slate-500">{inspection.description}</p></div>
