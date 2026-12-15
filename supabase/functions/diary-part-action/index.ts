@@ -4,7 +4,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type' };
 const respond = (payload: unknown, status = 200) => new Response(JSON.stringify(payload), { status, headers: { ...cors, 'Content-Type': 'application/json' } });
 const normalise = (value: unknown) => String(value ?? '').trim().replace(/\s+/g,'').toUpperCase();
-const VALID = new Set(['branch','admin','manager','super','director','developer','hq']);
+const VALID = new Set(['branch','admin','manager','super','director','developer','hq','viewer']);
 
 type Master = { PartNo: string; Description: string | null; DNP: number | string | null; Cat1: string | null; Cat2: string | null };
 const columns = 'PartNo,Description,DNP,Cat1,Cat2,PartNoNormalized';
@@ -24,7 +24,7 @@ serve(async (req) => {
     const {data: {user},error:userError} = await userClient.auth.getUser();
     if(userError || !user) return respond({ok:false,error:'Sign in required'},401);
     const {data:profile,error:profileError} = await admin.from('portal_profiles')
-      .select('id,role,is_active').eq('auth_user_id',user.id).maybeSingle();
+      .select('id,role,is_active,branch').eq('auth_user_id',user.id).maybeSingle();
     if(profileError || !profile?.is_active || !VALID.has(String(profile.role).toLowerCase()))
       return respond({ok:false,error:'You do not have permission to look up parts'},403);
     const body = await req.json().catch(()=>({}));
@@ -58,8 +58,19 @@ serve(async (req) => {
     }));
     const jabalpur=branches.find((b: {branch:string})=>b.branch==='JABALPUR_PARTS') || null;
     const totals=branches.reduce((a: number,b: {qty:number})=>a+b.qty,0);
+    const profileBranch=String(profile.branch||'');
+    const group=normalise(profileBranch).replace(/[^A-Z0-9]/g,'').startsWith('JABALPUR') ? 'JABALPUR' : profileBranch;
+    const requestBranch=String(body.branch||'').trim();
+    const scope=profile.role==='admin'||profile.role==='developer'||profile.role==='director'
+      ? (requestBranch||group) : group;
+    const pipeline=await admin.rpc('portal_diary_order_pipeline',{p_part:partNo,p_branch:scope});
+    if(pipeline.error) throw pipeline.error;
+    const lineRows=(pipeline.data||[]) as Array<{branch:string;pending_qty:number|string;transit_qty:number|string}>;
+    const transitQty=lineRows.reduce((s,r)=>s+Number(r.transit_qty||0),0);
+    const pendingQty=lineRows.reduce((s,r)=>s+Number(r.pending_qty||0),0);
     return respond({ok:true,part:mapPart(part.data as Master),stock:{
       jabalpur:jabalpur?{qty:jabalpur.qty,reportDate:jabalpur.reportDate,reported:jabalpur.reported}:null,
+      pendingQty,transitQty,pipelineBranches:lineRows.map(r=>({branch:r.branch,pendingQty:Number(r.pending_qty||0),transitQty:Number(r.transit_qty||0)})),
       totalQty:totals, branches, branchCount:branches.length, datesDiffer:new Set(branches.map((b: {reportDate:string})=>b.reportDate)).size>1,
     }});
   } catch(error) {
