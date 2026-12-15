@@ -12,7 +12,8 @@ type Tab = 'Today' | 'Pending' | 'History';
 const navy = '#173B72';
 export default function PartsDiaryScreen() {
   const { profile, role } = useAuth();
-  const branch = profile?.branch || '';
+  const allBranches = ['admin','developer','director'].includes(role||'');
+  const branch = allBranches ? '' : profile?.branch || '';
   const client = useQueryClient();
   const allowed=['branch','manager','admin','developer','viewer','director','super'].includes(role||'');
   const canAdd=role==='branch';
@@ -20,7 +21,7 @@ export default function PartsDiaryScreen() {
     (role==='manager'&&diaryGroup(item.branch)===diaryGroup(branch));
   const canConvert=(item:DiaryItem)=>['branch','manager','admin','developer'].includes(role||'') &&
     (['admin','developer'].includes(role||'') || diaryGroup(item.branch)===diaryGroup(branch));
-  const query = useQuery({ queryKey: ['mobile-diary', branch], queryFn: () => getDiary(branch), enabled: allowed && !!branch, refetchInterval: 30000 });
+  const query = useQuery({ queryKey: ['mobile-diary', branch], queryFn: () => getDiary(branch), enabled: allowed && (allBranches || !!branch), refetchInterval: 30000 });
   const [tab,setTab] = useState<Tab>('Today');
   const [search,setSearch] = useState('');
   const [addOpen,setAddOpen] = useState(false);
@@ -89,9 +90,9 @@ export default function PartsDiaryScreen() {
   return <Screen brandHeader title="Daily Parts Diary" right={canAdd?<Pressable style={styles.addTop} onPress={()=>setAddOpen(true)}><AppIcon name="package" color="#fff" size={16}/><Text style={styles.addTopText}>Add</Text></Pressable>:undefined}>
     <View style={styles.hero}>
       <View style={styles.heroIcon}><AppIcon name="clipboardCheck" size={17} color="#D7E9FF"/></View>
-      <View style={{flex:1}}><Text style={styles.heroTitle}>Jabalpur Parts Diary</Text><Text style={styles.heroSubtitle}>Shared branch shortage register</Text></View>
+      <View style={{flex:1}}><Text style={styles.heroTitle}>Parts Diary</Text><Text style={styles.heroSubtitle}>Shared branch shortage register</Text></View>
     </View>
-    <Text style={styles.caption}>{diaryLabel(branch)}  ·  Shared diary  ·  {today.split('-').reverse().join('/')}</Text>
+    <Text style={styles.caption}>{branch?diaryLabel(branch):'All branches'}  ·  Shared diary  ·  {today.split('-').reverse().join('/')}</Text>
     <View style={styles.stats}>
       <Stat label="Today" value={rows.filter((r)=>r.entry_date===today&&!r.cancelled_at).length}/>
       <Stat label="Pending" value={pending.length}/>
