@@ -55,8 +55,9 @@ function uuid() {
   });
 }
 export function diaryToday() {
-  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric',
-    month: '2-digit', day: '2-digit' }).format(new Date());
+  // India has a fixed UTC+05:30 offset. ISO output is stable in Hermes and
+  // matches the database's Asia/Kolkata DATE column (YYYY-MM-DD).
+  return new Date(Date.now()+330*60*1000).toISOString().slice(0,10);
 }
 export async function getDiary(branch: string): Promise<DiaryItem[]> {
   let request = supabase.from('portal_parts_diary_status')
@@ -73,11 +74,21 @@ export async function getDiary(branch: string): Promise<DiaryItem[]> {
   const names=new Map<string,string>((profiles.data||[]).map(p=>[p.id,p.full_name?.trim()||p.legacy_name?.trim()||'Unknown user']));
   return items.map(item=>({...item,entered_by_name:names.get(item.created_by)||'Unknown user'}));
 }
+export async function getDiaryEntryBranches(): Promise<string[]> {
+  const {data,error} = await supabase.from('portal_profiles').select('branch')
+    .eq('is_active',true).limit(1000);
+  if(error) throw new Error('Branch list could not be loaded. Please retry.');
+  return [...new Set((data||[]).map(row=>String(row.branch||'').trim())
+    .filter(branch=>!!branch && !['ALL_BRANCHES','UNASSIGNED'].includes(branch.toUpperCase())))]
+    .sort((a,b)=>a.localeCompare(b));
+}
+
 export async function addShortage(input: { branch: string; profileId: string; partNo: string;
   requirementFor: 'Stock'|'Customer'; qty: number; customer: string; machine: string; remarks: string; }) {
   if (!Number.isSafeInteger(input.qty) || input.qty < 1) throw new Error('Physical shortage must be a whole number above zero.');
   if (input.requirementFor === 'Customer' && !input.customer.trim()) throw new Error('Customer name is required.');
-  const {part} = await lookupDiaryPart(input.partNo);
+  if (!input.branch.trim() || ['ALL_BRANCHES','UNASSIGNED'].includes(input.branch.toUpperCase())) throw new Error('Select a valid branch for this diary entry.');
+  const {part} = await lookupDiaryPart(input.partNo,input.branch);
   if (!part?.description || part.dnp == null) throw new Error('Part number was not found in Part Master.');
   const { error } = await supabase.from('portal_parts_diary_items').insert({
     branch: input.branch, part_no: normalizePartNo(input.partNo), description: part.description, dnp: part.dnp,
