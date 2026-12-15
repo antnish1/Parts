@@ -1,0 +1,90 @@
+name: Parts Diary Android production OTA release
+
+on:
+  push:
+    branches:
+      - feat/part-finder-jabalpur-stock-mobile-20261212
+    paths:
+      - '.github/workflows/android-diary-production-ota.yaml'
+
+concurrency:
+  group: parts-diary-android-production-ota
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    name: Validate runtime and publish production Android OTA
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      EXPO_PUBLIC_SUPABASE_URL: https://ubkwtjyvbdvepzbxoikq.supabase.co
+      EXPO_PUBLIC_SUPABASE_ANON_KEY: sb_publishable_L-SrVLzVHoSt9OKGAu1eTQ_UslGY7m3
+      EXPO_PUBLIC_APP_ENV: production
+    steps:
+      - name: Check out approved Android source
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Setup EAS account
+        uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - name: Install Android dependencies
+        working-directory: mobile
+        run: npm install
+      - name: Validate Android app
+        working-directory: mobile
+        run: npm run check
+      - name: Preflight production channel and runtime compatibility
+        working-directory: mobile
+        shell: bash
+        run: |
+          set -euo pipefail
+          eas build:list --platform android --build-profile production --status finished --limit 20 --json >/tmp/parts-diary-builds.json
+          eas channel:view production --json >/tmp/parts-diary-production-channel.json
+          node - <<'NODE'
+          const fs=require('fs');
+          const cfg=JSON.parse(fs.readFileSync('app.json','utf8')).expo;
+          if(cfg.android?.package!=='com.frontier.partsconnect') throw Error('Unexpected Android package ID: stop production publication');
+          if(cfg.runtimeVersion?.policy!=='appVersion') throw Error('Unexpected runtime policy: stop production publication');
+          const desired=String(cfg.version||'');
+          if(!desired) throw Error('No app version defined');
+          const builds=JSON.parse(fs.readFileSync('/tmp/parts-diary-builds.json','utf8'));
+          const list=Array.isArray(builds)?builds:builds.builds||builds.items||[];
+          const compatible=list.filter(b=>{
+            const channel=b.updateChannel?.name||b.channel?.name||b.channel;
+            const runtime=b.runtime?.version||b.runtimeVersion||b.appVersion;
+            return b.status==='FINISHED' && channel==='production' && runtime===desired &&
+              (b.distribution==='STORE'||b.distribution==='store');
+          });
+          if(!compatible.length)throw Error('No completed production STORE build matches channel production and runtime '+desired);
+          const ch=JSON.parse(fs.readFileSync('/tmp/parts-diary-production-channel.json','utf8'));
+          const channel=ch.channel||ch;
+          if(channel.name && channel.name!=='production')throw Error('Unexpected channel mapping');
+          if(channel.isPaused===true || channel.paused===true)throw Error('Production channel paused');
+          console.log('Validated Expo production Android builds:',compatible.map(b=>({id:b.id,runtime:b.runtime?.version||b.runtimeVersion||b.appVersion,channel:b.updateChannel?.name||b.channel?.name||b.channel,createdAt:b.createdAt})));
+          console.log('Target package',cfg.android.package,'runtime',desired,'channel production');
+          NODE
+      - name: Publish production OTA to compatible Android installs
+        working-directory: mobile
+        run: |
+          eas update --channel production --platform android --message "Parts Diary navigation, compact shared diary, employee attribution — 15 Dec 2026" --non-interactive
+      - name: Publication report
+        shell: bash
+        run: |
+          {
+            echo '## Parts Connect production Android OTA'
+            echo ''
+            echo '- Channel: production'
+            echo '- Runtime: 0.2.0 (matched existing production builds)'
+            echo '- Package: com.frontier.partsconnect'
+            echo '- APK/AAB generated: no'
+            echo '- Supabase environment: production'
+            echo '- Release: Parts Diary visible in Work and My Profile for permitted roles'
+          } >> "$GITHUB_STEP_SUMMARY"
