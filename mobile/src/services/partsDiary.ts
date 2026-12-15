@@ -62,7 +62,7 @@ export async function getDiary(branch: string): Promise<DiaryItem[]> {
   let request = supabase.from('portal_parts_diary_status')
     .select('id,branch,entry_date,part_no,description,dnp,requirement_for,customer_name,machine_no,shortage_qty,resolved_qty,converted_qty,unresolved_qty,remarks,created_by,created_at,cancelled_at')
     .order('created_at', { ascending: false }).limit(1000);
-  request=diaryGroup(branch)==='JABALPUR'?request.in('branch',[...JABALPUR_DIARY_BRANCHES]):request.eq('branch',branch);
+  if (branch) request=diaryGroup(branch)==='JABALPUR'?request.in('branch',[...JABALPUR_DIARY_BRANCHES]):request.eq('branch',branch);
   const {data,error}=await request;
   if (error) throw error;
   return (data || []) as DiaryItem[];
