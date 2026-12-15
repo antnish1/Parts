@@ -102,3 +102,8 @@
 @media (prefers-reduced-motion:reduce) {
   .pd-root .pd-header-metric,.pd-root tbody tr,.pd-root .pd-add-btn {transition:none!important;transform:none!important;}
 }
+
+/* Keep the header add action legible against existing global button styles. */
+.pd-root button.pd-primary.pd-add-btn {background:#e8f9ff!important;color:#0c426e!important;border-color:#a4daef!important;}
+.pd-root button.pd-primary.pd-add-btn:hover {background:#ffffff!important;color:#08385e!important;}
+.pd-root button.pd-primary.pd-add-btn svg {color:#0c426e!important;}
