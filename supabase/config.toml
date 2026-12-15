@@ -1,0 +1,7 @@
+# Local Supabase project configuration. Other edge functions keep the
+# default gateway JWT check. Only diary-part-action uses ES256-compatible
+# application-layer validation with auth.getUser(accessToken).
+project_id = "parts-connect"
+
+[functions.diary-part-action]
+verify_jwt = false
