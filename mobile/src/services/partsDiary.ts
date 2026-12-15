@@ -33,7 +33,7 @@ export type DiaryItem = {
   id: string; branch: string; entry_date: string; part_no: string; description: string; dnp: number;
   requirement_for: 'Stock' | 'Customer'; customer_name: string | null; machine_no: string | null;
   shortage_qty: number; resolved_qty: number; converted_qty: number; unresolved_qty: number;
-  remarks: string; created_by: string; created_at: string; cancelled_at: string | null;
+  remarks: string; created_by: string; entered_by_name?: string; created_at: string; cancelled_at: string | null;
 };
 export type DiaryDraft = {
   branch: string; orderFor: 'Stock' | 'Customer'; customerName: string; machineNo: string;
@@ -65,7 +65,13 @@ export async function getDiary(branch: string): Promise<DiaryItem[]> {
   if (branch) request=diaryGroup(branch)==='JABALPUR'?request.in('branch',[...JABALPUR_DIARY_BRANCHES]):request.eq('branch',branch);
   const {data,error}=await request;
   if (error) throw error;
-  return (data || []) as DiaryItem[];
+  const items=(data || []) as DiaryItem[];
+  if(!items.length) return items;
+  const profileIds=[...new Set(items.map(item=>item.created_by).filter(Boolean))];
+  const profiles=await supabase.from('portal_profiles').select('id,full_name,legacy_name').in('id',profileIds);
+  if(profiles.error) return items;
+  const names=new Map<string,string>((profiles.data||[]).map(p=>[p.id,p.full_name?.trim()||p.legacy_name?.trim()||'Unknown user']));
+  return items.map(item=>({...item,entered_by_name:names.get(item.created_by)||'Unknown user'}));
 }
 export async function addShortage(input: { branch: string; profileId: string; partNo: string;
   requirementFor: 'Stock'|'Customer'; qty: number; customer: string; machine: string; remarks: string; }) {
