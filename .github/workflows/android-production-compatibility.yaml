@@ -28,6 +28,9 @@ jobs:
         with:
           eas-version: latest
           token: ${{ secrets.EXPO_TOKEN }}
+      - name: Install mobile dependencies
+        working-directory: mobile
+        run: npm install
       - name: Inspect production channel and native builds
         working-directory: mobile
         shell: bash
