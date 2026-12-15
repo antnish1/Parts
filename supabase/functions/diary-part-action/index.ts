@@ -24,7 +24,7 @@ serve(async (req) => {
     // verify_jwt=false is safe here ONLY because every request must pass
     // GoTrue's signed-token validation below, before service-role access.
     const authorization = req.headers.get('Authorization') || '';
-    const bearer = /^Bearer\\s+(\\S+)$/i.exec(authorization);
+    const bearer = /^Bearer\s+(\S+)$/i.exec(authorization);
     if (!bearer) return respond({ok:false,error:'Sign in required'},401);
     const userClient = createClient(url,anon);
     const {data: {user},error:userError} = await userClient.auth.getUser(bearer[1]);
