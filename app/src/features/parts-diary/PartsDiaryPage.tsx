@@ -38,7 +38,7 @@ function StockSummary({stock,loading=false}:{stock:DiaryStock|null|undefined;loa
     <p className="mt-0.5 text-lg font-black tabular-nums text-violet-900">{fmt(stock.transitQty||0)}</p>
    </div>
   </div>
-  <p className="text-[10px] text-slate-500">Pending = orders awaiting approval; transit uses existing Parts Connect dispatch and receipt rules. For Jabalpur, quantities include BHL, HL and Parts.</p>
+  <p className="text-[10px] text-slate-500">Pending = orders awaiting approval; transit uses existing Parts Connect dispatch and receipt rules. For Jabalpur, quantities include BHL, HL, Parts and Warranty.</p>
   <button className="pd-quiet inline-flex items-center gap-1.5 text-xs font-bold" type="button" onClick={()=>setExpanded(x=>!x)}>
     {expanded?'Hide':'View'} branch-wise stock <ChevronDown className={`h-3.5 w-3.5 transition-transform ${expanded?'rotate-180':''}`}/>
   </button>
