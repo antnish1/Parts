@@ -101,7 +101,7 @@ export default function PartsDiaryScreen() {
     <View style={styles.hero}>
       <View style={styles.heroIcon}><AppIcon name="clipboardCheck" size={17} color="#D7E9FF"/></View>
       <View style={{flex:1}}><Text style={styles.heroTitle}>Parts Diary</Text><Text style={styles.heroSubtitle}>Shared branch shortage register</Text></View>
-      {canAdd?<Pressable accessibilityRole="button" accessibilityLabel="Add new shortage" onPress={openAdd} style={styles.heroNewBtn}><AppIcon name="plus" size={16} color="#0B4073"/><Text style={styles.heroNewText}>New</Text></Pressable>:null}
+      {canAdd?<Pressable accessibilityRole="button" accessibilityLabel="Add new shortage" onPress={openAdd} style={styles.heroNewBtn}><AppIcon name="package" size={16} color="#0B4073"/><Text style={styles.heroNewText}>New</Text></Pressable>:null}
     </View>
     <Text style={styles.caption}>{branch?diaryLabel(branch):'All branches'}  ·  Shared diary  ·  {today.split('-').reverse().join('/')}</Text>
     <View style={styles.stats}>
