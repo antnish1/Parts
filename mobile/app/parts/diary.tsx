@@ -5,7 +5,7 @@ import { ActivityIndicator, Alert, Modal, Pressable, ScrollView, StyleSheet, Tex
 import { Screen } from '@/components/Screen';
 import { AppIcon } from '@/components/AppIcon';
 import { useAuth } from '@/auth/AuthProvider';
-import { addShortage, diaryToday, editShortage, getDiary, lookupDiaryPart, suggestDiaryParts, makeDraft, storeDiaryDraft, type DiaryItem, type DiaryStock } from '@/services/partsDiary';
+import { addShortage, diaryToday, editShortage, getDiary, lookupDiaryPart, suggestDiaryParts, makeDraft, storeDiaryDraft, diaryGroup, diaryLabel, type DiaryItem, type DiaryStock } from '@/services/partsDiary';
 import type { PartLookup } from '@/services/newOrder';
 
 type Tab = 'Today' | 'Pending' | 'History';
@@ -14,7 +14,13 @@ export default function PartsDiaryScreen() {
   const { profile, role } = useAuth();
   const branch = profile?.branch || '';
   const client = useQueryClient();
-  const query = useQuery({ queryKey: ['mobile-diary', branch], queryFn: () => getDiary(branch), enabled: role==='branch' && !!branch, refetchInterval: 30000 });
+  const allowed=['branch','manager','admin','developer','viewer','director','super'].includes(role||'');
+  const canAdd=role==='branch';
+  const canMaintain=(item:DiaryItem)=>item.created_by===profile?.id || role==='developer' || role==='admin' ||
+    (role==='manager'&&diaryGroup(item.branch)===diaryGroup(branch));
+  const canConvert=(item:DiaryItem)=>['branch','manager','admin','developer'].includes(role||'') &&
+    (['admin','developer'].includes(role||'') || diaryGroup(item.branch)===diaryGroup(branch));
+  const query = useQuery({ queryKey: ['mobile-diary', branch], queryFn: () => getDiary(branch), enabled: allowed && !!branch, refetchInterval: 30000 });
   const [tab,setTab] = useState<Tab>('Today');
   const [search,setSearch] = useState('');
   const [addOpen,setAddOpen] = useState(false);
@@ -27,11 +33,13 @@ export default function PartsDiaryScreen() {
   const suggestionQuery=useQuery({queryKey:['diary-suggestions',debounced],queryFn:()=>suggestDiaryParts(debounced),enabled:addOpen&&debounced.length>=2,staleTime:60000,retry:1});
   const suggestions=suggestionQuery.data||[];
   useEffect(()=>{if(!addOpen||chosenPart||!debounced)return;const exact=suggestions.find(p=>p.part_no===debounced.replace(/\\s+/g,''));if(exact)setChosenPart(exact.part_no);},[suggestions,debounced,chosenPart,addOpen]);
-  const partDetailQuery=useQuery({queryKey:['diary-part-detail',chosenPart],queryFn:()=>lookupDiaryPart(chosenPart),enabled:addOpen&&!!chosenPart,staleTime:30000,retry:1});
+  const partDetailQuery=useQuery({queryKey:['diary-part-detail',chosenPart,branch],queryFn:()=>lookupDiaryPart(chosenPart,branch),enabled:addOpen&&!!chosenPart,staleTime:30000,retry:1});
   const confirmedPart=partDetailQuery.data?.part;
   const partVerified=!!confirmedPart&&confirmedPart.part_no===part.trim().replace(/\\s+/g,'').toUpperCase();
   function chooseSuggestion(p:PartLookup){setPart(p.part_no);setChosenPart(p.part_no);setListOpen(false);}
   function changePart(v:string){setPart(v.toUpperCase());setChosenPart('');setListOpen(true);setStockExpanded(false);}
+  const [inspection,setInspection] = useState<DiaryItem|null>(null);
+  const inspectQuery=useQuery({queryKey:['diary-row-stock',inspection?.part_no,inspection?.branch],queryFn:()=>lookupDiaryPart(inspection!.part_no,inspection!.branch),enabled:!!inspection,staleTime:30000});
   const [kind,setKind] = useState<'Stock'|'Customer'>('Stock');
   const [shortage,setShortage] = useState('1');
   const [customer,setCustomer] = useState('');
@@ -46,13 +54,13 @@ export default function PartsDiaryScreen() {
   const rows = query.data || [];
   const pending = rows.filter((item) => !item.cancelled_at && item.unresolved_qty>0);
   const visible = useMemo(() => rows.filter((item) => {
-    if (tab==='Today' && item.entry_date!==today) return false;
+    if (tab==='Today' && (item.entry_date!==today||!!item.cancelled_at)) return false;
     if (tab==='Pending' && (item.cancelled_at || item.unresolved_qty<=0)) return false;
     const s=search.trim().toLowerCase();
     return !s || [item.part_no,item.description,item.customer_name,item.machine_no,item.remarks]
       .some((value)=>String(value||'').toLowerCase().includes(s));
   }),[rows,tab,today,search]);
-  const selection=pending.filter((item)=>selected[item.id]);
+  const selection=pending.filter((item)=>selected[item.id]&&canConvert(item));
   const invalidate=()=>client.invalidateQueries({queryKey:['mobile-diary',branch]});
   const add=useMutation({
     mutationFn:()=>addShortage({ branch, profileId: profile!.id, partNo:part, requirementFor:kind,
@@ -66,24 +74,26 @@ export default function PartsDiaryScreen() {
     onError:(error)=>Alert.alert('Could not update diary', error instanceof Error?error.message:'Please try again.'),
   });
   const duplicates=pending.filter((item)=>item.part_no===part.replace(/\s+/g,'').toUpperCase() && item.requirement_for===kind && (kind==='Stock'||(item.customer_name||'').trim().toLowerCase()===customer.trim().toLowerCase()));
-  function createOrder() {
+  function createOrder(items:DiaryItem[]=selection) {
     try {
-      const draft=makeDraft(branch,selection,Object.fromEntries(selection.map((item)=>[item.id,orderQty[item.id]||String(item.unresolved_qty)])));
+      if(!items.length||items.some(item=>!canConvert(item)))throw new Error('Order conversion not permitted.');
+      const orderBranch=['admin','developer'].includes(role||'')?items[0].branch:branch;
+      const draft=makeDraft(orderBranch,items,Object.fromEntries(selection.map((item)=>[item.id,orderQty[item.id]||String(item.unresolved_qty)])));
       storeDiaryDraft(draft);
       router.push({ pathname:'/orders/new',params:{fromDiary:'1'} });
     } catch(error) {
       Alert.alert('Review selected parts',error instanceof Error?error.message:'Unable to prepare order.');
     }
   }
-  if(role!=='branch') return <Screen title="Parts Diary"><Text style={styles.muted}>Diary entry is restricted to branch logins.</Text></Screen>;
-  return <Screen brandHeader title="Daily Parts Diary" right={<Pressable style={styles.addTop} onPress={()=>setAddOpen(true)}><AppIcon name="package" color="#fff" size={16}/><Text style={styles.addTopText}>Add Shortage</Text></Pressable>}>
+  if(!allowed) return <Screen title="Parts Diary"><Text style={styles.muted}>You do not have access to the shared diary.</Text></Screen>;
+  return <Screen brandHeader title="Daily Parts Diary" right={canAdd?<Pressable style={styles.addTop} onPress={()=>setAddOpen(true)}><AppIcon name="package" color="#fff" size={16}/><Text style={styles.addTopText}>Add</Text></Pressable>:undefined}>
     <View style={styles.hero}>
       <View style={styles.heroIcon}><AppIcon name="clipboardCheck" size={24} color="#D7E9FF"/></View>
       <View style={{flex:1}}><Text style={styles.heroKicker}>PARTS CONNECT · OPERATIONS</Text><Text style={styles.heroTitle}>Branch Shortage Register</Text><Text style={styles.heroSubtitle}>Record shortages now. Decide order quantities later.</Text></View>
     </View>
-    <Text style={styles.caption}>{branch.replace(/_/g,' ')}  ·  Shared diary  ·  {today.split('-').reverse().join('/')}</Text>
+    <Text style={styles.caption}>{diaryLabel(branch)}  ·  Shared diary  ·  {today.split('-').reverse().join('/')}</Text>
     <View style={styles.stats}>
-      <Stat label="Today" value={rows.filter((r)=>r.entry_date===today).length}/>
+      <Stat label="Today" value={rows.filter((r)=>r.entry_date===today&&!r.cancelled_at).length}/>
       <Stat label="Pending" value={pending.length}/>
       <Stat label="Ordered" value={rows.filter((r)=>r.converted_qty>0).length}/>
     </View>
@@ -95,9 +105,9 @@ export default function PartsDiaryScreen() {
     <TextInput accessibilityLabel="Search parts diary" value={search} onChangeText={setSearch} style={styles.search} placeholder="Search part, customer or machine" placeholderTextColor="#94A3B8" />
     {query.isLoading?<ActivityIndicator color={navy} style={{marginTop:24}}/>:query.isError?
       <Text style={styles.error}>Diary unavailable. {query.error instanceof Error?query.error.message:'Check the database migration and connection.'}</Text>:
-      visible.length===0?<View style={styles.emptyCard}><View style={styles.emptyIcon}><AppIcon name="clipboardCheck" size={26} color={navy}/></View><Text style={styles.emptyTitle}>{tab==='Today'?'Diary ready for entries':tab==='Pending'?'No outstanding shortages':'No matching diary records'}</Text><Text style={styles.empty}>Record parts as they become short. All authorized users in your branch share this register.</Text>{tab==='Today'?<Pressable style={styles.emptyAction} onPress={()=>setAddOpen(true)}><Text style={styles.emptyActionText}>+ Record first shortage</Text></Pressable>:null}</View>:
+      visible.length===0?<View style={styles.emptyCard}><View style={styles.emptyIcon}><AppIcon name="clipboardCheck" size={26} color={navy}/></View><Text style={styles.emptyTitle}>{tab==='Today'?'Diary ready for entries':tab==='Pending'?'No outstanding shortages':'No matching diary records'}</Text><Text style={styles.empty}>Record parts as they become short. All authorized users in your branch share this register.</Text>{canAdd&&tab==='Today'?<Pressable style={styles.emptyAction} onPress={()=>setAddOpen(true)}><Text style={styles.emptyActionText}>+ Record first shortage</Text></Pressable>:null}</View>:
       visible.map((item)=>{
-        const canSelect=!item.cancelled_at&&item.unresolved_qty>0;
+        const canSelect=canConvert(item)&&!item.cancelled_at&&item.unresolved_qty>0;
         return <View key={item.id} style={styles.card}>
           <View style={styles.cardHead}>
             {canSelect?<Pressable accessibilityRole="checkbox" accessibilityState={{checked:!!selected[item.id]}} onPress={()=>{
@@ -122,15 +132,24 @@ export default function PartsDiaryScreen() {
           <View style={styles.footer}>
             <Text style={styles.date}>{item.entry_date}</Text>
             <Text style={[styles.status,item.unresolved_qty<=0&&styles.covered]}>{item.cancelled_at?'Cancelled':item.unresolved_qty>0?'Pending':'Covered'}</Text>
-            {canSelect?<Pressable onPress={()=>{setEditing(item);setEditQty(String(item.shortage_qty));setEditRemark(item.remarks);}}>
-              <Text style={styles.editLink}>Edit</Text></Pressable>:null}
+            <Pressable onPress={()=>setInspection(item)}><Text style={styles.editLink}>Stock</Text></Pressable>
+            {canMaintain(item)&&!item.cancelled_at?<Pressable onPress={()=>{setEditing(item);setEditQty(String(item.shortage_qty));setEditRemark(item.remarks);}}><Text style={styles.editLink}>Edit</Text></Pressable>:null}
+            {canMaintain(item)&&canSelect&&item.converted_qty===0&&item.resolved_qty===0?<Pressable onPress={()=>Alert.alert('Delete shortage','Remove this entry from active diary? Audit history is preserved.',[{text:'Cancel',style:'cancel'},{text:'Delete',style:'destructive',onPress:()=>{void editShortage(item.id,item.shortage_qty,item.remarks,true).then(()=>void invalidate()).catch(e=>Alert.alert('Cannot delete',String(e.message||e)));}}])}><Text style={styles.editLink}>Delete</Text></Pressable>:null}
+            {canSelect?<Pressable onPress={()=>createOrder([item])}><Text style={styles.editLink}>Convert</Text></Pressable>:null}
           </View>
         </View>;
       })}
     {selection.length>0?<View style={styles.convertBar}>
       <Text style={styles.selectedLabel}>{selection.length} selected</Text>
-      <Pressable onPress={createOrder} style={styles.convertButton}><AppIcon name="package" color="#fff" size={16}/><Text style={styles.convertText}>Create New Order</Text></Pressable>
+      <Pressable onPress={()=>createOrder()} style={styles.convertButton}><AppIcon name="package" color="#fff" size={16}/><Text style={styles.convertText}>Create New Order</Text></Pressable>
     </View>:null}
+    <Modal visible={!!inspection} transparent animationType="slide" onRequestClose={()=>setInspection(null)}>
+      <View style={styles.modalBackdrop}><ScrollView style={{maxHeight:'90%',width:'100%'}} contentContainerStyle={styles.modalCard}>
+        <View style={styles.modalHead}><View style={{flex:1}}><Text style={styles.modalKicker}>STOCK & ORDER PIPELINE</Text><Text style={styles.modalTitle}>{inspection?.part_no}</Text><Text style={styles.modalSubtitle}>{inspection?.description}</Text></View><Pressable onPress={()=>setInspection(null)}><AppIcon name="x" color="#64748B" size={20}/></Pressable></View>
+        {inspectQuery.isFetching?<ActivityIndicator color={navy}/>:inspectQuery.data?.stock?<StockPanel stock={inspectQuery.data.stock} expanded={stockExpanded} onToggle={()=>setStockExpanded(v=>!v)}/>:<Text style={styles.suggestionInfo}>Stock not available.</Text>}
+        <Pressable style={styles.primaryBtn} onPress={()=>setInspection(null)}><Text style={styles.primaryText}>Close</Text></Pressable>
+      </ScrollView></View>
+    </Modal>
     <Modal visible={addOpen} transparent animationType="slide" onRequestClose={()=>setAddOpen(false)}>
       <View style={styles.modalBackdrop}><ScrollView style={{maxHeight:"90%", width:"100%"}} contentContainerStyle={styles.modalCard} keyboardShouldPersistTaps="handled">
         <View style={styles.modalHead}><View style={{flex:1}}><Text style={styles.modalKicker}>NEW BRANCH REQUIREMENT</Text><Text style={styles.modalTitle}>Record Part Shortage</Text><Text style={styles.modalSubtitle}>Search the part master and verify stock.</Text></View><Pressable onPress={()=>setAddOpen(false)} style={styles.closeIcon}><AppIcon name="x" color="#64748B" size={21}/></Pressable></View>
@@ -183,6 +202,11 @@ function StockPanel({stock,expanded,onToggle}:{stock:DiaryStock;expanded:boolean
    <View style={[styles.stockTile,styles.stockJabalpur]}><Text style={styles.stockTileLabel}>JABALPUR AVAILABLE</Text><Text style={[styles.stockQty,{color:'#194a81'}]}>{stock.jabalpur?stock.jabalpur.qty.toLocaleString('en-IN',{maximumFractionDigits:2}):'—'}</Text><Text style={styles.stockTileMeta}>DBMS · {date(stock.jabalpur?.reportDate)}</Text></View>
    <View style={[styles.stockTile,styles.stockAll]}><Text style={[styles.stockTileLabel,{color:'#17765b'}]}>ALL BRANCHES TOTAL</Text><Text style={[styles.stockQty,{color:'#176a52'}]}>{stock.totalQty.toLocaleString('en-IN',{maximumFractionDigits:2})}</Text><Text style={styles.stockTileMeta}>{stock.branchCount} reporting branches</Text></View>
   </View>
+  <View style={styles.stockGrid}>
+    <View style={[styles.stockTile,{backgroundColor:'#FFFBEB',borderColor:'#FDE68A'}]}><Text style={[styles.stockTileLabel,{color:'#92400E'}]}>PENDING APPROVAL</Text><Text style={[styles.stockQty,{color:'#92400E'}]}>{Number(stock.pendingQty||0).toLocaleString('en-IN')}</Text></View>
+    <View style={[styles.stockTile,{backgroundColor:'#F5F3FF',borderColor:'#DDD6FE'}]}><Text style={[styles.stockTileLabel,{color:'#6D28D9'}]}>IN TRANSIT</Text><Text style={[styles.stockQty,{color:'#6D28D9'}]}>{Number(stock.transitQty||0).toLocaleString('en-IN')}</Text></View>
+  </View>
+  <Text style={styles.stockFootnote}>Jabalpur pending/transit includes BHL, HL and Parts; pending means awaiting approval.</Text>
   <Pressable style={styles.expandStock} onPress={onToggle}><Text style={styles.expandStockText}>{expanded?'Hide':'View'} branch-wise availability</Text><AppIcon name="chevronDown" size={15} color={navy}/></Pressable>
   {expanded?<View style={styles.branchStockList}>{stock.branches.map(b=><View key={b.branch} style={styles.branchStockRow}><View style={{flex:1}}><Text style={styles.branchName}>{b.branch.replace(/_/g,' ')}</Text><Text style={styles.branchDate}>{date(b.reportDate)}</Text></View><Text style={styles.branchQty}>{b.qty.toLocaleString('en-IN',{maximumFractionDigits:2})}</Text></View>)}</View>:null}
   <Text style={styles.stockFootnote}>Latest DBMS upload for each reporting branch, not a live physical count{stock.datesDiffer?' · Upload dates differ':''}.</Text>
@@ -193,7 +217,7 @@ function Field({label,...props}:{label:string;value:string;onChangeText:(v:strin
   return <View><Text style={styles.fieldLabel}>{label}</Text><TextInput {...props} style={styles.field} placeholderTextColor="#94A3B8"/></View>;
 }
 const styles=StyleSheet.create({
-  hero:{backgroundColor:'#103b70',borderRadius:17,flexDirection:'row',alignItems:'center',gap:13,padding:15,marginTop:5,marginBottom:7},
+  hero:{backgroundColor:'#103b70',borderRadius:13,flexDirection:'row',alignItems:'center',gap:9,padding:10,marginTop:3,marginBottom:4},
   heroIcon:{backgroundColor:'#285a90',padding:12,borderRadius:13},
   heroKicker:{color:'#bbd7f6',fontSize:9,fontWeight:'900',letterSpacing:1.3},
   heroTitle:{color:'#fff',fontSize:17,fontWeight:'900',marginTop:3},
@@ -217,11 +241,11 @@ const styles=StyleSheet.create({
   verifiedMeta:{fontSize:10.5,color:'#63778a',marginTop:4,lineHeight:15},
   stockWrap:{marginTop:0},
   stockGrid:{flexDirection:'row',gap:9},
-  stockTile:{flex:1,padding:12,borderRadius:13,borderWidth:1,minHeight:92},
+  stockTile:{flex:1,padding:9,borderRadius:10,borderWidth:1,minHeight:72},
   stockJabalpur:{backgroundColor:'#edf5ff',borderColor:'#dce9fb'},
   stockAll:{backgroundColor:'#ecfbf5',borderColor:'#c8eddd'},
   stockTileLabel:{fontSize:9,fontWeight:'900',color:'#21578c',letterSpacing:.25},
-  stockQty:{fontSize:28,fontWeight:'900',marginTop:5},
+  stockQty:{fontSize:22,fontWeight:'900',marginTop:3},
   stockTileMeta:{fontSize:9,color:'#667c90',fontWeight:'700',marginTop:1},
   expandStock:{flexDirection:'row',alignItems:'center',justifyContent:'center',gap:6,padding:10},
   expandStockText:{fontSize:11,color:navy,fontWeight:'900'},
@@ -268,7 +292,7 @@ const styles=StyleSheet.create({
   selectedLabel:{fontSize:11,color:navy,fontWeight:'900'},convertButton:{backgroundColor:navy,flexDirection:'row',alignItems:'center',gap:6,padding:12,borderRadius:10},
   convertText:{color:'#fff',fontSize:11,fontWeight:'800'},
   modalBackdrop:{flex:1,justifyContent:'center',backgroundColor:'rgba(2,6,23,.65)',padding:14},
-  modalCard:{backgroundColor:'#fff',borderRadius:18,padding:17,gap:11,maxHeight:'92%'},
+  modalCard:{backgroundColor:'#fff',borderRadius:16,padding:13,gap:8,maxHeight:'92%'},
   modalHead:{flexDirection:'row',justifyContent:'space-between',alignItems:'center',gap:10,marginBottom:2},
   modalTitle:{fontSize:18,color:'#0F172A',fontWeight:'900',flex:1},
   fieldLabel:{fontSize:11,fontWeight:'800',color:'#475569',marginBottom:4},

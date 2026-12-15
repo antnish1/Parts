@@ -71,7 +71,7 @@ export default function NewOrderScreen() {
     })));
   }, [activeDiaryDraft]);
 
-  if (role !== 'branch') {
+  if (!['branch','manager','admin','developer'].includes(role||'')) {
     return <SafeAreaView style={styles.center}><Text style={styles.error}>New Order is available to Branch users.</Text><Pressable onPress={() => router.back()}><Text style={styles.link}>Go back</Text></Pressable></SafeAreaView>;
   }
 
@@ -152,7 +152,7 @@ export default function NewOrderScreen() {
 
     mutation.mutate({
       ...(activeDiaryDraft ? {diaryLinks:activeDiaryDraft.links, diaryConversionKey:activeDiaryDraft.conversionKey} : {}),
-      branch,
+      branch:activeDiaryDraft?.branch || branch,
       orderType,
       orderFor,
       approverId: approver.id,
