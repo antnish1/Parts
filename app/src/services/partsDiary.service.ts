@@ -45,6 +45,7 @@ export type DiaryItem = {
   unresolved_qty: number;
   remarks: string;
   created_by: string;
+  entered_by_name?: string;
   created_at: string;
   cancelled_at: string | null;
 };
@@ -79,7 +80,17 @@ export async function getDiaryItems(branch: string): Promise<DiaryItem[]> {
   else if (branch) request = request.eq('branch', branch);
   const { data, error } = await request;
   if (error) throw error;
-  return (data || []) as DiaryItem[];
+  const items = (data || []) as DiaryItem[];
+  if (!items.length) return items;
+  const ids = [...new Set(items.map(row => row.created_by).filter(Boolean))];
+  const {data: people, error: peopleError} = await supabase
+    .from('portal_profiles').select('id,full_name,legacy_name').in('id', ids);
+  // Keep diary usable if profile lookup is temporarily unavailable.
+  if (peopleError) return items;
+  const names = new Map((people || []).map(person => [
+    person.id, person.full_name?.trim() || person.legacy_name?.trim() || 'Unknown user',
+  ]));
+  return items.map(row => ({...row, entered_by_name:names.get(row.created_by) || 'Unknown user'}));
 }
 
 export async function addDiaryShortage(input: {
