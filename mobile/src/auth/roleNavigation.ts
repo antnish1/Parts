@@ -18,10 +18,11 @@ const developerWorkspace:WorkAction={key:'developer',label:'Developer Workspace'
 export const roleWorkActions:Record<UserRole,WorkAction[]>={
  branch:[{key:'new-order',label:'New Order',description:'Create a parts order with machine and part master lookup.',href:'/orders/new'},partsDiary,trackOrders,pendingIssue,delayedVor,docket,partLocation,installations,credit,tada],
  admin:[{key:'admin-queue',label:'Approved Orders',description:'Process approved orders or reject them with the protected admin workflow.',href:'/admin/approved'},partsDiary,trackOrders,pendingIssue,delayedVor,docket,partLocation,installations,credit,reports,uploads],
- super:[{key:'approval-queue',label:'Approval Queue',description:'Review orders assigned for approval.',href:'/approvals',badgeKey:'pendingApproval'},trackOrders,delayedVor,docket,partLocation,installations,credit,reports],
+ super:[partsDiary,{key:'approval-queue',label:'Approval Queue',description:'Review orders assigned for approval.',href:'/approvals',badgeKey:'pendingApproval'},trackOrders,delayedVor,docket,partLocation,installations,credit,reports],
  manager:[{key:'approval-queue',label:'Manager Approvals',description:'Review escalated approvals.',href:'/approvals',badgeKey:'pendingApproval'},partsDiary,trackOrders,pendingIssue,delayedVor,managerDashboard,inventory,docket,partLocation,installations,credit,tada,reports],
  viewer:[partsDiary,trackOrders,delayedVor,partLocation,installations,reports],
  developer:[{key:'approval-queue',label:'Approval Queue',description:'Privileged review access using audited backend functions.',href:'/approvals',badgeKey:'pendingApproval'},{key:'admin-queue',label:'Approved Orders',description:'Process approved orders through the admin Edge Function.',href:'/admin/approved'},partsDiary,trackOrders,pendingIssue,delayedVor,managerDashboard,docket,partLocation,installations,credit,tada,reports,uploads,developerWorkspace],
+ director:[partsDiary,trackOrders,pendingIssue,delayedVor,partLocation,installations,reports],
  hq:[trackOrders,pendingIssue,delayedVor,partLocation,installations,tada,reports],
  accounts:[{...tada,label:'TA/DA Receipts',description:'Receive eligible SVRs at Accounts.'},{...credit,description:'Review Accounts-stage credit requests and recovery status.'}],
 };

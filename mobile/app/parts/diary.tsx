@@ -12,7 +12,8 @@ type Tab = 'Today' | 'Pending' | 'History';
 const navy = '#173B72';
 export default function PartsDiaryScreen() {
   const { profile, role } = useAuth();
-  const branch = profile?.branch || '';
+  const allBranches = ['admin','developer','director'].includes(role||'');
+  const branch = allBranches ? '' : profile?.branch || '';
   const client = useQueryClient();
   const allowed=['branch','manager','admin','developer','viewer','director','super'].includes(role||'');
   const canAdd=role==='branch';
@@ -20,7 +21,7 @@ export default function PartsDiaryScreen() {
     (role==='manager'&&diaryGroup(item.branch)===diaryGroup(branch));
   const canConvert=(item:DiaryItem)=>['branch','manager','admin','developer'].includes(role||'') &&
     (['admin','developer'].includes(role||'') || diaryGroup(item.branch)===diaryGroup(branch));
-  const query = useQuery({ queryKey: ['mobile-diary', branch], queryFn: () => getDiary(branch), enabled: allowed && !!branch, refetchInterval: 30000 });
+  const query = useQuery({ queryKey: ['mobile-diary', branch], queryFn: () => getDiary(branch), enabled: allowed && (allBranches || !!branch), refetchInterval: 30000 });
   const [tab,setTab] = useState<Tab>('Today');
   const [search,setSearch] = useState('');
   const [addOpen,setAddOpen] = useState(false);
@@ -89,9 +90,9 @@ export default function PartsDiaryScreen() {
   return <Screen brandHeader title="Daily Parts Diary" right={canAdd?<Pressable style={styles.addTop} onPress={()=>setAddOpen(true)}><AppIcon name="package" color="#fff" size={16}/><Text style={styles.addTopText}>Add</Text></Pressable>:undefined}>
     <View style={styles.hero}>
       <View style={styles.heroIcon}><AppIcon name="clipboardCheck" size={17} color="#D7E9FF"/></View>
-      <View style={{flex:1}}><Text style={styles.heroTitle}>Jabalpur Parts Diary</Text><Text style={styles.heroSubtitle}>Shared branch shortage register</Text></View>
+      <View style={{flex:1}}><Text style={styles.heroTitle}>Parts Diary</Text><Text style={styles.heroSubtitle}>Shared branch shortage register</Text></View>
     </View>
-    <Text style={styles.caption}>{diaryLabel(branch)}  ·  Shared diary  ·  {today.split('-').reverse().join('/')}</Text>
+    <Text style={styles.caption}>{branch?diaryLabel(branch):'All branches'}  ·  Shared diary  ·  {today.split('-').reverse().join('/')}</Text>
     <View style={styles.stats}>
       <Stat label="Today" value={rows.filter((r)=>r.entry_date===today&&!r.cancelled_at).length}/>
       <Stat label="Pending" value={pending.length}/>
@@ -116,7 +117,7 @@ export default function PartsDiaryScreen() {
             }} style={[styles.check,selected[item.id]&&styles.checked]}>
               {selected[item.id]?<Text style={styles.checkMark}>✓</Text>:null}
             </Pressable>:null}
-            <View style={{flex:1}}><Text style={styles.partNo}>{item.part_no}</Text><Text style={styles.description}>{item.description}</Text></View>
+            <View style={{flex:1}}><Text style={styles.partNo}>{item.part_no}</Text><Text style={styles.description}>{item.description}</Text><Text style={styles.entryCreator}>Entered by {item.entered_by_name||'Unknown user'}</Text></View>
             <View style={[styles.kind, item.requirement_for==='Customer'&&styles.customerKind]}>
               <Text style={styles.kindText}>{item.requirement_for.toUpperCase()}</Text>
             </View>
@@ -283,6 +284,7 @@ const styles=StyleSheet.create({
   checked:{backgroundColor:navy,borderColor:navy},
   checkMark:{color:'#fff',fontWeight:'900',fontSize:13},partNo:{fontSize:14,fontWeight:'900',color:'#0F172A'},
   description:{fontSize:11,color:'#64748B',marginTop:2},
+  entryCreator:{fontSize:9,fontWeight:'700',color:'#4777A4',marginTop:2},
   kind:{backgroundColor:'#EFF6FF',paddingHorizontal:6,paddingVertical:3,borderRadius:10},
   customerKind:{backgroundColor:'#F5F3FF'},kindText:{fontSize:9,color:navy,fontWeight:'900'},
   meta:{fontSize:11,color:'#64748B'},
