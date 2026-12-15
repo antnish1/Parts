@@ -55,8 +55,9 @@ function uuid() {
   });
 }
 export function diaryToday() {
-  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric',
-    month: '2-digit', day: '2-digit' }).format(new Date());
+  // India has a fixed UTC+05:30 offset. ISO output is stable in Hermes and
+  // matches the database's Asia/Kolkata DATE column (YYYY-MM-DD).
+  return new Date(Date.now()+330*60*1000).toISOString().slice(0,10);
 }
 export async function getDiary(branch: string): Promise<DiaryItem[]> {
   let request = supabase.from('portal_parts_diary_status')
