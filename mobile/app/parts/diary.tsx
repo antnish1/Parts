@@ -117,7 +117,7 @@ export default function PartsDiaryScreen() {
             }} style={[styles.check,selected[item.id]&&styles.checked]}>
               {selected[item.id]?<Text style={styles.checkMark}>✓</Text>:null}
             </Pressable>:null}
-            <View style={{flex:1}}><Text style={styles.partNo}>{item.part_no}</Text><Text style={styles.description}>{item.description}</Text></View>
+            <View style={{flex:1}}><Text style={styles.partNo}>{item.part_no}</Text><Text style={styles.description}>{item.description}</Text><Text style={styles.entryCreator}>Entered by {item.entered_by_name||'Unknown user'}</Text></View>
             <View style={[styles.kind, item.requirement_for==='Customer'&&styles.customerKind]}>
               <Text style={styles.kindText}>{item.requirement_for.toUpperCase()}</Text>
             </View>
@@ -284,6 +284,7 @@ const styles=StyleSheet.create({
   checked:{backgroundColor:navy,borderColor:navy},
   checkMark:{color:'#fff',fontWeight:'900',fontSize:13},partNo:{fontSize:14,fontWeight:'900',color:'#0F172A'},
   description:{fontSize:11,color:'#64748B',marginTop:2},
+  entryCreator:{fontSize:9,fontWeight:'700',color:'#4777A4',marginTop:2},
   kind:{backgroundColor:'#EFF6FF',paddingHorizontal:6,paddingVertical:3,borderRadius:10},
   customerKind:{backgroundColor:'#F5F3FF'},kindText:{fontSize:9,color:navy,fontWeight:'900'},
   meta:{fontSize:11,color:'#64748B'},
