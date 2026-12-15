@@ -171,13 +171,13 @@ export default function PartsDiaryScreen() {
             <Text style={styles.branchValue}>{entryBranch?entryBranch.replace(/_/g,' '):'Select a branch'}</Text>
             <AppIcon name="chevronDown" size={17} color="#164D80"/>
           </Pressable>
-          {branchChoicesOpen?<View style={styles.branchOptions}>
+          {branchChoicesOpen?<ScrollView nestedScrollEnabled style={{maxHeight:175}} keyboardShouldPersistTaps="handled"><View style={styles.branchOptions}>
             {branchesQuery.isLoading?<ActivityIndicator color={navy} style={{padding:10}}/>:
              branchesQuery.isError?<Text style={styles.lookupError}>Could not load branches. Close and reopen this form to retry.</Text>:
              (branchesQuery.data||[]).map(name=><Pressable key={name} onPress={()=>{setAddBranch(name);setBranchChoicesOpen(false);setChosenPart('');}} style={[styles.branchChip,addBranch===name&&styles.branchChipSelected]}>
                <Text style={[styles.branchChipText,addBranch===name&&styles.branchChipTextSelected]}>{name.replace(/_/g,' ')}</Text>
              </Pressable>)}
-          </View>:null}
+          </View></ScrollView>:null}
         </View>:<Text style={styles.branchHint}>Entry branch: {entryBranch?diaryLabel(entryBranch):'Unassigned'}</Text>}
         <View><Text style={styles.fieldLabel}>PART NUMBER *</Text>
           <View style={styles.partSearchRow}><AppIcon name="search" size={18} color="#376b9f"/><TextInput value={part} onChangeText={changePart} autoCapitalize="characters" autoCorrect={false} placeholder="Type part number (e.g. 400/22222)" placeholderTextColor="#94A3B8" style={styles.partSearchInput}/>{part.length>0?<Pressable onPress={()=>changePart('')}><AppIcon name="x" color="#94A3B8" size={16}/></Pressable>:null}</View>
