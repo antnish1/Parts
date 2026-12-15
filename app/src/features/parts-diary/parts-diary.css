@@ -35,3 +35,24 @@
  .pd-root .pd-dialog { max-height:94vh; border-radius:17px 17px 0 0; }
  .pd-root .pd-dialog > div { padding:12px 14px; }
 }
+
+/* Ultra-compact mode: significantly less vertical height without hiding data. */
+.pd-root .pd-dialog { max-width: 560px; max-height: min(91vh, 650px); border-radius: 14px; }
+.pd-root .pd-dialog > div { padding-top: 8px; padding-bottom: 8px; }
+.pd-root .pd-dialog .pd-field { min-height: 34px; padding: 5px 9px; border-radius: 7px; }
+.pd-root .pd-caption { margin-bottom: 2px; font-size: 10px; }
+.pd-root .pd-dialog textarea.pd-field { min-height: 36px; }
+.pd-root .pd-dialog .space-y-4 { row-gap: 8px; }
+.pd-root .pd-dialog .space-y-2\.5 { row-gap: 7px; }
+.pd-root .pd-dialog .space-y-2 { row-gap: 5px; }
+.pd-root .pd-dialog .pd-suggestion { padding: 5px 8px; }
+.pd-root .pd-dialog .grid > div > p { line-height: 1.15; }
+.pd-root table td { padding-top: 6px; padding-bottom: 6px; }
+.pd-root table th { padding-top: 7px; padding-bottom: 7px; }
+.pd-root .pd-head .relative { gap: 6px; }
+@media (max-width: 640px) {
+  .pd-root .pd-dialog { max-height: 94vh; border-radius: 14px 14px 0 0; }
+  .pd-root .pd-dialog > div { padding: 8px 11px; }
+  .pd-root .pd-modal { padding: 0; align-items: flex-end; }
+  .pd-root table td { padding-top: 5px; padding-bottom: 5px; }
+}
