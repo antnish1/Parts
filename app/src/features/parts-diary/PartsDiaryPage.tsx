@@ -19,25 +19,23 @@ function StockSummary({stock,loading=false}:{stock:DiaryStock|null|undefined;loa
  if(!stock) return <div className="rounded-xl border border-dashed border-slate-200 p-4 text-xs text-slate-500">Choose a valid part to see inventory across branches.</div>;
  return <div className="space-y-2">
   <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
-   <div className="rounded-xl border border-blue-100 bg-[#eef5ff] px-3 py-3">
+   <div className="rounded-lg border border-blue-100 bg-[#eef5ff] px-2 py-2">
     <div className="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wide text-[#24548b]"><Warehouse className="h-3.5 w-3.5"/> Jabalpur Available</div>
-    <div className="mt-1 text-[28px] font-black tabular-nums leading-tight text-[#163f73]">{stock.jabalpur ? fmt(stock.jabalpur.qty) : '—'}</div>
+    <div className="mt-1 text-xl font-black tabular-nums leading-tight text-[#163f73]">{stock.jabalpur ? fmt(stock.jabalpur.qty) : '—'}</div>
     <p className="mt-1 text-[10px] font-semibold text-[#5d7495]">As of {formatDate(stock.jabalpur?.reportDate)} · Jabalpur Parts</p>
    </div>
-   <div className="rounded-xl border border-emerald-100 bg-[#eefbf6] px-3 py-3">
+   <div className="rounded-lg border border-emerald-100 bg-[#eefbf6] px-2 py-2">
     <div className="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wide text-[#19795c]"><Layers3 className="h-3.5 w-3.5"/> All Branches Total</div>
-    <div className="mt-1 text-[28px] font-black tabular-nums leading-tight text-[#176a51]">{fmt(stock.totalQty)}</div>
+    <div className="mt-1 text-xl font-black tabular-nums leading-tight text-[#176a51]">{fmt(stock.totalQty)}</div>
     <p className="mt-1 text-[10px] font-semibold text-[#4b836f]">Latest report for each of {stock.branchCount} branches</p>
    </div>
-  </div>
-  <div className="contents">
-   <div className="rounded-xl border border-amber-100 bg-amber-50 px-3 py-2">
+   <div className="rounded-lg border border-amber-100 bg-amber-50 px-2 py-2">
     <p className="text-[10px] font-extrabold uppercase tracking-wide text-amber-800">Pending Approval Qty</p>
-    <p className="mt-1 text-xl font-black tabular-nums text-amber-900">{fmt(stock.pendingQty||0)}</p>
+    <p className="mt-0.5 text-lg font-black tabular-nums text-amber-900">{fmt(stock.pendingQty||0)}</p>
    </div>
-   <div className="rounded-xl border border-violet-100 bg-violet-50 px-3 py-2">
+   <div className="rounded-lg border border-violet-100 bg-violet-50 px-2 py-2">
     <p className="text-[10px] font-extrabold uppercase tracking-wide text-violet-800">In-Transit Qty</p>
-    <p className="mt-1 text-xl font-black tabular-nums text-violet-900">{fmt(stock.transitQty||0)}</p>
+    <p className="mt-0.5 text-lg font-black tabular-nums text-violet-900">{fmt(stock.transitQty||0)}</p>
    </div>
   </div>
   <p className="text-[10px] text-slate-500">Pending = orders awaiting approval; transit uses existing Parts Connect dispatch and receipt rules. For Jabalpur, quantities include BHL, HL and Parts.</p>
