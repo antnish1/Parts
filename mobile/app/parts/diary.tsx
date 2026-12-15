@@ -163,53 +163,59 @@ export default function PartsDiaryScreen() {
         <Pressable style={styles.primaryBtn} onPress={()=>setInspection(null)}><Text style={styles.primaryText}>Close</Text></Pressable>
       </ScrollView></View>
     </Modal>
-    <Modal visible={addOpen} transparent animationType="slide" onRequestClose={()=>setAddOpen(false)}>
-      <View style={styles.modalBackdrop}><ScrollView style={{maxHeight:"90%", width:"100%"}} contentContainerStyle={styles.modalCard} keyboardShouldPersistTaps="handled">
-        <View style={styles.modalHead}><View style={{flex:1}}><Text style={styles.modalKicker}>NEW BRANCH REQUIREMENT</Text><Text style={styles.modalTitle}>Add Shortage</Text></View><Pressable onPress={()=>setAddOpen(false)} style={styles.closeIcon}><AppIcon name="x" color="#64748B" size={21}/></Pressable></View>
-        {allBranches?<View style={styles.branchForm}>
-          <Text style={styles.fieldLabel}>ENTRY BRANCH *</Text>
-          <Pressable accessibilityRole="button" accessibilityLabel="Choose branch for shortage" style={styles.branchButton} onPress={()=>setBranchChoicesOpen(v=>!v)}>
-            <Text style={styles.branchValue}>{entryBranch?entryBranch.replace(/_/g,' '):'Select a branch'}</Text>
-            <AppIcon name="chevronDown" size={17} color="#164D80"/>
-          </Pressable>
-          {branchChoicesOpen?<ScrollView nestedScrollEnabled style={{maxHeight:175}} keyboardShouldPersistTaps="handled"><View style={styles.branchOptions}>
-            {branchesQuery.isLoading?<ActivityIndicator color={navy} style={{padding:10}}/>:
-             branchesQuery.isError?<Text style={styles.lookupError}>Could not load branches. Close and reopen this form to retry.</Text>:
-             (branchesQuery.data||[]).map(name=><Pressable key={name} onPress={()=>{setAddBranch(name);setBranchChoicesOpen(false);setChosenPart('');}} style={[styles.branchChip,addBranch===name&&styles.branchChipSelected]}>
-               <Text style={[styles.branchChipText,addBranch===name&&styles.branchChipTextSelected]}>{name.replace(/_/g,' ')}</Text>
-             </Pressable>)}
-          </View></ScrollView>:null}
-        </View>:<Text style={styles.branchHint}>Entry branch: {entryBranch?diaryLabel(entryBranch):'Unassigned'}</Text>}
-        <View><Text style={styles.fieldLabel}>PART NUMBER *</Text>
-          <View style={styles.partSearchRow}><AppIcon name="search" size={18} color="#376b9f"/><TextInput value={part} onChangeText={changePart} autoCapitalize="characters" autoCorrect={false} placeholder="Type part number (e.g. 400/22222)" placeholderTextColor="#94A3B8" style={styles.partSearchInput}/>{part.length>0?<Pressable onPress={()=>changePart('')}><AppIcon name="x" color="#94A3B8" size={16}/></Pressable>:null}</View>
+
+    <Modal visible={addOpen} transparent animationType="fade" onRequestClose={()=>{if(!add.isPending)setAddOpen(false);}}>
+      <View style={styles.modalBackdrop}>
+       <View style={styles.entryDialog}>
+        <View style={styles.entryHead}>
+         <View style={styles.entryHeadText}><Text style={styles.entryTitle}>Add Shortage</Text><Text style={styles.entryBranch} numberOfLines={1}>{entryBranch?diaryLabel(entryBranch):'Choose branch'}</Text></View>
+         <Pressable accessibilityRole="button" accessibilityLabel="Close Add Shortage" onPress={()=>setAddOpen(false)} disabled={add.isPending} style={styles.entryClose}><AppIcon name="x" color="#FFFFFF" size={19}/></Pressable>
+        </View>
+        <ScrollView style={styles.entryScroll} contentContainerStyle={styles.entryBody} keyboardShouldPersistTaps="handled" nestedScrollEnabled>
+         {allBranches?<View style={styles.branchForm}>
+           <Text style={styles.fieldLabel}>ENTRY BRANCH *</Text>
+           <Pressable accessibilityRole="button" accessibilityLabel="Choose entry branch" onPress={()=>setBranchChoicesOpen(v=>!v)} style={styles.branchButton}><Text style={styles.branchValue} numberOfLines={1}>{entryBranch?entryBranch.replace(/_/g,' '):'Select a branch'}</Text><AppIcon name="chevronDown" size={15} color="#164D80"/></Pressable>
+           {branchChoicesOpen?<ScrollView nestedScrollEnabled style={{maxHeight:164}} keyboardShouldPersistTaps="handled"><View style={styles.branchOptions}>
+            {branchesQuery.isLoading?<ActivityIndicator color={navy} style={{padding:10}}/>:branchesQuery.isError?<Text style={styles.lookupError}>Could not load branches. Retry.</Text>:(branchesQuery.data||[]).map(name=><Pressable key={name} onPress={()=>{setAddBranch(name);setBranchChoicesOpen(false);setChosenPart('');}} style={[styles.branchChip,addBranch===name&&styles.branchChipSelected]}><Text style={[styles.branchChipText,addBranch===name&&styles.branchChipTextSelected]}>{name.replace(/_/g,' ')}</Text></Pressable>)}
+           </View></ScrollView>:null}
+         </View>:null}
+         <View>
+          <Text style={styles.fieldLabel}>PART NUMBER *</Text>
+          <View style={styles.partSearchRow}><AppIcon name="search" size={16} color="#376B9F"/><TextInput value={part} onChangeText={changePart} autoCapitalize="characters" autoCorrect={false} placeholder="Search part number" placeholderTextColor="#94A3B8" style={styles.partSearchInput}/>{part?<Pressable accessibilityLabel="Clear part number" onPress={()=>changePart('')}><AppIcon name="x" size={16} color="#69839F"/></Pressable>:null}</View>
           {listOpen&&part.trim().length>=2&&!partVerified?<View style={styles.suggestionPanel}>
-           {suggestionQuery.isFetching?<Text style={styles.suggestionInfo}>Searching Part Master…</Text>:suggestionQuery.isError?<Text style={styles.lookupError}>Lookup temporarily unavailable. Retry your search.</Text>:suggestions.length===0?<Text style={styles.suggestionInfo}>No matching part found.</Text>:
-            suggestions.map(p=><Pressable key={p.part_no} onPress={()=>chooseSuggestion(p)} style={styles.suggestionRow}><View style={{flex:1}}><Text style={styles.suggestionPart}>{p.part_no}</Text><Text style={styles.suggestionDescription} numberOfLines={2}>{p.description||'Description not available'}</Text></View><AppIcon name="chevronRight" size={17} color={navy}/></Pressable>)}
+           {suggestionQuery.isFetching?<Text style={styles.suggestionInfo}>Searching Part Master…</Text>:suggestionQuery.isError?<Text style={styles.lookupError}>Part lookup unavailable. Retry.</Text>:suggestions.length===0?<Text style={styles.suggestionInfo}>No matching part found</Text>:suggestions.map(p=><Pressable key={p.part_no} onPress={()=>chooseSuggestion(p)} style={styles.suggestionRow}><View style={{flex:1}}><Text style={styles.suggestionPart}>{p.part_no}</Text><Text style={styles.suggestionDescription} numberOfLines={1}>{p.description||'No description'}</Text></View><AppIcon name="chevronRight" size={16} color={navy}/></Pressable>)}
           </View>:null}
-        </View>
-        <View style={[styles.verifiedPanel,partVerified&&styles.verifiedPanelActive]}>
-          <View style={styles.verifiedIcon}><AppIcon name={partVerified?'check':'package'} size={18} color={partVerified?'#17835b':navy}/></View>
-          <View style={{flex:1}}>
-           {partVerified?<><Text style={styles.verifiedTitle}>{confirmedPart?.part_no}  ✓ Verified</Text><Text style={styles.verifiedDescription}>{confirmedPart?.description}</Text><Text style={styles.verifiedMeta}>DNP ₹{Number(confirmedPart?.dnp||0).toLocaleString('en-IN')} · {confirmedPart?.cat1||confirmedPart?.cat2||'Part Master'}</Text></>:<><Text style={styles.verifiedTitle}>Part verification</Text><Text style={styles.verifiedMeta}>{partDetailQuery.isFetching?'Fetching description and stock…':'Select a suggested part to see its description.'}</Text></>}
-          </View>
-        </View>
-        {partVerified?<View style={styles.stockWrap}>
-          {partDetailQuery.isFetching?<ActivityIndicator color={navy}/>:partDetailQuery.data?.stock?<StockPanel stock={partDetailQuery.data.stock} expanded={stockExpanded} onToggle={()=>setStockExpanded(v=>!v)}/>:<Text style={styles.suggestionInfo}>Stock report not available.</Text>}
-        </View>:null}
-        {duplicates.length>0?<Text style={styles.warning}>This part already has {duplicates.length} open shortage(s). Save only if this is an additional requirement.</Text>:null}
-        <View style={styles.compactFormRow}>
-          <View style={{flex:1.8}}><Text style={styles.fieldLabel}>Requirement For</Text><View style={styles.segment}>
-            {(['Stock','Customer'] as const).map((value)=><Pressable key={value} onPress={()=>setKind(value)} style={[styles.segmentBtn,kind===value&&styles.segmentActive]}>
-              <Text style={[styles.segmentText,kind===value&&styles.segmentTextActive]}>{value.toUpperCase()}</Text></Pressable>)}
+         </View>
+         {partVerified?<View style={styles.entryVerified}>
+          <View style={styles.entryVerifiedIcon}><AppIcon name="check" size={16} color="#0F9367"/></View>
+          <View style={{flex:1}}><Text style={styles.entryVerifiedTitle} numberOfLines={1}>{confirmedPart?.description||'Part verified'} <Text style={styles.entryVerifiedTag}>  Verified</Text></Text><Text style={styles.entryVerifiedMeta} numberOfLines={1}>{confirmedPart?.part_no} · DNP ₹{Number(confirmedPart?.dnp||0).toLocaleString('en-IN')} · {confirmedPart?.cat1||confirmedPart?.cat2||'Part Master'}</Text></View>
+         </View>:partDetailQuery.isError?<Text style={styles.lookupError}>Part lookup failed. Please choose the part again.</Text>:null}
+         {partVerified?(partDetailQuery.isFetching?<ActivityIndicator color={navy}/>:partDetailQuery.data?.stock?<StockPanel stock={partDetailQuery.data.stock} expanded={stockExpanded} onToggle={()=>setStockExpanded(v=>!v)} compact/>:<Text style={styles.suggestionInfo}>Stock report unavailable.</Text>):null}
+         {duplicates.length>0?<View style={styles.entryDuplicate}><AppIcon name="alertCircle" size={15} color="#95620D"/><Text style={styles.entryDuplicateText}><Text style={{fontWeight:'900'}}>{duplicates.length} open shortage(s)</Text> already exist. Add only if this is another requirement.</Text></View>:null}
+         <View style={styles.compactFormRow}>
+          <View style={{flex:1.35}}><Text style={styles.fieldLabel}>REQUIREMENT FOR</Text><View style={styles.entrySegment}>
+           {(['Stock','Customer'] as const).map(value=><Pressable key={value} accessibilityRole="button" accessibilityState={{selected:kind===value}} onPress={()=>setKind(value)} style={[styles.entrySegmentBtn,kind===value&&styles.entrySegmentActive]}><Text style={[styles.entrySegmentText,kind===value&&styles.entrySegmentTextActive]}>{value.toUpperCase()}</Text></Pressable>)}
           </View></View>
-          <View style={{flex:1}}><Field label="Shortage Qty" value={shortage} onChangeText={(v)=>setShortage(v.replace(/[^0-9]/g,''))} keyboardType="number-pad"/></View>
+          <View style={{flex:1}}><Text style={styles.fieldLabel}>SHORTAGE QTY *</Text><View style={styles.entryQty}>
+           <Pressable accessibilityLabel="Decrease quantity" disabled={Number(shortage)<=1} onPress={()=>setShortage(String(Math.max(1,Number(shortage||1)-1)))} style={styles.entryQtyStep}><Text style={styles.entryQtyStepText}>−</Text></Pressable>
+           <TextInput accessibilityLabel="Physical shortage quantity" value={shortage} onChangeText={v=>setShortage(v.replace(/[^0-9]/g,''))} keyboardType="number-pad" style={styles.entryQtyInput}/>
+           <Pressable accessibilityLabel="Increase quantity" onPress={()=>setShortage(String(Math.max(0,Number(shortage)||0)+1))} style={styles.entryQtyStep}><Text style={styles.entryQtyStepText}>+</Text></Pressable>
+          </View></View>
+         </View>
+         {kind==='Customer'?<View style={styles.compactFormRow}><View style={{flex:1}}><Field label="Customer Name *" value={customer} onChangeText={setCustomer} placeholder="Customer name"/></View><View style={{flex:1}}><Field label="Machine Number" value={machine} onChangeText={setMachine} autoCapitalize="characters" placeholder="Optional"/></View></View>:null}
+         <View>
+          <Pressable accessibilityRole="button" accessibilityState={{expanded:notesExpanded||!!remarks}} onPress={()=>setNotesExpanded(v=>!v)} style={styles.entryNotesToggle}><AppIcon name="messageSquare" size={14} color="#53779A"/><Text style={styles.entryNotesText}>{remarks?'Edit remarks':'Add remarks (optional)'}</Text><AppIcon name="chevronDown" size={13} color="#53779A"/></Pressable>
+          {notesExpanded||!!remarks?<TextInput style={styles.entryRemarks} value={remarks} onChangeText={setRemarks} multiline placeholder="Shortage reason or notes" placeholderTextColor="#94A3B8"/>:null}
+         </View>
+        </ScrollView>
+        <View style={styles.entryFooter}>
+         <Pressable accessibilityRole="button" disabled={add.isPending} onPress={()=>setAddOpen(false)} style={styles.entryCancel}><Text style={styles.entryCancelText}>Cancel</Text></Pressable>
+         <Pressable accessibilityRole="button" disabled={add.isPending||!entryBranch||['ALL_BRANCHES','UNASSIGNED'].includes(entryBranch.toUpperCase())||!partVerified||!Number.isInteger(Number(shortage))||Number(shortage)<1||kind==='Customer'&&!customer.trim()} onPress={()=>add.mutate()} style={[styles.entrySave,(add.isPending||!entryBranch||['ALL_BRANCHES','UNASSIGNED'].includes(entryBranch.toUpperCase())||!partVerified||!Number.isInteger(Number(shortage))||Number(shortage)<1||kind==='Customer'&&!customer.trim())&&styles.disabled]}>
+           <AppIcon name="check" size={16} color="#FFFFFF"/><Text style={styles.entrySaveText}>{add.isPending?'Saving…':'Save Shortage'}</Text>
+         </Pressable>
         </View>
-        {kind==='Customer'?<View style={styles.compactFormRow}><View style={{flex:1}}><Field label="Customer Name" value={customer} onChangeText={setCustomer} placeholder="Customer name"/></View><View style={{flex:1}}><Field label="Machine Number" value={machine} onChangeText={setMachine} autoCapitalize="characters" placeholder="Machine number"/></View></View>:null}
-        <Field label="Remarks (optional)" value={remarks} onChangeText={setRemarks} placeholder="Reason for shortage"/>
-        
-        <Pressable disabled={add.isPending||!entryBranch||['ALL_BRANCHES','UNASSIGNED'].includes(entryBranch.toUpperCase())||!partVerified||!Number.isInteger(Number(shortage))||Number(shortage)<1||kind==='Customer'&&!customer.trim()} onPress={()=>add.mutate()} style={[styles.primaryBtn,(add.isPending||!entryBranch||['ALL_BRANCHES','UNASSIGNED'].includes(entryBranch.toUpperCase())||!partVerified||!Number.isInteger(Number(shortage))||Number(shortage)<1||kind==='Customer'&&!customer.trim())&&styles.disabled]}>
-          <AppIcon name="check" size={17} color="#fff"/><Text style={styles.primaryText}>{add.isPending?'Saving…':'Save Shortage'}</Text></Pressable>
-      </ScrollView></View>
+       </View>
+      </View>
     </Modal>
     <Modal visible={!!editing} transparent animationType="slide" onRequestClose={()=>setEditing(null)}>
       <View style={styles.modalBackdrop}><ScrollView style={{maxHeight:"90%", width:"100%"}} contentContainerStyle={styles.modalCard} keyboardShouldPersistTaps="handled">
