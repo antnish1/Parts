@@ -56,3 +56,49 @@
   .pd-root .pd-modal { padding: 0; align-items: flex-end; }
   .pd-root table td { padding-top: 5px; padding-bottom: 5px; }
 }
+
+/* Premium compact operations workspace: accessible gradient, glass KPIs and motion. */
+.pd-root .pd-head {
+  background: linear-gradient(113deg,#091f40 0%,#103f79 44%,#165ca0 76%,#1d76aa 100%) !important;
+  isolation: isolate;
+}
+.pd-root .pd-glow {
+  position:absolute;pointer-events:none;border-radius:50%;filter:blur(6px);opacity:.45;
+  background:radial-gradient(circle,rgba(67,212,255,.34),transparent 67%);
+}
+.pd-root .pd-glow-one {width:300px;height:190px;right:16%;top:-120px;}
+.pd-root .pd-glow-two {width:220px;height:170px;right:-60px;bottom:-130px;opacity:.3;background:radial-gradient(circle,#64a6ff,transparent 70%);}
+.pd-root .pd-brand-icon {box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 5px 16px rgba(1,14,46,.15);}
+.pd-root .pd-header-metric {transition:transform .2s ease,background .2s ease,box-shadow .2s ease;box-shadow:inset 0 1px 0 rgba(255,255,255,.11);}
+.pd-root .pd-header-metric:hover {transform:translateY(-2px);background:rgba(255,255,255,.17);box-shadow:0 5px 13px rgba(0,22,65,.14);}
+.pd-root .pd-header-metric--cyan .pd-header-metric-icon {color:#79ebff;background:rgba(36,197,241,.19);}
+.pd-root .pd-header-metric--amber .pd-header-metric-icon {color:#ffe092;background:rgba(255,193,59,.19);}
+.pd-root .pd-header-metric--mint .pd-header-metric-icon {color:#8cf6d1;background:rgba(54,221,163,.19);}
+.pd-root .pd-add-btn {background:#e8f9ff !important;color:#0c426e !important;border-color:#acdcf6!important;box-shadow:0 4px 16px rgba(0,19,57,.2);}
+.pd-root .pd-add-btn * {color:#0c426e !important;}
+.pd-root .pd-add-btn:hover {background:#ffffff !important;transform:translateY(-1px);}
+.pd-root .pd-toolbar {background:linear-gradient(100deg,#f1f7fc,#ffffff 66%);border-top:1px solid rgba(255,255,255,.18);}
+.pd-root .pd-tabs {background:#e5eef8;}
+.pd-root button.pd-tab-active {background:#ffffff !important;color:#135b9b!important;box-shadow:0 2px 7px rgba(33,93,142,.15);}
+.pd-root button.pd-tab:not(.pd-tab-active):hover {background:#dceafa!important;color:#124b7b!important;}
+.pd-root .pd-branch-select {min-height:36px;height:36px;padding-top:5px;padding-bottom:5px;border-color:#d0e0ed;box-shadow:0 1px 3px rgba(21,66,112,.035);}
+.pd-root .pd-search {box-shadow:0 1px 3px rgba(21,66,112,.035);}
+.pd-root .pd-avatar {box-shadow:inset 0 0 0 1px rgba(25,93,170,.08);}
+.pd-root tbody tr {transition:background-color .16s ease;}
+.pd-root tbody tr:hover {background:#f0f8ff!important;}
+.pd-root tbody tr:has(input[type="checkbox"]:checked) {background:#eef8ff!important;box-shadow:inset 3px 0 #198ed0;}
+@media (max-width:1100px) {
+  .pd-root .pd-header-metric {padding:6px 8px;min-width:82px;}
+  .pd-root .pd-header-metric-icon {padding:4px;}
+}
+@media (max-width:700px) {
+  .pd-root .pd-header-metric {min-width:0;flex:1;justify-content:center;padding:6px;}
+  .pd-root .pd-header-metric-icon {display:none;}
+  .pd-root .pd-toolbar {gap:6px;}
+  .pd-root .pd-tabs {width:100%;}
+  .pd-root .pd-tabs button {flex:1;}
+  .pd-root .pd-branch-wrap {max-width:none;}
+}
+@media (prefers-reduced-motion:reduce) {
+  .pd-root .pd-header-metric,.pd-root tbody tr,.pd-root .pd-add-btn {transition:none!important;transform:none!important;}
+}
