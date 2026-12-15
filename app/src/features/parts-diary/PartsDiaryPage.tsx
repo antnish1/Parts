@@ -52,6 +52,35 @@ function StockSummary({stock,loading=false}:{stock:DiaryStock|null|undefined;loa
   <p className="text-[10px] leading-relaxed text-slate-500">DBMS uploaded stock, not live physical inventory. Totals use each reporting branch's latest upload{stock.datesDiffer?' (upload dates differ)':''}; unmapped branches are excluded.</p>
  </div>;
 }
+
+function CompactDiaryStock({stock,loading=false}:{stock:DiaryStock|null|undefined;loading?:boolean}) {
+ const [expanded,setExpanded]=useState(false);
+ if(loading) return <div className="pd-mini-loading" role="status">Checking available stock and orders…</div>;
+ if(!stock) return <div className="pd-mini-loading" role="status">Stock details unavailable</div>;
+ const tiles=[
+  {key:'jabalpur',label:'JP Parts',value:stock.jabalpur?fmt(stock.jabalpur.qty):'—',hint:'Jabalpur Parts uploaded stock',style:'pd-mini-blue'},
+  {key:'all',label:'All Stock',value:fmt(stock.totalQty),hint:'Latest uploaded stock from all reporting branches',style:'pd-mini-mint'},
+  {key:'pending',label:'Pending',value:fmt(stock.pendingQty||0),hint:'Pending approval in the shared Jabalpur group',style:'pd-mini-amber'},
+  {key:'transit',label:'Transit',value:fmt(stock.transitQty||0),hint:'Unreceived dispatches in the shared Jabalpur group',style:'pd-mini-violet'},
+ ];
+ return <section className="pd-stock-compact" aria-label="Part inventory and order pipeline">
+  <div className="pd-mini-grid">{tiles.map(tile=><div className={'pd-mini-tile '+tile.style} key={tile.key} title={tile.hint}>
+   <span className="pd-mini-label">{tile.label}</span><strong className="pd-mini-value">{tile.value}</strong>
+  </div>)}</div>
+  <div className="pd-mini-meta">
+   <span title="DBMS uploaded stock; totals use each reporting branch's latest report, not live physical counts.">Stock {formatDate(stock.jabalpur?.reportDate)} <Info className="inline h-3 w-3" aria-hidden="true"/></span>
+   <button className="pd-mini-expand" type="button" aria-expanded={expanded} onClick={()=>setExpanded(x=>!x)}>Branch details <ChevronDown aria-hidden="true" className={expanded?'h-3.5 w-3.5 rotate-180':'h-3.5 w-3.5'}/></button>
+  </div>
+  {expanded&&<div className="pd-mini-detail">
+   <div className="pd-mini-detail-title">Uploaded stock · {stock.branchCount} branches</div>
+   {stock.branches.map(row=><div className="pd-mini-detail-row" key={row.branch}><span>{row.branch.replace(/_/g,' ')} <small>{formatDate(row.reportDate)}</small></span><strong>{fmt(row.qty)}</strong></div>)}
+   <div className="pd-mini-detail-title pd-mini-detail-divider">Orders awaiting approval / in transit</div>
+   {(stock.pipelineBranches||[]).map(row=><div className="pd-mini-detail-row" key={row.branch}><span>{row.branch.replace(/_/g,' ')}</span><strong>{fmt(row.pendingQty)} / {fmt(row.transitQty)}</strong></div>)}
+   <p className="pd-mini-footnote">Stock is from DBMS uploads, not live physical counts. Pending includes awaiting approval; transit follows dispatch and receiving rules. Jabalpur includes BHL, HL, Parts and Warranty.</p>
+  </div>}
+ </section>;
+}
+
 function HeaderMetric({value,label,icon:Icon,accent}:{value:number;label:string;icon:typeof Package;accent:'cyan'|'amber'|'mint'}) {
  return <div className={'pd-header-metric pd-header-metric--'+accent+' inline-flex min-w-[94px] items-center gap-2 rounded-xl border border-white/15 bg-white/10 px-3 py-2 backdrop-blur-sm'}>
   <span className="pd-header-metric-icon rounded-lg p-1.5"><Icon className="h-4 w-4"/></span>
@@ -82,6 +111,8 @@ export function PartsDiaryPage() {
  const [customer,setCustomer]=useState('');
  const [machine,setMachine]=useState('');
  const [remarks,setRemarks]=useState('');
+ const [showRemarks,setShowRemarks]=useState(false);
+ const [entryError,setEntryError]=useState('');
  const [selected,setSelected]=useState<Record<string,boolean>>({});
  const [orderQty,setOrderQty]=useState<Record<string,string>>({});
  const [editing,setEditing]=useState<DiaryItem|null>(null);
