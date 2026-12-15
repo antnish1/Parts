@@ -948,3 +948,10 @@ A future agent entering this repository should act as though it has received thi
 - Web UI and Expo Android diary must stay synchronized on these group permissions and calculations. Maintain compact form and action buttons with clearly legible contrast.
 
 - 2026-12-15: WARRANTY is included in the JABALPUR virtual diary group (four locations). Keep WARRANTY as the real branch on its orders and entries. Query Jabalpur pipeline for all four; do not reclassify existing orders, inventory locations or other non-Jabalpur branches.
+
+
+## 2026-12-15 — Parts Diary lookup: ES256 session JWT compatibility
+
+- `diary-part-action` is invoked by both the website and Android app for Part Master suggestions and stock/pipeline details. Its auth gateway originally used `verify_jwt=true`, which rejected valid ES256 Supabase Auth access tokens with HTTP 401 before the handler ran.
+- Its gateway setting is now scoped to `verify_jwt=false` **only for this function** in `supabase/config.toml`; the handler must always extract a Bearer token, verify it with `supabase.auth.getUser(accessToken)`, then check the active authorized `portal_profiles` row **before** creating/using the service-role client.
+- Do not turn part lookup into an anonymous endpoint or expose service-role credentials. Keep original Part Master sources, Jabalpur/WARRANTY branch grouping, stock calculation and diary order/shortage writes unchanged. Verify signed-out 401 and authenticated lookup after releases.
