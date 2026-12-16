@@ -955,3 +955,10 @@ A future agent entering this repository should act as though it has received thi
 - `diary-part-action` is invoked by both the website and Android app for Part Master suggestions and stock/pipeline details. Its auth gateway originally used `verify_jwt=true`, which rejected valid ES256 Supabase Auth access tokens with HTTP 401 before the handler ran.
 - Its gateway setting is now scoped to `verify_jwt=false` **only for this function** in `supabase/config.toml`; the handler must always extract a Bearer token, verify it with `supabase.auth.getUser(accessToken)`, then check the active authorized `portal_profiles` row **before** creating/using the service-role client.
 - Do not turn part lookup into an anonymous endpoint or expose service-role credentials. Keep original Part Master sources, Jabalpur/WARRANTY branch grouping, stock calculation and diary order/shortage writes unchanged. Verify signed-out 401 and authenticated lookup after releases.
+
+
+## 2026-12-16 — Credit Dispatch payment before Accounts approval
+
+- Add Payment is available on Pending Accounts Approval as well as Approved records for existing payment-authorized users, only with a positive outstanding balance. Preserve Saloni's verified cross-office exception; do not grant it to other branch users.
+- Payment recording does not change approval status or approval flow version. Pending Manager Approval, correction, rejected and draft records are not newly eligible. Fully paid records retain their pending approval status until reviewed, but cannot receive further payments.
+- Preserve review actions when a user is also eligible to record payment. Use existing payment and audit history and balance refresh; keep database policies aligned with the UI and service.
