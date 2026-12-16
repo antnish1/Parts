@@ -280,7 +280,7 @@ export async function addCreditDispatchPayment(input: CreditDispatchPaymentInput
 
   if (readError) throw readError;
   const record = withDerivedRecoveryStatus(dispatch as CreditDispatchRecord);
-  if (record.approval_status !== 'Approved') throw new Error('Payment can be added only after manager approval.');
+  if (!['Approved', 'Pending Accounts Approval'].includes(record.approval_status)) throw new Error('Payment is available only for Pending Accounts Approval or approved requests.');
   if (record.recovery_status === 'Closed') throw new Error('This request is already closed.');
   if (amount > Number(record.balance_amount ?? 0)) throw new Error('Received amount cannot be greater than balance amount.');
 
