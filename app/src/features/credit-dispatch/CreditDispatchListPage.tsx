@@ -194,31 +194,32 @@ function RowActions({ row, currentRole, canPay, canCorrect, currentBranch, salon
   const progressStatus = getCreditDispatchProgressStatus(row);
   const showCorrection = canCorrect && ['Correction Requested by Accounts', 'Correction Requested by Manager'].includes(row.approval_status) && normalizeActionBranch(row.branch) === normalizeActionBranch(currentBranch);
   const showApproval = canReviewStage(row, currentRole);
-  const showPayment = canPay && (currentRole !== 'branch' || saloniCrossOfficePayments || normalizeActionBranch(row.branch) === normalizeActionBranch(currentBranch)) && isCreditDispatchPaymentStage(progressStatus);
+  const showPayment = canPay && (currentRole !== 'branch' || saloniCrossOfficePayments || normalizeActionBranch(row.branch) === normalizeActionBranch(currentBranch)) && Number(row.balance_amount) > 0 && row.recovery_status !== 'Closed' && (row.approval_status === 'Pending Accounts Approval' || (row.approval_status === 'Approved' && isCreditDispatchPaymentStage(progressStatus)));
 
   if (showCorrection) return <Link to={`/credit-dispatch/${row.id}/edit`}><Button type="button" className={compact ? 'cd-action cd-action--correct px-3 py-1.5 text-xs' : 'cd-action cd-action--correct w-full'}><RotateCcw className="h-4 w-4" />Edit & Resubmit</Button></Link>;
   if (!showApproval && !showPayment) return <span className="text-xs font-medium text-slate-400">—</span>;
-  if (showPayment) return <Button type="button" className={compact ? 'cd-action cd-action--payment px-3 py-1.5 text-xs' : 'cd-action cd-action--payment w-full rounded-2xl'} disabled={isBusy} onClick={() => onPayment(row)}><IndianRupee className="h-4 w-4" />Add Payment</Button>;
+  const paymentAction = showPayment ? <Button type="button" className={compact ? 'cd-action cd-action--payment px-3 py-1.5 text-xs' : 'cd-action cd-action--payment w-full rounded-2xl'} disabled={isBusy} onClick={(event) => { event.stopPropagation(); onPayment(row); }}><IndianRupee className="h-4 w-4" />Add Payment</Button> : null;
+  if (!showApproval) return paymentAction;
 
   if (compact) {
     return (
-      <details className="cd-review-menu">
+      <div className="flex flex-wrap items-center gap-2">{paymentAction}<details className="cd-review-menu">
         <summary className="cd-review-trigger" aria-label="Review approval actions">Review <span aria-hidden="true">▾</span></summary>
         <div className="cd-review-panel">
           <button type="button" className="cd-review-option cd-review-option--approve" disabled={isBusy} onClick={() => onApproval(row, 'Approved')}><Check className="h-3.5 w-3.5" />Approve</button>
           <button type="button" className="cd-review-option cd-review-option--reject" disabled={isBusy} onClick={() => onApproval(row, 'Rejected')}><XCircle className="h-3.5 w-3.5" />Reject</button>
           <button type="button" className="cd-review-option cd-review-option--correct" disabled={isBusy} onClick={() => onApproval(row, 'Correction Required')}><RotateCcw className="h-3.5 w-3.5" />Send for Correction</button>
         </div>
-      </details>
+      </details></div>
     );
   }
 
   return (
-    <div className="cd-row-actions grid grid-cols-3 gap-2">
+    <div className="space-y-2">{paymentAction}<div className="cd-row-actions grid grid-cols-3 gap-2">
       <Button type="button" className="cd-action cd-action--approve px-2 py-1.5 text-[11px]" disabled={isBusy} onClick={() => onApproval(row, 'Approved')}><Check className="h-3.5 w-3.5" />Approve</Button>
       <Button type="button" variant="danger" className="cd-action cd-action--reject px-2 py-1.5 text-[11px]" disabled={isBusy} onClick={() => onApproval(row, 'Rejected')}><XCircle className="h-3.5 w-3.5" />Reject</Button>
       <Button type="button" variant="secondary" className="cd-action cd-action--correct px-2 py-1.5 text-[11px]" disabled={isBusy} onClick={() => onApproval(row, 'Correction Required')}><RotateCcw className="h-3.5 w-3.5" />Correct</Button>
-    </div>
+    </div></div>
   );
 }
 
