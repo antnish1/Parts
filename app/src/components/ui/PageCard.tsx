@@ -20,7 +20,7 @@ export function PageCard({ eyebrow, title, description, children }: PageCardProp
         <h1 className="pc-page-title text-sm font-black uppercase tracking-[0.14em] text-[#0f4c81]">{displayTitle}</h1>
         <span className="pc-page-eyebrow hidden shrink-0 lg:inline">{eyebrow}</span>
       </header>
-      {children ? <div className="mt-2">{children}</div> : null}
+      {children ? <div className="pc-page-body mt-2">{children}</div> : null}
     </section>
   );
 }

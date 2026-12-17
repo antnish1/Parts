@@ -24,7 +24,7 @@ export function InventoryUploadPage() {
   useEffect(() => { setPage(1); }, [search]);
   return (
     <PageCard eyebrow="Inventory" title="Inventory Lookup" description="Branch and item stock review workspace.">
-      <div className="-mx-3 -mt-3 mb-3 flex items-center justify-between rounded-t-xl bg-gradient-to-r from-[#092247] to-[#174e87] px-3 py-2.5 !text-white">
+      <div className="pc-contrast-dark -mx-3 -mt-3 mb-3 flex items-center justify-between rounded-t-xl bg-gradient-to-r from-[#092247] to-[#174e87] px-3 py-2.5 !text-white">
         <span className="flex items-center gap-2 text-sm font-bold !text-white"><Boxes className="h-4 w-4" /> Inventory Lookup</span>
         <span className="rounded-full bg-white/15 px-2 py-1 text-[10px] font-semibold !text-white">Stock overview</span>
       </div>
