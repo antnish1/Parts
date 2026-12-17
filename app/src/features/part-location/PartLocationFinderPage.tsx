@@ -222,10 +222,10 @@ export function PartLocationFinderPage() {
 
   return (
     <PageCard eyebrow="Inventory" title="Part Location Finder" description="Find the physical storage location of a part.">
-      <div className="pc-locator-premium mx-auto w-full max-w-5xl space-y-4">
-        <form onSubmit={handleSubmit} className="pc-locator-search rounded-xl border border-[#d9e2ec] bg-white p-3 shadow-sm sm:p-4">
-          <div className="pc-locator-intro mb-3 flex items-center gap-2"><span className="rounded-xl bg-[#eaf3fc] p-2 text-[#0b3765]"><Warehouse className="h-5 w-5" /></span><div><p className="text-sm font-black text-[#0b2a52]">Find a Part</p><p className="text-xs text-[#64748b]">Search Jabalpur stock and storage locations</p></div></div>
-          <label htmlFor="part-location-search" className="mb-1.5 block text-[11px] font-black uppercase tracking-[0.12em] text-[#475569]">Part Number</label>
+      <div className="pc-locator-premium w-full space-y-3"><div className="flex items-center justify-between rounded-xl bg-gradient-to-r from-[#082b57] via-[#0b4c96] to-[#1479cb] px-4 py-3 text-white"><div className="flex items-center gap-3"><Warehouse className="h-6 w-6" /><div><h2 className="text-sm font-black text-white">Part Location Finder</h2><p className="text-[11px] text-blue-100">Find parts and check Jabalpur stock availability</p></div></div><span className="rounded-full bg-white px-3 py-1 text-[10px] font-bold text-[#0b3765]">INVENTORY</span></div>
+        <form onSubmit={handleSubmit} className="pc-locator-search grid gap-3 rounded-xl border border-[#d9e2ec] bg-white p-3 shadow-sm md:grid-cols-[180px_minmax(0,1fr)]">
+          <div className="pc-locator-intro row-span-2 flex min-h-[110px] flex-col items-center justify-center gap-2 rounded-xl border border-[#dbe8f5] bg-[#eff7ff] p-3 text-center"><span className="rounded-xl bg-[#dbeafe] p-3 text-[#0b3765]"><Warehouse className="h-5 w-5" /></span><div><p className="text-sm font-black text-[#0b2a52]">Find a Part</p><p className="text-xs text-[#64748b]">Search Jabalpur stock and storage locations</p></div></div>
+          <label htmlFor="part-location-search" className="mb-1 block text-[11px] font-black uppercase tracking-[0.08em] text-[#475569]">Part Number</label>
           <div className="pc-locator-input-row flex flex-wrap gap-2 sm:flex-nowrap">
             <div className="relative min-w-0 flex-1">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748b]" />
@@ -247,7 +247,7 @@ export function PartLocationFinderPage() {
                 aria-expanded={showSuggestions && (isSuggesting || hasSuggested)}
                 aria-controls="part-location-suggestions"
                 enterKeyHint="search"
-                className="pc-locator-input h-11 w-full rounded-xl border border-[#cbd5e1] bg-white pl-9 pr-9 text-sm font-bold text-[#0f172a] outline-none transition focus:border-[#0f4c81] focus:ring-2 focus:ring-[#0f4c81]/10"
+                className="pc-locator-input h-10 w-full rounded-xl border border-[#cbd5e1] bg-white pl-9 pr-9 text-sm font-bold text-[#0f172a] outline-none transition focus:border-[#0f4c81] focus:ring-2 focus:ring-[#0f4c81]/10"
               />
               {partNo ? <button type="button" onClick={() => { setPartNo(''); setSuggestions([]); setHasSuggested(false); setShowSuggestions(false); }} aria-label="Clear part number" className="absolute right-2 top-1/2 inline-flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full text-[#64748b] hover:bg-[#f1f5f9]"><X className="h-4 w-4" /></button> : null}
 
@@ -280,8 +280,8 @@ export function PartLocationFinderPage() {
                 </div>
               ) : null}
             </div>
-            <button type="button" disabled={isSearching} onClick={() => { scanLockedRef.current = false; setScannerError(''); setScannerOpen(true); }} aria-label="Scan part barcode or QR code" title="Scan part barcode or QR code" className="pc-locator-scan inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#cbd5e1] bg-[#f8fbff] text-[#0f4c81] hover:bg-[#eef8ff] disabled:opacity-50"><Camera className="h-5 w-5" /></button>
-            <Button type="submit" disabled={isSearching} className="pc-locator-submit h-11 w-full shrink-0 rounded-xl px-4 sm:w-auto">{isSearching ? 'Searching…' : 'Search'}</Button>
+            <button type="button" disabled={isSearching} onClick={() => { scanLockedRef.current = false; setScannerError(''); setScannerOpen(true); }} aria-label="Scan part barcode or QR code" title="Scan part barcode or QR code" className="pc-locator-scan inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#cbd5e1] bg-[#f8fbff] text-[#0f4c81] hover:bg-[#eef8ff] disabled:opacity-50"><Camera className="h-5 w-5" /></button>
+            <Button type="submit" disabled={isSearching} className="pc-locator-submit h-10 w-full shrink-0 rounded-xl px-4 sm:w-auto">{isSearching ? 'Searching…' : 'Search'}</Button>
           </div>
 
           {!searchedPartNo && recent.length > 0 ? (
