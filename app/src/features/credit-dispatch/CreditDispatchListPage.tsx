@@ -274,7 +274,7 @@ function DesktopTable({ rows, actionProps, density, showCreated, onQuickView }: 
       <td className="cd-pro-date">{formatCompactDate(row.due_date)}</td>
       <td><span className={`cd-pro-priority ${due.tone}`}>{due.label}</span></td>
       <td><span className={`cd-status cd-pro-status ${statusClass(status)}`} title={status}>{status}</span></td>
-      <td><div className="cd-pro-row-actions"><button type="button" className="cd-pro-icon-action cd-pro-icon-action--view" aria-label={`Quick view ${row.dispatch_no||row.customer_name}`} title="Quick view" onClick={()=>onQuickView(row)}><Eye size={16}/></button><RowActions row={row} {...actionProps} onReviewDetails={onQuickView} compact/></div></td>
+      <td><div className="cd-pro-row-actions"><button type="button" className="cd-pro-icon-action cd-pro-icon-action--view" aria-label={`Quick view ${row.dispatch_no||row.customer_name}`} title="Quick view" onClick={()=>onQuickView(row)}><Eye size={16}/></button><RowActions row={row} {...actionProps} onReviewDetails={actionProps.onReviewDetails} compact/></div></td>
     </tr>;
    })}</tbody>
   </table>
@@ -288,6 +288,7 @@ export function CreditDispatchListPage() {
   const [statusFilter, setStatusFilter] = useState('All');
   const [kpiFilter, setKpiFilter] = useState<KpiKey>('Pending Approval');
   const [approvalTarget, setApprovalTarget] = useState<{ row: CreditDispatchRecord; action: CreditDispatchApprovalAction } | null>(null);
+  const [reviewTarget, setReviewTarget] = useState<CreditDispatchRecord | null>(null);
   const [paymentTarget, setPaymentTarget] = useState<CreditDispatchRecord | null>(null);
   const [density,setDensity] = useState<'compact'|'comfortable'>('compact');
   const [showCreated,setShowCreated] = useState(false);
@@ -342,7 +343,7 @@ export function CreditDispatchListPage() {
   const startRecord = filteredRows.length ? (currentPage - 1) * pageSize + 1 : 0;
   const endRecord = Math.min(currentPage * pageSize, filteredRows.length);
 
-  const actionProps = { currentRole, canPay, canCorrect, saloniCrossOfficePayments, currentBranch: profile?.branch ?? '', currentProfileId: profile?.isActive === true ? profile.id : '', isBusy, onApproval: (row: CreditDispatchRecord, action: CreditDispatchApprovalAction) => setApprovalTarget({ row, action }), onPayment: (row: CreditDispatchRecord) => setPaymentTarget(row) };
+  const actionProps = { currentRole, canPay, canCorrect, saloniCrossOfficePayments, currentBranch: profile?.branch ?? '', currentProfileId: profile?.isActive === true ? profile.id : '', isBusy, onApproval: (row: CreditDispatchRecord, action: CreditDispatchApprovalAction) => setApprovalTarget({ row, action }), onPayment: (row: CreditDispatchRecord) => setPaymentTarget(row), onReviewDetails: (row: CreditDispatchRecord) => setReviewTarget(row) };
 
   return (
     <div data-cd-theme="tracker" className="cd-shell cd-tracker cd-pro w-full max-w-none pb-16 xl:pb-0">
@@ -401,11 +402,19 @@ export function CreditDispatchListPage() {
           <h3>{quickView.customer_name}</h3><p>{quickView.mobile_no||'No mobile'} · {quickView.branch.replace(/_/g,' ')}</p>
           <div className="cd-pro-drawer-finance"><div><span>Original credit</span><strong>{formatMoney(quickView.credit_amount)}</strong></div><div><span>Received</span><strong>{formatMoney(quickView.total_received_amount)}</strong></div><div><span>Outstanding balance</span><strong>{formatMoney(quickView.balance_amount)}</strong></div></div>
           <dl><div><dt>Approval / payment state</dt><dd>{getCreditDispatchProgressStatus(quickView)}</dd></div><div><dt>Document</dt><dd>{quickView.document_type} {quickView.document_no||''}</dd></div><div><dt>Created</dt><dd>{formatCompactDate(quickView.created_at)}</dd></div><div><dt>Due date</dt><dd>{formatCompactDate(quickView.due_date)} · {getDueInDays(quickView).label}</dd></div></dl>
-          <div className="cd-pro-drawer-links"><Link to={`/credit-dispatch/${quickView.id}`}>Open full details <Eye size={15}/></Link>{quickView.customer_id&&<Link to={'/credit-dispatch/customers/ledger?id='+quickView.customer_id}>Customer ledger <LayoutGrid size={15}/></Link>}</div>
+          <div className="cd-pro-drawer-links"><Link to={`/credit-dispatch/view?id=${encodeURIComponent(quickView.id)}`}>Open full details <Eye size={15}/></Link>{quickView.customer_id&&<Link to={'/credit-dispatch/customers/ledger?id='+quickView.customer_id}>Customer ledger <LayoutGrid size={15}/></Link>}</div>
          </div>
          <div className="cd-pro-drawer-footer"><RowActions row={quickView} {...actionProps} compact/></div>
         </aside>
       </div>}
+      {reviewTarget ? <Dialog title="Review approval options" description={reviewTarget.dispatch_no ?? reviewTarget.customer_name} onClose={() => setReviewTarget(null)}>
+        <p className="mb-3 text-sm text-slate-600">{reviewTarget.customer_name} · {reviewTarget.approval_status}</p>
+        <div className="grid gap-2">
+          <button type="button" disabled={isBusy} className="flex min-h-10 items-center gap-2 rounded-lg border border-emerald-200 px-3 text-sm font-semibold text-emerald-800 hover:bg-emerald-50" onClick={() => {setApprovalTarget({row:reviewTarget,action:'Approved'});setReviewTarget(null);}}><Check size={16}/> Approve</button>
+          <button type="button" disabled={isBusy} className="flex min-h-10 items-center gap-2 rounded-lg border border-rose-200 px-3 text-sm font-semibold text-rose-800 hover:bg-rose-50" onClick={() => {setApprovalTarget({row:reviewTarget,action:'Rejected'});setReviewTarget(null);}}><XCircle size={16}/> Reject</button>
+          <button type="button" disabled={isBusy} className="flex min-h-10 items-center gap-2 rounded-lg border border-amber-200 px-3 text-sm font-semibold text-amber-800 hover:bg-amber-50" onClick={() => {setApprovalTarget({row:reviewTarget,action:'Correction Required'});setReviewTarget(null);}}><RotateCcw size={16}/> Send for Correction</button>
+        </div>
+      </Dialog> : null}
       {approvalTarget ? <ApprovalDialog row={approvalTarget.row} action={approvalTarget.action} isBusy={isBusy} onClose={() => setApprovalTarget(null)} onSubmit={(note) => approvalMutation.mutate({ id: approvalTarget.row.id, action: approvalTarget.action, note })} /> : null}
       {paymentTarget ? <PaymentDialog row={paymentTarget} isBusy={isBusy} onClose={() => setPaymentTarget(null)} onSubmit={(input) => paymentMutation.mutate(input)} /> : null}
     </div>
