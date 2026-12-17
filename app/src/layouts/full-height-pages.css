@@ -62,3 +62,31 @@
 .pc-app .pc-content > .cd-shell > nav[aria-label='Table pagination'] {
   margin-top: auto;
 }
+
+/* Bottom-dock pagination on short/empty pages. Keep the pager inside the
+   content surface rather than letting it float beneath a short table. */
+.pc-app .pc-content > :has(nav[aria-label='Table pagination']) {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+  width: 100%;
+  min-height: 100%;
+}
+.pc-app .pc-content > :has(nav[aria-label='Table pagination']) > nav[aria-label='Table pagination'] {
+  margin-top: auto !important;
+}
+.pc-app .pc-content > :has(nav[aria-label='Table pagination']) > section:has(> nav[aria-label='Table pagination']),
+.pc-app .pc-content > :has(nav[aria-label='Table pagination']) > div:has(> nav[aria-label='Table pagination']) {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  min-width: 0;
+}
+.pc-app .pc-content > :has(nav[aria-label='Table pagination']) > section > nav[aria-label='Table pagination'],
+.pc-app .pc-content > :has(nav[aria-label='Table pagination']) > div > nav[aria-label='Table pagination'] {
+  margin-top: auto !important;
+}
+/* The diary has its own empty-state panel; let it consume remaining height. */
+.pc-app .pc-content > .pd-root > nav[aria-label='Table pagination'] {
+  margin-top: auto !important;
+}
