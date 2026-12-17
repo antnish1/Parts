@@ -220,7 +220,7 @@ function DispatchCard(props: ActionProps) {
   return (
     <article className="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
       <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0"><p className="truncate text-sm font-black text-slate-950">{row.dispatch_no ?? 'Pending No.'}</p><p className="mt-1 truncate text-xs font-semibold text-slate-500">{row.branch} • {row.customer_type}</p></div>
+        <div className="min-w-0"><p className="truncate text-sm font-black text-slate-950">{row.dispatch_no ?? 'Pending No.'}{Number(row.comment_count ?? 0) > 0 ? <span className="cd-pro-comment-badge" aria-label={String(row.comment_count)+' comments'} title={String(row.comment_count)+' comments'}>{row.comment_count}</span> : null}</p><p className="mt-1 truncate text-xs font-semibold text-slate-500">{row.branch} • {row.customer_type}</p></div>
         <span className={`rounded-full border px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.08em] ${statusClass(progressStatus)}`}>{progressStatus}</span>
       </div>
       <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
@@ -265,7 +265,7 @@ function DesktopTable({ rows, actionProps, density, showCreated, onQuickView }: 
    <tbody>{rows.map(row=>{
     const due=getDueInDays(row),status=getCreditDispatchProgressStatus(row);
     return <tr key={row.id}>
-      <td><div className="cd-pro-cell-primary"><Link to={`/credit-dispatch/${row.id}`} title={row.dispatch_no||'View dispatch'} className="cd-pro-link">{row.dispatch_no||'Pending No.'}</Link></div><div className="cd-pro-cell-muted">{row.branch.replace(/_/g,' ')}</div></td>
+      <td><div className="cd-pro-cell-primary"><Link to={`/credit-dispatch/${row.id}`} title={row.dispatch_no||'View dispatch'} className="cd-pro-link">{row.dispatch_no||'Pending No.'}</Link>{Number(row.comment_count ?? 0) > 0 ? <span className="cd-pro-comment-badge" aria-label={String(row.comment_count)+' comments'} title={String(row.comment_count)+' comments'}>{row.comment_count}</span> : null}</div><div className="cd-pro-cell-muted">{row.branch.replace(/_/g,' ')}</div></td>
       <td><div className="cd-pro-cell-primary cd-pro-ellipsis" title={row.customer_name}>{row.customer_id?<Link className="cd-pro-link" to={'/credit-dispatch/customers/ledger?id='+row.customer_id}>{row.customer_name}</Link>:row.customer_name}</div><div className="cd-pro-cell-muted cd-pro-ellipsis">{row.mobile_no} · {row.customer_type}</div></td>
       <td><div className="cd-pro-cell-primary">{row.document_type}</div><div className="cd-pro-cell-muted">{row.document_no||'—'}</div></td>
       <td className="cd-pro-num">{formatMoney(row.credit_amount)}</td><td className="cd-pro-num cd-pro-balance">{formatMoney(row.balance_amount)}</td>
