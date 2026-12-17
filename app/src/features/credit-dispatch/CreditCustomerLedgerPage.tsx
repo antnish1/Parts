@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowLeft, ArrowUpRight, Building2, CalendarDays, Download, FileText, Filter, IndianRupee, Layers, ReceiptText, Wallet, CheckCircle2, AlertTriangle, Clock3, Search } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Building2, Download, FileText, Filter, Layers, ReceiptText, Wallet, Search } from 'lucide-react';
 import './CreditCustomerLedgerPremium.css';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
