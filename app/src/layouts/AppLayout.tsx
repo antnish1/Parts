@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import {
@@ -26,7 +26,6 @@ import {
   Users,
   Warehouse,
 } from 'lucide-react';
-import { Button } from '../components/ui/Button';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../auth/useAuth';
 import { getOrderList } from '../services/orderList.service';
@@ -34,6 +33,8 @@ import { getTadaDispatches } from '../services/tada.service';
 import { brandLogoSrc } from '../assets/brandLogo';
 import { RoleAwareNav, type NavItem } from './RoleAwareNav';
 import { MobileRoleNav } from './MobileRoleNav';
+import { PortalHeader, type ThemePreference, type LayoutPreference } from './PortalHeader';
+import './portal-preferences.css';
 
 const navItems: NavItem[] = [
   { to: '/', label: 'Home', icon: Home, desktopIcon: LayoutDashboard, desktopGroup: 'Overview', desktopOrder: 0 },
@@ -83,6 +84,22 @@ export function AppLayout() {
   const normalizedBranch = (profile?.branch ?? '').trim().replace(/\s+/g, '_').toUpperCase();
   const isJabalpurParts = normalizedBranch === 'JABALPUR_PARTS';
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
+  const [theme, setTheme] = useState<ThemePreference>(() => {
+    const saved = localStorage.getItem('pc-theme-preference');
+    return saved === 'light' || saved === 'dark' || saved === 'system' ? saved : 'light';
+  });
+  const [layout, setLayout] = useState<LayoutPreference>(() => localStorage.getItem('pc-layout-preference') === 'top' ? 'top' : 'sidebar');
+  const [systemDark, setSystemDark] = useState(() => window.matchMedia('(prefers-color-scheme: dark)').matches);
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    const update = () => setSystemDark(media.matches);
+    media.addEventListener('change', update);
+    return () => media.removeEventListener('change', update);
+  }, []);
+  const darkMode = theme === 'dark' || (theme === 'system' && systemDark);
+  const changeTheme = (value: ThemePreference) => { setTheme(value); localStorage.setItem('pc-theme-preference', value); };
+  const changeLayout = (value: LayoutPreference) => { setLayout(value); localStorage.setItem('pc-layout-preference', value); };
+
 
   const adminCounterQuery = useQuery({
     queryKey: ['admin-approved-orders-nav-counter'],
@@ -127,15 +144,40 @@ export function AppLayout() {
     [location.pathname, visibleRoleNavItems],
   );
 
+  const breadcrumbItems = useMemo(() => {
+    const path = location.pathname;
+    if (path === '/') return [];
+    const parentRoutes: Array<[string, string, string]> = [
+      ['/credit-dispatch/customers/ledger', 'Credit Customers', '/credit-dispatch/customers'],
+      ['/credit-dispatch/customers/aging', 'Credit Customers', '/credit-dispatch/customers'],
+      ['/credit-dispatch/customers', 'Credit Dispatch', '/credit-dispatch'],
+      ['/credit-dispatch/reports', 'Credit Dispatch', '/credit-dispatch'],
+      ['/credit-dispatch/', 'Credit Dispatch', '/credit-dispatch'],
+      ['/orders/', 'Orders', '/orders/track'],
+      ['/approvals/review/', 'Approvals', '/approvals/pending'],
+      ['/parts/location-finder/manage', 'Part Location', '/parts/location-finder'],
+      ['/ta-da/', 'TA/DA Bills', '/ta-da'],
+    ];
+    const parent = parentRoutes.find(([prefix]) => path.startsWith(prefix));
+    const result = parent && parent[2] !== path ? [{ label: parent[1], to: parent[2] }] : [];
+    return [...result, { label: desktopPageTitle }];
+  }, [location.pathname, desktopPageTitle]);
+
+  const actionAlerts = [
+    ...(isAdmin && approvedOrdersCount > 0 ? [{ label: 'Approved orders awaiting processing', count: approvedOrdersCount, to: '/admin/approved' }] : []),
+    ...(isManager && managerApprovalCount > 0 ? [{ label: 'Pending manager approvals', count: managerApprovalCount, to: '/approvals/pending' }] : []),
+    ...((isManager || isAccounts || isDeveloper) && (isManager ? managerTadaCount : isAccounts ? accountsTadaCount : developerTadaCount) > 0 ? [{ label: 'TA/DA pending action', count: isManager ? managerTadaCount : isAccounts ? accountsTadaCount : developerTadaCount, to: '/ta-da' }] : []),
+  ];
+
   async function handleSignOut() {
     await supabase.auth.signOut();
     navigate('/login', { replace: true });
   }
 
   return (
-    <div data-theme="light-pro" className="pc-app min-h-screen bg-[#111827] text-pc-text">
+    <div data-theme={darkMode ? "dark-pro" : "light-pro"} data-layout={layout} className="pc-app min-h-screen bg-[#111827] text-pc-text">
       <div className="flex min-h-screen items-start">
-        <aside data-collapsed={isSidebarCollapsed ? 'true' : 'false'} className={`${isSidebarCollapsed ? 'w-16' : 'w-56'} pc-sidebar hidden shrink-0 border-r border-[#263244] bg-[#0b1020] p-2 transition-all duration-200 lg:flex lg:flex-col`}>
+        <aside data-collapsed={isSidebarCollapsed ? 'true' : 'false'} className={`${isSidebarCollapsed ? 'w-16' : 'w-56'} pc-sidebar ${layout === 'top' ? '!hidden' : ''} hidden shrink-0 border-r border-[#263244] bg-[#0b1020] p-2 transition-all duration-200 lg:flex lg:flex-col`}>
           <div className="pc-sidebar-brand flex items-center gap-2"><img src={brandLogoSrc} alt="Parts Connect Portal logo" className="h-7 w-7 shrink-0 object-contain p-0.5" />{!isSidebarCollapsed ? <div className="min-w-0"><p className="pc-sidebar-brand-title truncate">Parts Connect</p><p className="pc-sidebar-brand-subtitle truncate">Operations Portal</p></div> : null}</div>
           <button type="button" className="pc-sidebar-toggle mt-2 flex h-7 w-full items-center justify-center rounded-md border border-[#263244] text-[#d8e3ee] hover:bg-[#263244] hover:text-white" onClick={() => setIsSidebarCollapsed((current) => !current)} title={isSidebarCollapsed ? 'Expand menu' : 'Collapse menu'} aria-label={isSidebarCollapsed ? 'Expand menu' : 'Collapse menu'}><Menu className="h-4 w-4" /></button>
           <div className="pc-sidebar-nav-scroll min-h-0 flex-1 overflow-y-auto"><RoleAwareNav items={visibleRoleNavItems} role={profile?.role} collapsed={isSidebarCollapsed} /></div>
@@ -143,8 +185,13 @@ export function AppLayout() {
         </aside>
 
         <main className="pc-main flex min-h-screen min-w-0 flex-1 flex-col">
-          <header className="pc-mobile-header sticky top-0 z-20 border-b border-[#263244] bg-[#111827]/95 px-3 py-2 backdrop-blur lg:hidden"><div className="flex items-center justify-between gap-3"><div className="flex min-w-0 items-center gap-2"><img src={brandLogoSrc} alt="Parts Connect Portal logo" className="h-8 w-8 shrink-0 rounded-md bg-white object-contain p-0.5" /><div className="min-w-0"><p className="truncate text-[9px] font-black uppercase tracking-[0.18em] text-[#82C8E5]">Parts Connect Portal</p><p className="truncate text-[10px] font-bold text-[#667085]">{profile?.fullName ?? 'User'} • {profile?.role ?? 'role'} • {profile?.branch ?? 'branch'}</p></div></div><Button variant="secondary" className="rounded-md border-[#314158] bg-[#1e293b] px-3 py-1.5 text-xs font-black !text-[#f8fafc] shadow-sm hover:border-[#64748b] hover:bg-[#0f172a] [&_svg]:!text-[#f8fafc]" onClick={handleSignOut}><LogOut className="h-3.5 w-3.5" />Sign Out</Button></div></header>
-          <header className="pc-desktop-header sticky top-0 z-20 hidden items-center justify-between border-b lg:flex"><div className="min-w-0"><p className="pc-desktop-kicker">Parts Connect Portal</p><p className="pc-desktop-title truncate">{desktopPageTitle}</p></div><div className="pc-desktop-user flex min-w-0 items-center gap-2 rounded-md border px-2.5 py-1"><span className="truncate text-[11px] font-bold">{profile?.fullName ?? 'User'}</span><span className="text-[10px] text-[#64748b]">{profile?.role ?? 'role'} • {profile?.branch ?? 'branch'}</span></div></header>
+          <header className="pc-mobile-header sticky top-0 z-30 border-b border-slate-200 bg-white px-3 py-2 lg:hidden">
+            <PortalHeader crumbs={breadcrumbItems} name={profile?.fullName ?? 'User'} role={profile?.role ?? 'role'} branch={profile?.branch ?? 'branch'} alerts={actionAlerts} onSignOut={handleSignOut} theme={theme} onThemeChange={changeTheme} layout={layout} onLayoutChange={changeLayout} />
+          </header>
+          <header className="pc-desktop-header sticky top-0 z-30 hidden border-b border-slate-200 bg-white px-4 py-2.5 lg:flex">
+            <PortalHeader crumbs={breadcrumbItems} name={profile?.fullName ?? 'User'} role={profile?.role ?? 'role'} branch={profile?.branch ?? 'branch'} alerts={actionAlerts} onSignOut={handleSignOut} theme={theme} onThemeChange={changeTheme} layout={layout} onLayoutChange={changeLayout} />
+          </header>
+          {layout === 'top' && <div className="pc-top-nav hidden border-b border-slate-200 bg-white px-3 lg:block"><RoleAwareNav items={visibleRoleNavItems} role={profile?.role} /></div>}
           <MobileRoleNav items={visibleRoleNavItems} role={profile?.role} />
           <div data-credit-dispatch-list={isCreditDispatchListPage ? 'true' : undefined} className="pc-content p-2.5 pb-24 lg:p-3 lg:pb-3"><Outlet /></div>
         </main>

@@ -7,6 +7,7 @@ import { useAuth } from '../auth/useAuth';
 import { roleHomePath } from '../auth/roleGuards';
 import { GlobalStatusEffects } from '../components/ui/GlobalStatusEffects';
 import { ResponsiveTableEffects } from '../components/tables/ResponsiveTableEffects';
+import { PageSkeleton } from '../components/ui/PageSkeleton';
 
 function lazyNamed<T extends ComponentType<object>>(loader: () => Promise<Record<string, T>>, exportName: string): LazyExoticComponent<T> {
   return lazy(async () => { const module = await loader(); return { default: module[exportName] }; });
@@ -45,7 +46,7 @@ const TadaDispatchDetailPage = lazyNamed(() => import('../features/tada/TadaDisp
 const PartLocationFinderPage = lazyNamed(() => import('../features/part-location/PartLocationFinderPage'), 'PartLocationFinderPage');
 const ManagePartLocationPage = lazyNamed(() => import('../features/part-location/ManagePartLocationPage'), 'ManagePartLocationPage');
 
-function RouteFallback() { return <div className="flex min-h-[120px] items-center justify-center rounded-lg border border-[#d8e0ea] bg-white text-xs font-semibold text-[#64748b]">Loading page…</div>; }
+function RouteFallback() { return <PageSkeleton />; }
 function RoleLanding() { const { role, isAuthenticated, isLoading } = useAuth(); if (isLoading) return null; if (!isAuthenticated || !role) return <Navigate to="/login" replace />; return <Navigate to={roleHomePath[role]} replace />; }
 
 export function AppRouter() {

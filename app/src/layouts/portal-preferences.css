@@ -1,0 +1,46 @@
+/* Profile appearance preferences: scoped to the authenticated app only. */
+@media (min-width: 1024px) {
+  .pc-app .pc-top-nav { position: sticky; top: 44px; z-index: 19; }
+  .pc-app .pc-top-nav .pc-nav { display: flex; align-items: center; gap: 5px; margin: 0; padding: 6px 0; overflow-x: auto; white-space: nowrap; scrollbar-width: thin; }
+  .pc-app .pc-top-nav .pc-nav-group { display: none; }
+  .pc-app .pc-top-nav .pc-nav-link { min-height: 32px; width: auto; padding: 6px 11px; border-radius: 7px; color: #334155; font-weight: 700; }
+  .pc-app .pc-top-nav .pc-nav-link:hover { background: #eef2ff; color: #173c70; }
+  .pc-app .pc-top-nav .pc-nav-link.active,
+  .pc-app .pc-top-nav .pc-nav-link[aria-current='page'] { background: #e8efff; color: #173c70; }
+  .pc-app .pc-top-nav .pc-nav-link .pc-nav-badge { margin-left: 4px; }
+}
+.pc-app[data-theme='dark-pro'] {
+  --pc-page: #101827; --pc-surface: #1b2638; --pc-surface-soft: #233148;
+  --pc-border: #33445c; --pc-border-strong: #52627a; --pc-text: #e8edf5;
+  --pc-muted: #aab9ce; --pc-primary: #93c5fd; --pc-primary-soft: #233958;
+  background: var(--pc-page) !important; color: var(--pc-text) !important;
+}
+.pc-app[data-theme='dark-pro'] .pc-main,
+.pc-app[data-theme='dark-pro'] .pc-content { background: #101827 !important; color: #e8edf5; }
+.pc-app[data-theme='dark-pro'] .pc-desktop-header,
+.pc-app[data-theme='dark-pro'] .pc-mobile-header,
+.pc-app[data-theme='dark-pro'] .pc-top-nav { background: #192438 !important; border-color: #34445d !important; }
+.pc-app[data-theme='dark-pro'] .pc-desktop-header nav,
+.pc-app[data-theme='dark-pro'] .pc-mobile-header nav { color: #b7c6da; }
+.pc-app[data-theme='dark-pro'] .pc-desktop-header nav [aria-current='page'],
+.pc-app[data-theme='dark-pro'] .pc-mobile-header nav [aria-current='page'] { color: #dbeafe; }
+.pc-app[data-theme='dark-pro'] .pc-sidebar { background: #090f1d !important; }
+.pc-app[data-theme='dark-pro'] .pc-page-card,
+.pc-app[data-theme='dark-pro'] .pc-content > section,
+.pc-app[data-theme='dark-pro'] .pc-content > article { background-color: #1b2638 !important; border-color: #34445d !important; color: #e8edf5 !important; }
+.pc-app[data-theme='dark-pro'] .pc-content table { background: #1b2638; color: #e8edf5; }
+.pc-app[data-theme='dark-pro'] .pc-content thead { background: #26364c !important; color: #e8edf5; }
+.pc-app[data-theme='dark-pro'] .pc-content tbody,
+.pc-app[data-theme='dark-pro'] .pc-content td { background-color: #1b2638; border-color: #34445d; }
+.pc-app[data-theme='dark-pro'] .pc-content input,
+.pc-app[data-theme='dark-pro'] .pc-content select,
+.pc-app[data-theme='dark-pro'] .pc-content textarea { background: #233148 !important; color: #e8edf5 !important; border-color: #52627a !important; }
+.pc-app[data-theme='dark-pro'] .pc-content input::placeholder { color: #aab9ce; }
+.pc-app[data-theme='dark-pro'] .pc-top-nav .pc-nav-link { color: #dbeafe; }
+.pc-app[data-theme='dark-pro'] .pc-top-nav .pc-nav-link:hover,
+.pc-app[data-theme='dark-pro'] .pc-top-nav .pc-nav-link[aria-current='page'] { background: #304765; color: #fff; }
+/* Header controls and popovers retain their intentionally high-contrast light surfaces. */
+.pc-app[data-theme='dark-pro'] .pc-desktop-header button,
+.pc-app[data-theme='dark-pro'] .pc-mobile-header button { color: #334155; }
+.pc-app[data-theme='dark-pro'] .pc-desktop-header button[aria-label='Open profile menu'],
+.pc-app[data-theme='dark-pro'] .pc-mobile-header button[aria-label='Open profile menu'] { color: #fff; }
