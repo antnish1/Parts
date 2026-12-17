@@ -35,6 +35,7 @@ import { RoleAwareNav, type NavItem } from './RoleAwareNav';
 import { MobileRoleNav } from './MobileRoleNav';
 import { PortalHeader, type ThemePreference, type LayoutPreference } from './PortalHeader';
 import './portal-preferences.css';
+import './full-height-pages.css';
 
 const navItems: NavItem[] = [
   { to: '/', label: 'Home', icon: Home, desktopIcon: LayoutDashboard, desktopGroup: 'Overview', desktopOrder: 0 },
@@ -193,7 +194,7 @@ export function AppLayout() {
           </header>
           {layout === 'top' && <div className="pc-top-nav hidden border-b border-slate-200 bg-white px-3 lg:block"><RoleAwareNav items={visibleRoleNavItems} role={profile?.role} /></div>}
           <MobileRoleNav items={visibleRoleNavItems} role={profile?.role} />
-          <div data-credit-dispatch-list={isCreditDispatchListPage ? 'true' : undefined} className="pc-content p-2.5 pb-24 lg:p-3 lg:pb-3"><Outlet /></div>
+          <div data-credit-dispatch-list={isCreditDispatchListPage ? 'true' : undefined} className="pc-content flex min-h-0 flex-1 flex-col p-2.5 pb-24 lg:p-3 lg:pb-3"><Outlet /></div>
         </main>
       </div>
     </div>

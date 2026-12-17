@@ -1,0 +1,30 @@
+/* Stretch page surfaces to the available viewport without adding fake records.
+   Scoped to the authenticated page outlet; dialogs and overlays are unaffected. */
+.pc-app .pc-main { min-height: 100dvh; }
+.pc-app .pc-content { min-width: 0; width: 100%; }
+.pc-app .pc-content > :not([data-radix-portal]) {
+  flex: 1 0 auto;
+  min-width: 0;
+  min-height: 0;
+}
+/* List pages with a pagination footer keep that footer at the bottom. */
+.pc-app .pc-content > :has(nav[aria-label="Table pagination"]) {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+.pc-app .pc-content nav[aria-label="Table pagination"] {
+  margin-top: auto;
+  flex-shrink: 0;
+}
+/* When the final panel is the table container, let its empty body fill the page.
+   No fixed heights: large tables continue to grow and scroll normally. */
+.pc-app .pc-content > :has(nav[aria-label="Table pagination"]) > :last-child:not(nav) {
+  min-width: 0;
+}
+@media (min-width: 1024px) {
+  .pc-app .pc-content { min-height: calc(100dvh - 58px); }
+}
+@media (max-width: 1023px) {
+  .pc-app .pc-content { min-height: calc(100dvh - 116px); }
+}
