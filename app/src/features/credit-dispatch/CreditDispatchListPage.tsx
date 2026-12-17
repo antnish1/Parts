@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { AlertTriangle, Check, CheckCircle2, Clock, CreditCard, FileSignature, IndianRupee, Plus, RotateCcw, Search, X, XCircle } from 'lucide-react';
+import { AlertTriangle, ArrowDownUp, Check, CheckCircle2, Clock, CreditCard, Eye, FileSignature, IndianRupee, LayoutGrid, ListFilter, MoreHorizontal, Plus, RotateCcw, Search, Wallet, X, XCircle } from 'lucide-react';
 import { Button } from '../../components/ui/Button';
 import { useAuth } from '../../auth/useAuth';
 import {
@@ -46,28 +46,17 @@ function matchesKpi(row: CreditDispatchRecord, key: KpiKey) {
 }
 
 function KpiCard({ label, count, amount, icon: Icon, selected, onClick }: { label: KpiKey; count: number; amount: number; icon: typeof CreditCard; selected: boolean; onClick: () => void }) {
-  return (
-    <button
-      type="button"
-      aria-pressed={selected}
-      onClick={onClick}
-      className={`group relative flex min-w-[150px] flex-1 items-center gap-3 bg-white px-3 py-3 text-left transition hover:bg-slate-50 focus:outline-none focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500 sm:min-w-0 ${selected ? 'bg-blue-50/60' : ''}`}
-    >
-      {selected ? <span className="absolute inset-x-0 bottom-0 h-0.5 bg-blue-600" aria-hidden="true" /> : null}
-      <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full ${selected ? 'bg-blue-600 text-white' : 'bg-blue-50 text-blue-600'}`}>
-        <Icon className="h-4 w-4" />
-      </span>
-      <span className="min-w-0">
-        <span className="flex items-baseline gap-1.5 whitespace-nowrap">
-          <span className={`text-[10px] font-black uppercase tracking-[0.12em] ${selected ? 'text-blue-600' : 'text-slate-500'}`}>{label}</span>
-          <span className="text-sm font-black text-slate-950">{count}</span>
-        </span>
-        <span className="mt-1 block whitespace-nowrap text-xs font-bold text-slate-500">{formatMoney(amount)}</span>
-      </span>
-    </button>
-  );
+ const tone:Record<KpiKey,string> = {'Pending Approval':'ocean','Overdue':'amber','Pending Payment':'teal','Rejected':'coral','Closed':'mint','Correction':'slate','All':'navy'};
+ return <button type="button" aria-pressed={selected} aria-label={`${label}: ${count} records, ${formatMoney(amount)} original credit`} title={`${label} · Original credit ${formatMoney(amount)}`}
+  onClick={onClick} className={`cd-pro-kpi cd-pro-kpi--${tone[label]} ${selected?'cd-pro-kpi--active':''}`}>
+  <Icon aria-hidden="true" size={16} className="cd-pro-kpi-icon"/><span className="cd-pro-kpi-copy"><span className="cd-pro-kpi-name">{label}</span><strong className="cd-pro-kpi-count">{count}</strong><small className="cd-pro-kpi-amount">{formatMoney(amount)}</small></span>
+ </button>;
 }
 
+function formatCompactDate(value:string) {
+ const parsed = new Date(value.length===10?value+'T12:00:00':value);
+ return Number.isNaN(parsed.getTime())?value:new Intl.DateTimeFormat('en-IN',{day:'2-digit',month:'short',year:'numeric'}).format(parsed);
+}
 function Dialog({ title, description, children, onClose }: { title: string; description?: string; children: ReactNode; onClose: () => void }) {
   return (
     <div className="fixed inset-0 z-[80] flex items-end bg-slate-950/55 p-3 backdrop-blur-sm sm:items-center sm:justify-center" onMouseDown={onClose}>
@@ -195,22 +184,23 @@ function RowActions({ row, currentRole, canPay, canCorrect, currentBranch, curre
   const showApproval = canReviewStage(row, currentRole);
   const showPayment = canRecordCreditDispatchPayment(row, { currentRole, canPay, currentBranch, currentProfileId, saloniCrossOfficePayments });
 
-  if (showCorrection) return <Link to={`/credit-dispatch/${row.id}/edit`}><Button type="button" className={compact ? 'cd-action cd-action--correct px-3 py-1.5 text-xs' : 'cd-action cd-action--correct w-full'}><RotateCcw className="h-4 w-4" />Edit & Resubmit</Button></Link>;
+  if (showCorrection) return compact ? <Link to={`/credit-dispatch/${row.id}/edit`} className="cd-pro-icon-action cd-pro-icon-action--correct" aria-label="Edit and resubmit" title="Edit and resubmit"><RotateCcw size={16}/></Link> : <Link to={`/credit-dispatch/${row.id}/edit`}><Button type="button" className="cd-action cd-action--correct w-full"><RotateCcw className="h-4 w-4"/>Edit & Resubmit</Button></Link>;
   if (!showApproval && !showPayment) return <span className="text-xs font-medium text-slate-400">—</span>;
   const paymentAction = showPayment ? <Button type="button" className={compact ? 'cd-action cd-action--payment px-3 py-1.5 text-xs' : 'cd-action cd-action--payment w-full rounded-2xl'} disabled={isBusy} onClick={(event) => { event.stopPropagation(); onPayment(row); }}><IndianRupee className="h-4 w-4" />Add Payment</Button> : null;
-  if (!showApproval) return paymentAction;
+  if (!showApproval) return compact ? <button type="button" className="cd-pro-icon-action cd-pro-icon-action--pay" disabled={isBusy} aria-label="Add Payment" title="Add Payment" onClick={()=>onPayment(row)}><Wallet size={16}/></button> : paymentAction;
 
   if (compact) {
-    return (
-      <div className="flex flex-wrap items-center gap-2">{paymentAction}<details className="cd-review-menu">
-        <summary className="cd-review-trigger" aria-label="Review approval actions">Review <span aria-hidden="true">▾</span></summary>
+    return <div className="cd-pro-row-actions" onClick={event=>event.stopPropagation()}>
+      {showPayment?<button type="button" className="cd-pro-icon-action cd-pro-icon-action--pay" disabled={isBusy} aria-label="Add Payment" title="Add Payment" onClick={()=>onPayment(row)}><Wallet size={16} aria-hidden="true"/></button>:null}
+      <details className="cd-review-menu cd-pro-review">
+        <summary className="cd-pro-icon-action cd-pro-icon-action--review" aria-label="Review approval actions" title="Review approval actions"><CheckCircle2 size={16} aria-hidden="true"/></summary>
         <div className="cd-review-panel">
-          <button type="button" className="cd-review-option cd-review-option--approve" disabled={isBusy} onClick={() => onApproval(row, 'Approved')}><Check className="h-3.5 w-3.5" />Approve</button>
-          <button type="button" className="cd-review-option cd-review-option--reject" disabled={isBusy} onClick={() => onApproval(row, 'Rejected')}><XCircle className="h-3.5 w-3.5" />Reject</button>
-          <button type="button" className="cd-review-option cd-review-option--correct" disabled={isBusy} onClick={() => onApproval(row, 'Correction Required')}><RotateCcw className="h-3.5 w-3.5" />Send for Correction</button>
+          <button type="button" className="cd-review-option cd-review-option--approve" disabled={isBusy} onClick={()=>onApproval(row,'Approved')}><Check size={14}/>Approve</button>
+          <button type="button" className="cd-review-option cd-review-option--reject" disabled={isBusy} onClick={()=>onApproval(row,'Rejected')}><XCircle size={14}/>Reject</button>
+          <button type="button" className="cd-review-option cd-review-option--correct" disabled={isBusy} onClick={()=>onApproval(row,'Correction Required')}><RotateCcw size={14}/>Send for Correction</button>
         </div>
-      </details></div>
-    );
+      </details>
+    </div>;
   }
 
   return (
@@ -266,22 +256,27 @@ function getDueInDays(row: CreditDispatchRecord) {
   return { label: `Due in ${days} days`, tone: 'text-slate-600' };
 }
 
-function DesktopTable({ rows, actionProps }: { rows: CreditDispatchRecord[]; actionProps: Omit<ActionProps, 'row'> }) {
-  return (
-    <div className="hidden overflow-x-auto rounded-3xl border border-slate-200 xl:block">
-      <table className="min-w-full divide-y divide-slate-100 text-left text-xs">
-        <thead className="bg-slate-50 text-[10px] font-black uppercase tracking-[0.14em] text-slate-500"><tr><th className="px-4 py-3">Dispatch</th><th className="px-4 py-3">Customer</th><th className="px-4 py-3">Document</th><th className="px-4 py-3 text-right">Credit</th><th className="px-4 py-3 text-right">Balance</th><th className="px-4 py-3">Created On</th><th className="px-4 py-3">Due Date</th><th className="px-4 py-3">Due in Days</th><th className="px-4 py-3">Status</th><th className="px-4 py-3">Action</th></tr></thead>
-        <tbody className="divide-y divide-slate-100 bg-white">
-          {rows.map((row) => {
-            const created = formatCreatedAt(row.created_at);
-            const due = getDueInDays(row);
-            const status = getCreditDispatchProgressStatus(row);
-            return <tr key={row.id} className="align-top hover:bg-slate-50/70"><td className="px-4 py-3"><p className="font-black text-slate-900">{row.dispatch_no ?? 'Pending No.'}</p><p className="mt-1 font-bold text-slate-500">{row.branch}</p></td><td className="px-4 py-3"><p className="font-black text-slate-800">{row.customer_id ? <Link to={'/credit-dispatch/customers/ledger?id='+row.customer_id} onClick={event=>event.stopPropagation()} className="text-blue-700 hover:underline">{row.customer_name}</Link> : row.customer_name}</p><p className="mt-1 text-slate-500">{row.mobile_no} • {row.customer_type}</p></td><td className="px-4 py-3"><p className="font-bold text-slate-800">{row.document_type}</p><p className="mt-1 text-slate-500">{row.document_no || '-'}</p></td><td className="px-4 py-3 text-right font-black text-slate-900">{formatMoney(row.credit_amount)}</td><td className="px-4 py-3 text-right font-black text-red-700">{formatMoney(row.balance_amount)}</td><td className="px-4 py-3"><p className="font-medium text-slate-700">{created.date}</p><p className="mt-1 text-[11px] text-slate-500">{created.time}</p></td><td className="px-4 py-3 font-medium text-slate-700">{row.due_date}</td><td className={`px-4 py-3 font-semibold whitespace-nowrap ${due.tone}`}>{due.label}</td><td className="px-4 py-3"><span className={`inline-flex rounded-full border px-2 py-1 text-[10px] font-black ${statusClass(status)}`}>{status}</span></td><td className="min-w-[118px] px-4 py-3"><RowActions row={row} {...actionProps} compact /></td></tr>;
-          })}
-        </tbody>
-      </table>
-    </div>
-  );
+type SortKey = 'due'|'balance'|'newest';
+function DesktopTable({ rows, actionProps, density, showCreated, onQuickView }: { rows: CreditDispatchRecord[]; actionProps: Omit<ActionProps, 'row'>; density:'compact'|'comfortable'; showCreated:boolean; onQuickView:(row:CreditDispatchRecord)=>void }) {
+ return <div className="cd-pro-table-viewport hidden xl:block" data-density={density}>
+  <table className="cd-pro-table">
+   <thead><tr><th>Dispatch / Branch</th><th>Customer</th><th>Document</th><th className="cd-pro-num">Credit</th><th className="cd-pro-num">Balance</th>{showCreated&&<th>Created</th>}<th>Due</th><th>Priority</th><th>Status</th><th className="cd-pro-action-head">Actions</th></tr></thead>
+   <tbody>{rows.map(row=>{
+    const due=getDueInDays(row),status=getCreditDispatchProgressStatus(row);
+    return <tr key={row.id}>
+      <td><div className="cd-pro-cell-primary"><Link to={`/credit-dispatch/${row.id}`} title={row.dispatch_no||'View dispatch'} className="cd-pro-link">{row.dispatch_no||'Pending No.'}</Link></div><div className="cd-pro-cell-muted">{row.branch.replace(/_/g,' ')}</div></td>
+      <td><div className="cd-pro-cell-primary cd-pro-ellipsis" title={row.customer_name}>{row.customer_id?<Link className="cd-pro-link" to={'/credit-dispatch/customers/ledger?id='+row.customer_id}>{row.customer_name}</Link>:row.customer_name}</div><div className="cd-pro-cell-muted cd-pro-ellipsis">{row.mobile_no} · {row.customer_type}</div></td>
+      <td><div className="cd-pro-cell-primary">{row.document_type}</div><div className="cd-pro-cell-muted">{row.document_no||'—'}</div></td>
+      <td className="cd-pro-num">{formatMoney(row.credit_amount)}</td><td className="cd-pro-num cd-pro-balance">{formatMoney(row.balance_amount)}</td>
+      {showCreated&&<td><div>{formatCompactDate(row.created_at)}</div><div className="cd-pro-cell-muted">{formatCreatedAt(row.created_at).time}</div></td>}
+      <td className="cd-pro-date">{formatCompactDate(row.due_date)}</td>
+      <td><span className={`cd-pro-priority ${due.tone}`}>{due.label}</span></td>
+      <td><span className={`cd-status cd-pro-status ${statusClass(status)}`} title={status}>{status}</span></td>
+      <td><div className="cd-pro-row-actions"><button type="button" className="cd-pro-icon-action cd-pro-icon-action--view" aria-label={`Quick view ${row.dispatch_no||row.customer_name}`} title="Quick view" onClick={()=>onQuickView(row)}><Eye size={16}/></button><RowActions row={row} {...actionProps} compact/></div></td>
+    </tr>;
+   })}</tbody>
+  </table>
+ </div>;
 }
 
 export function CreditDispatchListPage() {
