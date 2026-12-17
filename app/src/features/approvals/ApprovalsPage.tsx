@@ -221,11 +221,12 @@ export function ApprovalsPage() {
       <BlockingActionOverlay show={isBlockingAction} label={blockingLabel} />
 
       {!isReviewPage ? <>
+        <div className="mb-3 flex items-center justify-between rounded-xl bg-gradient-to-r from-[#08234a] via-[#0b438e] to-[#1475bf] px-4 py-3 text-white"><div><h2 className="text-base font-bold">Approval Queue</h2><p className="text-[11px] text-blue-100">Review and process pending approvals</p></div><span className="rounded-full bg-white px-3 py-1 text-[10px] font-bold text-[#0b3d81]">APPROVALS</span></div>
         <div className="mb-3 grid grid-cols-2 gap-2 md:grid-cols-4">
-          <div className="rounded-md border border-[#263244] bg-[#0b1020] px-2 py-1.5"><p className="text-[10px] uppercase text-[#6D8196]">Pending</p><p className="text-sm font-black text-white">{counts.pending}</p></div>
-          <div className="rounded-md border border-[#263244] bg-[#0b1020] px-2 py-1.5"><p className="text-[10px] uppercase text-[#6D8196]">Manager</p><p className="text-sm font-black text-white">{counts.manager}</p></div>
-          <div className="rounded-md border border-[#263244] bg-[#0b1020] px-2 py-1.5"><p className="text-[10px] uppercase text-[#6D8196]">Queue</p><p className="text-sm font-black text-white">{counts.approved}</p></div>
-          <div className="rounded-md border border-[#263244] bg-[#0b1020] px-2 py-1.5"><p className="text-[10px] uppercase text-[#6D8196]">Showing</p><p className="text-sm font-black text-white">{counts.rejected}</p></div>
+          <div className="flex min-h-[70px] items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 shadow-sm"><p className="text-[10px] font-semibold uppercase text-slate-500">Pending</p><p className="text-xl font-black tabular-nums text-[#123153]">{counts.pending}</p></div>
+          <div className="flex min-h-[70px] items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 shadow-sm"><p className="text-[10px] font-semibold uppercase text-slate-500">Manager</p><p className="text-xl font-black tabular-nums text-[#123153]">{counts.manager}</p></div>
+          <div className="flex min-h-[70px] items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 shadow-sm"><p className="text-[10px] font-semibold uppercase text-slate-500">Queue</p><p className="text-xl font-black tabular-nums text-[#123153]">{counts.approved}</p></div>
+          <div className="flex min-h-[70px] items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 shadow-sm"><p className="text-[10px] font-semibold uppercase text-slate-500">Showing</p><p className="text-xl font-black tabular-nums text-[#123153]">{counts.rejected}</p></div>
         </div>
 
         <div className="mb-2 flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between">
@@ -301,7 +302,7 @@ export function ApprovalsPage() {
 
         <div className="hidden overflow-visible rounded-lg border border-[#263244] md:block">
           <table className="w-full min-w-[980px] border-collapse text-left text-xs">
-            <thead className="bg-[#0b1020] text-[10px] uppercase tracking-[0.12em] text-[#c7d2df]">
+            <thead className="bg-[#092e63] text-[10px] uppercase tracking-[0.08em] text-white">
               <tr>
                 <th className="px-2.5 py-2">Date & Time</th>
                 <th className="px-2.5 py-2">Order No</th>

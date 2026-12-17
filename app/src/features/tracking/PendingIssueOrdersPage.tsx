@@ -188,11 +188,11 @@ export function PendingIssueOrdersPage() {
 
   return (
     <PageCard eyebrow="Operations" title="Pending Issue Orders" description="">
-      <div data-testid="unified-issue-kpis" className="grid grid-cols-2 gap-2 md:grid-cols-4 xl:grid-cols-7">
-        {cards.map((card) => <button key={card.key} type="button" onClick={card.onClick} className={`relative min-h-[84px] overflow-hidden rounded-lg border p-3 text-left transition-all ${card.active ? 'border-[#0b1f3a] bg-[#0b1f3a] text-white shadow-lg ring-2 ring-[#f2c300]/40' : 'border-[#d5deea] bg-[#f8fafc] text-[#0f172a] hover:-translate-y-0.5 hover:border-[#0f5fa8]'}`}>
-          <span className={`text-[10px] font-semibold uppercase tracking-wide ${card.active ? 'text-[#dce8f5]' : 'text-[#64748b]'}`}>{card.label}</span>
-          <strong className={`mt-1 block text-xl ${card.active ? '!text-white' : '!text-[#0f172a]'}`}>{card.data.count}</strong>
-          <span className={`absolute bottom-2 right-3 text-[10px] font-semibold ${card.active ? 'text-[#f8d94e]' : 'text-[#334155]'}`}>{money(card.data.value)}</span>
+      <div className="mb-3 flex items-center justify-between rounded-xl bg-gradient-to-r from-[#08234a] via-[#0b438e] to-[#1475bf] px-4 py-3 text-white"><div><h2 className="text-base font-bold">Pending Issue Orders</h2><p className="text-[11px] text-blue-100">Manage and track pending issue orders</p></div><span className="rounded-full bg-white px-3 py-1 text-[10px] font-bold text-[#0b3d81]">OPERATIONS</span></div><div data-testid="unified-issue-kpis" className="grid grid-cols-2 gap-2 md:grid-cols-4 xl:grid-cols-7">
+        {cards.map((card) => <button key={card.key} type="button" onClick={card.onClick} className={`relative min-h-[84px] overflow-hidden rounded-lg border p-3 text-left transition-all ${card.active ? 'border-[#1766ae] bg-white text-[#0f172a] shadow-md ring-2 ring-blue-100' : 'border-[#d5deea] bg-white text-[#0f172a] hover:-translate-y-0.5 hover:border-[#0f5fa8]'}`}>
+          <span className={`text-[10px] font-semibold uppercase tracking-wide ${'text-[#64748b]'}`}>{card.label}</span>
+          <strong className={`absolute right-3 top-3 text-right text-xl ${'!text-[#0f172a]'}`}>{card.data.count}</strong>
+          <span className={`absolute bottom-2 right-3 text-[10px] font-semibold ${'text-[#334155]'}`}>{money(card.data.value)}</span>
         </button>)}
       </div>
 
@@ -219,7 +219,7 @@ export function PendingIssueOrdersPage() {
       <div data-testid="unified-issue-table" className="mt-3 overflow-hidden rounded-lg border border-[#d8e0ea] bg-white">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[1250px] text-left text-xs">
-            <thead className="bg-[#eaf0f6] text-[10px] uppercase tracking-wide text-[#334155]">
+            <thead className="bg-[#092e63] text-[10px] uppercase tracking-wide text-white">
               <tr>
                 <th className="px-3 py-2">Age</th><th className="px-3 py-2">Received</th>
                 <th className="px-3 py-2">Order</th><th className="px-3 py-2">Branch</th>
