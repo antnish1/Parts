@@ -35,8 +35,9 @@ export function InventoryUploadPage() {
           { label: 'Total quantity', value: totalQty.toLocaleString('en-IN'), Icon: Package, color: '#7c3aed', bg: '#f5f3ff' },
           { label: 'Inventory value', value: '₹' + totalValue.toLocaleString('en-IN', { maximumFractionDigits: 0 }), Icon: IndianRupee, color: '#d97706', bg: '#fffbeb' },
         ].map(({ label, value, Icon, color, bg }) => <div key={label} className="flex min-w-0 items-center justify-between gap-2 rounded-xl border border-slate-200 px-3 py-2.5 shadow-sm" style={{ background: `linear-gradient(110deg, #fff 45%, ${bg} 100%)` }}>
-          <div className="min-w-0"><p className="truncate text-[10px] font-medium text-slate-500">{label}</p><p className="truncate text-lg font-extrabold tabular-nums text-[#123153]" title={value}>{value}</p></div>
           <span className="shrink-0 rounded-xl p-2 text-white shadow-sm" style={{ background: color }}><Icon className="h-4 w-4" /></span>
+          <p className="min-w-0 flex-1 text-[10px] font-medium text-slate-500">{label}</p>
+          <p className="shrink-0 text-right text-lg font-extrabold tabular-nums text-[#123153]" title={value}>{value}</p>
         </div>)}
       </div>
       <div className="relative mb-2">
