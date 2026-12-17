@@ -221,7 +221,7 @@ export function ApprovalsPage() {
       <BlockingActionOverlay show={isBlockingAction} label={blockingLabel} />
 
       {!isReviewPage ? <>
-        <div className="mb-3 flex items-center justify-between rounded-xl bg-gradient-to-r from-[#08234a] via-[#0b438e] to-[#1475bf] px-4 py-3 text-white"><div><h2 className="text-base font-bold">Approval Queue</h2><p className="text-[11px] text-blue-100">Review and process pending approvals</p></div><span className="rounded-full bg-white px-3 py-1 text-[10px] font-bold text-[#0b3d81]">APPROVALS</span></div>
+        <div className="pc-contrast-dark mb-3 flex items-center justify-between rounded-xl bg-gradient-to-r from-[#08234a] via-[#0b438e] to-[#1475bf] px-4 py-3 text-white"><div><h2 className="text-base font-bold">Approval Queue</h2><p className="text-[11px] text-blue-100">Review and process pending approvals</p></div><span className="rounded-full bg-white px-3 py-1 text-[10px] font-bold text-[#0b3d81]">APPROVALS</span></div>
         <div className="mb-3 grid grid-cols-2 gap-2 md:grid-cols-4">
           <div className="flex min-h-[70px] items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 shadow-sm"><p className="text-[10px] font-semibold uppercase text-slate-500">Pending</p><p className="text-xl font-black tabular-nums text-[#123153]">{counts.pending}</p></div>
           <div className="flex min-h-[70px] items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 shadow-sm"><p className="text-[10px] font-semibold uppercase text-slate-500">Manager</p><p className="text-xl font-black tabular-nums text-[#123153]">{counts.manager}</p></div>
