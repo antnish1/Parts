@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { Bell, ChevronRight, Expand, Home, LogOut, Minimize, UserRound, X } from 'lucide-react';
+import { Bell, ChevronRight, Expand, Home, LogOut, Minimize, UserRound, X, Monitor, Sun, Moon, PanelLeft, PanelTop } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 type Crumb = { label: string; to?: string };
 type Alert = { label: string; count: number; to: string };
+export type ThemePreference = 'system' | 'light' | 'dark';
+export type LayoutPreference = 'sidebar' | 'top';
 type Props = {
   crumbs: Crumb[];
   name: string;
@@ -11,9 +13,13 @@ type Props = {
   branch: string;
   alerts: Alert[];
   onSignOut: () => void;
+  theme: ThemePreference;
+  onThemeChange: (value: ThemePreference) => void;
+  layout: LayoutPreference;
+  onLayoutChange: (value: LayoutPreference) => void;
 };
 
-export function PortalHeader({ crumbs, name, role, branch, alerts, onSignOut }: Props) {
+export function PortalHeader({ crumbs, name, role, branch, alerts, onSignOut, theme, onThemeChange, layout, onLayoutChange }: Props) {
   const [fullscreen, setFullscreen] = useState(false);
   const [menu, setMenu] = useState<'profile' | 'notifications' | null>(null);
   const [showDetails, setShowDetails] = useState(false);
@@ -74,7 +80,16 @@ export function PortalHeader({ crumbs, name, role, branch, alerts, onSignOut }: 
           <div className="flex items-center gap-3 p-4"><div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#6038e8] font-bold text-white">{initial}</div><div className="min-w-0"><p className="truncate text-sm font-bold">{name}</p><p className="truncate text-xs text-slate-500">{role} · {branch}</p><button type="button" className="mt-1 text-xs text-blue-600 hover:underline" onClick={() => setShowDetails(!showDetails)}>{showDetails ? 'Hide user details' : 'View user details'}</button></div></div>
           {showDetails && <div className="border-t border-slate-100 bg-slate-50 px-4 py-3 text-xs"><p><strong>Role:</strong> {role}</p><p className="mt-1"><strong>Office:</strong> {branch}</p></div>}
           <button type="button" onClick={() => setShowDetails(!showDetails)} className="flex w-full items-center justify-between border-t border-slate-100 px-4 py-3 text-left text-sm hover:bg-slate-50"><span className="flex items-center gap-2"><UserRound className="h-4 w-4" />Profile & account</span><ChevronRight className="h-4 w-4" /></button>
-          <div className="border-t border-slate-100 px-4 py-3 text-xs text-slate-500">Appearance & layout settings will be available in Stage 2.</div>
+          <div className="border-t border-slate-100 px-4 py-3">
+            <div className="mb-2 flex items-center justify-between gap-2"><span className="text-xs font-semibold">Theme</span><div role="group" aria-label="Theme preference" className="flex rounded-lg bg-slate-100 p-1">
+              {([{ value: 'system', Icon: Monitor }, { value: 'light', Icon: Sun }, { value: 'dark', Icon: Moon }] as const).map(({ value, Icon }) => <button key={value} type="button" title={value} aria-label={value + ' theme'} aria-pressed={theme === value} onClick={() => onThemeChange(value)} className={`rounded-md p-1.5 ${theme === value ? 'bg-white text-[#6038e8] shadow-sm' : 'text-slate-500 hover:text-slate-800'}`}><Icon className="h-4 w-4" /></button>)}
+            </div></div>
+            <p className="mb-2 text-xs font-semibold text-slate-600">Appearance & layout</p>
+            <div role="group" aria-label="Navigation layout" className="grid grid-cols-2 gap-2">
+              <button type="button" aria-pressed={layout === 'sidebar'} onClick={() => onLayoutChange('sidebar')} className={`flex items-center justify-center gap-2 rounded-lg border px-2 py-2 text-xs font-semibold ${layout === 'sidebar' ? 'border-[#6038e8] bg-violet-50 text-[#6038e8]' : 'border-slate-200 text-slate-600'}`}><PanelLeft className="h-4 w-4" />Sidebar</button>
+              <button type="button" aria-pressed={layout === 'top'} onClick={() => onLayoutChange('top')} className={`flex items-center justify-center gap-2 rounded-lg border px-2 py-2 text-xs font-semibold ${layout === 'top' ? 'border-[#6038e8] bg-violet-50 text-[#6038e8]' : 'border-slate-200 text-slate-600'}`}><PanelTop className="h-4 w-4" />Top Menu</button>
+            </div>
+          </div>
           <button type="button" onClick={onSignOut} className="flex w-full items-center justify-between border-t border-slate-100 px-4 py-3 text-sm font-semibold text-red-600 hover:bg-red-50"><span>Logout</span><LogOut className="h-4 w-4" /></button>
         </div>}
       </div>
