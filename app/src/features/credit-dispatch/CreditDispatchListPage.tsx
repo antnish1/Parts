@@ -385,12 +385,12 @@ export function CreditDispatchListPage() {
         filteredRows.length===0?<div className="cd-pro-empty">No matching credit records. <button type="button" onClick={()=>{setSearchText('');setBranchFilter('');setStatusFilter('All');setKpiFilter('All');}}>Show all</button></div>:
         <><DesktopTable rows={pageRows} actionProps={actionProps} density={density} showCreated={showCreated} onQuickView={setQuickView}/>
          <div className="cd-pro-mobile-list grid gap-2 md:grid-cols-2 xl:hidden">{pageRows.map(row=><DispatchCard key={row.id} row={row} {...actionProps}/>)}</div>
-         <nav aria-label="Credit dispatch pagination" className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 px-3 py-3 text-sm text-slate-600">
+         <nav aria-label="Credit dispatch pagination" className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 px-3 py-1.5 text-[11px] text-slate-600">
            <span aria-live="polite">Showing {startRecord}–{endRecord} of {filteredRows.length}</span>
            <div className="flex items-center gap-3">
-             <button type="button" className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-700 disabled:cursor-not-allowed disabled:opacity-40" disabled={currentPage === 1} onClick={() => setPage(currentPage - 1)}>Previous</button>
+             <button type="button" className="min-h-7 rounded-md border border-slate-300 bg-white px-2 py-1 leading-none text-slate-700 disabled:cursor-not-allowed disabled:opacity-40" disabled={currentPage === 1} onClick={() => setPage(currentPage - 1)}>Previous</button>
              <span className="whitespace-nowrap tabular-nums">{currentPage} / {totalPages}</span>
-             <button type="button" className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-700 disabled:cursor-not-allowed disabled:opacity-40" disabled={currentPage === totalPages} onClick={() => setPage(currentPage + 1)}>Next</button>
+             <button type="button" className="min-h-7 rounded-md border border-slate-300 bg-white px-2 py-1 leading-none text-slate-700 disabled:cursor-not-allowed disabled:opacity-40" disabled={currentPage === totalPages} onClick={() => setPage(currentPage + 1)}>Next</button>
            </div>
          </nav></>}
       </section>

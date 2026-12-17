@@ -4,6 +4,9 @@
 .pc-app .pc-content { min-width: 0; width: 100%; }
 .pc-app .pc-content > :not([data-radix-portal]) {
   flex: 1 0 auto;
+  width: 100%;
+  max-width: 100%;
+  align-self: stretch;
   min-width: 0;
   min-height: 0;
 }
@@ -27,4 +30,63 @@
 }
 @media (max-width: 1023px) {
   .pc-app .pc-content { min-height: calc(100dvh - 116px); }
+}
+
+/* All route roots fill the content column even when they use mx-auto/max-width
+   utilities or contain only one/no records. Do not affect inner dialogs/cards. */
+.pc-app .pc-content > :not([data-radix-portal]) {
+  box-sizing: border-box;
+  margin-left: 0;
+  margin-right: 0;
+}
+.pc-app .pc-content > .pd-root,
+.pc-app .pc-content > .cd-shell,
+.pc-app .pc-content > [data-cd-theme='aging'],
+.pc-app .pc-content > [data-cd-theme='customers'],
+.pc-app .pc-content > [data-cd-theme='reports'] {
+  width: 100%;
+  max-width: none;
+}
+/* Short lists stretch, keeping the pager at the bottom of the same panel.
+   Avoid stretching rows, data tables, modals or nested cards. */
+.pc-app .pc-content > .pd-root {
+  min-height: 100%;
+}
+.pc-app .pc-content > .pd-root > nav[aria-label='Table pagination'] {
+  margin-top: auto;
+}
+.pc-app .pc-content > .cd-shell:has(> nav[aria-label='Table pagination']) {
+  display: flex;
+  flex-direction: column;
+}
+.pc-app .pc-content > .cd-shell > nav[aria-label='Table pagination'] {
+  margin-top: auto;
+}
+
+/* Bottom-dock pagination on short/empty pages. Keep the pager inside the
+   content surface rather than letting it float beneath a short table. */
+.pc-app .pc-content > :has(nav[aria-label='Table pagination']) {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+  width: 100%;
+  min-height: 100%;
+}
+.pc-app .pc-content > :has(nav[aria-label='Table pagination']) > nav[aria-label='Table pagination'] {
+  margin-top: auto !important;
+}
+.pc-app .pc-content > :has(nav[aria-label='Table pagination']) > section:has(> nav[aria-label='Table pagination']),
+.pc-app .pc-content > :has(nav[aria-label='Table pagination']) > div:has(> nav[aria-label='Table pagination']) {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  min-width: 0;
+}
+.pc-app .pc-content > :has(nav[aria-label='Table pagination']) > section > nav[aria-label='Table pagination'],
+.pc-app .pc-content > :has(nav[aria-label='Table pagination']) > div > nav[aria-label='Table pagination'] {
+  margin-top: auto !important;
+}
+/* The diary has its own empty-state panel; let it consume remaining height. */
+.pc-app .pc-content > .pd-root > nav[aria-label='Table pagination'] {
+  margin-top: auto !important;
 }
