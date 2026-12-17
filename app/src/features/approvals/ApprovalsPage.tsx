@@ -124,7 +124,7 @@ export function ApprovalsPage() {
   const totalPages = Math.max(1, Math.ceil(filteredOrders.length / 15));
   const currentPage = Math.min(page, totalPages);
   const pageRows = filteredOrders.slice((currentPage - 1) * 15, currentPage * 15);
-  useEffect(() => { setPage(1); }, [search, queue]);
+  useEffect(() => { setPage(1); }, [search, reviewOrderId]);
   const counts = {
     pending: pendingOrders.filter((order) => !isManagerApprovalStage(order) && isPendingWorkflow(order)).length,
     manager: pendingOrders.filter((order) => isManagerApprovalStage(order)).length,
