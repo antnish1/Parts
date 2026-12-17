@@ -77,16 +77,16 @@ export function DelayedVorPage() {
   useEffect(() => { setPage(1); }, [search, bucket]);
   return (
     <PageCard eyebrow="VOR Monitoring" title="Delayed VOR" description="VOR orders where at least one item row is Processed or Partially Dispatched, grouped by processing age.">
-      <div className="mb-3 grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="mb-3 flex items-center justify-between rounded-xl bg-gradient-to-r from-[#08234a] via-[#0b3d81] to-[#1267b3] px-4 py-3 text-white"><div className="flex items-center gap-3"><ClockAlert className="h-7 w-7" /><div><h2 className="text-base font-bold">Delayed VOR</h2><p className="text-[11px] text-blue-100">Track processed VOR orders by aging</p></div></div><span className="rounded-full bg-white px-3 py-1 text-[10px] font-bold text-[#0b3d81]">VOR MONITORING</span></div><div className="mb-3 grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
         {cards.map((card) => (
           <button
             key={card.key}
             type="button"
             onClick={() => setBucket(card.key)}
-            className={`flex min-h-14 items-center justify-between gap-3 rounded-xl border px-3 py-2 text-left ${bucket === card.key ? card.activeClass : 'border-[#d9dee7] bg-white'}`}
+            className={`flex min-h-[76px] items-center justify-between gap-3 rounded-xl border bg-white px-3 py-2 text-left shadow-sm transition hover:-translate-y-0.5 ${bucket === card.key ? 'border-[#1766ae] bg-white ring-2 ring-blue-100 shadow-md' : 'border-[#d9dee7] bg-white hover:border-blue-300'}`}
           >
-            <p className="text-[10px] font-black uppercase tracking-[0.12em] text-[#667085]">{card.label}</p>
-            <p className={`shrink-0 text-right text-xl font-black tabular-nums ${card.countClass}`}>{card.count}</p>
+            <p className="text-[10px] font-bold uppercase tracking-[0.06em] text-[#475569]">{card.label}</p>
+            <p className={`shrink-0 text-right text-2xl font-black tabular-nums ${card.countClass}`}>{card.count}</p>
           </button>
         ))}
       </div>
@@ -96,7 +96,7 @@ export function DelayedVorPage() {
       <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-lg border border-[#d9dee7] bg-white">
         <div className="overflow-x-auto">
         <table className="w-full min-w-[960px] border-collapse text-left text-xs">
-          <thead className="bg-[#f3f6fb] text-[10px] uppercase tracking-[0.12em] text-[#344054]"><tr><th className="px-3 py-2">Age</th><th className="px-3 py-2">Processed At</th><th className="px-3 py-2">Order No</th><th className="px-3 py-2">Branch</th><th className="px-3 py-2">Customer</th><th className="px-3 py-2">Machine</th><th className="px-3 py-2">Status</th></tr></thead>
+          <thead className="bg-[#092e63] text-[10px] uppercase tracking-[0.08em] text-white"><tr><th className="px-3 py-2">Age</th><th className="px-3 py-2">Processed At</th><th className="px-3 py-2">Order No</th><th className="px-3 py-2">Branch</th><th className="px-3 py-2">Customer</th><th className="px-3 py-2">Machine</th><th className="px-3 py-2">Status</th></tr></thead>
           <tbody className="divide-y divide-[#e4e7ec]">
             {pageRows.map(({ order, days }) => <tr key={order.id} className="cursor-pointer bg-white transition hover:bg-[#f8fbff]" onClick={() => navigate(`/orders/${order.id}`)} title="Click to open order detail"><td className={`px-3 py-2 font-black ${days > 5 ? 'text-[#b42318]' : days >= 3 ? 'text-[#9a6700]' : 'text-[#0f4c81]'}`}>{ageLabel(days)}</td><td className="px-3 py-2 text-[#475569]">{formatDate(order.processed_date)}</td><td className="px-3 py-2 font-black text-[#0f172a]">{order.final_order_no || order.order_no}</td><td className="px-3 py-2 text-[#475569]">{order.branch}</td><td className="px-3 py-2 text-[#0f172a]">{order.customer_name || '-'}</td><td className="px-3 py-2 text-[#475569]">{order.machine_no || '-'}</td><td className="px-3 py-2"><StatusBadge status={order.status} /></td></tr>)}
           </tbody>
