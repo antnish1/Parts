@@ -24,9 +24,14 @@ export function InventoryUploadPage() {
   useEffect(() => { setPage(1); }, [search]);
   return (
     <PageCard hideHeading eyebrow="Inventory" title="Inventory Lookup" description="Branch and item stock review workspace.">
-      <div className="pc-contrast-dark -mx-3 -mt-3 mb-3 flex items-center justify-between rounded-t-xl bg-gradient-to-r from-[#092247] to-[#174e87] px-3 py-2.5 !text-white">
+      <div className="pc-contrast-dark -mx-3 -mt-3 mb-3 flex flex-wrap items-center gap-3 rounded-t-xl bg-gradient-to-r from-[#092247] to-[#174e87] px-3 py-2.5 !text-white">
         <span className="flex items-center gap-2 text-sm font-bold !text-white"><Boxes className="h-4 w-4" /> Inventory Lookup</span>
-        <span className="rounded-full bg-white/15 px-2 py-1 text-[10px] font-semibold !text-white">Stock overview</span>
+      <div className="relative min-w-0 w-full sm:max-w-md sm:flex-1">
+        <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 !text-slate-500" />
+        <input aria-label="Search inventory" className="w-full rounded-lg border border-slate-200 !bg-white py-1.5 pl-9 pr-9 text-xs !text-slate-700 outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-100" placeholder="Search branch, part number, description or group..." value={search} onChange={(event) => setSearch(event.target.value)} />
+        {search && <button type="button" aria-label="Clear search" onClick={() => setSearch('')} className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700"><X className="h-3.5 w-3.5" /></button>}
+      </div>
+        <span className="ml-auto rounded-full bg-white/15 px-2 py-1 text-[10px] font-semibold !text-white">Stock overview</span>
       </div>
       <div className="mb-3 grid grid-cols-2 gap-2 lg:grid-cols-4">
         {[
@@ -39,11 +44,6 @@ export function InventoryUploadPage() {
           <p className="min-w-0 flex-1 text-[10px] font-medium text-slate-500">{label}</p>
           <p className="shrink-0 text-right text-lg font-extrabold tabular-nums text-[#123153]" title={value}>{value}</p>
         </div>)}
-      </div>
-      <div className="relative mb-2">
-        <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-        <input aria-label="Search inventory" className="w-full rounded-lg border border-slate-200 bg-white py-2 pl-9 pr-9 text-xs text-slate-700 outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-100" placeholder="Search branch, part number, description or group..." value={search} onChange={(event) => setSearch(event.target.value)} />
-        {search && <button type="button" aria-label="Clear search" onClick={() => setSearch('')} className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700"><X className="h-3.5 w-3.5" /></button>}
       </div>
       {isLoading ? <p className="text-xs text-slate-500">Loading inventory...</p> : null}
       <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
