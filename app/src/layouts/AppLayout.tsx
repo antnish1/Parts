@@ -194,7 +194,7 @@ export function AppLayout() {
           </header>
           {layout === 'top' && <div className="pc-top-nav hidden border-b border-slate-200 bg-white px-3 lg:block"><RoleAwareNav items={visibleRoleNavItems} role={profile?.role} /></div>}
           <MobileRoleNav items={visibleRoleNavItems} role={profile?.role} />
-          <div data-credit-dispatch-list={isCreditDispatchListPage ? 'true' : undefined} className="pc-content flex min-h-0 flex-1 flex-col px-1.5 pt-1.5 pb-24 sm:px-2 sm:pt-2 lg:px-2 lg:pt-2 lg:pb-2"><Outlet /></div>
+          <div data-credit-dispatch-list={isCreditDispatchListPage ? 'true' : undefined} className="pc-content flex min-h-0 flex-1 flex-col p-2.5 pb-24 lg:px-2 lg:pt-2 lg:pb-2"><Outlet /></div>
         </main>
       </div>
     </div>
