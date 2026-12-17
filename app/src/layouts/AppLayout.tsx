@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import {
@@ -33,7 +33,7 @@ import { getTadaDispatches } from '../services/tada.service';
 import { brandLogoSrc } from '../assets/brandLogo';
 import { RoleAwareNav, type NavItem } from './RoleAwareNav';
 import { MobileRoleNav } from './MobileRoleNav';
-import { PortalHeader } from './PortalHeader';
+import { PortalHeader, type ThemePreference, type LayoutPreference } from './PortalHeader';
 
 const navItems: NavItem[] = [
   { to: '/', label: 'Home', icon: Home, desktopIcon: LayoutDashboard, desktopGroup: 'Overview', desktopOrder: 0 },
@@ -83,6 +83,22 @@ export function AppLayout() {
   const normalizedBranch = (profile?.branch ?? '').trim().replace(/\s+/g, '_').toUpperCase();
   const isJabalpurParts = normalizedBranch === 'JABALPUR_PARTS';
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
+  const [theme, setTheme] = useState<ThemePreference>(() => {
+    const saved = localStorage.getItem('pc-theme-preference');
+    return saved === 'light' || saved === 'dark' || saved === 'system' ? saved : 'light';
+  });
+  const [layout, setLayout] = useState<LayoutPreference>(() => localStorage.getItem('pc-layout-preference') === 'top' ? 'top' : 'sidebar');
+  const [systemDark, setSystemDark] = useState(() => window.matchMedia('(prefers-color-scheme: dark)').matches);
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    const update = () => setSystemDark(media.matches);
+    media.addEventListener('change', update);
+    return () => media.removeEventListener('change', update);
+  }, []);
+  const darkMode = theme === 'dark' || (theme === 'system' && systemDark);
+  const changeTheme = (value: ThemePreference) => { setTheme(value); localStorage.setItem('pc-theme-preference', value); };
+  const changeLayout = (value: LayoutPreference) => { setLayout(value); localStorage.setItem('pc-layout-preference', value); };
+
 
   const adminCounterQuery = useQuery({
     queryKey: ['admin-approved-orders-nav-counter'],
@@ -158,9 +174,9 @@ export function AppLayout() {
   }
 
   return (
-    <div data-theme="light-pro" className="pc-app min-h-screen bg-[#111827] text-pc-text">
+    <div data-theme={darkMode ? "dark-pro" : "light-pro"} data-layout={layout} className="pc-app min-h-screen bg-[#111827] text-pc-text">
       <div className="flex min-h-screen items-start">
-        <aside data-collapsed={isSidebarCollapsed ? 'true' : 'false'} className={`${isSidebarCollapsed ? 'w-16' : 'w-56'} pc-sidebar hidden shrink-0 border-r border-[#263244] bg-[#0b1020] p-2 transition-all duration-200 lg:flex lg:flex-col`}>
+        <aside data-collapsed={isSidebarCollapsed ? 'true' : 'false'} className={`${isSidebarCollapsed ? 'w-16' : 'w-56'} pc-sidebar ${layout === 'top' ? '!hidden' : ''} hidden shrink-0 border-r border-[#263244] bg-[#0b1020] p-2 transition-all duration-200 lg:flex lg:flex-col`}>
           <div className="pc-sidebar-brand flex items-center gap-2"><img src={brandLogoSrc} alt="Parts Connect Portal logo" className="h-7 w-7 shrink-0 object-contain p-0.5" />{!isSidebarCollapsed ? <div className="min-w-0"><p className="pc-sidebar-brand-title truncate">Parts Connect</p><p className="pc-sidebar-brand-subtitle truncate">Operations Portal</p></div> : null}</div>
           <button type="button" className="pc-sidebar-toggle mt-2 flex h-7 w-full items-center justify-center rounded-md border border-[#263244] text-[#d8e3ee] hover:bg-[#263244] hover:text-white" onClick={() => setIsSidebarCollapsed((current) => !current)} title={isSidebarCollapsed ? 'Expand menu' : 'Collapse menu'} aria-label={isSidebarCollapsed ? 'Expand menu' : 'Collapse menu'}><Menu className="h-4 w-4" /></button>
           <div className="pc-sidebar-nav-scroll min-h-0 flex-1 overflow-y-auto"><RoleAwareNav items={visibleRoleNavItems} role={profile?.role} collapsed={isSidebarCollapsed} /></div>
@@ -169,11 +185,12 @@ export function AppLayout() {
 
         <main className="pc-main flex min-h-screen min-w-0 flex-1 flex-col">
           <header className="pc-mobile-header sticky top-0 z-30 border-b border-slate-200 bg-white px-3 py-2 lg:hidden">
-            <PortalHeader crumbs={breadcrumbItems} name={profile?.fullName ?? 'User'} role={profile?.role ?? 'role'} branch={profile?.branch ?? 'branch'} alerts={actionAlerts} onSignOut={handleSignOut} />
+            <PortalHeader crumbs={breadcrumbItems} name={profile?.fullName ?? 'User'} role={profile?.role ?? 'role'} branch={profile?.branch ?? 'branch'} alerts={actionAlerts} onSignOut={handleSignOut} theme={theme} onThemeChange={changeTheme} layout={layout} onLayoutChange={changeLayout} />
           </header>
           <header className="pc-desktop-header sticky top-0 z-30 hidden border-b border-slate-200 bg-white px-4 py-2.5 lg:flex">
-            <PortalHeader crumbs={breadcrumbItems} name={profile?.fullName ?? 'User'} role={profile?.role ?? 'role'} branch={profile?.branch ?? 'branch'} alerts={actionAlerts} onSignOut={handleSignOut} />
+            <PortalHeader crumbs={breadcrumbItems} name={profile?.fullName ?? 'User'} role={profile?.role ?? 'role'} branch={profile?.branch ?? 'branch'} alerts={actionAlerts} onSignOut={handleSignOut} theme={theme} onThemeChange={changeTheme} layout={layout} onLayoutChange={changeLayout} />
           </header>
+          {layout === 'top' && <div className="pc-top-nav hidden border-b border-slate-200 bg-white px-3 lg:block"><RoleAwareNav items={visibleRoleNavItems} role={profile?.role} /></div>}
           <MobileRoleNav items={visibleRoleNavItems} role={profile?.role} />
           <div data-credit-dispatch-list={isCreditDispatchListPage ? 'true' : undefined} className="pc-content p-2.5 pb-24 lg:p-3 lg:pb-3"><Outlet /></div>
         </main>
