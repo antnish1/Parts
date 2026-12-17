@@ -3,7 +3,7 @@ import { useAuth } from '../../auth/useAuth';
 import { supabase } from '../../lib/supabase';
 import { Link } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { ArrowLeft, MessageSquarePlus, Printer, X, Building2, FileText, CalendarClock, Wallet, CheckCircle2, Clock3 } from 'lucide-react';
+import { ArrowLeft, MessageSquarePlus, Printer, X, FileText, Wallet, Clock3 } from 'lucide-react';
 import { Button } from '../../components/ui/Button';
 import './CreditDispatchDetailPremium.css';
 import { formatMoney } from '../../services/creditDispatch.service';
