@@ -191,7 +191,7 @@ export function PendingIssueOrdersPage() {
       <div className="mb-3 flex items-center justify-between rounded-xl bg-gradient-to-r from-[#08234a] via-[#0b438e] to-[#1475bf] px-4 py-3 text-white"><div><h2 className="text-base font-bold">Pending Issue Orders</h2><p className="text-[11px] text-blue-100">Manage and track pending issue orders</p></div><span className="rounded-full bg-white px-3 py-1 text-[10px] font-bold text-[#0b3d81]">OPERATIONS</span></div><div data-testid="unified-issue-kpis" className="grid grid-cols-2 gap-2 md:grid-cols-4 xl:grid-cols-7">
         {cards.map((card) => <button key={card.key} type="button" onClick={card.onClick} className={`relative min-h-[84px] overflow-hidden rounded-lg border p-3 text-left transition-all ${card.active ? 'border-[#1766ae] bg-white text-[#0f172a] shadow-md ring-2 ring-blue-100' : 'border-[#d5deea] bg-white text-[#0f172a] hover:-translate-y-0.5 hover:border-[#0f5fa8]'}`}>
           <span className={`text-[10px] font-semibold uppercase tracking-wide ${'text-[#64748b]'}`}>{card.label}</span>
-          <strong className={`mt-1 block text-xl ${'!text-[#0f172a]'}`}>{card.data.count}</strong>
+          <strong className={`absolute right-3 top-3 text-right text-xl ${'!text-[#0f172a]'}`}>{card.data.count}</strong>
           <span className={`absolute bottom-2 right-3 text-[10px] font-semibold ${'text-[#334155]'}`}>{money(card.data.value)}</span>
         </button>)}
       </div>
