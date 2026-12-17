@@ -257,9 +257,9 @@ export function PendingIssueOrdersPage() {
             </tbody>
           </table>
         </div>
-        {!query.isLoading && filtered.length > 0 && (
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#d8e0ea] bg-[#f8fafc] px-3 py-2 text-xs text-[#475569]">
-            <span>Showing {(currentPage - 1) * PAGE_SIZE + 1}–{Math.min(currentPage * PAGE_SIZE, filtered.length)} of {filtered.length} orders</span>
+        {!query.isLoading && (
+          <div data-page-pagination className="flex flex-wrap items-center justify-between gap-2 border-t border-[#d8e0ea] bg-[#f8fafc] px-3 py-2 text-xs text-[#475569]">
+            <span>Showing {filtered.length ? (currentPage - 1) * PAGE_SIZE + 1 : 0}–{Math.min(currentPage * PAGE_SIZE, filtered.length)} of {filtered.length} orders</span>
             <div className="flex items-center gap-2">
               <button type="button" disabled={currentPage <= 1} onClick={() => updateParam('page', String(currentPage - 1))}
                 className="h-8 rounded-md border border-[#cbd5e1] bg-white px-3 font-semibold disabled:opacity-40">Previous</button>
