@@ -35,8 +35,6 @@ function rowKey(row: TestDocketRow) {
 
 function isRowReceived(row: TestDocketRow) {
   const status = statusKey(row.item_status || row.order_status);
-  const currentPage = Math.min(page, Math.max(1, Math.ceil(rows.length / 15)));
-  const pageRows = rows.slice((currentPage - 1) * 15, currentPage * 15);
   return (row.billed_qty > 0 && row.received_qty >= row.billed_qty) || status === 'received' || status === 'issued';
 }
 
@@ -185,6 +183,8 @@ export function DocketScannerPage() {
   const isReceivingAll = busyId === '__all__';
   const showCustomerColumn = rows.some((row) => isCustomerOrder(row));
 
+  const currentPage = Math.min(page, Math.max(1, Math.ceil(rows.length / 15)));
+  const pageRows = rows.slice((currentPage - 1) * 15, currentPage * 15);
   return (
     <PageCard eyebrow="Docket" title="Docket Scanner" description="Search and receive rows by Docket No only.">
       <div className="grid gap-3 xl:grid-cols-[300px_minmax(0,1fr)]">
