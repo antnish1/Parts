@@ -658,3 +658,16 @@ label:has(input[type='file']):hover,
     min-height: 42px !important;
   }
 }
+
+/* Hide visible scrollbar tracks across the portal without disabling scrolling.
+   Applies to page, sidebar, tables, dialogs, drawers and nested scroll regions. */
+html, body, #root, #root * {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* Legacy Edge */
+}
+html::-webkit-scrollbar, body::-webkit-scrollbar,
+#root::-webkit-scrollbar, #root *::-webkit-scrollbar {
+  display: none; /* Chrome, Edge, Safari */
+  width: 0;
+  height: 0;
+}
