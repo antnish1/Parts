@@ -11,10 +11,9 @@ type Props = {
   branch: string;
   alerts: Alert[];
   onSignOut: () => void;
-  mobile?: boolean;
 };
 
-export function PortalHeader({ crumbs, name, role, branch, alerts, onSignOut, mobile = false }: Props) {
+export function PortalHeader({ crumbs, name, role, branch, alerts, onSignOut }: Props) {
   const [fullscreen, setFullscreen] = useState(false);
   const [menu, setMenu] = useState<'profile' | 'notifications' | null>(null);
   const [showDetails, setShowDetails] = useState(false);
