@@ -964,3 +964,7 @@ A future agent entering this repository should act as though it has received thi
 - Preserve review actions when a user is also eligible to record payment. Use existing payment and audit history and balance refresh; keep database policies aligned with the UI and service.
 
 - 2026-12-17: The active original creator (exact `portal_credit_dispatches.created_by = portal_profiles.id`) may record payments on their own eligible records even if their current office differs or their current role is otherwise not payment-enabled. Retain existing role/office access, including SALONI, and all eligibility/balance checks. The existing database read, payment and event policies already authorize the active creator; do not grant blanket cross-office access or modify approval permissions.
+
+
+### Portal 3D page artwork (2026-12-17)
+Use the centralized `app/src/layouts/PageIcon.tsx` route registry for desktop/top/mobile page navigation. The two committed ZIP archives in `app/public` are the artwork source; `scripts/prepare-3d-icons.cjs` validates and extracts the 21 approved PNGs before dev/build. Preserve unique page artwork, existing route guards, badges and functional action icons. Unmapped subpages retain their existing icons until dedicated artwork is provided. Do not modify build-time navigation patch anchors for visual-only changes.

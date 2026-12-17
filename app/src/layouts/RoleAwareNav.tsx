@@ -1,3 +1,4 @@
+import { PageIcon } from './PageIcon';
 import { Fragment, useEffect, useState } from 'react';
 import { ChevronDown, ChevronRight } from 'lucide-react';
 import { NavLink, useLocation } from 'react-router-dom';
@@ -64,7 +65,7 @@ function SubmenuItem({ item, role, collapsed }: { item: NavItem; role?: UserRole
       title={label}
       className={`pc-nav-link relative flex items-center justify-center rounded-md px-2.5 py-1.5 text-xs font-extrabold transition ${childActive ? 'bg-[#82C8E5] text-[#000080]' : 'text-[#d8e3ee] hover:bg-[#263244] hover:text-white'}`}
     >
-      <Icon className="pc-nav-icon h-3.5 w-3.5 shrink-0" />
+      <PageIcon route={item.to} label={label} fallback={Icon} className="h-7 w-7" />
       {typeof item.badge === 'number' ? <span className="pc-nav-badge absolute right-1 top-1 h-2 w-2 rounded-full bg-[#dc2626]" /> : null}
     </NavLink>;
   }
@@ -76,7 +77,7 @@ function SubmenuItem({ item, role, collapsed }: { item: NavItem; role?: UserRole
       className={`pc-nav-link relative flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-xs font-extrabold transition ${childActive ? 'bg-[#82C8E5] text-[#000080]' : 'text-[#d8e3ee] hover:bg-[#263244] hover:text-white'}`}
       aria-expanded={open}
     >
-      <Icon className="pc-nav-icon h-3.5 w-3.5 shrink-0" />
+      <PageIcon route={item.to} label={label} fallback={Icon} className="h-7 w-7" />
       <span className="min-w-0 flex-1 truncate">{label}</span>
       {typeof item.badge === 'number' ? <span className="pc-nav-badge rounded-full bg-[#dc2626] px-1.5 py-0.5 text-[10px] font-black leading-none text-white shadow-sm">{item.badge}</span> : null}
       {open ? <ChevronDown className="h-3.5 w-3.5 shrink-0" /> : <ChevronRight className="h-3.5 w-3.5 shrink-0" />}
@@ -122,7 +123,7 @@ export function RoleAwareNav({ items, role, collapsed = false }: RoleAwareNavPro
                 }`
               }
             >
-              <Icon className="pc-nav-icon h-3.5 w-3.5 shrink-0" />
+              <PageIcon route={item.to} label={label} fallback={Icon} className="h-7 w-7" />
               {!collapsed ? <span className="min-w-0 flex-1 truncate">{label}</span> : null}
               {typeof item.badge === 'number' && !collapsed ? <span className="pc-nav-badge rounded-full bg-[#dc2626] px-1.5 py-0.5 text-[10px] font-black leading-none text-[#ffffff] shadow-sm">{item.badge}</span> : null}
               {typeof item.badge === 'number' && collapsed ? <span className="pc-nav-badge absolute right-1 top-1 h-2 w-2 rounded-full bg-[#dc2626]" /> : null}

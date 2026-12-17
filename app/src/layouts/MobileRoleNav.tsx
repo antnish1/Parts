@@ -1,3 +1,4 @@
+import { PageIcon } from './PageIcon';
 import { useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import { Grid3X3, X } from 'lucide-react';
@@ -58,7 +59,7 @@ export function MobileRoleNav({ items, role }: MobileRoleNavProps) {
                   }`
                 }
               >
-                <Icon className="h-4 w-4" />
+                <PageIcon route={item.to} label={item.label} fallback={Icon} className="h-7 w-7" />
                 <span className="max-w-full truncate">{item.label.replace(' Orders', '').replace(' Scanner', '')}</span>
                 {typeof item.badge === 'number' && item.badge > 0 ? <span className="absolute right-1.5 top-1.5 rounded-full bg-[#dc2626] px-1 text-[9px] leading-4 text-white">{item.badge}</span> : null}
               </NavLink>
@@ -83,7 +84,7 @@ export function MobileRoleNav({ items, role }: MobileRoleNavProps) {
                 const Icon = item.icon;
                 return (
                   <NavLink key={item.to} to={item.to} onClick={() => setOpen(false)} className="rounded-2xl border border-[#d9dee7] bg-[#f8fbff] p-3 text-xs font-black text-[#0f172a]">
-                    <Icon className="mb-2 h-5 w-5 text-[#0f4c81]" />
+                    <PageIcon route={item.to} label={item.label} fallback={Icon} className="mb-2 h-9 w-9" />
                     {item.label}
                   </NavLink>
                 );
