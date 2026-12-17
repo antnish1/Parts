@@ -1,6 +1,6 @@
 import { FormEvent, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Activity, Building2, CheckCircle2, ClipboardList, Code2, FileText, MessageSquare, Package, Plus, RefreshCw, Search, ShieldCheck, Users, UserRoundPlus, ChevronDown, ChevronUp } from 'lucide-react';
+import { Activity, Building2, CheckCircle2, ClipboardList, Code2, FileText, MessageSquare, Package, Plus, RefreshCw, Search, ShieldCheck, Users, UserRoundPlus, ChevronDown, ChevronUp, Laptop, Pencil, Trash2, ChevronLeft, ChevronRight, Clock, Zap } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { PageCard } from '../../components/ui/PageCard';
 import { StatusBadge } from '../../components/tables/StatusBadge';
@@ -106,21 +106,21 @@ export function DeveloperWorkspacePage() {
   const branchOptions = branches.map((item) => <option key={item.id} value={item.branch_name}>{item.display_name ?? item.branch_name}</option>);
   const checks = [
     { label: 'Orders', value: orders.length, Icon: Package, color: '#1d4ed8', bg: '#eff6ff' },
-    { label: 'Active branches', value: branches.length, Icon: Building2, color: '#0f766e', bg: '#f0fdfa' },
+    { label: 'Active branches', value: branches.length, Icon: Zap, color: '#7c3aed', bg: '#f5f3ff' },
     { label: 'Loaded parts', value: parts.length, Icon: ClipboardList, color: '#7c3aed', bg: '#f5f3ff' },
     { label: 'Approvers', value: approvers.length, Icon: ShieldCheck, color: '#b45309', bg: '#fffbeb' },
     { label: 'User profiles', value: profilesIsError ? 'Error' : profiles.length, Icon: Users, color: '#0f766e', bg: '#f0fdfa' },
     { label: 'Comments', value: comments.length, Icon: MessageSquare, color: '#2563eb', bg: '#eff6ff' },
-    { label: 'Pending orders', value: orders.filter((order) => order.status.includes('pending')).length, Icon: Activity, color: '#b45309', bg: '#fffbeb' },
+    { label: 'Pending orders', value: orders.filter((order) => order.status.includes('pending')).length, Icon: Clock, color: '#2563eb', bg: '#eff6ff' },
     { label: 'Processed orders', value: orders.filter((order) => order.status === 'processed').length, Icon: CheckCircle2, color: '#15803d', bg: '#f0fdf4' },
   ];
 
   return (
-    <PageCard eyebrow="Developer" title="Developer Workspace" description="Production diagnostics and Supabase user setup.">
-      <div className="pc-contrast-dark -mx-3 -mt-3 mb-3 flex items-center justify-between rounded-t-xl bg-gradient-to-r from-[#092247] via-[#103b76] to-[#123a68] px-3 py-2.5 !text-white"><span className="flex items-center gap-2 text-sm font-bold !text-white"><Code2 className="h-5 w-5" /> Developer Workspace</span><span className="flex items-center gap-1.5 rounded-full bg-white/15 px-2 py-1 text-[10px] font-semibold !text-white"><span className="h-2 w-2 rounded-full bg-emerald-400" /> Dev Access</span></div>
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 xl:grid-cols-4">{checks.map(({ label, value, Icon, color, bg }) => <div key={label} className="relative flex min-w-0 items-center justify-between gap-2 overflow-hidden rounded-xl border border-slate-200 px-3 py-2.5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md" style={{ background: `linear-gradient(115deg, #ffffff 45%, ${bg} 100%)` }}><span className="pc-kpi-icon shrink-0 rounded-xl p-2.5 shadow-sm" style={{ color: "#fff", background: color, "--pc-kpi-icon-bg": color } as import("react").CSSProperties}><Icon className="h-4 w-4" /></span><p className="min-w-0 flex-1 text-[10px] font-medium text-slate-500">{label}</p><p className="shrink-0 text-right text-xl font-extrabold tabular-nums text-[#102b4c]">{value}</p></div>)}</div>
+    <PageCard eyebrow="Developer" title="Developer Workspace" >
+      <div className="pc-contrast-dark mb-2 flex items-center justify-between rounded-lg bg-gradient-to-r from-[#092247] via-[#103b76] to-[#123a68] px-3 py-2.5 !text-white"><span className="flex items-center gap-2 text-sm font-bold !text-white"><Laptop className="h-5 w-5 !text-white" /> <span className="text-xs font-medium !text-white">Manage your development activities and access details</span></span><span className="flex items-center gap-1.5 rounded-full bg-white/15 px-2 py-1 text-[10px] font-semibold !text-white"><span className="h-2 w-2 rounded-full bg-emerald-400" /> Dev Access</span></div>
+      <div className="developer-kpis grid grid-cols-2 gap-2 sm:grid-cols-4">{checks.map(({ label, value, Icon, color, bg }) => <div key={label} className="relative flex min-w-0 items-center justify-between gap-2 overflow-hidden rounded-xl border border-slate-200 px-3 py-2 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md" style={{ background: "#ffffff" }}><span className="developer-kpi-icon shrink-0 rounded-full p-2" style={{ color, background: bg, "--pc-kpi-icon-bg": bg } as import("react").CSSProperties}><Icon className="h-4 w-4" /></span><p className="min-w-0 flex-1 text-xs font-medium text-[#102b4c]">{label}</p><p className="shrink-0 text-right text-2xl font-extrabold tabular-nums text-[#102b4c]">{value}</p></div>)}</div>
 
-      <div className="mt-2 rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
+      <div className="mt-2 rounded-lg border border-slate-200 bg-white p-2 shadow-sm">
         <div className="mb-2 flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-blue-700" /><h2 className="text-xs font-bold text-[#123a68]">Create portal user</h2></div>
         <form onSubmit={addUser} className="grid gap-2 sm:grid-cols-2 lg:grid-cols-[0.8fr_1fr_1fr_1fr_1fr_140px_auto] lg:items-center">
           <input className={inputClass} placeholder="User ID e.g. DAMOH01" value={loginId} onChange={(event) => setLoginId(event.target.value.toUpperCase())} />
@@ -129,21 +129,14 @@ export function DeveloperWorkspacePage() {
           <input className={inputClass} placeholder="Full name" value={fullName} onChange={(event) => setFullName(event.target.value)} />
           <select className={inputClass} value={branch} onChange={(event) => setBranch(event.target.value)}><option value="">Select Branch</option>{role === "director" ? <option value="ALL_BRANCHES">All Branches</option> : null}{branchOptions}</select>
           <select className={inputClass} value={role} onChange={(event) => setRole(event.target.value)}>{roles.map((item) => <option key={item} value={item}>{item}</option>)}</select>
-          <button type="submit" className="inline-flex items-center justify-center gap-1 rounded-lg bg-[#173c70] px-3 py-2 text-[11px] font-semibold text-white hover:bg-[#24558e]"><Plus className="h-3.5 w-3.5" />Create</button>
+          <button type="submit" className="inline-flex items-center justify-center gap-1 rounded-md border border-[#9bbde0] bg-[#eef6ff] px-3 py-2 text-[11px] font-semibold !text-[#12549a] hover:bg-blue-100"><Plus className="h-3.5 w-3.5" />Create</button>
         </form>
-        <p className="mt-2 text-[11px] text-slate-500">{message || 'Branch now comes from portal branch master. Staff login can still use User ID and password.'}</p>
+        {message ? <p role="status" className="mt-2 text-[11px] text-slate-700">{message}</p> : null}
       </div>
 
-      <div className="mt-3 rounded-lg border border-[#263244] bg-[#0b1020] p-3">
-        <div className="pc-contrast-dark -mx-3 -mt-3 mb-3 flex flex-wrap items-center justify-between gap-2 rounded-t-xl bg-gradient-to-r from-[#08234a] to-[#124780] px-3 py-2.5">
-          <div>
-            <h2 className="flex items-center gap-1.5 text-xs font-bold !text-white"><Users className="h-4 w-4 text-white" /> All user profiles</h2>
-            <p className="mt-1 text-[10px] !text-blue-100">
-              {profilesIsError ? 'Unable to load profiles.' : `${matchingProfiles.length} of ${profiles.length} users`}
-            </p>
-          </div>
-          <button type="button" className="pc-contrast-light inline-flex items-center gap-1 rounded-lg bg-blue-600 px-2.5 py-1.5 text-[11px] font-semibold !text-white hover:bg-blue-500"
-            onClick={() => void refetch()}><RefreshCw className="h-3.5 w-3.5" /> Refresh</button>
+      <div className="mt-2 rounded-lg border border-slate-200 bg-white p-2">
+        <div className="pc-contrast-dark -mx-2 -mt-2 mb-2 flex flex-wrap items-center justify-between gap-2 rounded-t-lg bg-gradient-to-r from-[#08234a] to-[#124780] px-3 py-2.5">
+          <h2 className="flex items-center gap-2 text-xs font-bold !text-white"><Users className="h-5 w-5 !text-white" /> Users ({profilesIsError ? "Error" : profiles.length} Users)</h2><div className="flex items-center gap-2"><input aria-label="Search users from header" className="developer-header-search rounded-md bg-white px-3 py-1.5 text-[11px] !text-slate-800" placeholder="Search ID, name, branch or role..." value={profileSearch} onChange={(event) => { setProfileSearch(event.target.value); resetProfilePage(); }} /><button type="button" aria-label="Refresh users" title="Refresh users" className="developer-refresh p-1 !text-white" onClick={() => void refetch()}><RefreshCw className="h-5 w-5 !text-white" /></button></div>
         </div>
         <div className="mb-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-[minmax(180px,2fr)_repeat(3,minmax(110px,1fr))_100px]">
           <input aria-label="Search all user profiles" className={inputClass} placeholder="Search ID, name, branch or role"
@@ -171,27 +164,27 @@ export function DeveloperWorkspacePage() {
             <option value="all">Show all</option>
           </select>
         </div>
-        {profilesLoading && <p className="mb-2 text-xs text-[#c7d2df]">Loading user profiles...</p>}
+        {profilesLoading && <p className="mb-2 text-xs text-slate-600">Loading user profiles...</p>}
         {profilesIsError && <p role="alert" className="mb-2 rounded-md bg-red-950/40 p-3 text-xs text-[#fda4af]">
           Failed to load user profiles: {profilesError instanceof Error ? profilesError.message : 'Unknown error'}. Please retry.
         </p>}
         <div className="overflow-x-auto rounded-lg border border-slate-200">
           <table className="w-full min-w-[960px] border-collapse text-left text-[11px]">
-            <thead className="bg-[#eaf2fa] text-[10px] uppercase tracking-[0.08em] text-[#173c70]"><tr><th className="px-2.5 py-2">User ID</th><th className="px-2.5 py-2">Name</th><th className="px-2.5 py-2">Branch</th><th className="px-2.5 py-2">Role</th><th className="px-2.5 py-2">Active</th><th className="px-2.5 py-1.5 text-right">Action</th></tr></thead>
+            <thead className="bg-[#eaf2fa] text-[10px] uppercase tracking-[0.08em] text-[#173c70]"><tr><th className="px-2.5 py-2">User ID</th><th className="px-2.5 py-2">Name</th><th className="px-2.5 py-2">Branch</th><th className="px-2.5 py-2">Role</th><th className="px-2.5 py-2">Active</th><th className="px-2.5 py-1 text-right">Action</th></tr></thead>
             <tbody className="divide-y divide-slate-100">{visibleProfiles.map((profile) => {
               const editing = editId === profile.id;
               return <tr key={profile.id}>
-                <td className="px-2.5 py-1.5 font-semibold text-slate-800">{editing ? <input className="w-full rounded-md border border-[#263244] bg-[#111827] px-2 py-1 text-xs text-white" value={editLoginId} onChange={(event) => setEditLoginId(event.target.value.toUpperCase())} /> : profile.login_id || '-'}</td>
-                <td className="px-2.5 py-1.5 font-semibold text-slate-800">{editing ? <input className="w-full rounded-md border border-[#263244] bg-[#111827] px-2 py-1 text-xs text-white" value={editName} onChange={(event) => setEditName(event.target.value)} /> : profile.full_name}</td>
-                <td className="px-2.5 py-1.5 text-slate-600">{editing ? <select className="w-full rounded-md border border-[#263244] bg-[#111827] px-2 py-1 text-xs text-white" value={editBranch} onChange={(event) => setEditBranch(event.target.value)}><option value="">Select Branch</option>{editRole === "director" ? <option value="ALL_BRANCHES">All Branches</option> : null}{branchOptions}</select> : profile.branch}</td>
-                <td className="px-2.5 py-1.5 text-slate-600">{editing ? <select className="w-full rounded-md border border-[#263244] bg-[#111827] px-2 py-1 text-xs text-white" value={editRole} onChange={(event) => setEditRole(event.target.value)}>{roles.map((item) => <option key={item} value={item}>{item}</option>)}</select> : profile.role}</td>
-                <td className="px-2.5 py-1.5 text-slate-600">{profile.is_active ? 'Yes' : 'No'}</td>
-                <td className="px-2.5 py-1.5 text-right"><div className="flex justify-end gap-3">{editing ? <button className="font-semibold text-blue-700 hover:underline" onClick={() => void saveEdit(profile)}>Save</button> : <button className="font-semibold text-blue-700 hover:underline" onClick={() => startEdit(profile)}>Edit</button>}{editing ? <button className="font-semibold text-slate-500 hover:underline" onClick={() => setEditId('')}>Cancel</button> : <button className="font-semibold text-rose-600 hover:underline" onClick={() => void toggleActive(profile)}>{profile.is_active ? 'Deactivate' : 'Activate'}</button>}</div></td>
+                <td className="px-2.5 py-1 font-semibold text-slate-800">{editing ? <input className="w-full rounded-md border border-[#263244] bg-[#111827] px-2 py-1 text-xs text-white" value={editLoginId} onChange={(event) => setEditLoginId(event.target.value.toUpperCase())} /> : profile.login_id || '-'}</td>
+                <td className="px-2.5 py-1 font-semibold text-slate-800">{editing ? <input className="w-full rounded-md border border-[#263244] bg-[#111827] px-2 py-1 text-xs text-white" value={editName} onChange={(event) => setEditName(event.target.value)} /> : profile.full_name}</td>
+                <td className="px-2.5 py-1 text-slate-600">{editing ? <select className="w-full rounded-md border border-[#263244] bg-[#111827] px-2 py-1 text-xs text-white" value={editBranch} onChange={(event) => setEditBranch(event.target.value)}><option value="">Select Branch</option>{editRole === "director" ? <option value="ALL_BRANCHES">All Branches</option> : null}{branchOptions}</select> : profile.branch}</td>
+                <td className="px-2.5 py-1 text-slate-600">{editing ? <select className="w-full rounded-md border border-[#263244] bg-[#111827] px-2 py-1 text-xs text-white" value={editRole} onChange={(event) => setEditRole(event.target.value)}>{roles.map((item) => <option key={item} value={item}>{item}</option>)}</select> : profile.role}</td>
+                <td className="px-2.5 py-1 text-slate-600"><span className={`rounded-full px-2 py-0.5 font-medium ${profile.is_active ? 'bg-green-100 text-green-800' : 'bg-slate-100 text-slate-700'}`}>{profile.is_active ? 'Yes' : 'No'}</span></td>
+                <td className="px-2.5 py-1 text-right"><div className="flex justify-end gap-3">{editing ? <button className="font-semibold text-blue-700 hover:underline" onClick={() => void saveEdit(profile)}>Save</button> : <button className="font-semibold text-blue-700 hover:underline" onClick={() => startEdit(profile)}><Pencil className="mr-1 inline h-3 w-3" />Edit</button>}{editing ? <button className="font-semibold text-slate-500 hover:underline" onClick={() => setEditId('')}>Cancel</button> : <button className="font-semibold text-rose-600 hover:underline" onClick={() => void toggleActive(profile)}><Trash2 className="mr-1 inline h-3 w-3" />{profile.is_active ? 'Deactivate' : 'Activate'}</button>}</div></td>
               </tr>;
             })}</tbody>
           </table>
           {!profilesLoading && !profilesIsError && matchingProfiles.length === 0 &&
-            <p className="p-3 text-xs text-[#c7d2df]">No users match the current search or filters.</p>}
+            <p className="p-3 text-xs text-slate-600">No users match the current search or filters.</p>}
         </div>
         {!profilesLoading && !profilesIsError && matchingProfiles.length > 0 && (
           <div data-page-pagination className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-2 text-[11px] text-slate-500">
@@ -202,11 +195,11 @@ export function DeveloperWorkspacePage() {
             <div className="flex items-center gap-2">
               <button type="button" disabled={visibleProfilePage <= 1}
                 onClick={() => setProfilePage(visibleProfilePage - 1)}
-                className="rounded-md border border-slate-200 px-2 py-1 text-[11px] disabled:opacity-40">Previous</button>
-              <span className="whitespace-nowrap">Page {visibleProfilePage} / {totalProfilePages}</span>
+                className="rounded-md border border-slate-200 px-2 py-1 text-[11px] disabled:opacity-40" aria-label="Previous page"><ChevronLeft className="h-4 w-4" /></button>
+              {Array.from({ length: totalProfilePages }, (_, i) => i + 1).filter((n) => n === 1 || n === totalProfilePages || Math.abs(n - visibleProfilePage) <= 2).map((n) => <button key={n} type="button" aria-current={n === visibleProfilePage ? "page" : undefined} onClick={() => setProfilePage(n)} className={`rounded-md px-2 py-1 font-semibold ${n === visibleProfilePage ? "bg-blue-700 !text-white" : "bg-white text-slate-700"}`}>{n}</button>)}
               <button type="button" disabled={visibleProfilePage >= totalProfilePages}
                 onClick={() => setProfilePage(visibleProfilePage + 1)}
-                className="rounded-md border border-slate-200 px-2 py-1 text-[11px] disabled:opacity-40">Next</button>
+                className="rounded-md border border-slate-200 px-2 py-1 text-[11px] disabled:opacity-40" aria-label="Next page"><ChevronRight className="h-4 w-4" /></button>
             </div>
           </div>
         )}
@@ -214,8 +207,8 @@ export function DeveloperWorkspacePage() {
 
       <div className="mt-3 rounded-lg border border-[#263244] bg-[#0b1020] p-3">
         <button type="button" onClick={() => setShowComments(!showComments)} aria-expanded={showComments} className="flex w-full items-center justify-between gap-2 text-xs font-bold text-slate-800"><span className="flex items-center gap-2"><MessageSquare className="h-4 w-4 text-blue-700" /> Comments inbox <span className="rounded-full bg-blue-50 px-2 py-0.5 text-[10px] text-blue-700">{comments.length}</span></span>{showComments ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}</button><div className={showComments ? "mt-2" : "hidden"}>
-        {commentsLoading ? <p className="text-xs text-[#c7d2df]">Loading comments...</p> : null}
-        <div className="overflow-hidden rounded-md border border-[#263244]"><table className="w-full min-w-[900px] border-collapse text-left text-xs"><thead className="bg-[#111827] text-[10px] uppercase tracking-[0.12em] text-[#c7d2df]"><tr><th className="px-2.5 py-2">Order</th><th className="px-2.5 py-2">Branch</th><th className="px-2.5 py-2">Status</th><th className="px-2.5 py-2">Comment</th><th className="px-2.5 py-2">By</th><th className="px-2.5 py-1.5 text-right">Action</th></tr></thead><tbody className="divide-y divide-[#263244]">{comments.map((item) => <tr key={item.id}><td className="px-2.5 py-1.5 font-semibold text-slate-800">{item.final_order_no || item.order_no}</td><td className="px-2.5 py-1.5 text-slate-600">{item.branch}</td><td className="px-2.5 py-2"><StatusBadge status={item.status} /></td><td className="px-2.5 py-1.5 text-slate-600">{item.comment}</td><td className="px-2.5 py-1.5 text-slate-600">{item.created_by || '-'} • {item.created_at.slice(0, 10)}</td><td className="px-2.5 py-1.5 text-right"><Link className="font-semibold text-blue-700 hover:underline" to={`/orders/${item.order_id}`}>Open</Link></td></tr>)}</tbody></table>{comments.length === 0 ? <p className="p-2.5 text-xs text-[#c7d2df]">No recent comments.</p> : null}</div>
+        {commentsLoading ? <p className="text-xs text-slate-600">Loading comments...</p> : null}
+        <div className="overflow-hidden rounded-md border border-[#263244]"><table className="w-full min-w-[900px] border-collapse text-left text-xs"><thead className="bg-[#111827] text-[10px] uppercase tracking-[0.12em] text-slate-600"><tr><th className="px-2.5 py-2">Order</th><th className="px-2.5 py-2">Branch</th><th className="px-2.5 py-2">Status</th><th className="px-2.5 py-2">Comment</th><th className="px-2.5 py-2">By</th><th className="px-2.5 py-1 text-right">Action</th></tr></thead><tbody className="divide-y divide-[#263244]">{comments.map((item) => <tr key={item.id}><td className="px-2.5 py-1 font-semibold text-slate-800">{item.final_order_no || item.order_no}</td><td className="px-2.5 py-1 text-slate-600">{item.branch}</td><td className="px-2.5 py-2"><StatusBadge status={item.status} /></td><td className="px-2.5 py-1 text-slate-600">{item.comment}</td><td className="px-2.5 py-1 text-slate-600">{item.created_by || '-'} • {item.created_at.slice(0, 10)}</td><td className="px-2.5 py-1 text-right"><Link className="font-semibold text-blue-700 hover:underline" to={`/orders/${item.order_id}`}>Open</Link></td></tr>)}</tbody></table>{comments.length === 0 ? <p className="p-2.5 text-xs text-slate-600">No recent comments.</p> : null}</div>
       </div>
       </div>
       <div className="mt-2 rounded-xl border border-slate-200 bg-white p-3 shadow-sm"><p className="mb-2 text-xs font-bold text-slate-800">Quick navigation</p><div className="grid gap-2 text-xs sm:grid-cols-3 xl:grid-cols-7"><Link className="font-semibold text-blue-700 hover:underline" to="/orders/new">New Order</Link><Link className="font-semibold text-blue-700 hover:underline" to="/orders/track">Track Orders</Link><Link className="font-semibold text-blue-700 hover:underline" to="/approvals/pending">Approvals</Link><Link className="font-semibold text-blue-700 hover:underline" to="/admin/approved">Admin</Link><Link className="font-semibold text-blue-700 hover:underline" to="/inventory/upload">Inventory</Link><Link className="font-semibold text-blue-700 hover:underline" to="/docket-scanner">Docket</Link><Link className="font-semibold text-blue-700 hover:underline" to="/ta-da">TA/DA Bills</Link></div></div>
