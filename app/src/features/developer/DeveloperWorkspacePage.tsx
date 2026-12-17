@@ -117,8 +117,8 @@ export function DeveloperWorkspacePage() {
 
   return (
     <PageCard eyebrow="Developer" title="Developer Workspace" description="Production diagnostics and Supabase user setup.">
-      <div className="-mx-3 -mt-3 mb-3 flex items-center justify-between rounded-t-xl bg-gradient-to-r from-[#092247] via-[#103b76] to-[#123a68] px-3 py-2.5 !text-white"><span className="flex items-center gap-2 text-sm font-bold !text-white"><Code2 className="h-5 w-5" /> Developer Workspace</span><span className="flex items-center gap-1.5 rounded-full bg-white/15 px-2 py-1 text-[10px] font-semibold !text-white"><span className="h-2 w-2 rounded-full bg-emerald-400" /> Dev Access</span></div>
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 xl:grid-cols-4">{checks.map(({ label, value, Icon, color, bg }) => <div key={label} className="relative flex min-w-0 items-center justify-between gap-2 overflow-hidden rounded-xl border border-slate-200 px-3 py-2.5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md" style={{ background: `linear-gradient(115deg, #ffffff 45%, ${bg} 100%)` }}><span className="shrink-0 rounded-xl p-2.5 shadow-sm" style={{ color: "#fff", background: color }}><Icon className="h-4 w-4" /></span><p className="min-w-0 flex-1 text-[10px] font-medium text-slate-500">{label}</p><p className="shrink-0 text-right text-xl font-extrabold tabular-nums text-[#102b4c]">{value}</p></div>)}</div>
+      <div className="pc-contrast-dark -mx-3 -mt-3 mb-3 flex items-center justify-between rounded-t-xl bg-gradient-to-r from-[#092247] via-[#103b76] to-[#123a68] px-3 py-2.5 !text-white"><span className="flex items-center gap-2 text-sm font-bold !text-white"><Code2 className="h-5 w-5" /> Developer Workspace</span><span className="flex items-center gap-1.5 rounded-full bg-white/15 px-2 py-1 text-[10px] font-semibold !text-white"><span className="h-2 w-2 rounded-full bg-emerald-400" /> Dev Access</span></div>
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 xl:grid-cols-4">{checks.map(({ label, value, Icon, color, bg }) => <div key={label} className="relative flex min-w-0 items-center justify-between gap-2 overflow-hidden rounded-xl border border-slate-200 px-3 py-2.5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md" style={{ background: `linear-gradient(115deg, #ffffff 45%, ${bg} 100%)` }}><span className="pc-kpi-icon shrink-0 rounded-xl p-2.5 shadow-sm" style={{ color: "#fff", background: color, "--pc-kpi-icon-bg": color } as import("react").CSSProperties}><Icon className="h-4 w-4" /></span><p className="min-w-0 flex-1 text-[10px] font-medium text-slate-500">{label}</p><p className="shrink-0 text-right text-xl font-extrabold tabular-nums text-[#102b4c]">{value}</p></div>)}</div>
 
       <div className="mt-2 rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
         <div className="mb-2 flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-blue-700" /><h2 className="text-xs font-bold text-[#123a68]">Create portal user</h2></div>
@@ -135,14 +135,14 @@ export function DeveloperWorkspacePage() {
       </div>
 
       <div className="mt-3 rounded-lg border border-[#263244] bg-[#0b1020] p-3">
-        <div className="-mx-3 -mt-3 mb-3 flex flex-wrap items-center justify-between gap-2 rounded-t-xl bg-gradient-to-r from-[#08234a] to-[#124780] px-3 py-2.5">
+        <div className="pc-contrast-dark -mx-3 -mt-3 mb-3 flex flex-wrap items-center justify-between gap-2 rounded-t-xl bg-gradient-to-r from-[#08234a] to-[#124780] px-3 py-2.5">
           <div>
             <h2 className="flex items-center gap-1.5 text-xs font-bold !text-white"><Users className="h-4 w-4 text-white" /> All user profiles</h2>
             <p className="mt-1 text-[10px] !text-blue-100">
               {profilesIsError ? 'Unable to load profiles.' : `${matchingProfiles.length} of ${profiles.length} users`}
             </p>
           </div>
-          <button type="button" className="inline-flex items-center gap-1 rounded-lg bg-blue-600 px-2.5 py-1.5 text-[11px] font-semibold !text-white hover:bg-blue-500"
+          <button type="button" className="pc-contrast-light inline-flex items-center gap-1 rounded-lg bg-blue-600 px-2.5 py-1.5 text-[11px] font-semibold !text-white hover:bg-blue-500"
             onClick={() => void refetch()}><RefreshCw className="h-3.5 w-3.5" /> Refresh</button>
         </div>
         <div className="mb-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-[minmax(180px,2fr)_repeat(3,minmax(110px,1fr))_100px]">
@@ -194,7 +194,7 @@ export function DeveloperWorkspacePage() {
             <p className="p-3 text-xs text-[#c7d2df]">No users match the current search or filters.</p>}
         </div>
         {!profilesLoading && !profilesIsError && matchingProfiles.length > 0 && (
-          <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-2 text-[11px] text-slate-500">
+          <div data-page-pagination className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-2 text-[11px] text-slate-500">
             <span>
               Showing {(visibleProfilePage - 1) * profileLimit + 1}–{Math.min(visibleProfilePage * profileLimit, matchingProfiles.length)}
               {' '}of {matchingProfiles.length} matching profiles · {profiles.length} total
