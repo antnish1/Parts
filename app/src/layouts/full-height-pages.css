@@ -179,3 +179,8 @@
   .pc-app[data-theme] .pc-content .pc-kpi-icon { background: var(--pc-kpi-icon-bg) !important; color: #fff !important; }
   .pc-app[data-theme] .pc-content .pc-kpi-icon svg { color: #fff !important; }
 }
+
+/* Preserve intentionally light badges inside dark banners and protect explicit white foregrounds on blue gradients. */
+.pc-app[data-theme] .pc-content .pc-contrast-dark :is([class~="bg-white"],[class~="bg-slate-100"]):not(svg),
+.pc-app[data-theme] .pc-content .pc-contrast-dark :is([class~="bg-white"],[class~="bg-slate-100"]) * { color: #10396a !important; }
+.pc-app[data-theme] .pc-content .pc-contrast-dark :is([class~="bg-white"],[class~="bg-slate-100"]):not(svg) { background: #fff !important; }
