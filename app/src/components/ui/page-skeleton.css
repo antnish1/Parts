@@ -1,0 +1,6 @@
+.pc-page-skeleton { min-height: 360px; }
+.pc-skeleton-block { background: linear-gradient(100deg,#e9eef5 8%,#f8fafc 38%,#e9eef5 68%); background-size: 220% 100%; animation: pc-skeleton-shimmer 1.5s ease-in-out infinite; }
+@keyframes pc-skeleton-shimmer { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
+.pc-app[data-theme='dark-pro'] .pc-page-skeleton { background: #1b2638 !important; border-color: #34445d !important; }
+.pc-app[data-theme='dark-pro'] .pc-skeleton-block { background-image: linear-gradient(100deg,#2a3a50 8%,#3a4a60 38%,#2a3a50 68%); }
+@media (prefers-reduced-motion: reduce) { .pc-skeleton-block { animation: none; background: #e9eef5; } .pc-app[data-theme='dark-pro'] .pc-skeleton-block { background: #2a3a50; } }
