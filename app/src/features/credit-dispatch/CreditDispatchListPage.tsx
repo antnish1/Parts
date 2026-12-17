@@ -167,7 +167,7 @@ function PaymentDialog({ row, isBusy, onClose, onSubmit }: { row: CreditDispatch
   );
 }
 
-type ActionProps = { row: CreditDispatchRecord; currentRole: string; canPay: boolean; canCorrect: boolean; currentBranch: string; currentProfileId: string; saloniCrossOfficePayments: boolean; isBusy: boolean; onApproval: (row: CreditDispatchRecord, action: CreditDispatchApprovalAction) => void; onPayment: (row: CreditDispatchRecord) => void; compact?: boolean };
+type ActionProps = { row: CreditDispatchRecord; currentRole: string; canPay: boolean; canCorrect: boolean; currentBranch: string; currentProfileId: string; saloniCrossOfficePayments: boolean; isBusy: boolean; onApproval: (row: CreditDispatchRecord, action: CreditDispatchApprovalAction) => void; onPayment: (row: CreditDispatchRecord) => void; onReviewDetails?: (row: CreditDispatchRecord) => void; compact?: boolean };
 
 function normalizeActionBranch(value: string | null | undefined) {
   return String(value ?? '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
@@ -180,7 +180,7 @@ function canReviewStage(row: CreditDispatchRecord, role: string) {
   return false;
 }
 
-function RowActions({ row, currentRole, canPay, canCorrect, currentBranch, currentProfileId, saloniCrossOfficePayments, isBusy, onApproval, onPayment, compact }: ActionProps) {
+function RowActions({ row, currentRole, canPay, canCorrect, currentBranch, currentProfileId, saloniCrossOfficePayments, isBusy, onApproval, onPayment, onReviewDetails, compact }: ActionProps) {
   const showCorrection = canCorrect && ['Correction Requested by Accounts', 'Correction Requested by Manager'].includes(row.approval_status) && normalizeActionBranch(row.branch) === normalizeActionBranch(currentBranch);
   const showApproval = canReviewStage(row, currentRole);
   const showPayment = canRecordCreditDispatchPayment(row, { currentRole, canPay, currentBranch, currentProfileId, saloniCrossOfficePayments });
@@ -193,6 +193,7 @@ function RowActions({ row, currentRole, canPay, canCorrect, currentBranch, curre
   if (compact) {
     return <div className="cd-pro-row-actions" onClick={event=>event.stopPropagation()}>
       {showPayment?<button type="button" className="cd-pro-icon-action cd-pro-icon-action--pay" disabled={isBusy} aria-label="Add Payment" title="Add Payment" onClick={()=>onPayment(row)}><Wallet size={16} aria-hidden="true"/></button>:null}
+      {onReviewDetails?<button className="cd-pro-icon-action cd-pro-icon-action--review" type="button" aria-label="Review approval options" title="Review approval options" onClick={()=>onReviewDetails(row)}><CheckCircle2 size={16}/></button>:
       <details className="cd-review-menu cd-pro-review">
         <summary className="cd-pro-icon-action cd-pro-icon-action--review" aria-label="Review approval actions" title="Review approval actions"><CheckCircle2 size={16} aria-hidden="true"/></summary>
         <div className="cd-review-panel">
@@ -200,7 +201,7 @@ function RowActions({ row, currentRole, canPay, canCorrect, currentBranch, curre
           <button type="button" className="cd-review-option cd-review-option--reject" disabled={isBusy} onClick={()=>onApproval(row,'Rejected')}><XCircle size={14}/>Reject</button>
           <button type="button" className="cd-review-option cd-review-option--correct" disabled={isBusy} onClick={()=>onApproval(row,'Correction Required')}><RotateCcw size={14}/>Send for Correction</button>
         </div>
-      </details>
+      </details>}
     </div>;
   }
 
@@ -273,7 +274,7 @@ function DesktopTable({ rows, actionProps, density, showCreated, onQuickView }: 
       <td className="cd-pro-date">{formatCompactDate(row.due_date)}</td>
       <td><span className={`cd-pro-priority ${due.tone}`}>{due.label}</span></td>
       <td><span className={`cd-status cd-pro-status ${statusClass(status)}`} title={status}>{status}</span></td>
-      <td><div className="cd-pro-row-actions"><button type="button" className="cd-pro-icon-action cd-pro-icon-action--view" aria-label={`Quick view ${row.dispatch_no||row.customer_name}`} title="Quick view" onClick={()=>onQuickView(row)}><Eye size={16}/></button><RowActions row={row} {...actionProps} compact/></div></td>
+      <td><div className="cd-pro-row-actions"><button type="button" className="cd-pro-icon-action cd-pro-icon-action--view" aria-label={`Quick view ${row.dispatch_no||row.customer_name}`} title="Quick view" onClick={()=>onQuickView(row)}><Eye size={16}/></button><RowActions row={row} {...actionProps} onReviewDetails={onQuickView} compact/></div></td>
     </tr>;
    })}</tbody>
   </table>
@@ -295,8 +296,8 @@ export function CreditDispatchListPage() {
   const [quickView,setQuickView] = useState<CreditDispatchRecord|null>(null);
 
   const dispatchQuery = useQuery({ queryKey: ['credit-dispatches'], queryFn: getCreditDispatches, refetchInterval: 30000 });
-  const approvalMutation = useMutation({ mutationFn: (input: { id: string; action: CreditDispatchApprovalAction; note: string }) => updateCreditDispatchApproval(input.id, input.action, input.note, profile?.id), onSuccess: async () => { setApprovalTarget(null); await queryClient.invalidateQueries({ queryKey: ['credit-dispatches'] }); } });
-  const paymentMutation = useMutation({ mutationFn: (input: CreditDispatchPaymentInput) => addCreditDispatchPayment(input), onSuccess: async () => { setPaymentTarget(null); await queryClient.invalidateQueries({ queryKey: ['credit-dispatches'] }); } });
+  const approvalMutation = useMutation({ mutationFn: (input: { id: string; action: CreditDispatchApprovalAction; note: string }) => updateCreditDispatchApproval(input.id, input.action, input.note, profile?.id), onSuccess: async () => { setApprovalTarget(null);setQuickView(null); await queryClient.invalidateQueries({ queryKey: ['credit-dispatches'] }); } });
+  const paymentMutation = useMutation({ mutationFn: (input: CreditDispatchPaymentInput) => addCreditDispatchPayment(input), onSuccess: async () => { setPaymentTarget(null);setQuickView(null); await queryClient.invalidateQueries({ queryKey: ['credit-dispatches'] }); } });
 
   const rows = dispatchQuery.data ?? [];
   const kpiData = useMemo(() => {
