@@ -90,3 +90,44 @@
 .pc-app .pc-content > .pd-root > nav[aria-label='Table pagination'] {
   margin-top: auto !important;
 }
+
+/* Sitewide bottom-docked pagination for PageCard-based tables.
+   Keep filters and actual table rows at the top while empty space grows below.
+   These selectors apply only inside the web portal and only where a pager exists. */
+.pc-app .pc-content > .pc-page-card:has(nav[aria-label='Table pagination']) {
+  display: flex;
+  flex-direction: column;
+}
+.pc-app .pc-content > .pc-page-card:has(nav[aria-label='Table pagination']) > div {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+.pc-app .pc-content > .pc-page-card:has(nav[aria-label='Table pagination']) > div > :has(> nav[aria-label='Table pagination']) {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+.pc-app .pc-content > .pc-page-card:has(nav[aria-label='Table pagination']) > div > :has(> nav[aria-label='Table pagination']) > nav[aria-label='Table pagination'] {
+  margin-top: auto !important;
+}
+/* Other list surfaces with a direct pagination child use the same bottom dock. */
+.pc-app .pc-content > :has(> nav[aria-label='Table pagination']) > nav[aria-label='Table pagination'] {
+  margin-top: auto !important;
+}
+
+/* Website-only edge-to-edge route surfaces. Override legacy centered max-width
+   and auto margins on the route root, not on dialogs or nested form controls. */
+.pc-app .pc-content > .pc-page-card,
+.pc-app .pc-content > .pd-root,
+.pc-app .pc-content > .cd-shell,
+.pc-app .pc-content > [data-cd-theme] {
+  width: 100% !important;
+  max-width: none !important;
+  margin-inline: 0 !important;
+}
+.pc-app .pc-content > .pc-page-card {
+  box-sizing: border-box;
+}
