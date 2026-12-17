@@ -1,11 +1,13 @@
 import { FormEvent, useMemo, useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { MessageSquare, Plus, RefreshCw, Users, UserRoundPlus, ChevronDown, ChevronUp, Laptop, Pencil, Trash2, ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { Activity, Building2, CheckCircle2, ClipboardList, Code2, FileText, MessageSquare, Package, Plus, RefreshCw, Search, ShieldCheck, Users, UserRoundPlus, ChevronDown, ChevronUp, Laptop, Pencil, Trash2, ChevronLeft, ChevronRight, Clock, Zap, X } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { PageCard } from '../../components/ui/PageCard';
 import { StatusBadge } from '../../components/tables/StatusBadge';
+import { getOrderList } from '../../services/orderList.service';
+import { getTestParts } from '../../services/testPart.service';
 import { getTestBranches } from '../../services/testBranch.service';
-import { createPortalUser, getTestProfiles, setTestProfileActive, updateTestProfile } from '../../services/testProfile.service';
+import { createPortalUser, getTestApprovers, getTestProfiles, setTestProfileActive, updateTestProfile } from '../../services/testProfile.service';
 import { getDeveloperCommentsInbox } from '../../services/developerComments.service';
 
 const roles = ['branch', 'admin', 'super', 'manager', 'director', 'viewer', 'developer', 'hq', 'accounts'];
@@ -36,6 +38,9 @@ export function DeveloperWorkspacePage() {
   const [profilePageSize, setProfilePageSize] = useState('25');
   const [profilePage, setProfilePage] = useState(1);
 
+  const { data: orders = [] } = useQuery({ queryKey: ['order-list-paged', 'developer-workspace'], queryFn: getOrderList });
+  const { data: parts = [] } = useQuery({ queryKey: ['test-parts'], queryFn: getTestParts });
+  const { data: approvers = [] } = useQuery({ queryKey: ['test-approvers'], queryFn: getTestApprovers });
   const { data: branches = [] } = useQuery({ queryKey: ['test-branches'], queryFn: getTestBranches });
   const { data: profiles = [], refetch, isLoading: profilesLoading, isError: profilesIsError, error: profilesError } =
     useQuery({ queryKey: ['test-profiles'], queryFn: getTestProfiles });
@@ -106,9 +111,21 @@ export function DeveloperWorkspacePage() {
 
   const branchOptions = branches.map((item) => <option key={item.id} value={item.branch_name}>{item.display_name ?? item.branch_name}</option>);
 
+  const checks = [
+    { label: 'Orders', value: orders.length, Icon: Package, color: '#1d4ed8', bg: '#eff6ff' },
+    { label: 'Active branches', value: branches.length, Icon: Zap, color: '#7c3aed', bg: '#f5f3ff' },
+    { label: 'Loaded parts', value: parts.length, Icon: ClipboardList, color: '#7c3aed', bg: '#f5f3ff' },
+    { label: 'Approvers', value: approvers.length, Icon: ShieldCheck, color: '#b45309', bg: '#fffbeb' },
+    { label: 'User profiles', value: profilesIsError ? 'Error' : profiles.length, Icon: Users, color: '#0f766e', bg: '#f0fdfa' },
+    { label: 'Comments', value: comments.length, Icon: MessageSquare, color: '#2563eb', bg: '#eff6ff' },
+    { label: 'Pending orders', value: orders.filter((order) => order.status.includes('pending')).length, Icon: Clock, color: '#2563eb', bg: '#eff6ff' },
+    { label: 'Processed orders', value: orders.filter((order) => order.status === 'processed').length, Icon: CheckCircle2, color: '#15803d', bg: '#f0fdf4' },
+  ];
+
   return (
     <PageCard eyebrow="Developer" title="Developer Workspace" >
       <div className="pc-contrast-dark mb-2 flex items-center justify-between rounded-lg bg-gradient-to-r from-[#092247] via-[#103b76] to-[#123a68] px-3 py-2.5 !text-white"><span className="flex items-center gap-2 text-sm font-bold !text-white"><Laptop className="h-5 w-5 !text-white" /> <span className="text-xs font-medium !text-white">Manage your development activities and access details</span></span><div className="flex flex-wrap items-center gap-2"><button type="button" onClick={() => { setCreateMessage(""); createDialog.current?.showModal(); }} className="inline-flex items-center gap-2 rounded-lg bg-[#0866c6] px-3 py-2 text-xs font-semibold !text-white"><UserRoundPlus className="h-4 w-4 !text-white" /> Create Portal User</button><span className="flex items-center gap-1.5 rounded-full bg-white/15 px-2 py-1 text-[10px] font-semibold !text-white"><span className="h-2 w-2 rounded-full bg-emerald-400" /> Dev Access</span></div></div>
+      <div className="developer-kpis grid grid-cols-2 gap-2 sm:grid-cols-4">{checks.map(({ label, value, Icon, color, bg }) => <div key={label} className="relative flex min-w-0 items-center justify-between gap-2 overflow-hidden rounded-xl border border-slate-200 px-3 py-2 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md" style={{ background: "#ffffff" }}><span className="developer-kpi-icon shrink-0 rounded-full p-2" style={{ color, background: bg, "--pc-kpi-icon-bg": bg } as import("react").CSSProperties}><Icon className="h-4 w-4" /></span><p className="min-w-0 flex-1 text-xs font-medium text-[#102b4c]">{label}</p><p className="shrink-0 text-right text-2xl font-extrabold tabular-nums text-[#102b4c]">{value}</p></div>)}</div>
       <dialog ref={createDialog} onCancel={(event) => { event.preventDefault(); closeCreate(); }} className="m-auto w-[calc(100%-2rem)] max-w-lg rounded-xl border border-slate-200 bg-white p-0 text-slate-800 shadow-xl backdrop:bg-slate-950/50"><div className="flex items-center justify-between rounded-t-xl bg-[#103b76] px-4 py-3 !text-white"><h2 className="flex items-center gap-2 text-sm font-bold !text-white"><UserRoundPlus className="h-5 w-5" /> Create Portal User</h2><button type="button" disabled={creating} onClick={closeCreate} aria-label="Close" className="!text-white"><X className="h-5 w-5" /></button></div><form onSubmit={addUser} className="grid gap-3 p-4 sm:grid-cols-2">
           <input className={inputClass} placeholder="User ID e.g. DAMOH01" value={loginId} onChange={(event) => setLoginId(event.target.value.toUpperCase())} />
           <input className={inputClass} placeholder="Email optional if User ID used" value={email} onChange={(event) => setEmail(event.target.value)} />
