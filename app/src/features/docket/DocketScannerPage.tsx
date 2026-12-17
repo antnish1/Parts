@@ -187,22 +187,22 @@ export function DocketScannerPage() {
   const pageRows = rows.slice((currentPage - 1) * 15, currentPage * 15);
   return (
     <PageCard eyebrow="Docket" title="Docket Scanner" description="Search and receive rows by Docket No only.">
-      <div className="grid gap-3 xl:grid-cols-[300px_minmax(0,1fr)]">
-        <div className="min-w-0 rounded-lg border border-[#263244] bg-[#0b1020] p-3">
-          <p className="mb-2 text-xs font-black uppercase tracking-[0.12em] text-[#82C8E5]">Scanner Control</p>
-          <div className="relative flex h-44 min-w-0 items-center justify-center overflow-hidden rounded-lg border border-dashed border-[#6D8196] bg-[#111827] px-4 text-center text-xs leading-5 text-[#c7d2df]"><video ref={videoRef} className="h-full w-full object-cover" muted playsInline />{!isScanning ? <span className="absolute inset-x-4">Camera scanner area<br />Manual docket search is active</span> : null}</div>
-          <div className="mt-3 grid grid-cols-2 gap-2"><button className="min-h-[44px] min-w-0 rounded-xl border border-[#263244] px-2 text-xs font-black leading-4 text-[#82C8E5] disabled:opacity-40" disabled={isScanning} onClick={() => void startScanner()}>Start Scanner</button><button className="min-h-[44px] min-w-0 rounded-xl border border-[#263244] px-2 text-xs font-black leading-4 text-[#ef6f7b] disabled:opacity-40" disabled={!isScanning} onClick={stopScanner}>Stop Scanner</button></div>
-          <p className="mt-2 rounded-lg border border-[#263244] bg-[#111827] p-2 text-xs text-[#c7d2df]">Status: {scannerStatus}</p>
+      <div className="mb-3 flex items-center justify-between rounded-xl bg-gradient-to-r from-[#082b57] via-[#0b4c96] to-[#1479cb] px-4 py-3 text-white"><div><h2 className="text-sm font-black text-white">Docket Scanner</h2><p className="text-[11px] text-blue-100">Scan and receive docket details</p></div><span className="rounded-full bg-white px-3 py-1 text-[10px] font-bold text-[#0b3765]">DOCKET</span></div><div className="grid gap-3 lg:grid-cols-[240px_minmax(0,1fr)]">
+        <div className="min-w-0 rounded-xl border border-[#dbe4ee] bg-white p-3 shadow-sm">
+          <p className="mb-2 rounded-lg bg-[#092e63] px-3 py-2 text-xs font-black uppercase tracking-[0.08em] text-white">Scanner Control</p>
+          <div className="relative flex h-32 min-w-0 items-center justify-center overflow-hidden rounded-lg border border-dashed border-[#b9d0e5] bg-[#f2f8ff] px-4 text-center text-xs leading-5 text-[#365676]"><video ref={videoRef} className="h-full w-full object-cover" muted playsInline />{!isScanning ? <span className="absolute inset-x-4">Camera scanner area<br />Manual docket search is active</span> : null}</div>
+          <div className="mt-3 grid grid-cols-2 gap-2"><button className="min-h-[44px] min-w-0 rounded-lg border border-[#b9d0e5] bg-[#e9f4ff] px-2 text-xs font-black leading-4 text-[#0b4c96] disabled:opacity-40" disabled={isScanning} onClick={() => void startScanner()}>Start Scanner</button><button className="min-h-[44px] min-w-0 rounded-lg border border-[#cbd5e1] bg-white px-2 text-xs font-black leading-4 text-[#475569] disabled:opacity-40" disabled={!isScanning} onClick={stopScanner}>Stop Scanner</button></div>
+          <p className="mt-2 rounded-lg border border-[#dbe4ee] bg-[#f8fafc] p-2 text-xs text-[#334155]">Status: {scannerStatus}</p>
         </div>
 
-        <div className="min-w-0 rounded-lg border border-[#263244] bg-[#0b1020] p-3">
-          <p className="mb-2 text-xs font-black uppercase tracking-[0.12em] text-[#82C8E5]">Docket Row Receive</p>
+        <div className="min-w-0 rounded-xl border border-[#dbe4ee] bg-white p-3 shadow-sm">
+          <p className="mb-2 rounded-lg bg-[#092e63] px-3 py-2 text-xs font-black uppercase tracking-[0.08em] text-white">Docket Row Receive</p>
           <div className="grid gap-2 lg:grid-cols-[1fr_auto_auto]">
-            <input className="min-h-[44px] rounded-md border border-[#263244] bg-[#111827] px-3 py-2 text-sm text-white outline-none focus:border-[#82C8E5] lg:min-h-0 lg:py-1.5 lg:text-xs" value={docketNo} onChange={(event) => setDocketNo(normalizeDocketNo(event.target.value))} placeholder="Enter docket number only" onKeyDown={(event) => { if (event.key === 'Enter') void lookupRows(); }} />
-            <button className="min-h-[44px] rounded-xl border border-[#82C8E5]/50 px-4 text-xs font-black text-[#82C8E5] hover:bg-[#111827] disabled:opacity-40" disabled={!!busyId} onClick={() => void lookupRows()}>Search</button>
+            <input className="min-h-[44px] rounded-md border border-[#cbd5e1] bg-white px-3 py-2 text-sm text-[#0f172a] outline-none focus:border-[#0b4c96] lg:min-h-0 lg:py-1.5 lg:text-xs" value={docketNo} onChange={(event) => setDocketNo(normalizeDocketNo(event.target.value))} placeholder="Enter docket number only" onKeyDown={(event) => { if (event.key === 'Enter') void lookupRows(); }} />
+            <button className="min-h-[44px] rounded-lg border border-[#0b4c96] bg-[#0b4c96] px-4 text-xs font-black text-white hover:bg-[#092e63] disabled:opacity-40" disabled={!!busyId} onClick={() => void lookupRows()}>Search</button>
             <button className="min-h-[44px] rounded-xl border border-[#2f855a]/40 bg-[#dcfce7] px-4 text-xs font-black text-[#166534] hover:bg-[#bbf7d0] disabled:border-[#263244] disabled:bg-[#111827] disabled:text-[#6D8196]" disabled={!!busyId || rows.length === 0 || pendingReceiveCount === 0} onClick={() => void receiveAllRows()}>{isReceivingAll ? 'Receiving All' : pendingReceiveCount > 0 ? `Receive All (${pendingReceiveCount})` : 'All Received'}</button>
           </div>
-          <p className="mt-2 text-[11px] text-[#c7d2df]">Search is restricted to Docket No only. Invoice, order, machine, customer and part fields are not used here.</p>
+          <p className="mt-2 text-[11px] text-[#475569]">Search is restricted to Docket No only. Invoice, order, machine, customer and part fields are not used here.</p>
 
           <div className="mt-3 space-y-2 md:hidden">
             {pageRows.map((row) => {
@@ -229,12 +229,12 @@ export function DocketScannerPage() {
             })}
           </div>
 
-          {rows.length > 0 ? <div className="mt-3 hidden overflow-x-auto rounded-md border border-[#263244] md:block">
+          {rows.length > 0 ? <div className="mt-3 hidden overflow-x-auto rounded-md border border-[#dbe4ee] md:block">
             <table className="w-full min-w-[1160px] border-collapse text-left text-xs">
-              <thead className="bg-[#111827] text-[10px] uppercase tracking-[0.12em] text-[#c7d2df]">
+              <thead className="bg-[#092e63] text-[10px] uppercase tracking-[0.08em] text-white">
                 <tr><th className="px-2 py-2">View</th><th className="px-2 py-2">Order Type</th><th className="px-2 py-2">Docket</th><th className="px-2 py-2">Invoice</th><th className="px-2 py-2">Part</th><th className="px-2 py-2">Description</th><th className="px-2 py-2">Order For</th>{showCustomerColumn ? <th className="px-2 py-2">Customer</th> : null}<th className="px-2 py-2 text-right">Billed</th><th className="px-2 py-2 text-right">Received</th><th className="px-2 py-2">Order</th><th className="px-2 py-2">Branch</th><th className="px-2 py-2">Row Status</th><th className="px-2 py-2 text-right">Action</th></tr>
               </thead>
-              <tbody className="divide-y divide-[#263244] bg-[#111827]">
+              <tbody className="divide-y divide-[#e2e8f0] bg-white">
                 {pageRows.map((row) => {
                   const isReceived = isRowReceived(row);
                   const key = rowKey(row);
