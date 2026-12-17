@@ -164,7 +164,7 @@ export function UploadsPage() {
 
   return (
     <PageCard eyebrow="Uploads" title="Uploads" description="Central upload workspace for inventory, order status, and controlled master-data files.">
-      <div className="mb-2 flex items-center gap-3 rounded-lg bg-gradient-to-r from-[#082b57] to-[#1479cb] px-3 py-2 !text-white"><CloudUpload className="h-7 w-7 shrink-0 !text-white" /><div><h2 className="text-sm font-bold !text-white">Uploads</h2><p className="text-[11px] !text-blue-100">Inventory and order documents</p></div></div><div className="grid gap-2 xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+      <div className="pc-contrast-dark mb-2 flex items-center gap-3 rounded-lg bg-gradient-to-r from-[#082b57] to-[#1479cb] px-3 py-2 !text-white"><CloudUpload className="h-7 w-7 shrink-0 !text-white" /><div><h2 className="text-sm font-bold !text-white">Uploads</h2><p className="text-[11px] !text-blue-100">Inventory and order documents</p></div></div><div className="grid gap-2 xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
         <section className="rounded-lg border border-[#dbe4ee] bg-white p-2 shadow-sm">
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
             <div>
