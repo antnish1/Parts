@@ -294,6 +294,8 @@ export function CreditDispatchListPage() {
   const [sortBy,setSortBy] = useState<SortKey>('newest');
   const [branchFilter,setBranchFilter] = useState('');
   const [quickView,setQuickView] = useState<CreditDispatchRecord|null>(null);
+  const [page, setPage] = useState(1);
+  const pageSize = 15;
 
   const dispatchQuery = useQuery({ queryKey: ['credit-dispatches'], queryFn: getCreditDispatches, refetchInterval: 30000 });
   const approvalMutation = useMutation({ mutationFn: (input: { id: string; action: CreditDispatchApprovalAction; note: string }) => updateCreditDispatchApproval(input.id, input.action, input.note, profile?.id), onSuccess: async () => { setApprovalTarget(null);setQuickView(null); await queryClient.invalidateQueries({ queryKey: ['credit-dispatches'] }); } });
@@ -332,6 +334,13 @@ export function CreditDispatchListPage() {
     return [...matching].sort((a,b)=>sortBy==='balance' ? Number(b.balance_amount)-Number(a.balance_amount) :
       sortBy==='due' ? a.due_date.localeCompare(b.due_date) : new Date(b.created_at).getTime()-new Date(a.created_at).getTime());
   }, [kpiFilter,rows,searchText,statusFilter,branchFilter,sortBy]);
+
+  useEffect(() => { setPage(1); }, [searchText, statusFilter, kpiFilter, branchFilter, sortBy]);
+  const totalPages = Math.max(1, Math.ceil(filteredRows.length / pageSize));
+  const currentPage = Math.min(page, totalPages);
+  const pageRows = useMemo(() => filteredRows.slice((currentPage - 1) * pageSize, currentPage * pageSize), [filteredRows, currentPage]);
+  const startRecord = filteredRows.length ? (currentPage - 1) * pageSize + 1 : 0;
+  const endRecord = Math.min(currentPage * pageSize, filteredRows.length);
 
   const actionProps = { currentRole, canPay, canCorrect, saloniCrossOfficePayments, currentBranch: profile?.branch ?? '', currentProfileId: profile?.isActive === true ? profile.id : '', isBusy, onApproval: (row: CreditDispatchRecord, action: CreditDispatchApprovalAction) => setApprovalTarget({ row, action }), onPayment: (row: CreditDispatchRecord) => setPaymentTarget(row) };
 
@@ -374,8 +383,16 @@ export function CreditDispatchListPage() {
         dispatchQuery.error?<div className="cd-pro-error" role="alert">Could not load Credit Dispatch records.</div>:
         rows.length===0?<div className="cd-pro-empty">No credit dispatch records yet. {currentRole==='branch'&&<Link to="/credit-dispatch/new">Create a credit request</Link>}</div>:
         filteredRows.length===0?<div className="cd-pro-empty">No matching credit records. <button type="button" onClick={()=>{setSearchText('');setBranchFilter('');setStatusFilter('All');setKpiFilter('All');}}>Show all</button></div>:
-        <><DesktopTable rows={filteredRows} actionProps={actionProps} density={density} showCreated={showCreated} onQuickView={setQuickView}/>
-         <div className="cd-pro-mobile-list grid gap-2 md:grid-cols-2 xl:hidden">{filteredRows.map(row=><DispatchCard key={row.id} row={row} {...actionProps}/>)}</div></>}
+        <><DesktopTable rows={pageRows} actionProps={actionProps} density={density} showCreated={showCreated} onQuickView={setQuickView}/>
+         <div className="cd-pro-mobile-list grid gap-2 md:grid-cols-2 xl:hidden">{pageRows.map(row=><DispatchCard key={row.id} row={row} {...actionProps}/>)}</div>
+         <nav aria-label="Credit dispatch pagination" className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 px-3 py-3 text-sm text-slate-600">
+           <span aria-live="polite">Showing {startRecord}–{endRecord} of {filteredRows.length}</span>
+           <div className="flex items-center gap-3">
+             <button type="button" className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-700 disabled:cursor-not-allowed disabled:opacity-40" disabled={currentPage === 1} onClick={() => setPage(currentPage - 1)}>Previous</button>
+             <span className="whitespace-nowrap tabular-nums">{currentPage} / {totalPages}</span>
+             <button type="button" className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-700 disabled:cursor-not-allowed disabled:opacity-40" disabled={currentPage === totalPages} onClick={() => setPage(currentPage + 1)}>Next</button>
+           </div>
+         </nav></>}
       </section>
       {quickView&&<div className="cd-pro-drawer-layer" onMouseDown={()=>setQuickView(null)} role="presentation">
         <aside className="cd-pro-drawer" role="dialog" aria-modal="true" aria-label="Credit quick view" onMouseDown={event=>event.stopPropagation()}>
