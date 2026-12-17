@@ -31,3 +31,34 @@
 @media (max-width: 1023px) {
   .pc-app .pc-content { min-height: calc(100dvh - 116px); }
 }
+
+/* All route roots fill the content column even when they use mx-auto/max-width
+   utilities or contain only one/no records. Do not affect inner dialogs/cards. */
+.pc-app .pc-content > :not([data-radix-portal]) {
+  box-sizing: border-box;
+  margin-left: 0;
+  margin-right: 0;
+}
+.pc-app .pc-content > .pd-root,
+.pc-app .pc-content > .cd-shell,
+.pc-app .pc-content > [data-cd-theme='aging'],
+.pc-app .pc-content > [data-cd-theme='customers'],
+.pc-app .pc-content > [data-cd-theme='reports'] {
+  width: 100%;
+  max-width: none;
+}
+/* Short lists stretch, keeping the pager at the bottom of the same panel.
+   Avoid stretching rows, data tables, modals or nested cards. */
+.pc-app .pc-content > .pd-root {
+  min-height: 100%;
+}
+.pc-app .pc-content > .pd-root > nav[aria-label='Table pagination'] {
+  margin-top: auto;
+}
+.pc-app .pc-content > .cd-shell:has(> nav[aria-label='Table pagination']) {
+  display: flex;
+  flex-direction: column;
+}
+.pc-app .pc-content > .cd-shell > nav[aria-label='Table pagination'] {
+  margin-top: auto;
+}
