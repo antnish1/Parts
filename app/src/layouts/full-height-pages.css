@@ -131,3 +131,51 @@
 .pc-app .pc-content > .pc-page-card {
   box-sizing: border-box;
 }
+
+/* Final web layout contract. Loaded after legacy desktop theme styles. */
+@media screen {
+  .pc-app[data-theme] .pc-main { min-height: 100dvh; min-width: 0; }
+  .pc-app[data-theme] .pc-content {
+    flex: 1 0 auto; width: 100% !important; max-width: none !important;
+    min-height: 0 !important; margin: 0 !important;
+    padding-inline: 6px !important; padding-top: 6px !important;
+    box-sizing: border-box;
+  }
+  .pc-app[data-theme] .pc-content > :not([data-radix-portal]) {
+    flex: 1 0 auto; width: 100% !important; max-width: none !important;
+    margin-inline: 0 !important; min-width: 0; min-height: 0;
+  }
+  .pc-app[data-theme] .pc-content > .pc-page-card { display: flex; flex-direction: column; }
+  .pc-app[data-theme] .pc-content > .pc-page-card > .pc-page-body { flex: 1 0 auto; min-width: 0; }
+  /* Propagate available height through the actual ancestor chain of the primary pager.
+     Exclude bounded upload previews, dialogs and hidden panels. */
+  .pc-app[data-theme] .pc-content > :has(:is(nav[aria-label$="pagination"],[data-page-pagination]):not(.hidden *):not([role="dialog"] *):not(.max-h-64 *)),
+  .pc-app[data-theme] .pc-content > :has(:is(nav[aria-label$="pagination"],[data-page-pagination])) :is(div,section,article):has(:is(nav[aria-label$="pagination"],[data-page-pagination]):not(.hidden *):not([role="dialog"] *):not(.max-h-64 *)):not(.grid):not(.max-h-64):not([role="dialog"]):not([role="dialog"] *) {
+    display: flex; flex-direction: column; flex: 1 0 auto; min-width: 0;
+  }
+  .pc-app[data-theme] .pc-content :is(nav[aria-label$="pagination"],[data-page-pagination]) {
+    margin-top: auto !important; flex-shrink: 0; min-height: 32px;
+    padding-block: 3px !important;
+  }
+  .pc-app[data-theme] .pc-content :is(nav[aria-label$="pagination"],[data-page-pagination]) button {
+    min-height: 26px !important; padding: 3px 8px !important;
+  }
+  @media (min-width: 1024px) {
+    .pc-app[data-theme] .pc-content { padding-bottom: 6px !important; }
+  }
+  /* Explicit dark surfaces must win over legacy light-theme text remapping. */
+  .pc-app[data-theme] .pc-content .pc-contrast-dark,
+  .pc-app[data-theme] .pc-content .pc-contrast-dark :is(h1,h2,h3,h4,p,span,svg,button,a):not(.pc-contrast-light):not(.pc-contrast-light *) {
+    color: #fff !important;
+  }
+  .pc-app[data-theme] .pc-content .pc-contrast-dark {
+    background: linear-gradient(100deg,#082b57,#125a9c) !important;
+  }
+  .pc-app[data-theme] .pc-content .pc-contrast-dark .pc-contrast-light,
+  .pc-app[data-theme] .pc-content .pc-contrast-dark .pc-contrast-light * {
+    color: #10396a !important;
+  }
+  .pc-app[data-theme] .pc-content .pc-contrast-dark .pc-contrast-light { background: #fff !important; }
+  .pc-app[data-theme] .pc-content .pc-kpi-icon { background: var(--pc-kpi-icon-bg) !important; color: #fff !important; }
+  .pc-app[data-theme] .pc-content .pc-kpi-icon svg { color: #fff !important; }
+}
