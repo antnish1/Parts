@@ -75,7 +75,7 @@ function Dialog({ title, description, children, onClose }: { title: string; desc
   );
 }
 
-function ApprovalDialog({ row, action, isBusy, onClose, onSubmit }: { row: CreditDispatchRecord; action: CreditDispatchApprovalAction; isBusy: boolean; onClose: () => void; onSubmit: (note: string) => void }) {
+function ApprovalDialog({ row, action, isBusy, submitError, onClose, onSubmit }: { row: CreditDispatchRecord; action: CreditDispatchApprovalAction; isBusy: boolean; submitError?: string; onClose: () => void; onSubmit: (note: string) => void }) {
   const approvalStage = row.approval_status === 'Pending Accounts Approval' ? 'Accounts' : 'Manager';
   const [note, setNote] = useState(action === 'Approved' ? `Approved by ${approvalStage}.` : '');
   const [error, setError] = useState('');
@@ -100,6 +100,7 @@ function ApprovalDialog({ row, action, isBusy, onClose, onSubmit }: { row: Credi
         <textarea className="min-h-28 w-full rounded-2xl border border-slate-200 px-4 py-3 text-sm font-bold outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100" value={note} onChange={(event) => setNote(event.target.value)} placeholder="Enter note" />
       </label>
       {error ? <p className="mt-2 rounded-2xl bg-red-50 p-3 text-xs font-bold text-red-700">{error}</p> : null}
+      {submitError ? <p role="alert" className="mt-2 rounded-lg border border-red-200 bg-red-50 p-3 text-xs font-semibold text-red-700">Verification failed: {submitError}</p> : null}
       <div className="mt-4 grid grid-cols-2 gap-2">
         <Button type="button" variant="secondary" onClick={onClose} disabled={isBusy}>Cancel</Button>
         <Button type="button" variant={action === 'Rejected' ? 'danger' : 'primary'} onClick={submit} disabled={isBusy}>{isBusy ? 'Saving...' : actionText}</Button>
@@ -343,7 +344,7 @@ export function CreditDispatchListPage() {
   const startRecord = filteredRows.length ? (currentPage - 1) * pageSize + 1 : 0;
   const endRecord = Math.min(currentPage * pageSize, filteredRows.length);
 
-  const actionProps = { currentRole, canPay, canCorrect, saloniCrossOfficePayments, currentBranch: profile?.branch ?? '', currentProfileId: profile?.isActive === true ? profile.id : '', isBusy, onApproval: (row: CreditDispatchRecord, action: CreditDispatchApprovalAction) => setApprovalTarget({ row, action }), onPayment: (row: CreditDispatchRecord) => setPaymentTarget(row), onReviewDetails: (row: CreditDispatchRecord) => setReviewTarget(row) };
+  const actionProps = { currentRole, canPay, canCorrect, saloniCrossOfficePayments, currentBranch: profile?.branch ?? '', currentProfileId: profile?.isActive === true ? profile.id : '', isBusy, onApproval: (row: CreditDispatchRecord, action: CreditDispatchApprovalAction) => setApprovalTarget({ row, action }), onPayment: (row: CreditDispatchRecord) => setPaymentTarget(row), onReviewDetails: (row: CreditDispatchRecord) => { approvalMutation.reset(); setReviewTarget(row); } };
 
   return (
     <div data-cd-theme="tracker" className="cd-shell cd-tracker cd-pro w-full max-w-none pb-16 xl:pb-0">
@@ -410,12 +411,12 @@ export function CreditDispatchListPage() {
       {reviewTarget ? <Dialog title="Review approval options" description={reviewTarget.dispatch_no ?? reviewTarget.customer_name} onClose={() => setReviewTarget(null)}>
         <p className="mb-3 text-sm text-slate-600">{reviewTarget.customer_name} · {reviewTarget.approval_status}</p>
         <div className="grid gap-2">
-          <button type="button" disabled={isBusy} className="flex min-h-10 items-center gap-2 rounded-lg border border-emerald-200 px-3 text-sm font-semibold text-emerald-800 hover:bg-emerald-50" onClick={() => {setApprovalTarget({row:reviewTarget,action:'Approved'});setReviewTarget(null);}}><Check size={16}/> Approve</button>
-          <button type="button" disabled={isBusy} className="flex min-h-10 items-center gap-2 rounded-lg border border-rose-200 px-3 text-sm font-semibold text-rose-800 hover:bg-rose-50" onClick={() => {setApprovalTarget({row:reviewTarget,action:'Rejected'});setReviewTarget(null);}}><XCircle size={16}/> Reject</button>
-          <button type="button" disabled={isBusy} className="flex min-h-10 items-center gap-2 rounded-lg border border-amber-200 px-3 text-sm font-semibold text-amber-800 hover:bg-amber-50" onClick={() => {setApprovalTarget({row:reviewTarget,action:'Correction Required'});setReviewTarget(null);}}><RotateCcw size={16}/> Send for Correction</button>
+          <button type="button" disabled={isBusy} className="flex min-h-10 items-center gap-2 rounded-lg border border-emerald-200 px-3 text-sm font-semibold text-emerald-800 hover:bg-emerald-50" onClick={() => {approvalMutation.reset();setApprovalTarget({row:reviewTarget,action:'Approved'});setReviewTarget(null);}}><Check size={16}/> Approve</button>
+          <button type="button" disabled={isBusy} className="flex min-h-10 items-center gap-2 rounded-lg border border-rose-200 px-3 text-sm font-semibold text-rose-800 hover:bg-rose-50" onClick={() => {approvalMutation.reset();setApprovalTarget({row:reviewTarget,action:'Rejected'});setReviewTarget(null);}}><XCircle size={16}/> Reject</button>
+          <button type="button" disabled={isBusy} className="flex min-h-10 items-center gap-2 rounded-lg border border-amber-200 px-3 text-sm font-semibold text-amber-800 hover:bg-amber-50" onClick={() => {approvalMutation.reset();setApprovalTarget({row:reviewTarget,action:'Correction Required'});setReviewTarget(null);}}><RotateCcw size={16}/> Send for Correction</button>
         </div>
       </Dialog> : null}
-      {approvalTarget ? <ApprovalDialog row={approvalTarget.row} action={approvalTarget.action} isBusy={isBusy} onClose={() => setApprovalTarget(null)} onSubmit={(note) => approvalMutation.mutate({ id: approvalTarget.row.id, action: approvalTarget.action, note })} /> : null}
+      {approvalTarget ? <ApprovalDialog row={approvalTarget.row} action={approvalTarget.action} isBusy={isBusy} submitError={approvalMutation.error instanceof Error ? approvalMutation.error.message : undefined} onClose={() => { approvalMutation.reset(); setApprovalTarget(null); }} onSubmit={(note) => approvalMutation.mutate({ id: approvalTarget.row.id, action: approvalTarget.action, note })} /> : null}
       {paymentTarget ? <PaymentDialog row={paymentTarget} isBusy={isBusy} onClose={() => setPaymentTarget(null)} onSubmit={(input) => paymentMutation.mutate(input)} /> : null}
     </div>
   );
