@@ -26,7 +26,6 @@ import {
   Users,
   Warehouse,
 } from 'lucide-react';
-import { Button } from '../components/ui/Button';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../auth/useAuth';
 import { getOrderList } from '../services/orderList.service';
@@ -170,7 +169,7 @@ export function AppLayout() {
 
         <main className="pc-main flex min-h-screen min-w-0 flex-1 flex-col">
           <header className="pc-mobile-header sticky top-0 z-30 border-b border-slate-200 bg-white px-3 py-2 lg:hidden">
-            <PortalHeader crumbs={breadcrumbItems} name={profile?.fullName ?? 'User'} role={profile?.role ?? 'role'} branch={profile?.branch ?? 'branch'} alerts={actionAlerts} onSignOut={handleSignOut} mobile />
+            <PortalHeader crumbs={breadcrumbItems} name={profile?.fullName ?? 'User'} role={profile?.role ?? 'role'} branch={profile?.branch ?? 'branch'} alerts={actionAlerts} onSignOut={handleSignOut} />
           </header>
           <header className="pc-desktop-header sticky top-0 z-30 hidden border-b border-slate-200 bg-white px-4 py-2.5 lg:flex">
             <PortalHeader crumbs={breadcrumbItems} name={profile?.fullName ?? 'User'} role={profile?.role ?? 'role'} branch={profile?.branch ?? 'branch'} alerts={actionAlerts} onSignOut={handleSignOut} />
