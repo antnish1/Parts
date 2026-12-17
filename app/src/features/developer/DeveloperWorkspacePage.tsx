@@ -1,19 +1,21 @@
-import { FormEvent, useMemo, useState } from 'react';
+import { FormEvent, useMemo, useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { Activity, Building2, CheckCircle2, ClipboardList, Code2, FileText, MessageSquare, Package, Plus, RefreshCw, Search, ShieldCheck, Users, UserRoundPlus, ChevronDown, ChevronUp, Laptop, Pencil, Trash2, ChevronLeft, ChevronRight, Clock, Zap } from 'lucide-react';
+import { MessageSquare, Plus, RefreshCw, Users, UserRoundPlus, ChevronDown, ChevronUp, Laptop, Pencil, Trash2, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { PageCard } from '../../components/ui/PageCard';
 import { StatusBadge } from '../../components/tables/StatusBadge';
-import { getOrderList } from '../../services/orderList.service';
 import { getTestBranches } from '../../services/testBranch.service';
-import { getTestParts } from '../../services/testPart.service';
-import { createPortalUser, getTestApprovers, getTestProfiles, setTestProfileActive, updateTestProfile } from '../../services/testProfile.service';
+import { createPortalUser, getTestProfiles, setTestProfileActive, updateTestProfile } from '../../services/testProfile.service';
 import { getDeveloperCommentsInbox } from '../../services/developerComments.service';
 
 const roles = ['branch', 'admin', 'super', 'manager', 'director', 'viewer', 'developer', 'hq', 'accounts'];
 const inputClass = 'min-w-0 w-full rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-[11px] text-slate-700 outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-100';
 
 export function DeveloperWorkspacePage() {
+  const createDialog = useRef<HTMLDialogElement>(null);
+  const [creating, setCreating] = useState(false);
+  const [createMessage, setCreateMessage] = useState('');
+  function closeCreate() { if (!creating) { createDialog.current?.close(); setPassword(''); setCreateMessage(''); } }
   const [showComments, setShowComments] = useState(false);
   const [fullName, setFullName] = useState('');
   const [branch, setBranch] = useState('');
@@ -34,24 +36,23 @@ export function DeveloperWorkspacePage() {
   const [profilePageSize, setProfilePageSize] = useState('25');
   const [profilePage, setProfilePage] = useState(1);
 
-  const { data: orders = [] } = useQuery({ queryKey: ['order-list-paged', 'developer-workspace'], queryFn: getOrderList });
   const { data: branches = [] } = useQuery({ queryKey: ['test-branches'], queryFn: getTestBranches });
-  const { data: parts = [] } = useQuery({ queryKey: ['test-parts'], queryFn: getTestParts });
-  const { data: approvers = [] } = useQuery({ queryKey: ['test-approvers'], queryFn: getTestApprovers });
   const { data: profiles = [], refetch, isLoading: profilesLoading, isError: profilesIsError, error: profilesError } =
     useQuery({ queryKey: ['test-profiles'], queryFn: getTestProfiles });
   const { data: comments = [], isLoading: commentsLoading } = useQuery({ queryKey: ['developer-comments-inbox'], queryFn: getDeveloperCommentsInbox });
 
   async function addUser(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!branch) return setMessage('Please select a branch or All Branches.');
-    setMessage('Creating Supabase Auth user...');
+    if (creating) return;
+    if (!branch) return setCreateMessage('Please select a branch or All Branches.');
+    setCreating(true); setCreateMessage('Creating user...');
     try {
       await createPortalUser({ email, password, fullName, branch, role, loginId });
       setFullName(''); setBranch(''); setRole('branch'); setEmail(''); setPassword(''); setLoginId('');
       setMessage('Supabase Auth user and portal profile created.');
+      createDialog.current?.close(); setCreateMessage('');
       await refetch();
-    } catch (error) { setMessage(error instanceof Error ? error.message : 'Failed to create user.'); }
+    } catch (error) { setCreateMessage(error instanceof Error ? error.message : 'Failed to create user.'); } finally { setCreating(false); }
   }
 
   function startEdit(profile: (typeof profiles)[number]) {
@@ -104,36 +105,19 @@ export function DeveloperWorkspacePage() {
   function resetProfilePage() { setProfilePage(1); }
 
   const branchOptions = branches.map((item) => <option key={item.id} value={item.branch_name}>{item.display_name ?? item.branch_name}</option>);
-  const checks = [
-    { label: 'Orders', value: orders.length, Icon: Package, color: '#1d4ed8', bg: '#eff6ff' },
-    { label: 'Active branches', value: branches.length, Icon: Zap, color: '#7c3aed', bg: '#f5f3ff' },
-    { label: 'Loaded parts', value: parts.length, Icon: ClipboardList, color: '#7c3aed', bg: '#f5f3ff' },
-    { label: 'Approvers', value: approvers.length, Icon: ShieldCheck, color: '#b45309', bg: '#fffbeb' },
-    { label: 'User profiles', value: profilesIsError ? 'Error' : profiles.length, Icon: Users, color: '#0f766e', bg: '#f0fdfa' },
-    { label: 'Comments', value: comments.length, Icon: MessageSquare, color: '#2563eb', bg: '#eff6ff' },
-    { label: 'Pending orders', value: orders.filter((order) => order.status.includes('pending')).length, Icon: Clock, color: '#2563eb', bg: '#eff6ff' },
-    { label: 'Processed orders', value: orders.filter((order) => order.status === 'processed').length, Icon: CheckCircle2, color: '#15803d', bg: '#f0fdf4' },
-  ];
 
   return (
     <PageCard eyebrow="Developer" title="Developer Workspace" >
-      <div className="pc-contrast-dark mb-2 flex items-center justify-between rounded-lg bg-gradient-to-r from-[#092247] via-[#103b76] to-[#123a68] px-3 py-2.5 !text-white"><span className="flex items-center gap-2 text-sm font-bold !text-white"><Laptop className="h-5 w-5 !text-white" /> <span className="text-xs font-medium !text-white">Manage your development activities and access details</span></span><span className="flex items-center gap-1.5 rounded-full bg-white/15 px-2 py-1 text-[10px] font-semibold !text-white"><span className="h-2 w-2 rounded-full bg-emerald-400" /> Dev Access</span></div>
-      <div className="developer-kpis grid grid-cols-2 gap-2 sm:grid-cols-4">{checks.map(({ label, value, Icon, color, bg }) => <div key={label} className="relative flex min-w-0 items-center justify-between gap-2 overflow-hidden rounded-xl border border-slate-200 px-3 py-2 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md" style={{ background: "#ffffff" }}><span className="developer-kpi-icon shrink-0 rounded-full p-2" style={{ color, background: bg, "--pc-kpi-icon-bg": bg } as import("react").CSSProperties}><Icon className="h-4 w-4" /></span><p className="min-w-0 flex-1 text-xs font-medium text-[#102b4c]">{label}</p><p className="shrink-0 text-right text-2xl font-extrabold tabular-nums text-[#102b4c]">{value}</p></div>)}</div>
-
-      <div className="mt-2 rounded-lg border border-slate-200 bg-white p-2 shadow-sm">
-        <div className="mb-2 flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-blue-700" /><h2 className="text-xs font-bold text-[#123a68]">Create portal user</h2></div>
-        <form onSubmit={addUser} className="grid gap-2 sm:grid-cols-2 lg:grid-cols-[0.8fr_1fr_1fr_1fr_1fr_140px_auto] lg:items-center">
+      <div className="pc-contrast-dark mb-2 flex items-center justify-between rounded-lg bg-gradient-to-r from-[#092247] via-[#103b76] to-[#123a68] px-3 py-2.5 !text-white"><span className="flex items-center gap-2 text-sm font-bold !text-white"><Laptop className="h-5 w-5 !text-white" /> <span className="text-xs font-medium !text-white">Manage your development activities and access details</span></span><div className="flex flex-wrap items-center gap-2"><button type="button" onClick={() => { setCreateMessage(""); createDialog.current?.showModal(); }} className="inline-flex items-center gap-2 rounded-lg bg-[#0866c6] px-3 py-2 text-xs font-semibold !text-white"><UserRoundPlus className="h-4 w-4 !text-white" /> Create Portal User</button><span className="flex items-center gap-1.5 rounded-full bg-white/15 px-2 py-1 text-[10px] font-semibold !text-white"><span className="h-2 w-2 rounded-full bg-emerald-400" /> Dev Access</span></div></div>
+      <dialog ref={createDialog} onCancel={(event) => { event.preventDefault(); closeCreate(); }} className="m-auto w-[calc(100%-2rem)] max-w-lg rounded-xl border border-slate-200 bg-white p-0 text-slate-800 shadow-xl backdrop:bg-slate-950/50"><div className="flex items-center justify-between rounded-t-xl bg-[#103b76] px-4 py-3 !text-white"><h2 className="flex items-center gap-2 text-sm font-bold !text-white"><UserRoundPlus className="h-5 w-5" /> Create Portal User</h2><button type="button" disabled={creating} onClick={closeCreate} aria-label="Close" className="!text-white"><X className="h-5 w-5" /></button></div><form onSubmit={addUser} className="grid gap-3 p-4 sm:grid-cols-2">
           <input className={inputClass} placeholder="User ID e.g. DAMOH01" value={loginId} onChange={(event) => setLoginId(event.target.value.toUpperCase())} />
           <input className={inputClass} placeholder="Email optional if User ID used" value={email} onChange={(event) => setEmail(event.target.value)} />
           <input type="password" className={inputClass} placeholder="Password" value={password} onChange={(event) => setPassword(event.target.value)} />
           <input className={inputClass} placeholder="Full name" value={fullName} onChange={(event) => setFullName(event.target.value)} />
           <select className={inputClass} value={branch} onChange={(event) => setBranch(event.target.value)}><option value="">Select Branch</option>{role === "director" ? <option value="ALL_BRANCHES">All Branches</option> : null}{branchOptions}</select>
           <select className={inputClass} value={role} onChange={(event) => setRole(event.target.value)}>{roles.map((item) => <option key={item} value={item}>{item}</option>)}</select>
-          <button type="submit" className="inline-flex items-center justify-center gap-1 rounded-md border border-[#9bbde0] bg-[#eef6ff] px-3 py-2 text-[11px] font-semibold !text-[#12549a] hover:bg-blue-100"><Plus className="h-3.5 w-3.5" />Create</button>
-        </form>
-        {message ? <p role="status" className="mt-2 text-[11px] text-slate-700">{message}</p> : null}
-      </div>
-
+          {createMessage && <p role="status" className="text-xs text-slate-700 sm:col-span-2">{createMessage}</p>}<div className="flex justify-end gap-2 sm:col-span-2"><button type="button" disabled={creating} onClick={closeCreate} className="rounded-md border border-slate-300 px-3 py-2 text-xs">Cancel</button><button type="submit" disabled={creating} className="inline-flex items-center gap-1 rounded-md bg-blue-700 px-3 py-2 text-xs font-semibold !text-white"><Plus className="h-4 w-4" />{creating ? "Creating..." : "Create User"}</button></div></form></dialog>
+      {message ? <p role="status" className="mb-2 text-xs text-slate-700">{message}</p> : null}
       <div className="mt-2 rounded-lg border border-slate-200 bg-white p-2">
         <div className="pc-contrast-dark -mx-2 -mt-2 mb-2 flex flex-wrap items-center justify-between gap-2 rounded-t-lg bg-gradient-to-r from-[#08234a] to-[#124780] px-3 py-2.5">
           <h2 className="flex items-center gap-2 text-xs font-bold !text-white"><Users className="h-5 w-5 !text-white" /> Users ({profilesIsError ? "Error" : profiles.length} Users)</h2><div className="flex items-center gap-2"><input aria-label="Search users from header" className="developer-header-search rounded-md bg-white px-3 py-1.5 text-[11px] !text-slate-800" placeholder="Search ID, name, branch or role..." value={profileSearch} onChange={(event) => { setProfileSearch(event.target.value); resetProfilePage(); }} /><button type="button" aria-label="Refresh users" title="Refresh users" className="developer-refresh p-1 !text-white" onClick={() => void refetch()}><RefreshCw className="h-5 w-5 !text-white" /></button></div>
