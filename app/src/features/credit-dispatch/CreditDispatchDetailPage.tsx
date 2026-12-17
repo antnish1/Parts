@@ -3,17 +3,18 @@ import { useAuth } from '../../auth/useAuth';
 import { supabase } from '../../lib/supabase';
 import { Link } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { ArrowLeft, MessageSquarePlus, Printer, X } from 'lucide-react';
+import { ArrowLeft, MessageSquarePlus, Printer, X, FileText, Wallet, Clock3 } from 'lucide-react';
 import { Button } from '../../components/ui/Button';
+import './CreditDispatchDetailPremium.css';
 import { formatMoney } from '../../services/creditDispatch.service';
 import { addCreditDispatchComment, formatDateTime, getCreditDispatchDetail } from '../../services/creditDispatchDetail.service';
 
 function Box({ label, value }: { label: string; value: string }) {
-  return <div className="rounded-2xl bg-slate-50 p-3 print:rounded-none print:border print:border-slate-200 print:bg-white print:p-1.5"><p className="text-[10px] font-black uppercase tracking-[0.16em] text-slate-400 print:text-[8px] print:leading-3">{label}</p><p className="mt-1 text-sm font-black text-slate-900 print:mt-0.5 print:text-[10px] print:leading-4">{value || '-'}</p></div>;
+  return <div className="cdd-info print:rounded-none print:border print:border-slate-200 print:bg-white print:p-1.5"><p className="cdd-label print:text-[8px] print:leading-3">{label}</p><p className="cdd-value print:mt-0.5 print:text-[10px] print:leading-4">{value || '-'}</p></div>;
 }
 
 function SignatureBox({ label, url }: { label: string; url: string | null }) {
-  return <div className="rounded-2xl border border-slate-200 p-3 print:rounded-none print:p-1.5"><p className="text-[10px] font-black uppercase tracking-[0.16em] text-slate-400 print:text-[8px] print:leading-3">{label}</p>{url ? <img src={url} alt={label} className="mt-2 h-24 w-full object-contain print:mt-1 print:h-14" /> : <div className="mt-2 grid h-24 place-items-center rounded-xl bg-slate-50 text-xs font-bold text-slate-400 print:mt-1 print:h-14 print:rounded-none print:text-[9px]">Signature not available</div>}</div>;
+  return <div className="cdd-signature print:rounded-none print:p-1.5"><p className="text-[10px] font-black uppercase tracking-[0.16em] text-slate-400 print:text-[8px] print:leading-3">{label}</p>{url ? <img src={url} alt={label} className="mt-2 h-14 w-full object-contain print:mt-1 print:h-14" /> : <div className="mt-2 grid h-14 place-items-center rounded-lg bg-slate-50 text-[11px] font-medium text-slate-400 print:mt-1 print:h-14 print:rounded-none print:text-[9px]">Signature not available</div>}</div>;
 }
 
 export function CreditDispatchDetailPage() {
@@ -73,29 +74,29 @@ export function CreditDispatchDetailPage() {
   const canComment = Boolean(profile && (profile.role !== 'branch' || sameBranch(dispatch.branch) === sameBranch(profile.branch) || crossBranchCommentGrant.data === true));
 
   return (
-    <div className="mx-auto max-w-6xl space-y-4 pb-20 print:max-w-none print:space-y-0 print:pb-0">
+    <div className="cdd-shell w-full space-y-3 pb-12 print:max-w-none print:space-y-0 print:pb-0">
       <style>{'@media print { @page { size: A4; margin: 10mm; } html, body { background: white !important; } }'}</style>
-      <div className="flex items-center justify-between gap-3 print:hidden">
-        <Link to="/credit-dispatch" className="inline-flex items-center gap-2 text-sm font-black text-slate-600"><ArrowLeft className="h-4 w-4" />Back</Link>
+      <div className="cdd-toolbar flex items-center justify-between gap-3 print:hidden">
+        <Link to="/credit-dispatch" className="cdd-back inline-flex items-center gap-2"><ArrowLeft className="h-4 w-4" />Back</Link>
         <div className="flex items-center gap-2">
           {canComment ? <Button type="button" variant="secondary" onClick={openComment}><MessageSquarePlus className="h-4 w-4" />Add Comment</Button> : null}
           <Button type="button" onClick={() => window.print()}><Printer className="h-4 w-4" />Print / PDF</Button>
         </div>
       </div>
-      <section className="rounded-[2rem] border border-slate-200 bg-white p-5 shadow-sm print:border-none print:p-0 print:shadow-none">
-        <div className="border-b border-slate-100 pb-4 print:pb-2"><p className="text-[11px] font-black uppercase tracking-[0.2em] text-blue-600 print:text-[9px] print:leading-3">Frontier Commercial Vehicle Pvt. Ltd.</p><h1 className="mt-1 text-2xl font-black text-slate-950 print:text-lg print:leading-5">Credit Dispatch Slip</h1><p className="mt-1 text-sm font-bold text-slate-500 print:text-[10px] print:leading-4">{dispatch.dispatch_no ?? 'Pending No.'}</p></div>
-        <div className="mt-4 grid gap-3 md:grid-cols-3 print:mt-2 print:grid-cols-2 print:gap-1.5"><Box label="Branch" value={dispatch.branch} /><Box label="Customer" value={dispatch.customer_name} /><Box label="Mobile" value={dispatch.mobile_no} /><Box label="Customer Type" value={dispatch.customer_type} /><Box label="Document" value={`${dispatch.document_type} ${dispatch.document_no || ''}`} /><Box label="Document Date" value={dispatch.document_date} /><Box label="Closure" value={`Within ${dispatch.tentative_closure_days} Days`} /><Box label="Due Date" value={dispatch.due_date} /><Box label="Status" value={`${dispatch.approval_status} / ${dispatch.recovery_status}`} /><Box label="Created At" value={formatDateTime(dispatch.created_at)} /></div>
-        <div className="mt-4 grid gap-3 md:grid-cols-3 print:mt-2 print:grid-cols-3 print:gap-1.5"><Box label="Credit Amount" value={formatMoney(dispatch.credit_amount)} /><Box label="Received" value={formatMoney(dispatch.total_received_amount)} /><Box label="Balance" value={formatMoney(dispatch.balance_amount)} /></div>
-        {dispatch.remarks ? <div className="mt-4 rounded-2xl bg-slate-50 p-3 print:mt-2 print:rounded-none print:border print:border-slate-200 print:bg-white print:p-1.5"><p className="text-[10px] font-black uppercase tracking-[0.16em] text-slate-400 print:text-[8px] print:leading-3">Remarks</p><p className="mt-1 text-sm font-bold text-slate-700 print:mt-0.5 print:text-[10px] print:leading-4">{dispatch.remarks}</p></div> : null}
-        <div className="mt-4 grid gap-3 md:grid-cols-2 print:mt-2 print:grid-cols-2 print:gap-1.5"><SignatureBox label="Customer Signature" url={customerSignatureUrl} /><SignatureBox label="Issuing Official Signature" url={issuerSignatureUrl} /></div>
+      <section className="cdd-document print:border-none print:p-0 print:shadow-none">
+        <div className="cdd-document-header print:pb-2"><div className="cdd-document-identity"><div className="cdd-document-icon print:hidden"><FileText size={20}/></div><div><p className="cdd-eyebrow print:text-[9px] print:leading-3">FRONTIER COMMERCIAL VEHICLE PVT. LTD.</p><h1 className="cdd-heading print:text-lg print:leading-5">Credit Dispatch Slip</h1><p className="cdd-document-number print:text-[10px] print:leading-4">{dispatch.dispatch_no ?? 'Pending No.'}</p></div></div><div className="cdd-approval"><span className="cdd-approval-dot"/>{dispatch.approval_status}</div></div>
+        <div className="cdd-info-grid mt-3 grid gap-2 md:grid-cols-4 print:mt-2 print:grid-cols-2 print:gap-1.5"><Box label="Branch" value={dispatch.branch} /><Box label="Customer" value={dispatch.customer_name} /><Box label="Mobile" value={dispatch.mobile_no} /><Box label="Customer Type" value={dispatch.customer_type} /><Box label="Document" value={`${dispatch.document_type} ${dispatch.document_no || ''}`} /><Box label="Document Date" value={dispatch.document_date} /><Box label="Closure" value={`Within ${dispatch.tentative_closure_days} Days`} /><Box label="Due Date" value={dispatch.due_date} /><Box label="Status" value={`${dispatch.approval_status} / ${dispatch.recovery_status}`} /><Box label="Created At" value={formatDateTime(dispatch.created_at)} /></div>
+        <div className="cdd-financial mt-3 grid gap-2 md:grid-cols-3 print:mt-2 print:grid-cols-3 print:gap-1.5"><Box label="Credit Amount" value={formatMoney(dispatch.credit_amount)} /><Box label="Received" value={formatMoney(dispatch.total_received_amount)} /><Box label="Balance" value={formatMoney(dispatch.balance_amount)} /></div>
+        {dispatch.remarks ? <div className="cdd-remarks mt-3 print:mt-2 print:rounded-none print:border print:border-slate-200 print:bg-white print:p-1.5"><p className="text-[10px] font-black uppercase tracking-[0.16em] text-slate-400 print:text-[8px] print:leading-3">Remarks</p><p className="mt-1 text-sm font-bold text-slate-700 print:mt-0.5 print:text-[10px] print:leading-4">{dispatch.remarks}</p></div> : null}
+        <div className="cdd-signature-grid mt-3 grid gap-2 md:grid-cols-2 print:mt-2 print:grid-cols-2 print:gap-1.5"><SignatureBox label="Customer Signature" url={customerSignatureUrl} /><SignatureBox label="Issuing Official Signature" url={issuerSignatureUrl} /></div>
         <div className="mt-4 grid gap-3 md:grid-cols-2 print:mt-2 print:grid-cols-2 print:gap-1.5"><Box label="Approved At" value={dispatch.approved_at ? formatDateTime(dispatch.approved_at) : '-'} /><Box label="Printed At" value={formatDateTime(new Date().toISOString())} /></div>
       </section>
-      <section className="rounded-[2rem] border border-slate-200 bg-white p-4 shadow-sm print:hidden"><h2 className="text-lg font-black text-slate-950">Payments</h2><div className="mt-3 space-y-2">{payments.length === 0 ? <p className="text-sm font-bold text-slate-500">No payments recorded.</p> : payments.map((payment) => <div key={payment.id} className="rounded-2xl bg-slate-50 p-3 text-sm font-bold text-slate-700">{payment.received_date} • {payment.payment_mode} • {formatMoney(payment.received_amount)} • {payment.reference_no || '-'}</div>)}</div></section>
+      <section className="cdd-panel print:hidden"><h2 className="cdd-panel-title"><Wallet size={16}/> Payments</h2><div className="cdd-activity-list mt-3 space-y-2">{payments.length === 0 ? <p className="text-sm font-bold text-slate-500">No payments recorded.</p> : payments.map((payment) => <div key={payment.id} className="cdd-activity-item">{payment.received_date} • {payment.payment_mode} • {formatMoney(payment.received_amount)} • {payment.reference_no || '-'}</div>)}</div></section>
       <section className="rounded-[2rem] border border-slate-200 bg-white p-4 shadow-sm print:hidden">
-        <h2 className="text-lg font-black text-slate-950">Timeline</h2>
+        <h2 className="cdd-panel-title"><Clock3 size={16}/> Activity timeline</h2>
         <div className="mt-3 space-y-2">
           {events.length === 0 ? <p className="text-sm font-bold text-slate-500">No timeline yet.</p> : events.map((event) => event.event_type === 'Comment' ? (
-            <div key={event.id} className="rounded-2xl border border-blue-100 bg-blue-50/70 p-3">
+            <div key={event.id} className="cdd-comment">
               <div className="flex items-center gap-2 text-xs font-bold text-blue-700"><MessageSquarePlus className="h-3.5 w-3.5" /><span>Comment</span><span className="text-slate-400">•</span><span className="text-slate-500">{formatDateTime(event.created_at)}</span></div>
               <p className="mt-1 text-xs font-bold text-slate-500">{event.actor_name || 'Portal User'}</p>
               <p className="mt-2 whitespace-pre-wrap text-sm font-semibold text-slate-800">{event.event_note || '-'}</p>
