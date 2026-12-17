@@ -1,4 +1,4 @@
-import { CloudUpload, Boxes, FileSpreadsheet } from 'lucide-react';
+import { CloudUpload, Boxes, FileSpreadsheet, FileUp, Check, Download, Trash2, Clock, Upload } from 'lucide-react';
 import { TablePagination } from '../../components/tables/TablePagination';
 import { useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
@@ -163,47 +163,47 @@ export function UploadsPage() {
   const canDownloadStatusReport = !!statusResult?.reportRows?.length && !isStatusUploading;
 
   return (
-    <PageCard eyebrow="Uploads" title="Uploads" description="Central upload workspace for inventory, order status, and controlled master-data files.">
-      <div className="pc-contrast-dark mb-2 flex items-center gap-3 rounded-lg bg-gradient-to-r from-[#082b57] to-[#1479cb] px-3 py-2 !text-white"><CloudUpload className="h-7 w-7 shrink-0 !text-white" /><div><h2 className="text-sm font-bold !text-white">Uploads</h2><p className="text-[11px] !text-blue-100">Inventory and order documents</p></div></div><div className="grid gap-2 xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-        <section className="rounded-lg border border-[#dbe4ee] bg-white p-2 shadow-sm">
+    <PageCard eyebrow="Uploads" title="Uploads" >
+      <div className="pc-contrast-dark mb-2 flex min-h-11 items-center gap-3 rounded-lg px-5 py-2 text-xs font-medium"><FileUp className="h-5 w-5" />Inventory and order documents</div><div className="uploads-reference grid gap-2 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+        <section className="rounded-lg border border-[#dbe4ee] bg-white p-3 shadow-sm">
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <p className="text-xs font-black uppercase tracking-[0.12em] text-[#0f4c81]"><Boxes className="mr-1 inline h-4 w-4" />Inventory Upload</p>
-              <p className="mt-1 text-[11px] text-[#6D8196]">Excel stock report</p>
+              <p className="text-sm font-bold uppercase text-[#102b4c]"><Boxes className="mr-1 inline h-4 w-4" />Inventory Upload</p>
+              <p className="mt-1 text-[11px] text-[#6D8196]">Upload stock report</p>
             </div>
             {inventoryMeta ? <span className="rounded-full border border-[#d9dee7] px-2.5 py-1 text-[11px] font-black text-[#475569]">Last: {inventoryMeta.reportDate} • {inventoryMeta.validRows ?? 0} valid</span> : null}
           </div>
-          <label onDragOver={(event) => event.preventDefault()} onDrop={(event) => { event.preventDefault(); if (!isInventoryUploading) { const file = event.dataTransfer.files[0]; if (file && /\.xlsx?$/i.test(file.name)) setInventoryFile(file); else setInventoryMessage("Select an Excel (.xlsx or .xls) file."); } }} htmlFor="inventory-upload-file" className="mb-2 flex cursor-pointer flex-col items-center rounded-lg border border-dashed border-blue-300 bg-[#f5faff] p-2 text-center text-xs font-semibold text-[#0b4c96]"><CloudUpload className="h-5 w-5" />{inventoryFile?.name || "Drop Excel here or browse"}</label><div className="grid gap-2 sm:grid-cols-[130px_minmax(0,1fr)_auto]">
+          <label onDragOver={(event) => event.preventDefault()} onDrop={(event) => { event.preventDefault(); if (!isInventoryUploading) { const file = event.dataTransfer.files[0]; if (file && /\.xlsx?$/i.test(file.name)) setInventoryFile(file); else setInventoryMessage("Select an Excel (.xlsx or .xls) file."); } }} htmlFor="inventory-upload-file" className="mb-2 flex cursor-pointer flex-col items-center rounded-lg border border-[#cbd8e6] bg-[#f1f7fc] min-h-16 justify-center p-2 text-center text-xs font-semibold text-[#0b4c96]"><CloudUpload className="h-7 w-7" />{inventoryFile?.name || "Drop Excel files or browse"}</label><div className="grid gap-2 sm:grid-cols-[138px_minmax(0,1fr)_auto]">
             <input type="date" className="rounded-md border border-[#cbd5e1] bg-white px-2.5 py-1.5 text-xs text-[#0f172a] outline-none focus:border-[#82C8E5]" value={inventoryReportDate} onChange={(event) => setInventoryReportDate(event.target.value)} disabled={isInventoryUploading} />
             <input id="inventory-upload-file" type="file" accept=".xlsx,.xls" className="rounded-md border border-[#cbd5e1] bg-white px-2.5 py-1.5 text-xs text-[#0f172a] outline-none focus:border-[#82C8E5]" onChange={(event) => setInventoryFile(event.target.files?.[0] ?? null)} disabled={isInventoryUploading} />
-            <button className="rounded-md bg-[#1677ff] px-3 py-1.5 text-xs font-black text-white hover:bg-[#0f5ed7] disabled:opacity-40" disabled={isInventoryUploading} onClick={() => void handleInventoryUpload()}>{isInventoryUploading ? 'Uploading' : 'Upload'}</button>
+            <button className="uploads-primary inline-flex items-center justify-center gap-1 rounded-md bg-[#0866c6] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#0f5ed7] disabled:opacity-40" disabled={isInventoryUploading} onClick={() => void handleInventoryUpload()}><Upload className="h-4 w-4" />{isInventoryUploading ? 'Uploading' : 'Upload'}</button>
           </div>
           {isInventoryUploading ? <p className="mt-1 text-xs text-slate-600">{inventoryStep}</p> : null}
-          <div className="mt-2 h-2 overflow-hidden rounded-full bg-[#eef2f6]"><div className="h-full bg-[#1677ff] transition-all" style={{ width: `${inventoryProgress}%` }} /></div>
+          {isInventoryUploading ? <div className="mt-2 h-1 overflow-hidden rounded-full bg-[#eef2f6]"><div className="h-full bg-[#1677ff] transition-all" style={{ width: `${inventoryProgress}%` }} /></div> : null}
           {inventoryMessage ? <p className="mt-2 whitespace-pre-wrap text-xs font-semibold text-[#101827]">{inventoryMessage}</p> : null}
           {inventoryMeta ? <p className="mt-1 text-[11px] text-[#6D8196]">Last file: {inventoryMeta.file} • Changed: {inventoryMeta.updatedRows ?? 0} • Batch: {inventoryMeta.batchId || '-'}</p> : null}
           <details className="mt-1 text-[11px] text-slate-600"><summary className="cursor-pointer">Required columns</summary>Branch/Br Code, Item Code, Item Name, Item Group, UOM, DNP, Closing Balance, Closing Inv Val.</details>
         </section>
 
-        <section className="rounded-lg border border-[#dbe4ee] bg-white p-2 shadow-sm">
+        <section className="rounded-lg border border-[#dbe4ee] bg-white p-3 shadow-sm">
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <p className="text-xs font-black uppercase tracking-[0.12em] text-[#0f4c81]"><FileSpreadsheet className="mr-1 inline h-4 w-4" />Order Status Upload</p>
-              <p className="mt-1 text-[11px] text-[#6D8196]">Preview matches before applying.</p>
+              <p className="text-sm font-bold uppercase text-[#102b4c]"><FileSpreadsheet className="mr-1 inline h-4 w-4" />Order Status Upload</p>
+              <p className="mt-1 text-[11px] text-[#6D8196]">Provide order status file(s)</p>
             </div>
             {statusMeta ? <span className="rounded-full border border-[#d9dee7] px-2.5 py-1 text-[11px] font-black text-[#475569]">Last: {statusMeta.updatedRows ?? 0} updated • {statusMeta.failedRows} failed</span> : null}
           </div>
-          <div className="grid gap-2 sm:grid-cols-2 2xl:grid-cols-[minmax(0,1fr)_auto_auto_auto]">
+          <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_auto_auto_auto]">
             <input type="file" accept=".xlsx,.xls" className="rounded-md border border-[#cbd5e1] bg-white px-2.5 py-1.5 text-xs text-[#0f172a] outline-none focus:border-[#82C8E5]" disabled={isStatusUploading} onChange={(event) => void handleStatusPreview(event.target.files?.[0])} />
-            <button className="rounded-md border border-[#1677ff] px-3 py-1.5 text-xs font-black text-[#1677ff] disabled:opacity-40" disabled={!canApplyStatus} onClick={() => void handleStatusApply()}>Apply Previewed Rows</button>
-            <button className="rounded-md border border-[#16a34a] px-3 py-1.5 text-xs font-black text-[#16a34a] disabled:opacity-40" disabled={!canDownloadStatusReport} onClick={handleDownloadStatusReport}>Download Report</button>
-            <button className="rounded-md border border-[#d9dee7] px-3 py-1.5 text-xs font-black text-[#475569] disabled:opacity-40" disabled={isStatusUploading || (!statusRows.length && !statusResult && !statusFileName)} onClick={clearStatusPreview}>Clear</button>
+            <button className="uploads-action inline-flex items-center justify-center gap-1.5 rounded-md border border-[#a9c5e1] bg-[#eef6fd] px-3 py-1.5 text-xs font-semibold text-[#124780] disabled:opacity-40" disabled={!canApplyStatus} onClick={() => void handleStatusApply()}><Check className="h-4 w-4" />Apply Previewed Rows</button>
+            <button className="uploads-action inline-flex items-center justify-center gap-1.5 rounded-md border border-[#a9c5e1] bg-[#eef6fd] px-3 py-1.5 text-xs font-semibold text-[#124780] disabled:opacity-40" disabled={!canDownloadStatusReport} onClick={handleDownloadStatusReport}><Download className="h-4 w-4" />Download Report</button>
+            <button className="uploads-action inline-flex items-center justify-center gap-1.5 rounded-md border border-[#a9c5e1] bg-[#eef6fd] px-3 py-1.5 text-xs font-semibold text-[#124780] disabled:opacity-40" disabled={isStatusUploading || (!statusRows.length && !statusResult && !statusFileName)} onClick={clearStatusPreview}><Trash2 className="h-4 w-4" />Clear</button>
           </div>
           {isStatusUploading ? <p className="mt-1 text-xs text-slate-600">{statusStep}</p> : null}<details className="mt-1 text-[11px] text-slate-600"><summary className="cursor-pointer">Required columns</summary>Order No, Material No, Billed Qty, Billing Dt, Bill No, Docket, Transport, Delivery No</details>
-          <div className="mt-2 h-2 overflow-hidden rounded-full bg-[#eef2f6]"><div className="h-full bg-[#1677ff] transition-all" style={{ width: `${statusProgress}%` }} /></div>
+          {isStatusUploading ? <div className="mt-2 h-1 overflow-hidden rounded-full bg-[#eef2f6]"><div className="h-full bg-[#1677ff] transition-all" style={{ width: `${statusProgress}%` }} /></div> : null}
           {statusFileName ? <p className="mt-2 text-[11px] text-[#6D8196]">Selected: {statusFileName} • Parsed rows: {statusParsedCount} • Ready rows: {statusRows.length}</p> : null}
           {statusMessage ? <p className="mt-2 whitespace-pre-wrap text-xs font-semibold text-[#101827]">{statusMessage}</p> : null}
-          {statusMeta ? <p className="mt-1 text-[11px] text-[#6D8196]">Last file: {statusMeta.file} • {new Date(statusMeta.at).toLocaleString('en-IN')}</p> : null}
+          {statusMeta ? <p className="mt-2 flex items-center gap-2 rounded-md bg-[#edf2f8] px-3 py-2 text-[11px] text-[#334155]"><Clock className="h-4 w-4" />Last file: {statusMeta.file} • {new Date(statusMeta.at).toLocaleString('en-IN')}</p> : null}
           {statusResult ? <div className="mt-2 grid grid-cols-5 gap-2 text-xs"><p className="text-[#667085]">Total: <b className="text-[#101827]">{statusResult.total}</b></p><p className="text-[#667085]">Chunks: <b className="text-[#101827]">{statusResult.inserted}</b></p><p className="text-[#667085]">Matched: <b className="text-[#101827]">{statusResult.updated}</b></p><p className="text-[#667085]">Skipped: <b className="text-[#101827]">{statusResult.skipped}</b></p><p className="text-[#667085]">Failed: <b className="text-[#101827]">{statusResult.failed}</b></p></div> : null}
           {previewRows.length ? <div className="mt-3 max-h-64 overflow-auto rounded-lg border border-[#d9dee7] bg-[#ffffff] text-[11px]"><table className="w-full min-w-[760px] border-collapse"><thead className="bg-[#092e63] text-left uppercase tracking-[0.08em] !text-white"><tr><th className="px-2 py-2">Result</th><th className="px-2 py-2">Order No</th><th className="px-2 py-2">Part No</th><th className="px-2 py-2">Billed</th><th className="px-2 py-2">Current</th><th className="px-2 py-2">Reason</th></tr></thead><tbody>{pagedPreview.map((row, index) => <tr key={`${row.orderNo}-${row.partNo}-${index}`} className="border-t border-[#edf1f6]"><td className="px-2 py-2 font-black text-[#101827]">{row.status}</td><td className="px-2 py-2">{row.orderNo}</td><td className="px-2 py-2 font-black">{row.partNo}</td><td className="px-2 py-2">{row.billedQty ?? '-'}</td><td className="px-2 py-2">{row.currentRowStatus ?? '-'} {row.currentBilledQty !== undefined ? `• billed ${row.currentBilledQty}` : ''}</td><td className="px-2 py-2">{row.warning || row.reason}</td></tr>)}</tbody></table>{<TablePagination page={currentPreviewPage} onPageChange={setPreviewPage} total={previewRows.length} />}</div> : null}
           {statusResult?.errors.length ? <div className="mt-2 max-h-24 overflow-auto rounded-md border border-[#d9dee7] bg-[#f8fafc] p-2 text-[11px] text-[#475569]">{statusResult.errors.slice(0, 10).map((item) => <p key={item}>{item}</p>)}</div> : null}
