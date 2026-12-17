@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react';
+import { TablePagination } from '../../components/tables/TablePagination';
+import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { ClockAlert } from 'lucide-react';
@@ -35,6 +36,7 @@ export function DelayedVorPage() {
   const navigate = useNavigate();
   const [bucket, setBucket] = useState<Bucket>('today');
   const [search, setSearch] = useState('');
+  const [page, setPage] = useState(1);
   const { data: orders = [], isLoading: ordersLoading, error: ordersError } = useQuery({ queryKey: ['delayed-vor-orders'], queryFn: getOrderList, refetchInterval: 30_000 });
   const { data: eligibleOrderIds = [], isLoading: itemsLoading, error: itemsError } = useQuery({ queryKey: ['delayed-vor-item-status-orders'], queryFn: getDelayedVorEligibleOrderIds, refetchInterval: 30_000 });
 
@@ -69,6 +71,10 @@ export function DelayedVorPage() {
     { key: '5+', label: 'Pending More Than 5 Days', count: counts.overFive, activeClass: 'border-[#ef6f7b] bg-[#fff1f3]', countClass: 'text-[#b42318]' },
   ];
 
+  const totalPages = Math.max(1, Math.ceil(visibleOrders.length / 15));
+  const currentPage = Math.min(page, totalPages);
+  const pageRows = visibleOrders.slice((currentPage - 1) * 15, currentPage * 15);
+  useEffect(() => { setPage(1); }, [search, bucket]);
   return (
     <PageCard eyebrow="VOR Monitoring" title="Delayed VOR" description="VOR orders where at least one item row is Processed or Partially Dispatched, grouped by processing age.">
       <div className="mb-3 grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
@@ -91,10 +97,11 @@ export function DelayedVorPage() {
         <table className="w-full min-w-[960px] border-collapse text-left text-xs">
           <thead className="bg-[#f3f6fb] text-[10px] uppercase tracking-[0.12em] text-[#344054]"><tr><th className="px-3 py-2">Age</th><th className="px-3 py-2">Processed At</th><th className="px-3 py-2">Order No</th><th className="px-3 py-2">Branch</th><th className="px-3 py-2">Customer</th><th className="px-3 py-2">Machine</th><th className="px-3 py-2">Status</th></tr></thead>
           <tbody className="divide-y divide-[#e4e7ec]">
-            {visibleOrders.map(({ order, days }) => <tr key={order.id} className="cursor-pointer bg-white transition hover:bg-[#f8fbff]" onClick={() => navigate(`/orders/${order.id}`)} title="Click to open order detail"><td className={`px-3 py-2 font-black ${days > 5 ? 'text-[#b42318]' : days >= 3 ? 'text-[#9a6700]' : 'text-[#0f4c81]'}`}>{ageLabel(days)}</td><td className="px-3 py-2 text-[#475569]">{formatDate(order.processed_date)}</td><td className="px-3 py-2 font-black text-[#0f172a]">{order.final_order_no || order.order_no}</td><td className="px-3 py-2 text-[#475569]">{order.branch}</td><td className="px-3 py-2 text-[#0f172a]">{order.customer_name || '-'}</td><td className="px-3 py-2 text-[#475569]">{order.machine_no || '-'}</td><td className="px-3 py-2"><StatusBadge status={order.status} /></td></tr>)}
+            {pageRows.map(({ order, days }) => <tr key={order.id} className="cursor-pointer bg-white transition hover:bg-[#f8fbff]" onClick={() => navigate(`/orders/${order.id}`)} title="Click to open order detail"><td className={`px-3 py-2 font-black ${days > 5 ? 'text-[#b42318]' : days >= 3 ? 'text-[#9a6700]' : 'text-[#0f4c81]'}`}>{ageLabel(days)}</td><td className="px-3 py-2 text-[#475569]">{formatDate(order.processed_date)}</td><td className="px-3 py-2 font-black text-[#0f172a]">{order.final_order_no || order.order_no}</td><td className="px-3 py-2 text-[#475569]">{order.branch}</td><td className="px-3 py-2 text-[#0f172a]">{order.customer_name || '-'}</td><td className="px-3 py-2 text-[#475569]">{order.machine_no || '-'}</td><td className="px-3 py-2"><StatusBadge status={order.status} /></td></tr>)}
           </tbody>
         </table>
         {!isLoading && visibleOrders.length === 0 ? <p className="p-4 text-center text-xs font-semibold text-[#667085]">No VOR orders in this aging category.</p> : null}
+      <TablePagination page={currentPage} onPageChange={setPage} total={visibleOrders.length} />
       </div>
     </PageCard>
   );
