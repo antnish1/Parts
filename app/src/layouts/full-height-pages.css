@@ -117,3 +117,17 @@
 .pc-app .pc-content > :has(> nav[aria-label='Table pagination']) > nav[aria-label='Table pagination'] {
   margin-top: auto !important;
 }
+
+/* Website-only edge-to-edge route surfaces. Override legacy centered max-width
+   and auto margins on the route root, not on dialogs or nested form controls. */
+.pc-app .pc-content > .pc-page-card,
+.pc-app .pc-content > .pd-root,
+.pc-app .pc-content > .cd-shell,
+.pc-app .pc-content > [data-cd-theme] {
+  width: 100% !important;
+  max-width: none !important;
+  margin-inline: 0 !important;
+}
+.pc-app .pc-content > .pc-page-card {
+  box-sizing: border-box;
+}
