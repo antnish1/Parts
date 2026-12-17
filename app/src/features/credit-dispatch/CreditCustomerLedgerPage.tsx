@@ -2,11 +2,12 @@ import { TablePagination } from '../../components/tables/TablePagination';
 import { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowUpRight, Building2, Download, FileText, Filter, Layers, ReceiptText, Wallet, Search } from 'lucide-react';
 import './CreditCustomerLedgerPremium.css';
+import { useAuth } from '../../auth/useAuth';
 import { Link } from 'react-router-dom';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useMutation } from '@tanstack/react-query';
 import * as XLSX from 'xlsx';
 import { formatMoney, deriveCreditDispatchRecoveryStatus, type CreditDispatchRecord } from '../../services/creditDispatch.service';
-import { getCreditCustomerLedger } from '../../services/creditCustomer.service';
+import { getCreditCustomerLedger, searchCreditCustomers, mergeCreditCustomers } from '../../services/creditCustomer.service';
 
 const statusOf = (row: CreditDispatchRecord) => row.approval_status === 'Approved' ? deriveCreditDispatchRecoveryStatus(row) : row.approval_status;
 const included = (row: CreditDispatchRecord) => row.approval_status !== 'Draft' && !row.approval_status.startsWith('Rejected');
@@ -15,6 +16,16 @@ function Stat({label,value,accent='neutral'}:{label:string;value:string;accent?:
 const dateLabel=(v:string)=>{const d=new Date(v+'T12:00:00');return Number.isNaN(d.getTime())?v:new Intl.DateTimeFormat('en-IN',{day:'2-digit',month:'short',year:'numeric'}).format(d)};
 export function CreditCustomerLedgerPage() {
  const customerId = new URLSearchParams(window.location.search).get('id') ?? '';
+ const {role}=useAuth();
+ const canMerge=['admin','manager','developer'].includes(role??'');
+ const [mergeOpen,setMergeOpen]=useState(false);
+ const [mergeSearch,setMergeSearch]=useState('');
+ const [targetId,setTargetId]=useState('');
+ const [confirmed,setConfirmed]=useState(false);
+ const candidates=useQuery({queryKey:['ledger-merge-search',mergeSearch],queryFn:()=>searchCreditCustomers(mergeSearch),enabled:canMerge&&mergeOpen&&mergeSearch.trim().length>=2});
+ const targets=(candidates.data??[]).filter(row=>row.customer_id!==customerId&&row.is_active!==false);
+ const target=targets.find(row=>row.customer_id===targetId);
+ const merge=useMutation({mutationFn:async()=>{if(!canMerge||!target||!confirmed)throw new Error('Select and confirm the target customer.');await mergeCreditCustomers(customerId,target.customer_id);return target.customer_id;},onSuccess:id=>{window.location.assign('/credit-dispatch/customers/ledger?id='+encodeURIComponent(id));}});
  const [tab,setTab]=useState('Credit Dispatch History');
  const [filter,setFilter]=useState('All');
  const [office,setOffice]=useState('All');
@@ -41,8 +52,10 @@ export function CreditCustomerLedgerPage() {
  return <div data-cd-theme="ledger" className="cd-shell clp-shell">
  <header className="clp-hero">
   <div className="clp-identity"><Link className="clp-back" to="/credit-dispatch/customers" aria-label="Back to customer ledger"><ArrowLeft size={16}/></Link><div className="clp-avatar"><Building2 size={21}/></div><div className="clp-identity-copy"><span className="clp-eyebrow">CREDIT OPERATIONS <span>/ CUSTOMER LEDGER</span></span><h1 title={summary.customer_name}>{summary.customer_name}</h1><p>{summary.mobile_no||'No mobile'} <span>•</span> {summary.customer_type} <span>•</span> {offices.length} {offices.length===1?'office':'offices'}</p></div></div>
-  <div className="clp-hero-actions"><label className="clp-office"><Building2 size={15}/><select aria-label="Office" value={office} onChange={e=>setOffice(e.target.value)}>{['All',...offices].map(x=><option key={x} value={x}>{x==='All'?'All Offices':x.replace(/_/g,' ')}</option>)}</select></label><button className="clp-export" type="button" onClick={exportLedger}><Download size={15}/>Export Excel</button></div>
+  <div className="clp-hero-actions"><label className="clp-office"><Building2 size={15}/><select aria-label="Office" value={office} onChange={e=>setOffice(e.target.value)}>{['All',...offices].map(x=><option key={x} value={x}>{x==='All'?'All Offices':x.replace(/_/g,' ')}</option>)}</select></label>{canMerge&&<button className="clp-export" style={{background:'#1769b5',color:'#fff'}} type="button" onClick={()=>{merge.reset();setMergeSearch('');setTargetId('');setConfirmed(false);setMergeOpen(true);}}>Merge Customer</button>}<button className="clp-export" type="button" onClick={exportLedger}><Download size={15}/>Export Excel</button></div>
  </header>
+ {canMerge&&mergeOpen&&<div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/50 p-4"><section role="dialog" aria-modal="true" aria-labelledby="ledger-merge-title" className="w-full max-w-md max-h-[90vh] overflow-auto rounded-xl bg-white p-4 text-slate-900 shadow-xl"><h2 id="ledger-merge-title" className="text-base font-bold">Merge Customer</h2><p className="mt-2 text-xs">Current customer: <strong>{summary.customer_name}</strong> · {summary.mobile_no}</p><label className="mt-3 block text-xs font-semibold">Search customer<input autoFocus disabled={merge.isPending} className="mt-1 w-full rounded-md border border-slate-300 bg-white p-2 text-sm text-slate-900" value={mergeSearch} onChange={e=>{setMergeSearch(e.target.value);setTargetId('');setConfirmed(false);}} placeholder="Customer name or mobile number"/></label><label className="mt-3 block text-xs font-semibold">Merge into<select disabled={merge.isPending||candidates.isFetching} className="mt-1 w-full rounded-md border border-slate-300 bg-white p-2 text-sm text-slate-900" value={targetId} onChange={e=>{setTargetId(e.target.value);setConfirmed(false);}}><option value="">{candidates.isFetching?'Searching…':'Select customer'}</option>{targets.map(row=><option key={row.customer_id} value={row.customer_id}>{row.customer_name} · {row.mobile_no}</option>)}</select></label>{candidates.isError&&<p role="alert" className="mt-2 text-xs text-red-700">Customer search failed. Please retry.</p>}{target&&<p className="mt-2 text-xs">Target outstanding: {formatMoney(target.outstanding)}</p>}<label className="mt-3 flex items-start gap-2 text-xs"><input type="checkbox" checked={confirmed} disabled={!target||merge.isPending} onChange={e=>setConfirmed(e.target.checked)}/>I confirm all credit dispatches and associated payments will move to the selected customer, across all offices. The current profile will be deactivated.</label>{merge.isError&&<p role="alert" className="mt-2 text-xs text-red-700">{(merge.error as Error).message||'Merge failed.'}</p>}<div className="mt-4 flex justify-end gap-2"><button type="button" disabled={merge.isPending} className="rounded-md border border-slate-300 px-3 py-2 text-xs" onClick={()=>setMergeOpen(false)}>Cancel</button><button type="button" disabled={!target||!confirmed||merge.isPending||candidates.isFetching} className="rounded-md px-3 py-2 text-xs disabled:opacity-50" style={{background:'#1769b5',color:'#fff'}} onClick={()=>merge.mutate()}>{merge.isPending?'Merging…':'Merge Customer'}</button></div></section></div>}
+
  <section className="clp-overview" aria-label="Credit financial overview">
   <div className="clp-overview-primary"><div className="clp-overview-label"><Wallet size={16}/> Total outstanding</div><div className="clp-overview-amount">{formatMoney(sum(eligible,'balance_amount'))}</div><div className="clp-overview-sub"><span>{eligible.filter(r=>Number(r.balance_amount)>0).length} open</span><span>{scoped.length} total credits</span></div></div>
   <div className="clp-overview-stats"><Stat label="Total credit issued" value={formatMoney(sum(eligible,'credit_amount'))} accent="blue"/><Stat label="Amount received" value={formatMoney(sum(eligible,'total_received_amount'))} accent="green"/><Stat label="Overdue exposure" value={formatMoney(sum(eligible.filter(r=>r.due_date<today()),'balance_amount'))} accent="amber"/><Stat label="Pending approval · included" value={formatMoney(sum(eligible.filter(r=>r.approval_status.startsWith('Pending')),'balance_amount'))}/><Stat label="Correction · included" value={formatMoney(sum(eligible.filter(r=>r.approval_status.startsWith('Correction')),'balance_amount'))}/><Stat label="Rejected · excluded" value={formatMoney(sum(scoped.filter(r=>r.approval_status.startsWith('Rejected')),'balance_amount'))}/></div>
