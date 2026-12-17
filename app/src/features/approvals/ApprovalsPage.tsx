@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { TablePagination } from '../../components/tables/TablePagination';
 import { PageCard } from '../../components/ui/PageCard';
 import { StatusBadge } from '../../components/tables/StatusBadge';
 import { OrderTypeBadge } from '../../components/tables/OrderTypeBadge';
@@ -20,7 +19,6 @@ import {
 } from '../../services/testApproval.service';
 import { getTestOrderView } from '../../services/testOrderView.service';
 import { getEffectiveQty, getEffectiveValue } from '../../lib/orderLogic';
-import { getStatusRowClasses } from '../../lib/statusRowStyles';
 
 function normalizeWorkflow(value: string) {
   return value.toLowerCase().replace(/[^a-z]/g, '');
@@ -121,9 +119,9 @@ export function ApprovalsPage() {
     });
   }, [pendingOrders, search]);
 
-  const totalPages = Math.max(1, Math.ceil(filteredOrders.length / 15));
+  const totalPages = Math.max(1, Math.ceil(filteredOrders.length / 10));
   const currentPage = Math.min(page, totalPages);
-  const pageRows = filteredOrders.slice((currentPage - 1) * 15, currentPage * 15);
+  const pageRows = filteredOrders.slice((currentPage - 1) * 10, currentPage * 10);
   useEffect(() => { setPage(1); }, [search, reviewOrderId]);
   const counts = {
     pending: pendingOrders.filter((order) => !isManagerApprovalStage(order) && isPendingWorkflow(order)).length,
@@ -300,9 +298,9 @@ export function ApprovalsPage() {
           {filteredOrders.length === 0 ? <p className="rounded-xl border border-[#d9dee7] bg-white p-3 text-xs text-[#667085]">No pending orders found.</p> : null}
         </div>
 
-        <div className="hidden overflow-visible rounded-lg border border-[#263244] md:block">
-          <table className="w-full min-w-[980px] border-collapse text-left text-xs">
-            <thead className="bg-[#092e63] text-[10px] uppercase tracking-[0.08em] text-white">
+        <div className="hidden overflow-visible rounded-xl border border-[#dce5ef] bg-white md:block">
+          <table className="w-full min-w-[980px] border-collapse text-left text-[11px]">
+            <thead className="bg-gradient-to-b from-[#06b5bd] via-[#078ca2] to-[#075477] text-[10px] uppercase tracking-[0.04em] text-white">
               <tr>
                 <th className="px-2.5 py-2">Date & Time</th>
                 <th className="px-2.5 py-2">Order No</th>
@@ -317,7 +315,7 @@ export function ApprovalsPage() {
               </tr>
             </thead>
 
-            <tbody className="divide-y divide-[#263244] bg-[#111827]">
+            <tbody className="divide-y divide-[#e2e8f0] bg-[#f8fafc]">
               {pageRows.map((order, index) => {
                 const isManagerQueue = isManagerApprovalStage(order);
                 const displayStatus = isManagerQueue ? 'pending_manager_approval' : order.status;
@@ -330,18 +328,18 @@ export function ApprovalsPage() {
                 const openUpward = index >= Math.max(3, filteredOrders.length - 3);
 
                 return (
-                  <tr key={order.id} className={`${getStatusRowClasses(displayStatus)} cursor-pointer transition hover:brightness-110`} onClick={() => navigate(`/orders/${order.id}`)} title="Click to open order detail">
-                    <td className="whitespace-nowrap px-2.5 py-2 text-[#d8e3ee]">{formatDateTime(order.created_at)}</td>
-                    <td className="px-2.5 py-2 font-black leading-4 text-white">
+                  <tr key={order.id} className="cursor-pointer text-[#152238] transition-colors odd:bg-white even:bg-[#f4f7fb] hover:!bg-[#d9f9fc] focus-within:bg-[#d9f9fc]" onClick={() => navigate(`/orders/${order.id}`)} title="Click to open order detail">
+                    <td className="whitespace-nowrap px-2.5 py-2 text-[#334155]">{formatDateTime(order.created_at)}</td>
+                    <td className="px-2.5 py-2 font-bold leading-4 text-[#0f172a]">
                       <div>{order.final_order_no || order.order_no}</div>
-                      {order.final_order_no ? <div className="text-[10px] font-semibold text-[#8fa1b5]">Temp {order.order_no}</div> : null}
+                      {order.final_order_no ? <div className="text-[10px] font-semibold text-[#64748b]">Temp {order.order_no}</div> : null}
                     </td>
-                    <td className="px-2.5 py-2 text-[#d8e3ee]">{order.branch}</td>
+                    <td className="px-2.5 py-2 text-[#334155]">{order.branch}</td>
                     <td className="px-2.5 py-2"><OrderTypeBadge type={order.order_type} /></td>
-                    <td className="max-w-[220px] truncate px-2.5 py-2 text-[#d8e3ee]" title={getOrderForLabel(order)}>{getOrderForLabel(order)}</td>
-                    <td className="px-2.5 py-2 text-right font-black text-white">{totalQty}</td>
-                    <td className="whitespace-nowrap px-2.5 py-2 text-right font-black text-white">{formatMoney(totalValue)}</td>
-                    <td className="max-w-[190px] truncate px-2.5 py-2 text-[#d8e3ee]" title={order.approver?.full_name ?? '-'}>{order.approver?.full_name ?? '-'}</td>
+                    <td className="max-w-[220px] truncate px-2.5 py-2 text-[#334155]" title={getOrderForLabel(order)}>{getOrderForLabel(order)}</td>
+                    <td className="px-2.5 py-2 text-right font-bold text-[#0f172a]">{totalQty}</td>
+                    <td className="whitespace-nowrap px-2.5 py-2 text-right font-bold text-[#0f172a]">{formatMoney(totalValue)}</td>
+                    <td className="max-w-[190px] truncate px-2.5 py-2 text-[#334155]" title={order.approver?.full_name ?? '-'}>{order.approver?.full_name ?? '-'}</td>
                     <td className="px-2.5 py-2"><StatusBadge status={displayStatus} /></td>
                     <td className="relative px-2 py-1.5 text-center" onClick={(event) => event.stopPropagation()}>
                       <button
@@ -395,9 +393,18 @@ export function ApprovalsPage() {
               })}
             </tbody>
           </table>
-          {filteredOrders.length === 0 ? <p className="p-2.5 text-xs text-[#c7d2df]">No pending orders found.</p> : null}
+          {filteredOrders.length === 0 ? <p className="p-2.5 text-xs text-[#64748b]">No pending orders found.</p> : null}
         </div>
-        <TablePagination page={currentPage} onPageChange={setPage} total={filteredOrders.length} />
+        <nav aria-label="Approval queue pagination" className="flex flex-wrap items-center justify-between gap-3 border-t border-[#e2e8f0] bg-[#f8fbff] px-3 py-3 text-xs text-[#172554]">
+          <span aria-live="polite">Showing {filteredOrders.length === 0 ? 0 : (currentPage - 1) * 10 + 1} – {Math.min(currentPage * 10, filteredOrders.length)} of {filteredOrders.length} entries</span>
+          <div className="flex items-center overflow-hidden rounded-xl border border-[#e2e8f0] bg-white shadow-sm">
+            <button type="button" aria-label="Previous page" className="min-h-9 min-w-9 px-2 font-bold disabled:opacity-35" disabled={currentPage <= 1} onClick={() => setPage(currentPage - 1)}>‹</button>
+            {Array.from({ length: totalPages }, (_, index) => index + 1).map((pageNumber) => (
+              <button key={pageNumber} type="button" aria-label={`Page ${pageNumber}`} aria-current={currentPage === pageNumber ? 'page' : undefined} className={`min-h-9 min-w-9 rounded-lg px-2 font-semibold ${currentPage === pageNumber ? 'bg-gradient-to-b from-[#a855f7] to-[#6b21a8] text-white shadow-sm' : 'text-[#172554] hover:bg-[#eff6ff]'}`} onClick={() => setPage(pageNumber)}>{pageNumber}</button>
+            ))}
+            <button type="button" aria-label="Next page" className="min-h-9 min-w-9 px-2 font-bold disabled:opacity-35" disabled={currentPage >= totalPages} onClick={() => setPage(currentPage + 1)}>›</button>
+          </div>
+        </nav>
       </> : null}
 
       {isReviewPage ? (
@@ -427,10 +434,10 @@ export function ApprovalsPage() {
               <tbody className="divide-y divide-[#263244]">
                 {reviewQuery.data?.items.map((item) => (
                   <tr key={item.id} className="bg-[#111827]">
-                    <td className="px-2.5 py-2 font-black text-white">{item.part_no}</td>
-                    <td className="px-2.5 py-2 text-[#d8e3ee]">{item.description || '-'}</td>
-                    <td className="px-2.5 py-2 text-right text-[#d8e3ee]">{item.qty}</td>
-                    <td className="px-2.5 py-2 text-right text-[#d8e3ee]">{item.previous_30d_qty ?? 0}</td>
+                    <td className="px-2.5 py-2 font-bold text-[#0f172a]">{item.part_no}</td>
+                    <td className="px-2.5 py-2 text-[#334155]">{item.description || '-'}</td>
+                    <td className="px-2.5 py-2 text-right text-[#334155]">{item.qty}</td>
+                    <td className="px-2.5 py-2 text-right text-[#334155]">{item.previous_30d_qty ?? 0}</td>
                     <td className="px-2.5 py-2 text-right">
                       <input
                         className="w-20 rounded-md border border-[#263244] bg-[#0b1020] px-2 py-1 text-right text-xs text-white outline-none focus:border-[#82C8E5]"
@@ -439,8 +446,8 @@ export function ApprovalsPage() {
                         onChange={(event) => setEditedQty((current) => ({ ...current, [item.id]: event.target.value }))}
                       />
                     </td>
-                    <td className="px-2.5 py-2 text-right text-[#d8e3ee]">{item.dnp ?? 0}</td>
-                    <td className="px-2.5 py-2 text-right font-black text-white">₹{getEffectiveValue(item).toFixed(2)}</td>
+                    <td className="px-2.5 py-2 text-right text-[#334155]">{item.dnp ?? 0}</td>
+                    <td className="px-2.5 py-2 text-right font-bold text-[#0f172a]">₹{getEffectiveValue(item).toFixed(2)}</td>
                   </tr>
                 ))}
               </tbody>
