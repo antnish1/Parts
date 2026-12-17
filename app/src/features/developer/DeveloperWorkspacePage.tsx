@@ -139,7 +139,7 @@ export function DeveloperWorkspacePage() {
         <button type="button" aria-pressed={!showComments} style={{ color: !showComments ? "#ffffff" : "#334155" }} onClick={() => setShowComments(false)} className={`inline-flex items-center gap-2 rounded-md px-3 py-2 text-xs font-semibold ${!showComments ? "bg-[#123a68] !text-white" : "!text-slate-700 hover:bg-slate-100"}`}><Users className="h-4 w-4" style={{ color: !showComments ? "#ffffff" : "#334155" }} /> <span style={{ color: !showComments ? "#ffffff" : "#334155" }}>All User Profiles</span></button>
         <button type="button" aria-pressed={showComments} style={{ color: showComments ? "#ffffff" : "#334155" }} onClick={() => setShowComments(true)} className={`inline-flex items-center gap-2 rounded-md px-3 py-2 text-xs font-semibold ${showComments ? "bg-[#123a68] !text-white" : "!text-slate-700 hover:bg-slate-100"}`}><MessageSquare className="h-4 w-4" style={{ color: showComments ? "#ffffff" : "#334155" }} /> <span style={{ color: showComments ? "#ffffff" : "#334155" }}>Comments Inbox <span className="tabular-nums" style={{ color: "inherit" }}>({comments.length})</span></span></button>
       </div>
-      <div hidden={showComments} className="mt-2 rounded-lg border border-slate-200 bg-white p-2">
+      {!showComments ? <div className="mt-2 rounded-lg border border-slate-200 bg-white p-2">
         <div className="pc-contrast-dark -mx-2 -mt-2 mb-2 flex flex-wrap items-center justify-between gap-2 rounded-t-lg bg-gradient-to-r from-[#08234a] to-[#124780] px-3 py-2.5">
           <h2 className="flex items-center gap-2 text-xs font-bold !text-white"><Users className="h-5 w-5 !text-white" /> Users ({profilesIsError ? "Error" : profiles.length} Users)</h2><div className="flex items-center gap-2"><input aria-label="Search users from header" className="developer-header-search rounded-md bg-white px-3 py-1.5 text-[11px] !text-slate-800" placeholder="Search ID, name, branch or role..." value={profileSearch} onChange={(event) => { setProfileSearch(event.target.value); resetProfilePage(); }} /><button type="button" aria-label="Refresh users" title="Refresh users" className="developer-refresh p-1 !text-white" onClick={() => void refetch()}><RefreshCw className="h-5 w-5 !text-white" /></button></div>
         </div>
@@ -208,13 +208,11 @@ export function DeveloperWorkspacePage() {
             </div>
           </div>
         )}
-      </div>
-
-      <div hidden={!showComments} className="mt-2 rounded-lg border border-slate-200 bg-white p-2"><div className="pc-contrast-dark -mx-2 -mt-2 mb-2 rounded-t-lg bg-[#123a68] px-3 py-2.5 text-xs font-bold !text-white">Comments Inbox ({comments.length})</div><div>
+      </div> : <div className="mt-2 rounded-lg border border-slate-200 bg-white p-2"><div className="pc-contrast-dark -mx-2 -mt-2 mb-2 rounded-t-lg bg-[#123a68] px-3 py-2.5 text-xs font-bold !text-white">Comments Inbox ({comments.length})</div><div>
         {commentsLoading ? <p className="text-xs text-slate-600">Loading comments...</p> : null}
         <div className="overflow-x-auto rounded-md border border-slate-200"><table className="w-full min-w-[900px] border-collapse text-left text-xs"><thead className="bg-[#eaf2fa] text-[10px] uppercase tracking-[0.12em] text-[#173c70]"><tr><th className="px-2.5 py-2">Order</th><th className="px-2.5 py-2">Branch</th><th className="px-2.5 py-2">Status</th><th className="px-2.5 py-2">Comment</th><th className="px-2.5 py-2">By</th><th className="px-2.5 py-1 text-right">Action</th></tr></thead><tbody className="divide-y divide-slate-100">{comments.map((item) => <tr key={item.id}><td className="px-2.5 py-1 font-semibold text-slate-800">{item.final_order_no || item.order_no}</td><td className="px-2.5 py-1 text-slate-600">{item.branch}</td><td className="px-2.5 py-2"><StatusBadge status={item.status} /></td><td className="px-2.5 py-1 text-slate-600">{item.comment}</td><td className="px-2.5 py-1 text-slate-600">{item.created_by || '-'} • {item.created_at.slice(0, 10)}</td><td className="px-2.5 py-1 text-right"><Link className="font-semibold text-blue-700 hover:underline" to={`/orders/${item.order_id}`}>Open</Link></td></tr>)}</tbody></table>{comments.length === 0 ? <p className="p-2.5 text-xs text-slate-600">No recent comments.</p> : null}</div>
       </div>
-      </div>
+      </div>}
 
     </PageCard>
   );
