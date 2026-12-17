@@ -77,7 +77,7 @@ export function DelayedVorPage() {
   useEffect(() => { setPage(1); }, [search, bucket]);
   return (
     <PageCard eyebrow="VOR Monitoring" title="Delayed VOR" description="VOR orders where at least one item row is Processed or Partially Dispatched, grouped by processing age.">
-      <div className="mb-3 flex items-center justify-between rounded-xl bg-gradient-to-r from-[#08234a] via-[#0b3d81] to-[#1267b3] px-4 py-3 text-white"><div className="flex items-center gap-3"><ClockAlert className="h-7 w-7" /><div><h2 className="text-base font-bold">Delayed VOR</h2><p className="text-[11px] text-blue-100">Track processed VOR orders by aging</p></div></div><span className="rounded-full bg-white px-3 py-1 text-[10px] font-bold text-[#0b3d81]">VOR MONITORING</span></div><div className="mb-3 grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="pc-contrast-dark mb-3 flex items-center justify-between rounded-xl bg-gradient-to-r from-[#08234a] via-[#0b3d81] to-[#1267b3] px-4 py-3 text-white"><div className="flex items-center gap-3"><ClockAlert className="h-7 w-7" /><div><h2 className="text-base font-bold">Delayed VOR</h2><p className="text-[11px] text-blue-100">Track processed VOR orders by aging</p></div></div><span className="rounded-full bg-white px-3 py-1 text-[10px] font-bold text-[#0b3d81]">VOR MONITORING</span></div><div className="mb-3 grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
         {cards.map((card) => (
           <button
             key={card.key}
