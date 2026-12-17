@@ -57,3 +57,17 @@ export function isCreditDispatchPaymentStage(status: CreditDispatchProgressStatu
 export function isCreditDispatchOverdue(status: CreditDispatchProgressStatus) {
   return status === 'Payment Overdue' || status === 'Partial Payment - Overdue';
 }
+
+/** The original creator is authorized by the existing database ownership policy. */
+export function canRecordCreditDispatchPayment(
+  row: Pick<CreditDispatchRecord, 'created_by' | 'branch' | 'approval_status' | 'recovery_status' | 'credit_amount' | 'total_received_amount' | 'balance_amount' | 'due_date'>,
+  access: { currentRole: string; canPay: boolean; currentBranch: string; currentProfileId: string; saloniCrossOfficePayments: boolean },
+) {
+  const normalizeBranch = (value: string) => value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const isCreator = Boolean(access.currentProfileId && row.created_by === access.currentProfileId);
+  const existingAccess = access.canPay && (access.currentRole !== 'branch' || access.saloniCrossOfficePayments || normalizeBranch(row.branch) === normalizeBranch(access.currentBranch));
+  return (existingAccess || isCreator)
+    && Number(row.balance_amount) > 0
+    && row.recovery_status !== 'Closed'
+    && (row.approval_status === 'Pending Accounts Approval' || (row.approval_status === 'Approved' && isCreditDispatchPaymentStage(getCreditDispatchProgressStatus(row))));
+}

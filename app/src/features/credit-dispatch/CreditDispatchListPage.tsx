@@ -13,7 +13,7 @@ import {
   type CreditDispatchPaymentInput,
   type CreditDispatchRecord,
 } from '../../services/creditDispatch.service';
-import { creditDispatchProgressStatuses, getCreditDispatchProgressStatus, isCreditDispatchOverdue, isCreditDispatchPaymentStage } from '../../services/creditDispatchProgress';
+import { creditDispatchProgressStatuses, getCreditDispatchProgressStatus, isCreditDispatchOverdue, canRecordCreditDispatchPayment } from '../../services/creditDispatchProgress';
 
 const today = new Date().toISOString().slice(0, 10);
 const paymentModes = ['Cash', 'UPI', 'Bank', 'Cheque', 'Adjustment', 'Other'] as const;
@@ -177,7 +177,7 @@ function PaymentDialog({ row, isBusy, onClose, onSubmit }: { row: CreditDispatch
   );
 }
 
-type ActionProps = { row: CreditDispatchRecord; currentRole: string; canPay: boolean; canCorrect: boolean; currentBranch: string; saloniCrossOfficePayments: boolean; isBusy: boolean; onApproval: (row: CreditDispatchRecord, action: CreditDispatchApprovalAction) => void; onPayment: (row: CreditDispatchRecord) => void; compact?: boolean };
+type ActionProps = { row: CreditDispatchRecord; currentRole: string; canPay: boolean; canCorrect: boolean; currentBranch: string; currentProfileId: string; saloniCrossOfficePayments: boolean; isBusy: boolean; onApproval: (row: CreditDispatchRecord, action: CreditDispatchApprovalAction) => void; onPayment: (row: CreditDispatchRecord) => void; compact?: boolean };
 
 function normalizeActionBranch(value: string | null | undefined) {
   return String(value ?? '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
@@ -190,11 +190,10 @@ function canReviewStage(row: CreditDispatchRecord, role: string) {
   return false;
 }
 
-function RowActions({ row, currentRole, canPay, canCorrect, currentBranch, saloniCrossOfficePayments, isBusy, onApproval, onPayment, compact }: ActionProps) {
-  const progressStatus = getCreditDispatchProgressStatus(row);
+function RowActions({ row, currentRole, canPay, canCorrect, currentBranch, currentProfileId, saloniCrossOfficePayments, isBusy, onApproval, onPayment, compact }: ActionProps) {
   const showCorrection = canCorrect && ['Correction Requested by Accounts', 'Correction Requested by Manager'].includes(row.approval_status) && normalizeActionBranch(row.branch) === normalizeActionBranch(currentBranch);
   const showApproval = canReviewStage(row, currentRole);
-  const showPayment = canPay && (currentRole !== 'branch' || saloniCrossOfficePayments || normalizeActionBranch(row.branch) === normalizeActionBranch(currentBranch)) && Number(row.balance_amount) > 0 && row.recovery_status !== 'Closed' && (row.approval_status === 'Pending Accounts Approval' || (row.approval_status === 'Approved' && isCreditDispatchPaymentStage(progressStatus)));
+  const showPayment = canRecordCreditDispatchPayment(row, { currentRole, canPay, currentBranch, currentProfileId, saloniCrossOfficePayments });
 
   if (showCorrection) return <Link to={`/credit-dispatch/${row.id}/edit`}><Button type="button" className={compact ? 'cd-action cd-action--correct px-3 py-1.5 text-xs' : 'cd-action cd-action--correct w-full'}><RotateCcw className="h-4 w-4" />Edit & Resubmit</Button></Link>;
   if (!showApproval && !showPayment) return <span className="text-xs font-medium text-slate-400">—</span>;
@@ -328,7 +327,7 @@ export function CreditDispatchListPage() {
     });
   }, [kpiFilter, rows, searchText, statusFilter]);
 
-  const actionProps = { currentRole, canPay, canCorrect, saloniCrossOfficePayments, currentBranch: profile?.branch ?? '', isBusy, onApproval: (row: CreditDispatchRecord, action: CreditDispatchApprovalAction) => setApprovalTarget({ row, action }), onPayment: (row: CreditDispatchRecord) => setPaymentTarget(row) };
+  const actionProps = { currentRole, canPay, canCorrect, saloniCrossOfficePayments, currentBranch: profile?.branch ?? '', currentProfileId: profile?.isActive === true ? profile.id : '', isBusy, onApproval: (row: CreditDispatchRecord, action: CreditDispatchApprovalAction) => setApprovalTarget({ row, action }), onPayment: (row: CreditDispatchRecord) => setPaymentTarget(row) };
 
   return (
     <div data-cd-theme="tracker" className="cd-shell cd-tracker w-full max-w-none space-y-4 pb-20 xl:pb-0">
