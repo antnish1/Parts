@@ -34,6 +34,7 @@ import { brandLogoSrc } from '../assets/brandLogo';
 import { RoleAwareNav, type NavItem } from './RoleAwareNav';
 import { MobileRoleNav } from './MobileRoleNav';
 import { PortalHeader, type ThemePreference, type LayoutPreference } from './PortalHeader';
+import './portal-preferences.css';
 
 const navItems: NavItem[] = [
   { to: '/', label: 'Home', icon: Home, desktopIcon: LayoutDashboard, desktopGroup: 'Overview', desktopOrder: 0 },
