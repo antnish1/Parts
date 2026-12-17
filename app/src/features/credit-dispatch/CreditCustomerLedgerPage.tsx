@@ -20,6 +20,7 @@ export function CreditCustomerLedgerPage() {
  const [office,setOffice]=useState('All');
  const [search,setSearch]=useState('');
  const [page,setPage]=useState(1);
+ useEffect(()=>{setPage(1);},[search,filter,office,tab]);
  const query=useQuery({queryKey:['credit-customer-ledger',customerId],queryFn:()=>getCreditCustomerLedger(customerId),enabled:!!customerId,refetchOnMount:'always'});
  if(!customerId)return <p>Missing customer ID.</p>;
  if(query.isLoading)return <p>Loading customer ledger...</p>;
@@ -36,7 +37,6 @@ export function CreditCustomerLedgerPage() {
  const currentPage=Math.min(page,Math.max(1,Math.ceil(totalRows/15)));
  const creditPageRows=searched.slice((currentPage-1)*15,currentPage*15);
  const transactionPageRows=transactions.slice((currentPage-1)*15,currentPage*15);
- useEffect(()=>{setPage(1);},[search,filter,office,tab]);
  const exportLedger=()=>{const book=XLSX.utils.book_new();XLSX.utils.book_append_sheet(book,XLSX.utils.json_to_sheet(filtered.map(row=>({Dispatch:row.dispatch_no,Office:row.branch,Document:row.document_no,Issued:row.document_date,Due:row.due_date,Credit:row.credit_amount,Received:row.total_received_amount,Balance:row.balance_amount,Approval:row.approval_status,Status:statusOf(row)}))),'Credits');XLSX.utils.book_append_sheet(book,XLSX.utils.json_to_sheet(transactions),'Transactions');XLSX.writeFile(book,'customer-ledger.xlsx')};
  return <div data-cd-theme="ledger" className="cd-shell clp-shell">
  <header className="clp-hero">
