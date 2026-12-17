@@ -1,4 +1,5 @@
 import { useLocation } from 'react-router-dom';
+import './page-skeleton.css';
 
 type Variant = 'table' | 'dashboard' | 'form' | 'detail';
 function chooseVariant(path: string): Variant {
