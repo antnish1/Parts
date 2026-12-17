@@ -1,6 +1,7 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
+import { TablePagination } from '../../components/tables/TablePagination';
 import { PageCard } from '../../components/ui/PageCard';
 import { StatusBadge } from '../../components/tables/StatusBadge';
 import { OrderTypeBadge } from '../../components/tables/OrderTypeBadge';
@@ -76,6 +77,7 @@ export function ApprovalsPage() {
   const isReviewPage = !!reviewOrderId;
   const [message, setMessage] = useState('');
   const [search, setSearch] = useState('');
+  const [page, setPage] = useState(1);
   const [busyId, setBusyId] = useState('');
   const [editedQty, setEditedQty] = useState<Record<string, string>>({});
   const [openActionMenuId, setOpenActionMenuId] = useState('');
@@ -119,6 +121,10 @@ export function ApprovalsPage() {
     });
   }, [pendingOrders, search]);
 
+  const totalPages = Math.max(1, Math.ceil(filteredOrders.length / 15));
+  const currentPage = Math.min(page, totalPages);
+  const pageRows = filteredOrders.slice((currentPage - 1) * 15, currentPage * 15);
+  useEffect(() => { setPage(1); }, [search, queue]);
   const counts = {
     pending: pendingOrders.filter((order) => !isManagerApprovalStage(order) && isPendingWorkflow(order)).length,
     manager: pendingOrders.filter((order) => isManagerApprovalStage(order)).length,
@@ -236,7 +242,7 @@ export function ApprovalsPage() {
         {isLoading ? <p className="text-xs text-[#c7d2df]">Loading approvals...</p> : null}
 
         <div className="space-y-2 md:hidden">
-          {filteredOrders.map((order) => {
+          {pageRows.map((order) => {
             const isManagerQueue = isManagerApprovalStage(order);
             const displayStatus = isManagerQueue ? 'pending_manager_approval' : order.status;
             const totalQty = getOrderTotalQty(order);
@@ -311,7 +317,7 @@ export function ApprovalsPage() {
             </thead>
 
             <tbody className="divide-y divide-[#263244] bg-[#111827]">
-              {filteredOrders.map((order, index) => {
+              {pageRows.map((order, index) => {
                 const isManagerQueue = isManagerApprovalStage(order);
                 const displayStatus = isManagerQueue ? 'pending_manager_approval' : order.status;
                 const approveAction = (role === 'manager' || role === 'director') ? 'managerApprove' : isManagerQueue ? 'managerApprove' : 'approve';
@@ -390,6 +396,7 @@ export function ApprovalsPage() {
           </table>
           {filteredOrders.length === 0 ? <p className="p-2.5 text-xs text-[#c7d2df]">No pending orders found.</p> : null}
         </div>
+        <TablePagination page={currentPage} onPageChange={setPage} total={filteredOrders.length} />
       </> : null}
 
       {isReviewPage ? (
