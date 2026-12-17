@@ -287,6 +287,11 @@ export function CreditDispatchListPage() {
   const [kpiFilter, setKpiFilter] = useState<KpiKey>('Pending Approval');
   const [approvalTarget, setApprovalTarget] = useState<{ row: CreditDispatchRecord; action: CreditDispatchApprovalAction } | null>(null);
   const [paymentTarget, setPaymentTarget] = useState<CreditDispatchRecord | null>(null);
+  const [density,setDensity] = useState<'compact'|'comfortable'>('compact');
+  const [showCreated,setShowCreated] = useState(false);
+  const [sortBy,setSortBy] = useState<SortKey>('newest');
+  const [branchFilter,setBranchFilter] = useState('');
+  const [quickView,setQuickView] = useState<CreditDispatchRecord|null>(null);
 
   const dispatchQuery = useQuery({ queryKey: ['credit-dispatches'], queryFn: getCreditDispatches, refetchInterval: 30000 });
   const approvalMutation = useMutation({ mutationFn: (input: { id: string; action: CreditDispatchApprovalAction; note: string }) => updateCreditDispatchApproval(input.id, input.action, input.note, profile?.id), onSuccess: async () => { setApprovalTarget(null); await queryClient.invalidateQueries({ queryKey: ['credit-dispatches'] }); } });
@@ -311,37 +316,77 @@ export function CreditDispatchListPage() {
   const isBusy = approvalMutation.isPending || paymentMutation.isPending;
   useEffect(() => { if (approvalMutation.isSuccess || paymentMutation.isSuccess) { void Promise.all([queryClient.invalidateQueries({queryKey:['credit-customers']}),queryClient.invalidateQueries({queryKey:['credit-customer-ledger']}),queryClient.invalidateQueries({queryKey:['credit-aging']})]); } }, [approvalMutation.isSuccess,paymentMutation.isSuccess,queryClient]);
 
+  const branchOptions = useMemo(()=>[...new Set(rows.map(row=>row.branch).filter(Boolean))].sort(),[rows]);
   const filteredRows = useMemo(() => {
     const q = searchText.trim().toLowerCase();
-    return rows.filter((row) => {
+    const matching = rows.filter(row => {
       const progressStatus = getCreditDispatchProgressStatus(row);
       const matchesKpiFilter = matchesKpi(row, kpiFilter);
       const matchesStatus = statusFilter === 'All' || progressStatus === statusFilter;
-      const matchesSearch = !q || [row.dispatch_no, row.branch, row.customer_name, row.customer_type, row.mobile_no, row.document_type, row.document_no, progressStatus, row.credit_amount, row.balance_amount].some((value) => String(value ?? '').toLowerCase().includes(q));
-      return matchesKpiFilter && matchesStatus && matchesSearch;
+      const matchesBranch = !branchFilter || row.branch === branchFilter;
+      const matchesSearch = !q || [row.dispatch_no,row.branch,row.customer_name,row.customer_type,row.mobile_no,row.document_type,row.document_no,progressStatus,row.credit_amount,row.balance_amount].some(value=>String(value??'').toLowerCase().includes(q));
+      return matchesKpiFilter&&matchesStatus&&matchesBranch&&matchesSearch;
     });
-  }, [kpiFilter, rows, searchText, statusFilter]);
+    return [...matching].sort((a,b)=>sortBy==='balance' ? Number(b.balance_amount)-Number(a.balance_amount) :
+      sortBy==='due' ? a.due_date.localeCompare(b.due_date) : new Date(b.created_at).getTime()-new Date(a.created_at).getTime());
+  }, [kpiFilter,rows,searchText,statusFilter,branchFilter,sortBy]);
 
   const actionProps = { currentRole, canPay, canCorrect, saloniCrossOfficePayments, currentBranch: profile?.branch ?? '', currentProfileId: profile?.isActive === true ? profile.id : '', isBusy, onApproval: (row: CreditDispatchRecord, action: CreditDispatchApprovalAction) => setApprovalTarget({ row, action }), onPayment: (row: CreditDispatchRecord) => setPaymentTarget(row) };
 
   return (
-    <div data-cd-theme="tracker" className="cd-shell cd-tracker w-full max-w-none space-y-4 pb-20 xl:pb-0">
-      <div className="flex flex-col gap-3 rounded-3xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between"><div><p className="text-[11px] font-black uppercase tracking-[0.18em] text-blue-600">Credit Dispatch</p><h1 className="mt-1 text-xl font-black text-slate-950">Payment Recovery Tracker</h1><p className="mt-1 text-sm font-semibold text-slate-500">Approve requests, record payments, and track pending receipts.</p></div>{currentRole === 'branch' ? <Link to="/credit-dispatch/new"><Button className="w-full sm:w-auto"><Plus className="h-4 w-4" />New Request</Button></Link> : null}</div>
-      <div className="w-full overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
-        <div className="flex min-w-[1050px] divide-x divide-slate-200 sm:min-w-0">
-          <KpiCard label="Pending Approval" count={kpiData['Pending Approval'].count} amount={kpiData['Pending Approval'].amount} icon={Clock} selected={kpiFilter === 'Pending Approval'} onClick={() => { setKpiFilter('Pending Approval'); setStatusFilter('All'); }} />
-          <KpiCard label="Overdue" count={kpiData.Overdue.count} amount={kpiData.Overdue.amount} icon={AlertTriangle} selected={kpiFilter === 'Overdue'} onClick={() => { setKpiFilter('Overdue'); setStatusFilter('All'); }} />
-          <KpiCard label="Pending Payment" count={kpiData['Pending Payment'].count} amount={kpiData['Pending Payment'].amount} icon={IndianRupee} selected={kpiFilter === 'Pending Payment'} onClick={() => { setKpiFilter('Pending Payment'); setStatusFilter('All'); }} />
-          <KpiCard label="Rejected" count={kpiData.Rejected.count} amount={kpiData.Rejected.amount} icon={XCircle} selected={kpiFilter === 'Rejected'} onClick={() => { setKpiFilter('Rejected'); setStatusFilter('All'); }} />
-          <KpiCard label="Closed" count={kpiData.Closed.count} amount={kpiData.Closed.amount} icon={CheckCircle2} selected={kpiFilter === 'Closed'} onClick={() => { setKpiFilter('Closed'); setStatusFilter('All'); }} />
-          <KpiCard label="Correction" count={kpiData.Correction.count} amount={kpiData.Correction.amount} icon={RotateCcw} selected={kpiFilter === 'Correction'} onClick={() => { setKpiFilter('Correction'); setStatusFilter('All'); }} />
-          <KpiCard label="All" count={kpiData.All.count} amount={kpiData.All.amount} icon={CreditCard} selected={kpiFilter === 'All'} onClick={() => { setKpiFilter('All'); setStatusFilter('All'); }} />
+    <div data-cd-theme="tracker" className="cd-shell cd-tracker cd-pro w-full max-w-none pb-16 xl:pb-0">
+      <header className="cd-pro-hero">
+        <div className="cd-pro-hero-title"><div className="cd-pro-mark"><CreditCard size={19}/></div>
+          <div><p className="cd-pro-eyebrow">Parts Connect / Operations</p><h1>Credit Dispatch</h1></div>
         </div>
-      </div>
-      <div className="rounded-3xl border border-slate-200 bg-white p-3 shadow-sm"><div className="mb-3 grid gap-2 md:grid-cols-[1fr_220px]"><label className="flex items-center gap-2 rounded-2xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-500"><Search className="h-4 w-4" /><input className="min-w-0 flex-1 bg-transparent text-sm font-bold text-slate-800 outline-none placeholder:text-slate-400" value={searchText} onChange={(event) => setSearchText(event.target.value)} placeholder="Search dispatch, customer, mobile, branch, document..." /></label><select className="rounded-2xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-bold text-slate-700 outline-none" value={statusFilter} onChange={(event) => setStatusFilter(event.target.value)}>{['All', ...creditDispatchProgressStatuses].map((status) => <option key={status} value={status}>{status}</option>)}</select></div>
-        {approvalMutation.error || paymentMutation.error ? <div className="mb-3 rounded-2xl border border-red-200 bg-red-50 p-3 text-sm font-bold text-red-700">{((approvalMutation.error || paymentMutation.error) as Error).message || 'Could not complete action.'}</div> : null}
-        {dispatchQuery.isLoading ? <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">{Array.from({ length: 6 }).map((_, index) => <div key={index} className="h-56 animate-pulse rounded-3xl bg-slate-100" />)}</div> : dispatchQuery.error ? <div className="rounded-3xl border border-red-200 bg-red-50 p-5 text-sm font-bold text-red-700">Could not load Credit Dispatch records.</div> : rows.length === 0 ? <div className="grid place-items-center rounded-3xl border border-dashed border-slate-300 bg-slate-50 px-4 py-12 text-center"><FileSignature className="h-10 w-10 text-blue-500" /><h2 className="mt-3 text-lg font-black text-slate-950">No credit dispatch yet</h2><p className="mt-1 max-w-md text-sm font-semibold text-slate-500">Create the first digitally signed credit dispatch request from branch login.</p>{currentRole === 'branch' ? <Link to="/credit-dispatch/new" className="mt-4"><Button><Plus className="h-4 w-4" />Create Request</Button></Link> : null}</div> : filteredRows.length === 0 ? <div className="rounded-3xl border border-dashed border-slate-300 bg-slate-50 p-8 text-center text-sm font-bold text-slate-500">No records match this search/filter.</div> : <><DesktopTable rows={filteredRows} actionProps={actionProps} /><div className="grid gap-3 md:grid-cols-2 xl:hidden">{filteredRows.map((row) => <DispatchCard key={row.id} row={row} {...actionProps} />)}</div></>}
-      </div>
+        <div className="cd-pro-top-actions">
+          <Link to="/credit-dispatch/customers" className="cd-pro-top-link" title="Customer Credit Ledger" aria-label="Customer Credit Ledger"><LayoutGrid size={17}/><span>Customer Ledger</span></Link>
+          <Link to="/credit-dispatch/customers/aging" className="cd-pro-top-link" title="Aging Report" aria-label="Aging Report"><Clock size={17}/><span>Aging</span></Link>
+          {currentRole==='branch'&&<Link to="/credit-dispatch/new" className="cd-pro-top-new"><Plus size={16}/><span>New Credit</span></Link>}
+        </div>
+      </header>
+      <nav className="cd-pro-kpi-scroll" aria-label="Filter credit dispatches by status">
+        <div className="cd-pro-kpi-track">
+          <KpiCard label="Pending Approval" count={kpiData['Pending Approval'].count} amount={kpiData['Pending Approval'].amount} icon={Clock} selected={kpiFilter==='Pending Approval'} onClick={()=>{setKpiFilter('Pending Approval');setStatusFilter('All');}}/>
+          <KpiCard label="Overdue" count={kpiData.Overdue.count} amount={kpiData.Overdue.amount} icon={AlertTriangle} selected={kpiFilter==='Overdue'} onClick={()=>{setKpiFilter('Overdue');setStatusFilter('All');}}/>
+          <KpiCard label="Pending Payment" count={kpiData['Pending Payment'].count} amount={kpiData['Pending Payment'].amount} icon={IndianRupee} selected={kpiFilter==='Pending Payment'} onClick={()=>{setKpiFilter('Pending Payment');setStatusFilter('All');}}/>
+          <KpiCard label="Rejected" count={kpiData.Rejected.count} amount={kpiData.Rejected.amount} icon={XCircle} selected={kpiFilter==='Rejected'} onClick={()=>{setKpiFilter('Rejected');setStatusFilter('All');}}/>
+          <KpiCard label="Closed" count={kpiData.Closed.count} amount={kpiData.Closed.amount} icon={CheckCircle2} selected={kpiFilter==='Closed'} onClick={()=>{setKpiFilter('Closed');setStatusFilter('All');}}/>
+          <KpiCard label="Correction" count={kpiData.Correction.count} amount={kpiData.Correction.amount} icon={RotateCcw} selected={kpiFilter==='Correction'} onClick={()=>{setKpiFilter('Correction');setStatusFilter('All');}}/>
+          <KpiCard label="All" count={kpiData.All.count} amount={kpiData.All.amount} icon={CreditCard} selected={kpiFilter==='All'} onClick={()=>{setKpiFilter('All');setStatusFilter('All');}}/>
+        </div>
+      </nav>
+      <section className="cd-pro-workspace" aria-label="Credit dispatch records">
+       <div className="cd-pro-toolbar">
+        <label className="cd-pro-search"><Search size={16} aria-hidden="true"/><input aria-label="Search credit dispatches" value={searchText} onChange={event=>setSearchText(event.target.value)} placeholder="Find dispatch, customer, mobile, document…"/>{searchText&&<button type="button" aria-label="Clear search" onClick={()=>setSearchText('')}><X size={14}/></button>}</label>
+        <label className="cd-pro-filter-select"><ListFilter size={15}/><span className="sr-only">Approval or payment status</span><select aria-label="Filter by status" value={statusFilter} onChange={event=>setStatusFilter(event.target.value)}><option value="All">All stages</option>{creditDispatchProgressStatuses.map(status=><option key={status} value={status}>{status}</option>)}</select></label>
+        <label className="cd-pro-filter-select cd-pro-branch"><span className="sr-only">Branch</span><select aria-label="Filter by branch" value={branchFilter} onChange={event=>setBranchFilter(event.target.value)}><option value="">All branches</option>{branchOptions.map(branch=><option key={branch} value={branch}>{branch.replace(/_/g,' ')}</option>)}</select></label>
+        <label className="cd-pro-filter-select cd-pro-sort"><ArrowDownUp size={15}/><span className="sr-only">Sort credits</span><select aria-label="Sort credits" value={sortBy} onChange={event=>setSortBy(event.target.value as SortKey)}><option value="newest">Newest</option><option value="due">Due first</option><option value="balance">Highest balance</option></select></label>
+        <button className="cd-pro-tool-icon" type="button" aria-pressed={density==='compact'} title={density==='compact'?'Switch to comfortable density':'Switch to compact density'} aria-label="Toggle table density" onClick={()=>setDensity(density==='compact'?'comfortable':'compact')}><LayoutGrid size={17}/></button>
+        <button className="cd-pro-tool-icon" type="button" aria-pressed={showCreated} title={showCreated?'Hide created date':'Show created date'} aria-label="Toggle created date column" onClick={()=>setShowCreated(!showCreated)}><Clock size={17}/></button>
+        {(searchText||branchFilter||statusFilter!=='All'||sortBy!=='newest')&&<button className="cd-pro-reset" type="button" onClick={()=>{setSearchText('');setBranchFilter('');setStatusFilter('All');setSortBy('newest');}} title="Clear search and filters">Clear</button>}
+       </div>
+       <div className="cd-pro-results"><span><strong>{filteredRows.length}</strong> records · {kpiFilter}</span><span>Amounts shown in INR · KPI totals = original credit</span></div>
+       {approvalMutation.error||paymentMutation.error?<div className="cd-pro-error" role="alert">{((approvalMutation.error||paymentMutation.error) as Error).message||'Could not complete action.'}</div>:null}
+       {dispatchQuery.isLoading?<div className="cd-pro-loading" role="status">Loading credits…</div>:
+        dispatchQuery.error?<div className="cd-pro-error" role="alert">Could not load Credit Dispatch records.</div>:
+        rows.length===0?<div className="cd-pro-empty">No credit dispatch records yet. {currentRole==='branch'&&<Link to="/credit-dispatch/new">Create a credit request</Link>}</div>:
+        filteredRows.length===0?<div className="cd-pro-empty">No matching credit records. <button type="button" onClick={()=>{setSearchText('');setBranchFilter('');setStatusFilter('All');setKpiFilter('All');}}>Show all</button></div>:
+        <><DesktopTable rows={filteredRows} actionProps={actionProps} density={density} showCreated={showCreated} onQuickView={setQuickView}/>
+         <div className="cd-pro-mobile-list grid gap-2 md:grid-cols-2 xl:hidden">{filteredRows.map(row=><DispatchCard key={row.id} row={row} {...actionProps}/>)}</div></>}
+      </section>
+      {quickView&&<div className="cd-pro-drawer-layer" onMouseDown={()=>setQuickView(null)} role="presentation">
+        <aside className="cd-pro-drawer" role="dialog" aria-modal="true" aria-label="Credit quick view" onMouseDown={event=>event.stopPropagation()}>
+         <div className="cd-pro-drawer-head"><div><p>Credit Dispatch / Quick View</p><h2>{quickView.dispatch_no||'Credit request'}</h2></div><button type="button" title="Close quick view" aria-label="Close quick view" onClick={()=>setQuickView(null)}><X size={18}/></button></div>
+         <div className="cd-pro-drawer-content">
+          <h3>{quickView.customer_name}</h3><p>{quickView.mobile_no||'No mobile'} · {quickView.branch.replace(/_/g,' ')}</p>
+          <div className="cd-pro-drawer-finance"><div><span>Original credit</span><strong>{formatMoney(quickView.credit_amount)}</strong></div><div><span>Received</span><strong>{formatMoney(quickView.total_received_amount)}</strong></div><div><span>Outstanding balance</span><strong>{formatMoney(quickView.balance_amount)}</strong></div></div>
+          <dl><div><dt>Approval / payment state</dt><dd>{getCreditDispatchProgressStatus(quickView)}</dd></div><div><dt>Document</dt><dd>{quickView.document_type} {quickView.document_no||''}</dd></div><div><dt>Created</dt><dd>{formatCompactDate(quickView.created_at)}</dd></div><div><dt>Due date</dt><dd>{formatCompactDate(quickView.due_date)} · {getDueInDays(quickView).label}</dd></div></dl>
+          <div className="cd-pro-drawer-links"><Link to={`/credit-dispatch/${quickView.id}`}>Open full details <Eye size={15}/></Link>{quickView.customer_id&&<Link to={'/credit-dispatch/customers/ledger?id='+quickView.customer_id}>Customer ledger <LayoutGrid size={15}/></Link>}</div>
+         </div>
+         <div className="cd-pro-drawer-footer"><RowActions row={quickView} {...actionProps} compact/></div>
+        </aside>
+      </div>}
       {approvalTarget ? <ApprovalDialog row={approvalTarget.row} action={approvalTarget.action} isBusy={isBusy} onClose={() => setApprovalTarget(null)} onSubmit={(note) => approvalMutation.mutate({ id: approvalTarget.row.id, action: approvalTarget.action, note })} /> : null}
       {paymentTarget ? <PaymentDialog row={paymentTarget} isBusy={isBusy} onClose={() => setPaymentTarget(null)} onSubmit={(input) => paymentMutation.mutate(input)} /> : null}
     </div>
