@@ -83,10 +83,10 @@ export function DelayedVorPage() {
             key={card.key}
             type="button"
             onClick={() => setBucket(card.key)}
-            className={`rounded-xl border p-3 text-left ${bucket === card.key ? card.activeClass : 'border-[#d9dee7] bg-white'}`}
+            className={`flex min-h-14 items-center justify-between gap-3 rounded-xl border px-3 py-2 text-left ${bucket === card.key ? card.activeClass : 'border-[#d9dee7] bg-white'}`}
           >
             <p className="text-[10px] font-black uppercase tracking-[0.12em] text-[#667085]">{card.label}</p>
-            <p className={`mt-1 text-xl font-black ${card.countClass}`}>{card.count}</p>
+            <p className={`shrink-0 text-right text-xl font-black tabular-nums ${card.countClass}`}>{card.count}</p>
           </button>
         ))}
       </div>
