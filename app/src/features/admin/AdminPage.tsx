@@ -9,7 +9,7 @@ import { getTestTrackingMeta, type TrackingMeta } from '../../services/testTrack
 import { getStatusRowClasses } from '../../lib/statusRowStyles';
 import type { TestOrder } from '../../services/testData.service';
 
-const pageSize = 10;
+const pageSize = 15;
 
 type SortKey = 'created_at' | 'order_type' | 'order_for' | 'branch' | 'order_no' | 'status' | 'qty' | 'value';
 

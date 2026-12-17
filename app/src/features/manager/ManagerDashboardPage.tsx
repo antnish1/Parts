@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react';
+import { TablePagination } from '../../components/tables/TablePagination';
+import { useEffect, useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { PageCard } from '../../components/ui/PageCard';
 import { getLatestInventoryReportDate, getManagerInventoryLookup, getManagerInventoryTransactions } from '../../services/managerInventory.service';
@@ -27,6 +28,8 @@ function downloadCsv(filename: string, header: string[], rows: Array<Array<strin
 
 export function ManagerDashboardPage() {
   const [inventorySearch, setInventorySearch] = useState('');
+  const [inventoryPage, setInventoryPage] = useState(1);
+  const [movementPage, setMovementPage] = useState(1);
   const [inventoryBranch, setInventoryBranch] = useState('all');
   const [inventoryDate, setInventoryDate] = useState('');
 
@@ -52,6 +55,11 @@ export function ManagerDashboardPage() {
 
   const inventoryRows = hasInventorySearch ? inventoryQuery.data ?? [] : [];
   const txnRows = hasInventorySearch ? txnQuery.data ?? [] : [];
+  const invPage = Math.min(inventoryPage, Math.max(1, Math.ceil(inventoryRows.length / 15)));
+  const txnPage = Math.min(movementPage, Math.max(1, Math.ceil(txnRows.length / 15)));
+  const pagedInventory = inventoryRows.slice((invPage - 1) * 15, invPage * 15);
+  const pagedMovements = txnRows.slice((txnPage - 1) * 15, txnPage * 15);
+  useEffect(() => { setInventoryPage(1); setMovementPage(1); }, [inventorySearch, inventoryBranch, inventoryDate]);
   const inventoryBranches = useMemo(() => {
     const map = new Map<string, string>();
     inventoryRows.forEach((row) => {
@@ -118,7 +126,7 @@ export function ManagerDashboardPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#263244]">
-                {inventoryRows.map((row) => (
+                {pagedInventory.map((row) => (
                   <tr key={row.id} className="bg-[#111827]">
                     <td className="px-2.5 py-2 font-black text-white">{row.branch_key ?? '-'}</td>
                     <td className="px-2.5 py-2 text-[#d8e3ee]">{row.branch_code}</td>
@@ -134,6 +142,7 @@ export function ManagerDashboardPage() {
                 ))}
               </tbody>
             </table>
+            <TablePagination page={invPage} onPageChange={setInventoryPage} total={inventoryRows.length} />
             {inventoryRows.length === 0 ? <p className="p-2.5 text-xs text-[#c7d2df]">No inventory rows found for this part number.</p> : null}
           </div>
         ) : null}
@@ -158,7 +167,7 @@ export function ManagerDashboardPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#263244]">
-                {txnRows.map((row) => (
+                {pagedMovements.map((row) => (
                   <tr key={row.id} className="bg-[#111827]">
                     <td className="px-2.5 py-2 font-black text-white">{row.branch_key ?? '-'}</td>
                     <td className="px-2.5 py-2 text-[#d8e3ee]">{row.branch_code}</td>
@@ -172,6 +181,7 @@ export function ManagerDashboardPage() {
                 ))}
               </tbody>
             </table>
+            <TablePagination page={txnPage} onPageChange={setMovementPage} total={txnRows.length} />
             {txnRows.length === 0 ? <p className="p-2.5 text-xs text-[#c7d2df]">No movement rows found for this part/date/branch.</p> : null}
           </div>
         </div>

@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react';
+import { TablePagination } from '../../components/tables/TablePagination';
+import { useEffect, useMemo, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useNavigate } from 'react-router-dom';
 import { CheckCircle2, CircleAlert, FilePlus2, Landmark, Layers3, Pencil, Search, ShieldAlert, Trash2, WalletCards } from 'lucide-react';
@@ -24,6 +25,7 @@ export function TadaTrackingPage() {
   const queryClient = useQueryClient();
   const { profile } = useAuth();
   const [search, setSearch] = useState('');
+  const [page, setPage] = useState(1);
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('ALL');
   const [deleteTarget, setDeleteTarget] = useState<TadaDispatch | null>(null);
   const [developerMessage, setDeveloperMessage] = useState('');
@@ -77,6 +79,10 @@ export function TadaTrackingPage() {
     navigate(`/ta-da/${item.id}`);
   }
 
+  const totalPages = Math.max(1, Math.ceil(visible.length / 15));
+  const currentPage = Math.min(page, totalPages);
+  const pageRows = visible.slice((currentPage - 1) * 15, currentPage * 15);
+  useEffect(() => { setPage(1); }, [search, statusFilter]);
   return (
     <PageCard eyebrow="Operations" title="TA/DA Bill Tracking" description="Track SVR movement from branch dispatch through HQ and Accounts receipt.">
       <div className="sticky top-0 z-10 -mx-1 rounded-lg bg-white/95 px-1 pb-2 backdrop-blur md:static md:bg-transparent md:p-0">
@@ -130,7 +136,7 @@ export function TadaTrackingPage() {
       {isLoading ? <p className="mt-2 text-xs font-bold text-[#64748b]">Loading TA/DA dispatches…</p> : null}
 
       <div className="mt-2 space-y-2 md:hidden">
-        {visible.map((item) => {
+        {pageRows.map((item) => {
           const meta = getTadaStatusMeta(item.status);
           return <div key={item.id} role="button" tabIndex={0} onClick={() => navigate(`/ta-da/${item.id}`)} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') navigate(`/ta-da/${item.id}`); }} className={`relative w-full cursor-pointer overflow-hidden rounded-lg border p-2.5 text-left shadow-[0_1px_2px_rgba(15,23,42,0.04)] ${meta.surfaceClass}`}>
             <span className={`absolute inset-y-0 left-0 w-1 ${meta.accentClass}`} />
@@ -161,6 +167,7 @@ export function TadaTrackingPage() {
         {!isLoading && visible.length === 0 ? <p className="p-4 text-center text-xs font-bold text-[#64748b]">No TA/DA dispatches found.</p> : null}
       </div>
 
+      <TablePagination page={currentPage} onPageChange={setPage} total={visible.length} />
       <TadaListDeveloperDeleteDialog open={Boolean(deleteTarget)} dispatchNo={deleteTarget?.dispatch_no ?? ''} busy={deleteMutation.isPending} onCancel={() => setDeleteTarget(null)} onConfirm={(reason) => deleteTarget && deleteMutation.mutate({ id: deleteTarget.id, reason })} />
     </PageCard>
   );

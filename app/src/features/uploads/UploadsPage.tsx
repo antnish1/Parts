@@ -1,3 +1,4 @@
+import { TablePagination } from '../../components/tables/TablePagination';
 import { useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { PageCard } from '../../components/ui/PageCard';
@@ -154,6 +155,9 @@ export function UploadsPage() {
   }
 
   const previewRows = statusResult?.previewRows ?? [];
+  const [previewPage, setPreviewPage] = useState(1);
+  const currentPreviewPage = Math.min(previewPage, Math.max(1, Math.ceil(previewRows.length / 15)));
+  const pagedPreview = previewRows.slice((currentPreviewPage - 1) * 15, currentPreviewPage * 15);
   const canApplyStatus = statusRows.length > 0 && !!statusResult?.previewRows && (statusResult?.updated ?? 0) > 0 && !isStatusUploading;
   const canDownloadStatusReport = !!statusResult?.reportRows?.length && !isStatusUploading;
 
@@ -200,7 +204,7 @@ export function UploadsPage() {
           {statusMessage ? <p className="mt-2 whitespace-pre-wrap text-xs font-semibold text-[#101827]">{statusMessage}</p> : null}
           {statusMeta ? <p className="mt-1 text-[11px] text-[#6D8196]">Last file: {statusMeta.file} • {new Date(statusMeta.at).toLocaleString('en-IN')}</p> : null}
           {statusResult ? <div className="mt-2 grid grid-cols-5 gap-2 text-xs"><p className="text-[#667085]">Total: <b className="text-[#101827]">{statusResult.total}</b></p><p className="text-[#667085]">Chunks: <b className="text-[#101827]">{statusResult.inserted}</b></p><p className="text-[#667085]">Matched: <b className="text-[#101827]">{statusResult.updated}</b></p><p className="text-[#667085]">Skipped: <b className="text-[#101827]">{statusResult.skipped}</b></p><p className="text-[#667085]">Failed: <b className="text-[#101827]">{statusResult.failed}</b></p></div> : null}
-          {previewRows.length ? <div className="mt-3 max-h-64 overflow-auto rounded-lg border border-[#d9dee7] bg-[#ffffff] text-[11px]"><table className="w-full min-w-[760px] border-collapse"><thead className="bg-[#f3f6fb] text-left uppercase tracking-[0.08em] text-[#667085]"><tr><th className="px-2 py-2">Result</th><th className="px-2 py-2">Order No</th><th className="px-2 py-2">Part No</th><th className="px-2 py-2">Billed</th><th className="px-2 py-2">Current</th><th className="px-2 py-2">Reason</th></tr></thead><tbody>{previewRows.slice(0, 50).map((row, index) => <tr key={`${row.orderNo}-${row.partNo}-${index}`} className="border-t border-[#edf1f6]"><td className="px-2 py-2 font-black text-[#101827]">{row.status}</td><td className="px-2 py-2">{row.orderNo}</td><td className="px-2 py-2 font-black">{row.partNo}</td><td className="px-2 py-2">{row.billedQty ?? '-'}</td><td className="px-2 py-2">{row.currentRowStatus ?? '-'} {row.currentBilledQty !== undefined ? `• billed ${row.currentBilledQty}` : ''}</td><td className="px-2 py-2">{row.warning || row.reason}</td></tr>)}</tbody></table>{previewRows.length > 50 ? <p className="border-t border-[#edf1f6] p-2 text-[#667085]">Showing first 50 preview rows out of {previewRows.length}.</p> : null}</div> : null}
+          {previewRows.length ? <div className="mt-3 max-h-64 overflow-auto rounded-lg border border-[#d9dee7] bg-[#ffffff] text-[11px]"><table className="w-full min-w-[760px] border-collapse"><thead className="bg-[#f3f6fb] text-left uppercase tracking-[0.08em] text-[#667085]"><tr><th className="px-2 py-2">Result</th><th className="px-2 py-2">Order No</th><th className="px-2 py-2">Part No</th><th className="px-2 py-2">Billed</th><th className="px-2 py-2">Current</th><th className="px-2 py-2">Reason</th></tr></thead><tbody>{pagedPreview.map((row, index) => <tr key={`${row.orderNo}-${row.partNo}-${index}`} className="border-t border-[#edf1f6]"><td className="px-2 py-2 font-black text-[#101827]">{row.status}</td><td className="px-2 py-2">{row.orderNo}</td><td className="px-2 py-2 font-black">{row.partNo}</td><td className="px-2 py-2">{row.billedQty ?? '-'}</td><td className="px-2 py-2">{row.currentRowStatus ?? '-'} {row.currentBilledQty !== undefined ? `• billed ${row.currentBilledQty}` : ''}</td><td className="px-2 py-2">{row.warning || row.reason}</td></tr>)}</tbody></table>{<TablePagination page={currentPreviewPage} onPageChange={setPreviewPage} total={previewRows.length} />}</div> : null}
           {statusResult?.errors.length ? <div className="mt-2 max-h-24 overflow-auto rounded-md border border-[#d9dee7] bg-[#f8fafc] p-2 text-[11px] text-[#475569]">{statusResult.errors.slice(0, 10).map((item) => <p key={item}>{item}</p>)}</div> : null}
         </section>
 
