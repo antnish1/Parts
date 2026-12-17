@@ -90,3 +90,20 @@
 .pc-app .pc-content > .pd-root > nav[aria-label='Table pagination'] {
   margin-top: auto !important;
 }
+
+/* Delayed VOR: occupy the available page height and dock pagination at the bottom,
+   including when the selected aging bucket contains zero or one order. */
+.pc-app .pc-content [data-page-title='Delayed VOR'] {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+.pc-app .pc-content [data-page-title='Delayed VOR'] > div {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+.pc-app .pc-content [data-page-title='Delayed VOR'] nav[aria-label='Table pagination'] {
+  margin-top: auto;
+}
