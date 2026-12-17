@@ -671,3 +671,23 @@ html::-webkit-scrollbar, body::-webkit-scrollbar,
   width: 0;
   height: 0;
 }
+
+/* Developer workspace: prevent light-pro/global button resets from hiding the action label. */
+.developer-create-user-button,
+[data-theme='light-pro'] .developer-create-user-button,
+[data-theme='light-pro'] .pc-contrast-dark .developer-create-user-button {
+  background-color: #0866c6 !important;
+  color: #ffffff !important;
+  border-color: #0866c6 !important;
+  opacity: 1;
+}
+.developer-create-user-button:hover,
+[data-theme='light-pro'] .developer-create-user-button:hover {
+  background-color: #0754a5 !important;
+  color: #ffffff !important;
+}
+.developer-create-user-button svg,
+[data-theme='light-pro'] .developer-create-user-button svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
