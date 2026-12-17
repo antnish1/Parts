@@ -93,7 +93,8 @@ export function DelayedVorPage() {
       <div className="mb-3 flex items-center gap-2 rounded-xl border border-[#d9dee7] bg-white px-3 py-2"><ClockAlert className="h-4 w-4 text-[#0f4c81]" /><input className="min-w-0 flex-1 bg-transparent text-sm font-semibold text-[#0f172a] outline-none" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search order, branch, customer or machine" /></div>
       {isLoading ? <p className="text-xs text-[#667085]">Loading delayed VOR orders...</p> : null}
       {error ? <p className="rounded-xl border border-red-200 bg-red-50 p-3 text-xs font-semibold text-red-700">Could not load delayed VOR orders.</p> : null}
-      <div className="overflow-x-auto rounded-lg border border-[#d9dee7] bg-white">
+      <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-lg border border-[#d9dee7] bg-white">
+        <div className="overflow-x-auto">
         <table className="w-full min-w-[960px] border-collapse text-left text-xs">
           <thead className="bg-[#f3f6fb] text-[10px] uppercase tracking-[0.12em] text-[#344054]"><tr><th className="px-3 py-2">Age</th><th className="px-3 py-2">Processed At</th><th className="px-3 py-2">Order No</th><th className="px-3 py-2">Branch</th><th className="px-3 py-2">Customer</th><th className="px-3 py-2">Machine</th><th className="px-3 py-2">Status</th></tr></thead>
           <tbody className="divide-y divide-[#e4e7ec]">
@@ -101,6 +102,7 @@ export function DelayedVorPage() {
           </tbody>
         </table>
         {!isLoading && visibleOrders.length === 0 ? <p className="p-4 text-center text-xs font-semibold text-[#667085]">No VOR orders in this aging category.</p> : null}
+        </div>
       <TablePagination page={currentPage} onPageChange={setPage} total={visibleOrders.length} />
       </div>
     </PageCard>
