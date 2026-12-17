@@ -297,7 +297,7 @@ export function CreditDispatchListPage() {
 
   const dispatchQuery = useQuery({ queryKey: ['credit-dispatches'], queryFn: getCreditDispatches, refetchInterval: 30000 });
   const approvalMutation = useMutation({ mutationFn: (input: { id: string; action: CreditDispatchApprovalAction; note: string }) => updateCreditDispatchApproval(input.id, input.action, input.note, profile?.id), onSuccess: async () => { setApprovalTarget(null);setQuickView(null); await queryClient.invalidateQueries({ queryKey: ['credit-dispatches'] }); } });
-  const paymentMutation = useMutation({ mutationFn: (input: CreditDispatchPaymentInput) => addCreditDispatchPayment(input), onSuccess: async () => { setPaymentTarget(null);setQuickView(null); await queryClient.invalidateQueries({ queryKey: ['credit-dispatches'] }); } });
+  const paymentMutation = useMutation({ mutationFn: (input: CreditDispatchPaymentInput) => addCreditDispatchPayment(input), onSuccess: async () => { setPaymentTarget(null); await queryClient.invalidateQueries({ queryKey: ['credit-dispatches'] }); } });
 
   const rows = dispatchQuery.data ?? [];
   const kpiData = useMemo(() => {
@@ -316,7 +316,7 @@ export function CreditDispatchListPage() {
   const saloniCrossOfficePayments = currentRole === 'branch' && profile?.isActive === true && profile?.id === '6a4fad26-55bb-4894-a2cd-e2b2cfa070e8';
   const canCorrect = currentRole === 'branch';
   const isBusy = approvalMutation.isPending || paymentMutation.isPending;
-  useEffect(() => { if (approvalMutation.isSuccess || paymentMutation.isSuccess) { void Promise.all([queryClient.invalidateQueries({queryKey:['credit-customers']}),queryClient.invalidateQueries({queryKey:['credit-customer-ledger']}),queryClient.invalidateQueries({queryKey:['credit-aging']})]); } }, [approvalMutation.isSuccess,paymentMutation.isSuccess,queryClient]);
+  useEffect(() => { if (approvalMutation.isSuccess || paymentMutation.isSuccess) { setQuickView(null); void Promise.all([queryClient.invalidateQueries({queryKey:['credit-customers']}),queryClient.invalidateQueries({queryKey:['credit-customer-ledger']}),queryClient.invalidateQueries({queryKey:['credit-aging']})]); } }, [approvalMutation.isSuccess,paymentMutation.isSuccess,queryClient]);
 
   const branchOptions = useMemo(()=>[...new Set(rows.map(row=>row.branch).filter(Boolean))].sort(),[rows]);
   const filteredRows = useMemo(() => {
