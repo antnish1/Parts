@@ -1,3 +1,4 @@
+import { TablePagination } from '../../components/tables/TablePagination';
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { useAuth } from '../../auth/useAuth';
 import { ChevronDown, ChevronRight } from 'lucide-react';
@@ -34,6 +35,8 @@ function rowKey(row: TestDocketRow) {
 
 function isRowReceived(row: TestDocketRow) {
   const status = statusKey(row.item_status || row.order_status);
+  const currentPage = Math.min(page, Math.max(1, Math.ceil(rows.length / 15)));
+  const pageRows = rows.slice((currentPage - 1) * 15, currentPage * 15);
   return (row.billed_qty > 0 && row.received_qty >= row.billed_qty) || status === 'received' || status === 'issued';
 }
 
@@ -47,6 +50,7 @@ export function DocketScannerPage() {
   const [docketNo, setDocketNo] = useState('');
   const [scannerStatus, setScannerStatus] = useState('Idle');
   const [rows, setRows] = useState<TestDocketRow[]>([]);
+  const [page, setPage] = useState(1);
   const [busyId, setBusyId] = useState('');
   const [expandedRows, setExpandedRows] = useState<Record<string, boolean>>({});
   const [isScanning, setIsScanning] = useState(false);
@@ -201,7 +205,7 @@ export function DocketScannerPage() {
           <p className="mt-2 text-[11px] text-[#c7d2df]">Search is restricted to Docket No only. Invoice, order, machine, customer and part fields are not used here.</p>
 
           <div className="mt-3 space-y-2 md:hidden">
-            {rows.map((row) => {
+            {pageRows.map((row) => {
               const isReceived = isRowReceived(row);
               const key = rowKey(row);
               const isExpanded = !!expandedRows[key];
@@ -231,7 +235,7 @@ export function DocketScannerPage() {
                 <tr><th className="px-2 py-2">View</th><th className="px-2 py-2">Order Type</th><th className="px-2 py-2">Docket</th><th className="px-2 py-2">Invoice</th><th className="px-2 py-2">Part</th><th className="px-2 py-2">Description</th><th className="px-2 py-2">Order For</th>{showCustomerColumn ? <th className="px-2 py-2">Customer</th> : null}<th className="px-2 py-2 text-right">Billed</th><th className="px-2 py-2 text-right">Received</th><th className="px-2 py-2">Order</th><th className="px-2 py-2">Branch</th><th className="px-2 py-2">Row Status</th><th className="px-2 py-2 text-right">Action</th></tr>
               </thead>
               <tbody className="divide-y divide-[#263244] bg-[#111827]">
-                {rows.map((row) => {
+                {pageRows.map((row) => {
                   const isReceived = isRowReceived(row);
                   const key = rowKey(row);
                   const isExpanded = !!expandedRows[key];
@@ -247,6 +251,7 @@ export function DocketScannerPage() {
                 })}
               </tbody>
             </table>
+            <TablePagination page={currentPage} onPageChange={setPage} total={rows.length} />
           </div> : null}
         </div>
       </div>
