@@ -1,0 +1,26 @@
+html body #root [data-page-title="Delayed VOR"] {background:#eef6f9!important;}
+html body #root [data-page-title="Delayed VOR"] .pc-page-heading {min-height:64px;display:flex;align-items:center;}
+html body #root [data-page-title="Delayed VOR"] .pc-page-title {font-size:24px!important;letter-spacing:.02em;color:#143c50!important;}
+html body #root [data-page-title="Delayed VOR"] .pc-page-eyebrow {display:none!important;}
+html body #root [data-page-title="Delayed VOR"] .dvor-cards {grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;}
+html body #root .dvor-cards button {min-height:100px!important;background:linear-gradient(135deg,#fbfdfe,#eaf5f8)!important;border:1px solid #d4e4eb!important;box-shadow:0 3px 8px #153e5010!important;padding:12px!important;transform:none;}
+html body #root .dvor-cards button[aria-pressed=true] {border-color:#1593aa!important;background:linear-gradient(135deg,#f5fcfd,#dff2f7)!important;}
+html body #root .dvor-card-copy {align-self:flex-start;min-width:0;}
+html body #root .dvor-card-copy p:first-child {font-size:11px!important;letter-spacing:0!important;}
+html body #root .dvor-card-copy p:last-child {text-align:left!important;font-size:24px!important;margin-top:4px;}
+html body #root .dvor-art {width:76px;height:76px;object-fit:contain;flex-shrink:0;}
+html body #root .dvor-records {background:#fff;border:1px solid #dbe5eb;border-radius:12px;padding:10px;}
+html body #root .dvor-search {width:min(100%,320px);min-height:34px;margin-bottom:10px!important;padding:4px 8px!important;}
+html body #root .dvor-table {flex:0 0 auto!important;min-height:0!important;height:auto!important;border-color:#e1e8ec!important;}
+html body #root .dvor-table thead,html body #root .dvor-table th {background:#e9f1f5!important;color:#435763!important;}
+html body #root .dvor-table td,html body #root .dvor-table th {padding:7px 12px!important;}
+html body #root .dvor-table tbody tr:nth-child(even) {background:#f7fafc!important;}
+html body #root .dvor-table tbody tr:hover {background:#e5f3f8!important;}
+html body #root .dvor-table nav[aria-label="Table pagination"] > div > span {display:none!important;}
+@keyframes dvor-pulse {0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+html body #root :is(.dvor-cards button,.dvor-table .pc-status-badge,.dvor-table button) {transition:transform 150ms ease-in-out;transform-origin:center;}
+@media(hover:hover) and (pointer:fine){html body #root :is(.dvor-cards button,.dvor-table .pc-status-badge,.dvor-table button):hover:not(:disabled){animation:dvor-pulse 700ms ease-in-out infinite;}}
+html body #root :is(.dvor-cards button,.dvor-table .pc-status-badge,.dvor-table button):active:not(:disabled){animation:none;transform:scale(.9);}
+@media(prefers-reduced-motion:reduce){html body #root :is(.dvor-cards button,.dvor-table .pc-status-badge,.dvor-table button){animation:none!important;transition:none!important;transform:none!important;}}
+@media(max-width:1000px){html body #root [data-page-title="Delayed VOR"] .dvor-cards{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:480px){html body #root .dvor-art{width:44px;height:44px;}html body #root [data-page-title="Delayed VOR"] .pc-page-title{font-size:20px!important;}html body #root .dvor-cards button{padding:8px!important;gap:4px;}}

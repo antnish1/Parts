@@ -102,3 +102,13 @@
 .pc-app [data-page-title="New Order"] form.new-order-form .new-order-footer {
   background: transparent !important;
 }
+
+/* Compact stacked cards, scoped to Create New Order. */
+.pc-app [data-page-title="New Order"]:has(.new-order-form) { padding:6px !important; }
+.pc-app [data-page-title="New Order"]:has(.new-order-form) > .pc-page-body { margin:8px 0 0 !important; padding:0 !important; }
+.pc-app [data-page-title="New Order"] form.new-order-form { display:grid; grid-template-columns:minmax(0,1fr); gap:8px; margin:0 !important; padding:0 !important; }
+.pc-app [data-page-title="New Order"] .new-order-upper { display:grid; grid-template-columns:minmax(0,1fr); gap:8px; margin:0 !important; }
+.pc-app [data-page-title="New Order"] form.new-order-form section.new-order-panel { width:100%; min-width:0; margin:0 !important; padding:16px; border-radius:12px; }
+.pc-app [data-page-title="New Order"] .new-order-fields { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+@media(max-width:1023px) { .pc-app [data-page-title="New Order"] .new-order-fields { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:639px) { .pc-app [data-page-title="New Order"] .new-order-fields { grid-template-columns:minmax(0,1fr); } .pc-app [data-page-title="New Order"] form.new-order-form section.new-order-panel { padding:12px; } }

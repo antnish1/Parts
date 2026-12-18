@@ -63,7 +63,7 @@ function SubmenuItem({ item, role, collapsed }: { item: NavItem; role?: UserRole
     return <NavLink
       to={destination}
       title={label}
-      className={`pc-nav-link relative flex items-center justify-center rounded-md px-2.5 py-1.5 text-xs font-extrabold transition ${childActive ? 'bg-[#82C8E5] text-[#000080]' : 'text-[#d8e3ee] hover:bg-[#263244] hover:text-white'}`}
+      className={`pc-nav-link pc-sidebar-tab relative flex items-center justify-center rounded-md px-2.5 py-1.5 text-xs font-extrabold transition ${childActive ? 'bg-[#82C8E5] text-[#000080]' : 'text-[#d8e3ee] hover:bg-[#263244] hover:text-white'}`}
     >
       <PageIcon route={item.to} label={label} fallback={Icon} className="h-7 w-7" />
       {typeof item.badge === 'number' ? <span className="pc-nav-badge absolute right-1 top-1 h-2 w-2 rounded-full bg-[#dc2626]" /> : null}
@@ -74,7 +74,7 @@ function SubmenuItem({ item, role, collapsed }: { item: NavItem; role?: UserRole
     <button
       type="button"
       onClick={() => setOpen((value) => !value)}
-      className={`pc-nav-link relative flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-xs font-extrabold transition ${childActive ? 'bg-[#82C8E5] text-[#000080]' : 'text-[#d8e3ee] hover:bg-[#263244] hover:text-white'}`}
+      className={`pc-nav-link pc-sidebar-tab ${childActive ? 'pc-sidebar-tab-selected' : ''} relative flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-xs font-extrabold transition ${childActive ? 'bg-[#82C8E5] text-[#000080]' : 'text-[#d8e3ee] hover:bg-[#263244] hover:text-white'}`}
       aria-expanded={open}
     >
       <PageIcon route={item.to} label={label} fallback={Icon} className="h-7 w-7" />
@@ -118,8 +118,8 @@ export function RoleAwareNav({ items, role, collapsed = false }: RoleAwareNavPro
               to={item.to}
               title={collapsed ? label : undefined}
               className={({ isActive }) =>
-                `pc-nav-link relative flex items-center rounded-md px-2.5 py-1.5 text-xs font-extrabold transition ${collapsed ? 'justify-center gap-0' : 'gap-2'} ${
-                  isActive ? 'bg-[#82C8E5] text-[#000080]' : 'text-[#d8e3ee] hover:bg-[#263244] hover:text-white'
+                `pc-nav-link pc-sidebar-tab relative flex items-center rounded-md px-2.5 py-1.5 text-xs font-extrabold transition ${collapsed ? 'justify-center gap-0' : 'gap-2'} ${
+                  isActive ? 'pc-sidebar-tab-selected bg-[#82C8E5] text-[#000080]' : 'text-[#d8e3ee] hover:bg-[#263244] hover:text-white'
                 }`
               }
             >
