@@ -3,7 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { PageSkeleton } from './PageSkeleton';
 
 function isChunkError(value: unknown) {
-  const message = value instanceof Error ? [value.message, String(value.cause ?? '')].join(' ') : String(value ?? '');
+  const message = value instanceof Error ? [value.message, String((value as Error & { cause?: unknown }).cause ?? '')].join(' ') : String(value ?? '');
   return /Failed to fetch dynamically imported module|Importing a module script failed|ChunkLoadError|Loading chunk [^ ]+ failed|Failed to load module script|error loading dynamically imported module|Unable to preload CSS/i.test(message);
 }
 
