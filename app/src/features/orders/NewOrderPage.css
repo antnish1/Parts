@@ -61,3 +61,30 @@
 .pc-app .new-order-form .new-order-pulse-item:not(:disabled) { animation-delay:.3s; }
 .pc-app .new-order-form .new-order-pulse-upload:not(:has(input:disabled)) { animation-delay:.6s; }
 @media (prefers-reduced-motion:reduce) { .pc-app .new-order-form .new-order-pulse:not(:disabled):not(:has(input:disabled)) { animation:none; } }
+
+/* White/cyan field-first Parts Builder. */
+.pc-app [data-page-title="New Order"]:has(.new-order-form),
+.pc-app [data-page-title="New Order"]:has(.new-order-form) > .pc-page-heading,
+.pc-app [data-page-title="New Order"] form.new-order-form section.new-order-panel,
+.pc-app[data-theme="light-pro"] [data-page-title="New Order"] form.new-order-form section.new-order-panel,
+.pc-app[data-theme="light-pro"] [data-page-title="New Order"] form.new-order-form .new-order-search { background:#fff !important; background-image:none !important; }
+.pc-app [data-page-title="New Order"] form.new-order-form input:not([type=file]),
+.pc-app [data-page-title="New Order"] form.new-order-form select,
+.pc-app [data-page-title="New Order"] form.new-order-form textarea { background:#fff !important; border-color:#dce5eb !important; }
+.pc-app [data-page-title="New Order"] form.new-order-form select:has(option:checked:not([value=""])),
+.pc-app [data-page-title="New Order"] form.new-order-form input:focus:not([type=file]),
+.pc-app [data-page-title="New Order"] form.new-order-form select:focus { background:#cffafe !important; border-color:#06b6d4 !important; }
+.pc-app [data-page-title="New Order"] form.new-order-form .new-order-search input:not([type=file]) { background:transparent !important; border:0 !important; box-shadow:none !important; }
+.pc-app [data-page-title="New Order"] form.new-order-form .new-order-primary,
+.pc-app [data-page-title="New Order"] form.new-order-form .new-order-secondary { background:#0891b2 !important; color:#fff !important; border-color:#0891b2 !important; }
+.pc-app [data-page-title="New Order"] form.new-order-form .new-order-total { background:#fff !important; }
+.pc-app [data-page-title="New Order"] form.new-order-form .new-order-lines { border:0 !important; background:#fff !important; }
+.new-order-line { display:grid; grid-template-columns:minmax(0,2fr) minmax(64px,1fr) minmax(0,1fr) minmax(0,2.4fr) minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr) 30px; gap:10px; align-items:end; padding:8px 0; }
+.new-order-line + .new-order-line { border-top:1px solid #dce5eb; }
+.new-order-line-field { display:flex; flex-direction:column; gap:5px; min-width:0; }
+.pc-app .new-order-form .new-order-line-label { display:block; color:#102b46 !important; font-size:11px; font-weight:700; text-transform:none; letter-spacing:0; margin-bottom:3px; }
+.pc-app .new-order-form .new-order-line-field input { width:100%; min-width:0; height:36px; }
+.new-order-line-value { display:flex; align-items:center; min-height:36px; padding:6px 9px; border:1px solid #dce5eb; border-radius:9px; color:#102b46; background:#fff; overflow-wrap:anywhere; font-size:12px; }
+.new-order-line-remove { height:36px; display:grid; place-items:center; }
+@media(max-width:1000px) { .new-order-line { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+@media(max-width:639px) { .new-order-line { grid-template-columns:repeat(2,minmax(0,1fr)); } }

@@ -194,19 +194,19 @@
   /* New Order */
   [data-theme='light-pro'] [data-page-title='New Order'] form > div:first-child > section {
     border-color: var(--pc-border) !important;
-    background: #e8f4fa !important;
+    background: #ffffff !important;
     box-shadow: none !important;
   }
 
   [data-theme='light-pro'] [data-page-title='New Order'] form > section {
     border-color: var(--pc-border-strong) !important;
-    background: #e8f4fa !important;
+    background: #ffffff !important;
     box-shadow: none !important;
   }
 
-  [data-theme='light-pro'] [data-page-title='New Order'] form > section > .new-order-table {
+  [data-theme='light-pro'] [data-page-title='New Order'] form > section > .new-order-lines {
     border-color: var(--pc-border) !important;
-    background: #e8f4fa !important;
+    background: #ffffff !important;
   }
 
   [data-theme='light-pro'] [data-page-title='New Order'] form > section > .new-order-footer {
