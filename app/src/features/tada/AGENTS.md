@@ -110,3 +110,7 @@ Do not let frontend role checks replace backend permission checks. Receipt, crea
 - If the selected missing-HQ SVR is the final/only row in the dispatch, delete the complete TA/DA dispatch instead. Before the cascading delete, write a permanent external audit snapshot so the deleted dispatch/SVR/receipt/event history remains recoverable. The UI must warn that the complete dispatch will be removed and return to the TA/DA list after success.
 - Offer the **Received** / **Delete** missing-HQ popup only to Manager and Developer. Do not show or grant these actions to Accounts, Director, Branch users, or already-received SVRs. Backend authorization is mandatory.
 - The existing MISSING_HQ and unacknowledged-at-Accounts safeguards, confirmed Delete popup, and full actor/role audit remain mandatory. Normal Accounts receipt permissions are unchanged. (2026-11-17: removed Accounts and Director late-HQ missing-SVR action permission.)
+
+
+## Tracking reference redesign (2026-12-18)
+Use six separate artwork KPI filter cards, role-prioritized ordering, transparent heading and compact desktop table. Existing prepared 3D portal icons are interim artwork; do not invent download or view actions. Preserve mobile cards, developer controls and receipt logic. Desktop and mobile use the same paginated rows; nested controls must not trigger row keyboard navigation.
