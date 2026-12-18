@@ -3,6 +3,8 @@ const path = require('path');
 
 function patch(filePath, from, to, label) {
   let source = fs.readFileSync(filePath, 'utf8');
+  // Approval Queue intentionally has no KPI cards; do not reintroduce their values.
+  if (label === 'approval KPI values' && !source.includes('className="mb-3 grid grid-cols-2 gap-2 md:grid-cols-4"')) return;
   if (source.includes(to)) return;
   if (!source.includes(from)) throw new Error(`${label} marker not found`);
   source = source.replace(from, to);
@@ -11,6 +13,8 @@ function patch(filePath, from, to, label) {
 
 function patchRegex(filePath, regex, to, label) {
   let source = fs.readFileSync(filePath, 'utf8');
+  // The cards were deliberately removed; keep prebuild/predev idempotent.
+  if (label === 'approval interactive KPI cards' && !source.includes('className="mb-3 grid grid-cols-2 gap-2 md:grid-cols-4"')) return;
   if (source.includes(to)) return;
   if (!regex.test(source)) {
     if (label === 'approval interactive KPI cards') {
