@@ -75,3 +75,29 @@ html body #root .track-reference button.pc-kpi-card::after { width:28px !importa
 .track-calendar-grid button:disabled { opacity:.35; cursor:not-allowed; }
 .track-date-reset { margin-top:8px; font-size:11px; color:#006a78; }
 @media(max-width:900px){html body #root .track-reference > div:has(> .track-date-filter){grid-template-columns:minmax(0,1fr) minmax(0,1fr);}html body #root .track-reference > div:has(> .track-date-filter) > .track-header-title{grid-column:1/-1;font-size:20px;}html body #root .track-reference > div:has(> .track-date-filter)>input:not([type=date]){grid-column:1/-1 !important;} .track-date-trigger{white-space:normal; height:auto; min-height:38px;}}
+
+/* Record badges and controls only: transforms do not affect table layout. */
+@keyframes track-record-pulse {
+  0%,100% { transform:scale(1); }
+  50% { transform:scale(1.08); }
+}
+html body #root :is(.track-reference table .pc-status-badge, .track-reference table td:nth-child(4) > span.inline-flex, .track-reference table .track-comment-count-badge, .track-reference table button, .track-reference .space-y-2.md\\:hidden .pc-status-badge, .track-reference .space-y-2.md\\:hidden span.inline-flex.rounded-full, .track-reference .space-y-2.md\\:hidden .track-comment-count-badge, .track-reference > div:last-child button) {
+  transform-origin:center;
+  transition:transform 150ms ease-in-out;
+}
+@media (hover:hover) and (pointer:fine) {
+  html body #root :is(.track-reference table .pc-status-badge, .track-reference table td:nth-child(4) > span.inline-flex, .track-reference table .track-comment-count-badge, .track-reference table button, .track-reference .space-y-2.md\\:hidden .pc-status-badge, .track-reference .space-y-2.md\\:hidden span.inline-flex.rounded-full, .track-reference .space-y-2.md\\:hidden .track-comment-count-badge, .track-reference > div:last-child button):hover:not(:disabled) {
+    animation:track-record-pulse 700ms ease-in-out infinite;
+  }
+}
+html body #root :is(.track-reference table .pc-status-badge, .track-reference table td:nth-child(4) > span.inline-flex, .track-reference table .track-comment-count-badge, .track-reference table button, .track-reference .space-y-2.md\\:hidden .pc-status-badge, .track-reference .space-y-2.md\\:hidden span.inline-flex.rounded-full, .track-reference .space-y-2.md\\:hidden .track-comment-count-badge, .track-reference > div:last-child button):active:not(:disabled) {
+  animation:none;
+  transform:scale(.9);
+}
+@media (prefers-reduced-motion:reduce) {
+  html body #root :is(.track-reference table .pc-status-badge, .track-reference table td:nth-child(4) > span.inline-flex, .track-reference table .track-comment-count-badge, .track-reference table button, .track-reference .space-y-2.md\\:hidden .pc-status-badge, .track-reference .space-y-2.md\\:hidden span.inline-flex.rounded-full, .track-reference .space-y-2.md\\:hidden .track-comment-count-badge, .track-reference > div:last-child button), html body #root :is(.track-reference table .pc-status-badge, .track-reference table td:nth-child(4) > span.inline-flex, .track-reference table .track-comment-count-badge, .track-reference table button, .track-reference .space-y-2.md\\:hidden .pc-status-badge, .track-reference .space-y-2.md\\:hidden span.inline-flex.rounded-full, .track-reference .space-y-2.md\\:hidden .track-comment-count-badge, .track-reference > div:last-child button):hover, html body #root :is(.track-reference table .pc-status-badge, .track-reference table td:nth-child(4) > span.inline-flex, .track-reference table .track-comment-count-badge, .track-reference table button, .track-reference .space-y-2.md\\:hidden .pc-status-badge, .track-reference .space-y-2.md\\:hidden span.inline-flex.rounded-full, .track-reference .space-y-2.md\\:hidden .track-comment-count-badge, .track-reference > div:last-child button):active {
+    animation:none !important;
+    transition:none !important;
+    transform:none !important;
+  }
+}
