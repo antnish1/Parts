@@ -89,20 +89,6 @@
 @media(max-width:1000px) { .new-order-line { grid-template-columns:repeat(4,minmax(0,1fr)); } }
 @media(max-width:639px) { .new-order-line { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 
-/* Shared mechanical texture, scoped to the New Order page only. */
-.pc-app [data-page-title="New Order"]:has(.new-order-form) {
-  background-color: #f8fbfc !important;
-  background-image: url("../../../WhatsApp Image 2026-12-18 at 15.33.24.jpeg") !important;
-  background-position: center;
-  background-size: cover;
-  background-repeat: no-repeat;
-}
-.pc-app [data-page-title="New Order"]:has(.new-order-form) > .pc-page-heading,
-.pc-app [data-page-title="New Order"] form.new-order-form,
-.pc-app [data-page-title="New Order"] form.new-order-form .new-order-footer {
-  background: transparent !important;
-}
-
 /* Compact stacked cards, scoped to Create New Order. */
 .pc-app [data-page-title="New Order"]:has(.new-order-form) { padding:6px !important; }
 .pc-app [data-page-title="New Order"]:has(.new-order-form) > .pc-page-body { margin:8px 0 0 !important; padding:0 !important; }
