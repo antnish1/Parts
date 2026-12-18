@@ -10,7 +10,7 @@
 .new-order-field { position:relative; }
 .new-order-field > svg { position:absolute; left:10px; top:50%; transform:translateY(-40%); width:15px; height:15px; color:#0096ae; pointer-events:none; z-index:1; }
 .pc-app .new-order-form .new-order-field input,.pc-app .new-order-form .new-order-field select { padding-left:32px; height:36px; }
-.pc-app .new-order-form input:not([type=file]),.pc-app .new-order-form select,.pc-app .new-order-form textarea { #f0f8fc !important; color:var(--no-ink) !important; border:1px solid #d0e2ea !important; border-radius:9px; }
+.pc-app .new-order-form input:not([type=file]),.pc-app .new-order-form select,.pc-app .new-order-form textarea { background:#f0f8fc !important; color:var(--no-ink) !important; border:1px solid #d0e2ea !important; border-radius:9px; }
 .pc-app .new-order-form input:focus,.pc-app .new-order-form select:focus,.pc-app .new-order-form textarea:focus { outline:2px solid #12b8cf55; outline-offset:1px; }
 .new-order-builder-head { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-bottom:12px; }
 .new-order-builder-head .new-order-section-head { margin:0; }
@@ -21,7 +21,7 @@
 .pc-app .new-order-form .new-order-primary { background:#008da5 !important; color:white !important; border:1px solid #008da5 !important; }
 .new-order-builder-head > .new-order-primary { margin-left:auto; }
 .pc-app .new-order-form .new-order-secondary { background:#e0f7fa !important; color:#006b80 !important; border:1px solid #a4dce5 !important; }
-.pc-app .new-order-form .new-order-table { #e8f4fa !important; border:1px solid #d0e2ea !important; }
+.pc-app .new-order-form .new-order-table { background:#e8f4fa !important; border:1px solid #d0e2ea !important; }
 .pc-app .new-order-form .new-order-table thead { background:#e0eef7 !important; }
 .pc-app .new-order-form .new-order-table th { color:var(--no-ink) !important; text-transform:none; letter-spacing:0; font-size:11px; }
 .pc-app .new-order-form .new-order-table td { color:var(--no-ink) !important; border-color:#dce9ef !important; }
