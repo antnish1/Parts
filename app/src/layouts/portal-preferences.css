@@ -79,7 +79,7 @@
   .pc-app .pc-sidebar .pc-sidebar-toggle:hover,
   .pc-app .pc-sidebar .pc-sidebar-signout:hover { background: #e0f7fa; color: #164e63; }
   .pc-app .pc-sidebar .pc-sidebar-footer { border-top-color: #e2e8f0; }
-  .pc-app .pc-sidebar .pc-nav-link img { background: transparent; }
+  .pc-app .pc-sidebar .pc-nav-submenu-link:not([aria-current='page']) { color: #334155 !important; }\n  .pc-app .pc-sidebar .pc-nav-submenu-link:hover { background: #e0f7fa !important; }\n  .pc-app .pc-sidebar .pc-nav-link img { background: transparent; }
 }
 
 /* Reusable accessible search suggestions with a subtle slide-up entrance. */
