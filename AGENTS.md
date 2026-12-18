@@ -88,6 +88,15 @@ Never commit Supabase service-role keys, passwords, access tokens, private API k
 
 ---
 
+### 3.5 Merge-only and explicit deployment authorization (2026-12-18)
+
+- A user instruction to **merge** authorizes only the GitHub merge. It does not authorize production deployment, release, publishing, database migration, or manually triggering deployment workflows.
+- Before merging, verify whether GitHub Actions, Cloudflare Pages, or another integration automatically deploys the target branch. If a merge would trigger production deployment, stop and explain the blocker; obtain separate authorization to disable automatic production deployment or to deploy. Do not assume merge approval includes deployment approval.
+- Keep production deployment separate and manual, requiring an explicit user instruction to deploy. Preview builds and CI checks may continue under existing configuration, but must not promote to production.
+- Report merge and deployment status separately. Never claim that automatic deployment is disabled unless the actual hosting/CI configuration has been verified.
+
+---
+
 ## 4. Production vs staging/test data — critical safety boundary
 
 The project has historically mixed production master data with staging/test workflow tables. Do **not** infer from a service filename that a table is test-only.
