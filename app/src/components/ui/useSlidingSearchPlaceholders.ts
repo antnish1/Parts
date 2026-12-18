@@ -12,16 +12,8 @@ export function useSlidingSearchPlaceholders() {
     const searchWords = /search|find|filter|lookup|part|order|customer|machine|branch|invoice|docket|dispatch|location|reference|mobile|phone|code/i;
 
     function termsFor(placeholder: string) {
-      const parts = placeholder.split(/\s*(?:,|\/|\bor\b|\band\b)\s*/i).map(s => s.trim()).filter(Boolean);
-      if (parts.length > 1) {
-        return parts.map((p, i) => i === 0 && /^search\b/i.test(p) ? p : 'Search by ' + p.replace(/^(search|by|filter|find)\s*/i, ''));
-      }
-      const original = placeholder.trim();
-      if (/part/i.test(original)) return [original, 'Search by Part Number', 'Search by Part Name'];
-      if (/order/i.test(original)) return [original, 'Search by Order Number', 'Search by Customer'];
-      if (/customer/i.test(original)) return [original, 'Search by Customer Name', 'Search by Customer Code'];
-      if (/machine/i.test(original)) return [original, 'Search by Machine Number'];
-      return [original, 'Type to search'];
+      // Never imply a search capability the underlying field does not support.
+      return [placeholder.trim(), 'Type to search'];
     }
 
     function eligible(input: HTMLInputElement) {
@@ -57,7 +49,7 @@ export function useSlidingSearchPlaceholders() {
         hint.textContent = original;
         document.body.appendChild(hint);
         entries.set(input, { hint, original, terms: [...new Set(termsFor(original))], index: 0 });
-        input.setAttribute('placeholder', '');
+        input.classList.add('pc-has-sliding-placeholder');
         position(input, hint);
       });
       for (const [input, entry] of entries) {
@@ -108,7 +100,7 @@ export function useSlidingSearchPlaceholders() {
       window.removeEventListener('scroll', schedule, true);
       window.removeEventListener('resize', schedule);
       for (const [input, entry] of entries) {
-        if (input.isConnected) input.setAttribute('placeholder', entry.original);
+        if (input.isConnected) input.classList.remove('pc-has-sliding-placeholder');
         entry.hint.remove();
       }
       entries.clear();
