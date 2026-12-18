@@ -3,7 +3,8 @@ import { TablePagination } from '../../components/tables/TablePagination';
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { ClockAlert } from 'lucide-react';
+import './DelayedVorReference.css';
+import { Search } from 'lucide-react';
 import { PageCard } from '../../components/ui/PageCard';
 import { StatusBadge } from '../../components/tables/StatusBadge';
 import { getDelayedVorEligibleOrderIds } from '../../services/delayedVor.service';
@@ -78,23 +79,25 @@ export function DelayedVorPage() {
   useEffect(() => { setPage(1); }, [search, bucket]);
   return (
     <PageCard eyebrow="VOR Monitoring" title="Delayed VOR" description="VOR orders where at least one item row is Processed or Partially Dispatched, grouped by processing age.">
-      <div className="pc-contrast-dark mb-3 flex items-center justify-between rounded-xl bg-gradient-to-r from-[#08234a] via-[#0b3d81] to-[#1267b3] px-4 py-3 text-white"><div className="flex items-center gap-3"><ClockAlert className="h-7 w-7" /><div><h2 className="text-base font-bold">Delayed VOR</h2><p className="text-[11px] text-blue-100">Track processed VOR orders by aging</p></div></div><span className="rounded-full bg-white px-3 py-1 text-[10px] font-bold text-[#0b3d81]">VOR MONITORING</span></div><div className="mb-3 grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="dvor-cards mb-3 grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
         {cards.map((card) => (
           <button
             key={card.key}
+            data-bucket={card.key}
+            aria-pressed={bucket === card.key}
             type="button"
             onClick={() => setBucket(card.key)}
             className={`flex min-h-[76px] items-center justify-between gap-3 rounded-xl border bg-white px-3 py-2 text-left shadow-sm transition hover:-translate-y-0.5 ${bucket === card.key ? 'border-[#1766ae] bg-white ring-2 ring-blue-100 shadow-md' : 'border-[#d9dee7] bg-white hover:border-blue-300'}`}
           >
-            <p className="text-[10px] font-bold uppercase tracking-[0.06em] text-[#475569]">{card.label}</p>
-            <p className={`shrink-0 text-right text-2xl font-black tabular-nums ${card.countClass}`}>{card.count}</p>
+            <div className="dvor-card-copy"><p className="text-[10px] font-bold uppercase tracking-[0.06em] text-[#475569]">{card.label}</p>
+            <p className={`shrink-0 text-right text-2xl font-black tabular-nums ${card.countClass}`}>{card.count}</p></div><img className="dvor-art" alt="" src={`/icons/3d/${({today:"delayed-vor","1-2":"pending","3-5":"queue","5+":"engine-breaker"})[card.key]}.png`} />
           </button>
         ))}
       </div>
-      <div className="mb-3 flex items-center gap-2 rounded-xl border border-[#d9dee7] bg-white px-3 py-2"><ClockAlert className="h-4 w-4 text-[#0f4c81]" /><SearchAutocomplete className="min-w-0 flex-1 bg-transparent text-sm font-semibold text-[#0f172a] outline-none" value={search} onValueChange={setSearch} placeholder="Search order, branch, customer or machine" suggestions={delayedOrders.flatMap(({ order }) => [order.order_no, order.final_order_no, order.branch, order.customer_name, order.machine_no].map(value => String(value ?? '')).filter(Boolean))} /></div>
+      <div className="dvor-records"><div className="dvor-search mb-3 flex items-center gap-2 rounded-xl border border-[#d9dee7] bg-white px-3 py-2"><Search className="h-4 w-4 text-[#0f4c81]" /><SearchAutocomplete className="min-w-0 flex-1 bg-transparent text-sm font-semibold text-[#0f172a] outline-none" value={search} onValueChange={setSearch} placeholder="Search order, branch, customer or machine" suggestions={delayedOrders.flatMap(({ order }) => [order.order_no, order.final_order_no, order.branch, order.customer_name, order.machine_no].map(value => String(value ?? '')).filter(Boolean))} /></div>
       {isLoading ? <p className="text-xs text-[#667085]">Loading delayed VOR orders...</p> : null}
       {error ? <p className="rounded-xl border border-red-200 bg-red-50 p-3 text-xs font-semibold text-red-700">Could not load delayed VOR orders.</p> : null}
-      <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-lg border border-[#d9dee7] bg-white">
+      <div className="dvor-table flex min-h-0 flex-col overflow-hidden rounded-lg border border-[#d9dee7] bg-white">
         <div className="overflow-x-auto">
         <table className="w-full min-w-[960px] border-collapse text-left text-xs">
           <thead className="bg-[#092e63] text-[10px] uppercase tracking-[0.08em] text-white"><tr><th className="px-3 py-2">Age</th><th className="px-3 py-2">Processed At</th><th className="px-3 py-2">Order No</th><th className="px-3 py-2">Branch</th><th className="px-3 py-2">Customer</th><th className="px-3 py-2">Machine</th><th className="px-3 py-2">Status</th></tr></thead>
@@ -105,7 +108,7 @@ export function DelayedVorPage() {
         {!isLoading && visibleOrders.length === 0 ? <p className="p-4 text-center text-xs font-semibold text-[#667085]">No VOR orders in this aging category.</p> : null}
         </div>
       <TablePagination page={currentPage} onPageChange={setPage} total={visibleOrders.length} />
-      </div>
+      </div></div>
     </PageCard>
   );
 }
