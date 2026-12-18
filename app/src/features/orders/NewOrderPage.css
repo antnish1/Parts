@@ -47,3 +47,9 @@
 .new-order-qty-arrows button:focus-visible { outline:2px solid #008da5; }
 .pc-app .new-order-form .new-order-comment textarea { background:#f0f8fc !important; }
 @media(max-width:639px) { .pc-app [data-page-title="New Order"]:has(.new-order-form) .pc-page-title { font-size:20px !important; } }
+
+/* Reference swatch: RGB 232,244,250. Override legacy light-theme surfaces only here. */
+.pc-app[data-theme="light-pro"] [data-page-title="New Order"] form.new-order-form section.new-order-panel { background:#e8f4fa !important; background-image:none !important; }
+.pc-app[data-theme="light-pro"] [data-page-title="New Order"] form.new-order-form .new-order-footer { background:transparent !important; background-image:none !important; }
+.pc-app[data-theme="light-pro"] [data-page-title="New Order"] form.new-order-form .new-order-search { background:#e8f4fa !important; background-image:none !important; }
+.pc-app[data-theme="light-pro"] [data-page-title="New Order"] form.new-order-form .new-order-search input:not([type=file]) { background:transparent !important; background-image:none !important; border:0 !important; box-shadow:none !important; }
