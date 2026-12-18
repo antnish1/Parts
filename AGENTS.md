@@ -1032,3 +1032,7 @@ ReportsPage uses scoped ReportsPage.css for four KPI cards with existing transpa
 
 ### Delayed VOR neutral cards (2026-12-18)
 Use transparent summary and records/search/table container backgrounds, neutral grey labels and theme-aware black/light counts, cyan selected border only. Summary hover scales to 97% over 180ms, no continuous pulse; respect reduced motion. Preserve artwork, layout, bucket filtering, table semantics and status badges. Scoped selectors override legacy light and dark bucket palettes.
+
+
+### Light sidebar mechanical texture (2026-12-18)
+Supersedes the navy light-theme sidebar palette only. Use light-sidebar-texture.css loaded after global theme styles, with the original uploaded JPEG copied by Git blob to app/public/textures/sidebar-light.jpeg. White base, stationary proportion-preserving texture, transparent inactive links, dark labels, teal selected links with white labels, light brand/profile controls and red badges. Preserve dark/default theme, desktop geometry, independent scrolling, artwork, mobile/top navigation and permissions. Verify texture contrast and both themes in browser.

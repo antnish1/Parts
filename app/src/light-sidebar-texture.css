@@ -1,0 +1,21 @@
+/* Light desktop sidebar only; preserve independent scroll and existing geometry. */
+@media screen and (min-width:1024px) {
+html body #root .pc-app[data-theme="light-pro"][data-theme] aside.pc-sidebar {
+ background:#fff url('/textures/sidebar-light.jpeg') center top / auto 100% no-repeat !important;
+ border-color:#dce3e8!important;color:#111827!important;
+}
+html body #root .pc-app[data-theme="light-pro"][data-theme] .pc-sidebar :is(.pc-sidebar-nav-scroll,.pc-nav) {background:transparent!important;}
+html body #root .pc-app[data-theme="light-pro"][data-theme] .pc-sidebar :is(.pc-sidebar-brand,.pc-sidebar-profile,.pc-sidebar-toggle,.pc-sidebar-signout) {background:#edf1f5!important;border-color:#dce3e8!important;color:#111827!important;-webkit-text-fill-color:#111827!important;}
+html body #root .pc-app[data-theme="light-pro"][data-theme] .pc-sidebar .pc-sidebar-signout {background:#fff!important;}
+html body #root .pc-app[data-theme="light-pro"][data-theme] .pc-sidebar :is(.pc-sidebar-brand-title,.pc-sidebar-profile-name) {color:#111827!important;-webkit-text-fill-color:#111827!important;}
+html body #root .pc-app[data-theme="light-pro"][data-theme] .pc-sidebar :is(.pc-sidebar-brand-subtitle,.pc-sidebar-profile-meta,.pc-nav-group) {color:#64748b!important;-webkit-text-fill-color:#64748b!important;}
+html body #root .pc-app[data-theme="light-pro"][data-theme] .pc-sidebar .pc-nav-group {border-top:1px solid #dce3e8;}
+html body #root .pc-app[data-theme="light-pro"][data-theme] .pc-sidebar :is(.pc-nav-link,.pc-sidebar-tab,.pc-nav-submenu-link):not(.pc-sidebar-tab-selected):not([aria-current="page"]) {background:transparent!important;border-color:transparent!important;box-shadow:none!important;color:#111827!important;-webkit-text-fill-color:#111827!important;}
+html body #root .pc-app[data-theme="light-pro"][data-theme] .pc-sidebar :is(.pc-nav-link,.pc-sidebar-tab,.pc-nav-submenu-link):not(.pc-sidebar-tab-selected):not([aria-current="page"]) :is(.min-w-0,svg) {color:#111827!important;-webkit-text-fill-color:#111827!important;}
+html body #root .pc-app[data-theme="light-pro"][data-theme] .pc-sidebar :is(.pc-nav-link,.pc-sidebar-tab,.pc-nav-submenu-link):not(.pc-sidebar-tab-selected):not([aria-current="page"]):hover {background:#e6f5f8!important;}
+html body #root .pc-app[data-theme="light-pro"][data-theme] .pc-sidebar :is(.pc-nav-link,.pc-sidebar-tab,.pc-nav-submenu-link):is(.pc-sidebar-tab-selected,[aria-current="page"]) {background:linear-gradient(90deg,#006e78,#008582)!important;border-color:transparent!important;color:#fff!important;-webkit-text-fill-color:#fff!important;box-shadow:none!important;}
+html body #root .pc-app[data-theme="light-pro"][data-theme] .pc-sidebar :is(.pc-nav-link,.pc-sidebar-tab,.pc-nav-submenu-link):is(.pc-sidebar-tab-selected,[aria-current="page"]) :is(.min-w-0,svg) {color:#fff!important;-webkit-text-fill-color:#fff!important;}
+html body #root .pc-app[data-theme="light-pro"][data-theme] .pc-sidebar .pc-nav-badge {background:#dc2626!important;color:#fff!important;-webkit-text-fill-color:#fff!important;}
+html body #root .pc-app[data-theme="light-pro"][data-theme] .pc-sidebar-footer {background:#fff!important;border-top:1px solid #dce3e8!important;}
+html body #root .pc-app[data-theme="light-pro"][data-theme] .pc-sidebar :is(.pc-sidebar-toggle,.pc-sidebar-signout):hover {background:#e6f5f8!important;}
+}
