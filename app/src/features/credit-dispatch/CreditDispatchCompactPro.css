@@ -136,3 +136,19 @@
  .cd-pro-kpi-copy {grid-template-rows:auto 15px;}
  .cd-pro-kpi-name {white-space:normal;overflow:visible;text-overflow:clip;line-height:1.15;}
 }
+
+/* KPI titles must remain complete on one line at all viewport widths. */
+.cd-pro-kpi-track {display:flex;min-width:max-content;width:100%;}
+.cd-pro-kpi {flex:1 0 auto;min-width:0;width:auto;}
+.cd-pro-kpi-copy {grid-template-rows:19px 15px;}
+.cd-pro-kpi-name {white-space:nowrap;overflow:visible;text-overflow:clip;line-height:19px;overflow-wrap:normal;}
+@media (min-width:1101px) {
+ .cd-pro-kpi-track {display:flex;grid-template-columns:none;min-width:max-content;width:100%;}
+ .cd-pro-kpi {flex:1 0 auto;min-width:0;width:auto;padding-inline:9px;}
+ .cd-pro-kpi-name {white-space:nowrap;overflow:visible;line-height:19px;font-size:10px;}
+}
+@media (max-width:1100px) {
+ .cd-pro-kpi-track {display:flex;grid-template-columns:none;min-width:max-content;}
+ .cd-pro-kpi {flex:0 0 auto;width:auto;min-width:155px;}
+ .cd-pro-kpi-name {white-space:nowrap;overflow:visible;line-height:19px;}
+}

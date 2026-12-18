@@ -2,7 +2,7 @@ import { TablePagination } from '../../components/tables/TablePagination';
 import { FormEvent, useEffect, useMemo, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, Check, CheckCircle2, ChevronDown, Clock3, ClipboardList, History, Info, Layers3, NotebookPen, Package, Plus, RefreshCw, Search, ShoppingCart, Warehouse, X, UserRound } from 'lucide-react';
+import { ArrowRight, Check, ChevronDown, ClipboardList, History, Info, Layers3, Plus, RefreshCw, Search, ShoppingCart, Warehouse, X, UserRound } from 'lucide-react';
 import { useAuth } from '../../auth/useAuth';
 import {
   addDiaryShortage, diaryToday, getDiaryItems, lookupDiaryPart, makeDiaryDraft, normalizeDiaryPart,
@@ -82,11 +82,8 @@ function CompactDiaryStock({stock,loading=false}:{stock:DiaryStock|null|undefine
  </section>;
 }
 
-function HeaderMetric({value,label,icon:Icon,accent}:{value:number;label:string;icon:typeof Package;accent:'cyan'|'amber'|'mint'}) {
- return <div className={'pd-header-metric pd-header-metric--'+accent+' inline-flex min-w-[94px] items-center gap-2 rounded-xl border border-white/15 bg-white/10 px-3 py-2 backdrop-blur-sm'}>
-  <span className="pd-header-metric-icon rounded-lg p-1.5"><Icon className="h-4 w-4"/></span>
-  <div><p className="text-lg font-black leading-none tabular-nums text-white">{value}</p><p className="mt-0.5 text-[9px] font-extrabold uppercase tracking-wider text-white/80">{label}</p></div>
- </div>;
+function HeaderMetric({value,label,icon}:{value:number;label:string;icon:string}) {
+ return <div className="pd-kpi-content"><img alt="" aria-hidden="true" src={`${import.meta.env.BASE_URL}icons/3d/${icon}.png`}/><div><p className="pd-kpi-label">{label}</p><p className="pd-kpi-value">{value}</p></div></div>;
 }
 export function PartsDiaryPage() {
  const {profile}=useAuth();
@@ -139,15 +136,16 @@ export function PartsDiaryPage() {
  const entries=diaryQuery.data||[];
  const today=diaryToday();
  const pending=entries.filter(r=>!r.cancelled_at&&r.unresolved_qty>0);
+ const [requirementFilter,setRequirementFilter]=useState("");
  const filtered=useMemo(()=>{
   const src=tab==='today'?entries.filter(r=>r.entry_date===today&&!r.cancelled_at):tab==='pending'?pending:entries;
   const q=search.trim().toLowerCase();
-  return src.filter(r=>!q||[r.part_no,r.description,r.customer_name,r.machine_no,r.remarks,r.entered_by_name].some(v=>String(v||'').toLowerCase().includes(q)));
- },[entries,pending,tab,search,today]);
+  return src.filter(r=>(!requirementFilter||r.requirement_for===requirementFilter)&&(!q||[r.part_no,r.description,r.customer_name,r.machine_no,r.remarks,r.entered_by_name].some(v=>String(v||'').toLowerCase().includes(q))));
+ },[entries,pending,tab,search,today,requirementFilter]);
  const totalPages=Math.max(1,Math.ceil(filtered.length/15));
  const currentPage=Math.min(page,totalPages);
  const pageRows=filtered.slice((currentPage-1)*15,currentPage*15);
- useEffect(()=>{setPage(1);},[tab,search,viewBranch]);
+ useEffect(()=>{setPage(1);},[tab,search,viewBranch,requirementFilter]);
  const countToday=entries.filter(r=>r.entry_date===today&&!r.cancelled_at).length;
  const countConverted=entries.filter(r=>r.converted_qty>0).length;
  const activeSelection=pending.filter(r=>selected[r.id]&&canConvert(r));
@@ -187,45 +185,35 @@ export function PartsDiaryPage() {
  }
  const tabs:Array<{id:Tab;label:string;count:number}>=[{id:'today',label:"Today's Diary",count:countToday},{id:'pending',label:'Pending Review',count:pending.length},{id:'history',label:'History',count:entries.length}];
  return <div className="pd-root flex w-full min-w-0 flex-1 flex-col gap-2 pb-4 text-[#152c46]">
-  <div className="pd-shell overflow-hidden rounded-2xl border border-[#d7e4f0] bg-white shadow-[0_8px_30px_rgba(9,47,86,.07)]">
-   <div className="pd-head relative overflow-hidden px-4 py-3 sm:px-5">
-    <div aria-hidden="true" className="pd-glow pd-glow-one"/><div aria-hidden="true" className="pd-glow pd-glow-two"/>
-    <div className="relative flex flex-wrap items-center justify-between gap-3">
-     <div className="flex min-w-0 items-center gap-3">
-      <div className="pd-brand-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/10"><NotebookPen className="h-5 w-5 text-white"/></div>
-      <div><p className="text-[9px] font-extrabold uppercase tracking-[.2em] text-cyan-200">Parts Connect / Operations</p>
-       <h1 className="mt-0.5 text-xl font-black leading-tight tracking-tight text-white">Daily Parts Diary</h1>
-       <p className="text-[10px] font-medium text-sky-100">{branch?diaryLabel(branch):'All branches'} · Shared register · {formatDate(today)}</p></div>
-     </div>
-     <div className="flex flex-wrap items-center gap-2">
-      <div className="flex gap-2">
-       <HeaderMetric value={countToday} label="Today" icon={NotebookPen} accent="cyan"/>
-       <HeaderMetric value={pending.length} label="Pending" icon={Clock3} accent="amber"/>
-       <HeaderMetric value={countConverted} label="Ordered" icon={CheckCircle2} accent="mint"/>
-      </div>
-      {canEdit&&<button type="button" className="pd-primary pd-add-btn inline-flex h-10 items-center gap-1.5 rounded-xl border border-white/25 px-4 text-xs font-black" onClick={()=>{setMessage('');setEntryError('');setShowAdd(true);}}><Plus className="h-4 w-4"/> Add Shortage</button>}
-     </div>
-    </div>
+  <h1 className="sr-only">Daily Parts Diary</h1>
+  <div className="pd-kpi-grid">
+   <div className="pd-kpi"><HeaderMetric value={countToday} label="Today" icon="parts-diary"/></div>
+   <div className="pd-kpi"><HeaderMetric value={pending.length} label="Pending" icon="pending"/></div>
+   <div className="pd-kpi pd-kpi-ordered"><HeaderMetric value={countConverted} label="Ordered" icon="inventory"/>
+    {canEdit&&<button type="button" className="pd-primary pd-reference-action" onClick={()=>{setMessage('');setEntryError('');setShowAdd(true);}}><Plus className="h-4 w-4"/> Record Part Shortage</button>}
    </div>
-   <div className="pd-toolbar flex flex-wrap items-center gap-2 px-3 py-2.5 sm:px-4 lg:flex-nowrap">
+  </div>
+  <div className="pd-shell pd-records overflow-hidden rounded-2xl border border-[#d7e4f0] bg-white shadow-sm">
+   <div className="pd-toolbar flex flex-wrap items-center gap-2 px-3 py-2.5 sm:px-4 ">
     <div className="pd-tabs flex shrink-0 gap-1 rounded-xl p-1" role="tablist" aria-label="Diary views">
       {tabs.map(x=><button key={x.id} type="button" role="tab" aria-selected={tab===x.id} onClick={()=>setTab(x.id)} className={'pd-tab '+(tab===x.id?'pd-tab-active':'')+' rounded-lg px-3 py-2 text-[11px] font-extrabold transition-all'}>{x.id==='today'?'Today':x.id==='pending'?'Pending':'History'}<span className="ml-1.5 opacity-70">{x.count}</span></button>)}
     </div>
     {canViewAll&&<label className="pd-branch-wrap flex min-w-[155px] max-w-[205px] flex-1 items-center gap-2 lg:flex-none"><span className="sr-only">Branch view</span><select aria-label="Branch view" className="pd-field pd-branch-select h-9 min-h-0 w-full text-xs font-bold" value={viewBranch} onChange={e=>setViewBranch(e.target.value)}><option value="">All branches</option>{[...new Set(entries.map(x=>diaryGroup(x.branch)))].sort().map(x=><option key={x} value={x}>{diaryLabel(x)}</option>)}</select></label>}
-    <div className="pd-search flex h-9 min-w-[175px] flex-1 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 focus-within:border-[#3488d6] focus-within:ring-2 focus-within:ring-sky-100"><Search className="h-4 w-4 shrink-0 text-[#3578a9]"/><input className="w-full bg-transparent text-xs font-medium text-[#172f4c] outline-none" placeholder="Search part, customer, machine or employee…" value={search} onChange={e=>setSearch(e.target.value)} aria-label="Search diary entries"/>{search&&<button type="button" onClick={()=>setSearch('')} aria-label="Clear search" className="pd-quiet"><X className="h-4 w-4"/></button>}</div>
+    <div className="pd-search flex h-9 min-w-[175px] flex-1 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 focus-within:border-[#3488d6] focus-within:ring-2 focus-within:ring-sky-100"><Search className="h-4 w-4 shrink-0 text-[#3578a9]"/><input className="w-full bg-transparent text-xs font-medium text-[#172f4c] outline-none" placeholder="Search part..." value={search} onChange={e=>setSearch(e.target.value)} aria-label="Search diary entries"/>{search&&<button type="button" onClick={()=>setSearch('')} aria-label="Clear search" className="pd-quiet"><X className="h-4 w-4"/></button>}</div>
+    <select className="pd-filter" aria-label="Filter requirement type" value={requirementFilter} onChange={e=>setRequirementFilter(e.target.value)}><option value="">Filters: All</option><option value="Stock">Stock</option><option value="Customer">Customer</option></select>
+    {canEdit&&<button type="button" className="pd-primary pd-reference-action" onClick={()=>{setMessage('');setEntryError('');setShowAdd(true);}}><Plus className="h-4 w-4"/> Quick Entry</button>}
    </div>
-  </div>
   {message&&<div role="status" className="flex items-start gap-2 rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm font-semibold text-blue-900"><Info className="mt-0.5 h-4 w-4 shrink-0"/>{message}<button type="button" className="pd-quiet ml-auto" onClick={()=>setMessage('')} aria-label="Dismiss message"><X className="h-4 w-4"/></button></div>}
   {diaryQuery.isLoading?<div className="rounded-2xl border border-slate-200 bg-white p-10 text-center text-sm text-slate-500">Loading branch diary…</div>:
    diaryQuery.isError?<div role="alert" className="rounded-2xl border border-amber-200 bg-amber-50 p-6 text-sm font-semibold text-amber-800">Could not load diary: {diaryQuery.error instanceof Error?diaryQuery.error.message:'Please retry.'} <button className="pd-outline ml-2 rounded-lg px-3 py-1.5" type="button" onClick={()=>void diaryQuery.refetch()}>Retry</button></div>:
-   filtered.length===0?<div className="flex min-h-[220px] flex-1 flex-col items-center justify-center rounded-2xl border border-slate-200 bg-white px-4 py-5 text-center shadow-sm"><div className="mx-auto mb-2 flex h-9 w-9 items-center justify-center rounded-lg bg-[#eaf2fb]"><ClipboardList className="h-5 w-5 text-[#24558a]"/></div><h2 className="text-lg font-black">{tab==='today'?'Your diary is ready':tab==='pending'?'No pending shortages':'No diary records found'}</h2><p className="mx-auto mt-1 max-w-sm text-xs text-slate-500">{tab==='today'?'Record parts as soon as you notice a shortage. They will appear here for your entire branch.':tab==='pending'?'Outstanding requirements from all previous days appear automatically here.':'Try a different date, branch or search term.'}</p>{canEdit&&tab==='today'&&<button type="button" onClick={()=>setShowAdd(true)} className="pd-primary mt-5 inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-extrabold"><Plus className="h-4 w-4"/> Add your first part</button>}</div>:
-   <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+   filtered.length===0?<div className="pd-empty-state flex min-h-[220px] flex-1 flex-col items-center justify-center rounded-2xl border border-slate-200 bg-white px-4 py-5 text-center shadow-sm"><div className="mx-auto mb-2 flex h-9 w-9 items-center justify-center rounded-lg bg-[#eaf2fb]"><ClipboardList className="h-5 w-5 text-[#24558a]"/></div><h2 className="text-lg font-black">{tab==='today'?'Your diary is ready':tab==='pending'?'No pending shortages':'No diary records found'}</h2><p className="mx-auto mt-1 max-w-sm text-xs text-slate-500">{tab==='today'?'Record parts as soon as you notice a shortage. They will appear here for your entire branch.':tab==='pending'?'Outstanding requirements from all previous days appear automatically here.':'Try a different date, branch or search term.'}</p>{canEdit&&tab==='today'&&<button type="button" onClick={()=>setShowAdd(true)} className="pd-primary mt-5 inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-extrabold"><Plus className="h-4 w-4"/> Add your first part</button>}</div>:
+   <div className="pd-table-wrap overflow-hidden">
     <div className="hidden overflow-x-auto lg:block">
      <table className="w-full min-w-[1060px] text-left text-xs"><thead className="bg-[#edf3fa] text-[10px] font-black uppercase tracking-[.06em] text-slate-600"><tr><th className="px-4 py-3">Part & Description</th><th className="px-3 py-3">Entered By</th><th className="px-3 py-3">For</th><th className="px-3 py-3">Shortage</th><th className="px-3 py-3">Ordered</th><th className="px-3 py-3">Pending</th><th className="px-3 py-3">Entry date</th><th className="px-3 py-3">Status / Action</th></tr></thead>
       <tbody>{pageRows.map(row=>{const active=!row.cancelled_at&&row.unresolved_qty>0;return <tr key={row.id} className="border-t border-slate-100 hover:bg-[#f8fbff]"><td className="px-4 py-4"><div className="flex items-center gap-2.5">{canConvert(row)&&active&&<input type="checkbox" aria-label={`Select ${row.part_no}`} checked={!!selected[row.id]} onChange={e=>{setSelected(old=>({...old,[row.id]:e.target.checked}));setOrderQty(old=>({...old,[row.id]:old[row.id]||String(row.unresolved_qty)}));}} className="h-4 w-4 accent-[#153e75]"/>}<div><p className="font-black text-[#183b65]">{row.part_no}</p><p className="max-w-[260px] text-[11px] text-slate-500">{row.description}</p>{row.customer_name&&<p className="mt-1 text-[10px] text-violet-700">{row.customer_name}{row.machine_no?' · '+row.machine_no:''}</p>}{row.remarks&&<p className="mt-1 max-w-[250px] truncate text-[10px] text-slate-400">{row.remarks}</p>}</div></div></td>
        <td className="px-3 py-2"><div className="flex items-center gap-1.5 whitespace-nowrap"><span className="pd-avatar inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#e5f0fe] text-[#1e60a4]"><UserRound className="h-3.5 w-3.5"/></span><span className="max-w-[125px] truncate text-[11px] font-extrabold text-[#25425f]" title={row.entered_by_name||"Unknown user"}>{row.entered_by_name||"Unknown user"}</span></div></td><td className="px-3 py-4"><span className={`rounded-lg px-2 py-1 text-[10px] font-black ${row.requirement_for==='Stock'?'bg-blue-50 text-blue-700':'bg-violet-50 text-violet-700'}`}>{row.requirement_for.toUpperCase()}</span></td>
        <td className="px-3 py-4 font-black tabular-nums">{fmt(row.shortage_qty)}</td><td className="px-3 py-4 font-bold tabular-nums text-slate-600">{fmt(row.converted_qty)}</td><td className="px-3 py-4 font-black tabular-nums text-amber-700">{fmt(row.unresolved_qty)}</td><td className="px-3 py-4 text-slate-500">{formatDate(row.entry_date)}</td><td className="px-2 py-2"><div className="flex items-center gap-1.5 whitespace-nowrap">
-        <span className={`mr-1 rounded-md px-1.5 py-1 text-[10px] font-extrabold ${active?'bg-amber-50 text-amber-700':'bg-emerald-50 text-emerald-700'}`}>{row.cancelled_at?'Deleted':active?'Pending':'Covered'}</span>
+        <span className={`mr-1 rounded-md px-1.5 py-1 text-[10px] font-extrabold ${row.cancelled_at?'bg-red-100 text-red-700':active?'bg-amber-100 text-amber-800':'bg-emerald-50 text-emerald-700'}`}>{row.cancelled_at?'Deleted':active?'Pending':'Covered'}</span>
         <button className="pd-quiet rounded px-1 py-1 text-[10px] font-bold underline" type="button" title="View stock, pending approval and in-transit quantities" onClick={()=>setInspection(row)}>Stock</button>
         {canMaintain(row)&&!row.cancelled_at&&<button className="pd-quiet rounded px-1 py-1 text-[10px] font-bold underline" type="button" onClick={()=>openEdit(row)}>Edit</button>}
         {canMaintain(row)&&active&&row.converted_qty===0&&row.resolved_qty===0&&<button className="pd-quiet rounded px-1 py-1 text-[10px] font-bold underline" type="button" onClick={()=>deleteRow(row)}>Delete</button>}
@@ -238,6 +226,7 @@ export function PartsDiaryPage() {
     <div className="grid gap-2 p-2 sm:grid-cols-2 lg:hidden">{pageRows.map(row=>{const active=!row.cancelled_at&&row.unresolved_qty>0;return <article key={row.id} className="rounded-lg border border-slate-200 p-2.5"><div className="flex items-start gap-2.5">{canConvert(row)&&active&&<input type="checkbox" aria-label={`Select ${row.part_no}`} checked={!!selected[row.id]} onChange={e=>{setSelected(o=>({...o,[row.id]:e.target.checked}));setOrderQty(o=>({...o,[row.id]:o[row.id]||String(row.unresolved_qty)}));}} className="mt-1 h-4 w-4 accent-[#153e75]"/>}<div className="min-w-0 flex-1"><p className="font-black text-[#153e75]">{row.part_no}</p><p className="text-xs text-slate-500">{row.description}</p><p className="mt-1 flex items-center gap-1 text-[10px] font-bold text-[#4a759b]"><UserRound className="h-3 w-3"/>{row.entered_by_name||"Unknown user"}</p></div><span className="rounded-lg bg-slate-100 px-2 py-1 text-[10px] font-bold">{row.requirement_for.toUpperCase()}</span></div>{row.customer_name&&<p className="mt-2 text-[11px] text-violet-700">{row.customer_name} · {row.machine_no||'Machine pending'}</p>}<div className="mt-1.5 grid grid-cols-3 gap-1 rounded-md bg-slate-50 py-1 text-center">{[['Shortage',row.shortage_qty],['Ordered',row.converted_qty],['Pending',row.unresolved_qty]].map(([label,n])=><div key={label}><p className="text-lg font-black tabular-nums">{fmt(Number(n))}</p><p className="text-[10px] text-slate-500">{label}</p></div>)}</div>{selected[row.id]&&active&&<label className="mt-2 block"><span className="pd-caption">Order Quantity</span><input className="pd-field" type="number" min="1" step="1" value={orderQty[row.id]??String(row.unresolved_qty)} onChange={e=>setOrderQty(o=>({...o,[row.id]:e.target.value}))}/></label>}<div className="mt-1.5 flex items-center justify-between gap-2 text-[11px]"><span className="text-slate-500">{formatDate(row.entry_date)}</span><span className={active?'font-bold text-amber-700':'font-bold text-emerald-700'}>{row.cancelled_at?'Cancelled':active?'Pending':'Covered'}</span><span className="flex flex-wrap gap-2"><button type="button" className="pd-quiet font-bold underline" onClick={()=>setInspection(row)}>Stock</button>{canMaintain(row)&&!row.cancelled_at&&<button type="button" className="pd-quiet font-bold underline" onClick={()=>openEdit(row)}>Edit</button>}{canMaintain(row)&&active&&row.converted_qty===0&&row.resolved_qty===0&&<button type="button" className="pd-quiet font-bold underline" onClick={()=>deleteRow(row)}>Delete</button>}{canConvert(row)&&active&&<button type="button" className="pd-quiet font-bold underline" onClick={()=>convertRows([row])}>Convert</button>}</span></div></article>})}</div>
    </div>}
   <TablePagination page={currentPage} onPageChange={setPage} total={filtered.length}/>
+  </div>
   {activeSelection.length>0&&<div className="sticky bottom-16 z-30 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-blue-200 bg-white px-4 py-3 shadow-xl sm:bottom-3"><div><p className="text-sm font-black">{activeSelection.length} requirement{activeSelection.length===1?'':'s'} selected</p><p className="text-[11px] text-slate-500">Review Order Qty and complete New Order details</p></div><button type="button" className="pd-primary inline-flex min-h-11 items-center gap-2 rounded-xl px-5 text-sm font-extrabold" onClick={previewOrder}><ShoppingCart className="h-4 w-4"/> Review & Create Order <ArrowRight className="h-4 w-4"/></button></div>}
 
   {showAdd&&<div className="pd-modal" onMouseDown={e=>{if(e.target===e.currentTarget&&!add.isPending)setShowAdd(false);}} role="presentation">

@@ -129,13 +129,6 @@ export function ApprovalsPage() {
   const currentPage = Math.min(page, totalPages);
   const pageRows = visibleOrders.slice((currentPage - 1) * 10, currentPage * 10);
   useEffect(() => { setPage(1); }, [search, reviewOrderId, typeFilter, branchFilter, minValue, maxValue]);
-  const counts = {
-    pending: pendingOrders.filter((order) => !isManagerApprovalStage(order) && isPendingWorkflow(order)).length,
-    manager: pendingOrders.filter((order) => isManagerApprovalStage(order)).length,
-    approved: pendingOrders.length,
-    rejected: visibleOrders.length,
-  };
-
   const isBlockingAction = !!busyId;
   const blockingLabel = busyId.includes('reject')
     ? 'Rejecting order'
@@ -225,13 +218,6 @@ export function ApprovalsPage() {
       <BlockingActionOverlay show={isBlockingAction} label={blockingLabel} />
 
       {!isReviewPage ? <div className="approval-reference">
-        <div className="mb-3 grid grid-cols-2 gap-2 md:grid-cols-4">
-          <div className="flex min-h-[70px] items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 shadow-sm"><p className="text-[10px] font-semibold uppercase text-slate-500">Pending</p><p className="text-xl font-black tabular-nums text-[#123153]">{counts.pending}</p></div>
-          <div className="flex min-h-[70px] items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 shadow-sm"><p className="text-[10px] font-semibold uppercase text-slate-500">Manager</p><p className="text-xl font-black tabular-nums text-[#123153]">{counts.manager}</p></div>
-          <div className="flex min-h-[70px] items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 shadow-sm"><p className="text-[10px] font-semibold uppercase text-slate-500">Queue</p><p className="text-xl font-black tabular-nums text-[#123153]">{counts.approved}</p></div>
-          <div className="flex min-h-[70px] items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 shadow-sm"><p className="text-[10px] font-semibold uppercase text-slate-500">Showing</p><p className="text-xl font-black tabular-nums text-[#123153]">{counts.rejected}</p></div>
-        </div>
-
         <div className="mb-2 flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between">
           <input
             className="min-h-[44px] rounded-md border border-[#263244] bg-[#0b1020] px-2.5 py-2 text-sm text-white outline-none focus:border-[#82C8E5] md:min-h-0 md:py-1.5 md:text-xs lg:w-96"
