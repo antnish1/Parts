@@ -1,3 +1,5 @@
+import { Settings, Users, Wrench, Truck, UserRound, ShieldCheck, Phone, Search, Plus, Minus, Trash2, CloudUpload, Send } from 'lucide-react';
+import './NewOrderPage.css';
 import { ChangeEvent, FormEvent, useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import type { DiaryOrderDraft } from '../../services/partsDiary.service';
@@ -21,7 +23,7 @@ import { OrderPlacedSummary } from './OrderPlacedSummary';
 const inputClass = 'mt-1 h-9 w-full rounded-lg border border-[#263244] bg-[#0b1020] px-3 text-xs font-semibold text-white outline-none transition placeholder:text-[#6D8196] focus:border-[#38bdf8] focus:ring-2 focus:ring-[#38bdf8]/20 disabled:cursor-not-allowed disabled:opacity-55';
 const tableInputClass = 'h-8 w-full rounded-lg border border-[#263244] bg-[#0b1020] px-2 text-xs font-semibold text-white outline-none transition focus:border-[#38bdf8] focus:ring-2 focus:ring-[#38bdf8]/20 disabled:cursor-not-allowed disabled:opacity-55';
 const labelClass = 'text-[9px] font-black uppercase tracking-[0.12em] text-[#c7d2df]';
-const sectionTitleClass = 'mb-2 text-[10px] font-black uppercase tracking-[0.16em] text-[#0f4c81]';
+const sectionTitleClass = 'new-order-section-title';
 
 type ItemLine = { lineId: number; partNo: string; description: string; dnp: string; qty: string; previous30dQty: number };
 type OrderSummary = { orderNo: string; branch: string; orderType: string; orderFor: string; customerName: string; approverName: string; totalItems: number; totalValue: number; commentSaved: boolean | null; commentWarning: string | null; submittedComment: string };
@@ -81,6 +83,7 @@ export function NewOrderPage() {
   const [form, setForm] = useState<OrderFormState>(() => buildInitialForm('Jabalpur BHL'));
   const [items, setItems] = useState<ItemLine[]>([defaultItem]);
   const [orderComment, setOrderComment] = useState('');
+  const [partSearch, setPartSearch] = useState('');
 
   const branchOptions = useMemo(() => {
     const list = (branches.length ? branches : fallbackBranches) as BranchOption[];
@@ -117,6 +120,7 @@ export function NewOrderPage() {
       setForm(buildInitialForm(resetBranch));
       setItems([createDefaultItem()]);
       setOrderComment('');
+      setPartSearch('');
       if (activeDiaryDraft) {
         setActiveDiaryDraft(null);
         navigate('/orders/new', { replace: true, state: null });
@@ -280,6 +284,20 @@ export function NewOrderPage() {
     setItems((current) => [...current, createDefaultItem()]);
   }
 
+  function addSearchedPart() {
+    const partNo = normalizePartNo(partSearch);
+    if (!partNo || isFormBusy || partLookupLineId !== null) return;
+    if (items.some(item => normalizePartNo(item.partNo) === partNo)) {
+      setMessage(`Duplicate item not allowed: ${partNo}`);
+      return;
+    }
+    const empty = items.find(item => !item.partNo.trim());
+    const lineId = empty?.lineId ?? Math.max(Date.now(), ...items.map(item => item.lineId + 1));
+    setItems(current => empty ? current.map(item => item.lineId === lineId ? { ...item, partNo, description: '', dnp: '', previous30dQty: 0 } : item) : [...current, { ...defaultItem, lineId, partNo }]);
+    setPartSearch('');
+    void handlePartLookup(lineId, partNo);
+  }
+
   function removeItem(lineId: number) {
     setItems((current) => (current.length === 1 ? current : current.filter((item) => item.lineId !== lineId)));
   }
@@ -314,13 +332,13 @@ export function NewOrderPage() {
         <span>Prepared from Parts Diary · {activeDiaryDraft.links.length} shortage(s). Review the quantities and complete all required order details.</span>
         <button type="button" className="rounded-lg border border-blue-200 bg-white px-3 py-2" onClick={() => navigate('/parts/diary')}>Back to Diary</button>
       </div>}
-      <form onSubmit={handleSubmit} className="space-y-3" aria-busy={isFormBusy}>
-        <div className="grid gap-3 xl:grid-cols-2">
-          <section className="rounded-xl border border-[#334155] bg-[#0b1020] p-3 shadow-sm shadow-black/10">
-            <p className={sectionTitleClass}>Order Setup</p>
-            <div className="grid gap-2 md:grid-cols-4 xl:grid-cols-2">
+      <form onSubmit={handleSubmit} className="new-order-form space-y-3" aria-busy={isFormBusy}>
+        <div className="new-order-upper grid gap-3 lg:grid-cols-2">
+          <section className="new-order-panel rounded-xl border border-[#334155] bg-[#0b1020] p-3 shadow-sm shadow-black/10">
+            <div className="new-order-section-head"><Settings aria-hidden="true" /><div><h2 className={sectionTitleClass}>Order Setup</h2><p>Select your order type and details</p></div></div>
+            <div className="new-order-fields grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
-                <label className={labelClass}>Order Type</label>
+                <label className={labelClass}>Order Type</label><div className="new-order-field"><Truck aria-hidden="true" />
                 <select className={inputClass} value={form.orderType} onChange={(e) => { const value = e.target.value; updateField('orderType', value); if (value === 'VOR') updateField('orderFor', 'Customer'); }} disabled={isFormBusy}>
                   <option value="">Select Order Type</option>
                   <option>VOR</option>
@@ -328,62 +346,63 @@ export function NewOrderPage() {
                   <option>ZSPL</option>
                   <option>ZMAC</option>
                   <option>LUBES</option>
-                </select>
+                </select></div>
               </div>
               <div>
-                <label className={labelClass}>Order For</label>
+                <label className={labelClass}>Order For</label><div className="new-order-field"><UserRound aria-hidden="true" />
                 <select className={inputClass} value={form.orderFor} disabled={isFormBusy || form.orderType === 'VOR'} onChange={(e) => updateField('orderFor', e.target.value)}>
                   <option value="">Select Order For</option>
                   <option>Customer</option>
                   <option>Stock</option>
-                </select>
+                </select></div>
               </div>
               <div>
-                <label className={labelClass}>Employee Name</label>
-                <input className={inputClass} value={profile?.fullName ?? ''} placeholder="Employee Name" readOnly />
+                <label className={labelClass}>Employee Name</label><div className="new-order-field"><UserRound aria-hidden="true" />
+                <input className={inputClass} value={profile?.fullName ?? ''} placeholder="Employee Name" readOnly /></div>
               </div>
               <div>
-                <label className={labelClass}>Approved By</label>
+                <label className={labelClass}>Approved By</label><div className="new-order-field"><ShieldCheck aria-hidden="true" />
                 <select className={inputClass} value={form.approverId} onChange={(e) => updateField('approverId', e.target.value)} disabled={isFormBusy}>
                   <option value="">Select Approver</option>
                   {approvers.map((approver) => <option key={approver.id} value={approver.id}>{approver.full_name} ({approver.role})</option>)}
-                </select>
+                </select></div>
               </div>
             </div>
           </section>
 
-          <section className="rounded-xl border border-[#334155] bg-[#0b1020] p-3 shadow-sm shadow-black/10">
-            <p className={sectionTitleClass}>Customer Details</p>
-            <div className="grid gap-2 md:grid-cols-4 xl:grid-cols-2">
+          <section className="new-order-panel rounded-xl border border-[#334155] bg-[#0b1020] p-3 shadow-sm shadow-black/10">
+            <div className="new-order-section-head"><Users aria-hidden="true" /><div><h2 className={sectionTitleClass}>Customer Details</h2><p>Enter machine &amp; customer info</p></div></div>
+            <div className="new-order-fields grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
-                <label className={labelClass}>Machine Number</label>
-                <input className={inputClass} value={form.machineNo} placeholder="Enter Machine No" onBlur={() => void lookupMachine()} onChange={(e) => { updateField('machineNo', e.target.value); updateField('customerName', ''); setMachineStatus(''); }} disabled={isFormBusy || form.orderFor === 'Stock'} />
+                <label className={labelClass}>Machine Number</label><div className="new-order-field"><Settings aria-hidden="true" />
+                <input className={inputClass} value={form.machineNo} placeholder="Enter Machine No" onBlur={() => void lookupMachine()} onChange={(e) => { updateField('machineNo', e.target.value); updateField('customerName', ''); setMachineStatus(''); }} disabled={isFormBusy || form.orderFor === 'Stock'} /></div>
               </div>
               <div>
-                <label className={labelClass}>Customer Name</label>
-                <input className={inputClass} value={form.customerName} placeholder="Auto-fetched" readOnly disabled={form.orderFor === 'Stock'} />
+                <label className={labelClass}>Customer Name</label><div className="new-order-field"><UserRound aria-hidden="true" />
+                <input className={inputClass} value={form.customerName} placeholder="Auto-fetched" readOnly disabled={form.orderFor === 'Stock'} /></div>
               </div>
               <div>
-                <label className={labelClass}>Machine Type</label>
+                <label className={labelClass}>Machine Type</label><div className="new-order-field"><Truck aria-hidden="true" />
                 <select className={inputClass} value={form.warrantyStatus} onChange={(e) => updateField('warrantyStatus', e.target.value)} disabled={isFormBusy || form.orderFor === 'Stock'}>
                   <option value="">U/W or B/W</option>
                   <option value="U/W">U/W</option>
                   <option value="B/W">B/W</option>
-                </select>
+                </select></div>
               </div>
               <div>
-                <label className={labelClass}>Call ID</label>
-                <input className={inputClass} value={form.callId} placeholder="Enter Call ID" onChange={(e) => updateField('callId', e.target.value)} disabled={isFormBusy} />
+                <label className={labelClass}>Call ID</label><div className="new-order-field"><Phone aria-hidden="true" />
+                <input className={inputClass} value={form.callId} placeholder="Enter Call ID" onChange={(e) => updateField('callId', e.target.value)} disabled={isFormBusy} /></div>
               </div>
             </div>
             {machineStatus ? <p className="mt-2 truncate rounded-lg border border-[#263244] bg-[#111827] px-2 py-1 text-[11px] font-semibold text-[#c7d2df]">{machineStatus}</p> : null}
           </section>
         </div>
 
-        <section className="rounded-xl border border-[#6b5b15] bg-[#0b1020] p-3 shadow-sm shadow-black/10">
-          <div className="mb-2 flex items-center justify-between gap-3">
-            <p className={sectionTitleClass}>Parts Builder</p>
-            <p className="text-[10px] font-bold text-[#6D8196]">Enter part no. and press Tab</p>
+        <section className="new-order-panel new-order-builder rounded-xl border border-[#6b5b15] bg-[#0b1020] p-3 shadow-sm shadow-black/10">
+          <div className="new-order-builder-head">
+            <div className="new-order-section-head"><Wrench aria-hidden="true" /><div><h2 className={sectionTitleClass}>Parts Builder</h2><p>Add parts for the order</p></div></div>
+            <div className="new-order-search"><Search aria-hidden="true" /><input aria-label="Search by part number" placeholder="Search Parts..." value={partSearch} disabled={isFormBusy || partLookupLineId !== null} onChange={e => setPartSearch(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); addSearchedPart(); } }} /></div>
+            <Button type="button" className="new-order-primary" disabled={isFormBusy || partLookupLineId !== null} onClick={() => partSearch.trim() ? addSearchedPart() : addItem()}><Plus size={15} /> Add Part</Button>
           </div>
           <div className="relative mb-2">
             <textarea
@@ -401,8 +420,8 @@ export function NewOrderPage() {
             <span aria-hidden="true" className="pointer-events-none absolute bottom-1.5 right-2 text-[10px] font-medium !text-[#64748b]">{orderComment.length}/2000</span>
           </div>
 
-          <div className="overflow-hidden rounded-xl border border-[#334155] bg-[#111827]">
-            <table className="w-full min-w-[1040px] border-collapse text-xs">
+          <div className="new-order-table overflow-x-auto rounded-xl border border-[#334155] bg-[#111827]">
+            <table className="w-full min-w-[850px] border-collapse text-xs">
               <thead className="bg-[#17202d] text-[10px] uppercase tracking-[0.08em] text-white">
                 <tr>
                   <th className="px-2 py-2 text-left">Part</th>
@@ -422,13 +441,13 @@ export function NewOrderPage() {
                   return (
                     <tr key={item.lineId} className="align-middle">
                       <td className="px-2 py-1.5"><input className={tableInputClass} value={item.partNo} onBlur={() => void handlePartLookup(item.lineId, item.partNo)} onChange={(e) => handlePartChange(item.lineId, e.target.value)} disabled={isFormBusy || isPartLoading} placeholder="Part No + Tab" /></td>
-                      <td className="px-2 py-1.5"><input className={tableInputClass} value={item.qty} onChange={(e) => updateItem(item.lineId, 'qty', e.target.value)} disabled={isFormBusy} /></td>
+                      <td className="px-2 py-1.5"><div className="new-order-qty"><button type="button" aria-label="Decrease quantity" disabled={isFormBusy || Number(item.qty || 0) <= 1} onClick={() => updateItem(item.lineId, 'qty', String(Math.max(1, Math.floor(Number(item.qty) || 1) - 1)))}><Minus size={14} /></button><input aria-label="Quantity" inputMode="numeric" className={tableInputClass} value={item.qty} onChange={(e) => updateItem(item.lineId, 'qty', e.target.value)} disabled={isFormBusy} /><button type="button" aria-label="Increase quantity" disabled={isFormBusy} onClick={() => updateItem(item.lineId, 'qty', String(Math.max(0, Math.floor(Number(item.qty) || 0)) + 1))}><Plus size={14} /></button></div></td>
                       <td className="px-2 py-1.5 text-center font-black text-white">{item.previous30dQty}</td>
                       <td className="px-2 py-1.5"><input className={tableInputClass} value={item.description} placeholder="Auto-fetched after Tab" readOnly /></td>
                       <td className="px-2 py-1.5"><input className={tableInputClass} value={item.dnp} placeholder="Auto" readOnly /></td>
                       <td className="px-2 py-1.5 text-[#d8e3ee]">{partCategory(item.partNo)}</td>
                       <td className="px-2 py-1.5 font-black text-white">₹{lineValue.toFixed(2)}</td>
-                      <td className="px-2 py-1.5 text-center"><button type="button" className="text-lg font-black leading-none text-[#ff5c5c]" onClick={() => removeItem(item.lineId)} disabled={isFormBusy}>×</button></td>
+                      <td className="px-2 py-1.5 text-center"><button type="button" className="text-lg font-black leading-none text-[#ff5c5c]" onClick={() => removeItem(item.lineId)} disabled={isFormBusy} aria-label="Remove item"><Trash2 size={16} /></button></td>
                     </tr>
                   );
                 })}
@@ -437,16 +456,16 @@ export function NewOrderPage() {
           </div>
 
 
-          <div className="mt-3 flex flex-col gap-2 rounded-xl border border-[#6b5b15] bg-[#111827] p-3 md:flex-row md:items-center md:justify-between">
+          <div className="new-order-footer mt-3 flex flex-wrap items-center gap-2">
             <div className="flex flex-wrap items-center gap-2">
-              <Button type="button" className="rounded-lg bg-[#ffd94a] px-3 py-1.5 text-xs text-[#0b1020] hover:bg-[#ffe177]" onClick={addItem} disabled={isFormBusy}>⊕ Add Item</Button>
-              <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#6b5b15] bg-[#17202d] px-3 py-1.5 text-xs font-black text-white hover:border-[#344054]">
-                ⇧ Bulk Parts Upload
+              <Button type="button" className="new-order-secondary" onClick={addItem} disabled={isFormBusy}><Plus size={15} /> Add Item</Button>
+              <label className="new-order-secondary inline-flex cursor-pointer items-center gap-2">
+                <CloudUpload size={15} /> Bulk Parts Upload
                 <input className="hidden" type="file" accept=".xlsx,.xls" onChange={handleBulkUpload} disabled={isFormBusy} />
               </label>
             </div>
-            {isOrderSubmitting ? <ActionLoader variant="matrix" label="Creating order" /> : <p className="text-sm font-black text-white">Total: ₹ <span className="text-xl text-[#344054]">{totalValue.toFixed(2)}</span></p>}
-            <Button type="submit" disabled={isFormBusy || partLookupLineId !== null} className="rounded-lg bg-[#e6a400] px-4 py-2 text-xs text-[#0b1020] shadow-lg shadow-[#e6a400]/20 hover:bg-[#ffbd00]">{isOrderSubmitting ? <><ButtonLoader /> Creating...</> : '⌁ Submit Order'}</Button>
+            {isOrderSubmitting ? <ActionLoader variant="matrix" label="Creating order" /> : <p className="new-order-total">Total: ₹ <span>{totalValue.toFixed(2)}</span></p>}
+            <Button type="submit" disabled={isFormBusy || partLookupLineId !== null} className="new-order-primary">{isOrderSubmitting ? <><ButtonLoader /> Creating...</> : <><Send size={15} /> Submit Order</>}</Button>
           </div>
         </section>
       </form>

@@ -59,6 +59,7 @@ const navItems: NavItem[] = [
 
 function getDesktopPageTitle(pathname: string, items: NavItem[]) {
   if (pathname.startsWith('/approvals/review/')) return 'Approval Review';
+  if (pathname === '/orders/new') return 'Create New Order';
   if (/^\/orders\/[^/]+$/.test(pathname)) return 'Order Details';
   if (pathname === '/parts/location-finder/manage') return 'Manage Part Location';
   if (pathname.startsWith('/credit-dispatch/reports')) return 'Credit Dispatch Reports';

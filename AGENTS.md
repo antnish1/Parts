@@ -968,3 +968,7 @@ A future agent entering this repository should act as though it has received thi
 
 ### Portal 3D page artwork (2026-12-17)
 Use the centralized `app/src/layouts/PageIcon.tsx` route registry for desktop/top/mobile page navigation. The two committed ZIP archives in `app/public` are the artwork source; `scripts/prepare-3d-icons.cjs` validates and extracts the 21 approved PNGs before dev/build. Preserve unique page artwork, existing route guards, badges and functional action icons. Unmapped subpages retain their existing icons until dedicated artwork is provided. Do not modify build-time navigation patch anchors for visual-only changes.
+
+
+### Create New Order visual layout (2026-12-18)
+The `/orders/new` page uses scoped `NewOrderPage.css` cyan/ice-blue styling, equal desktop cards and full-width Parts Builder. Customer Details must have no decorative artwork or reserved image area. Preserve machine lookup, part lookup, numeric quantities, DNP, comments, bulk upload, diary conversion and order submission. Search accepts exact part numbers through existing lookup; quantity steppers retain manual entry. Keep build-time patch anchors intact.

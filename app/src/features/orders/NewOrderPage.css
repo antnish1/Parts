@@ -1,0 +1,35 @@
+/* Scoped Create New Order design; no artwork in Customer Details. */
+.pc-app .new-order-form { --no-ink:#102b46; --no-teal:#008da5; --no-border:#b8dfe8; color:var(--no-ink); }
+.pc-app [data-page-title="New Order"]:has(.new-order-form) { background:linear-gradient(145deg,#f8fcff,#edf7fb) !important; }
+.pc-app .new-order-form .new-order-panel { background:linear-gradient(135deg,#fff,#eff8fc) !important; border:1px solid var(--no-border) !important; border-left:3px solid #12b8cf !important; border-radius:16px; padding:16px; box-shadow:0 5px 16px #147b9810; min-width:0; }
+.new-order-section-head { display:flex; align-items:center; gap:10px; margin-bottom:12px; }
+.new-order-section-head > svg { width:30px; height:30px; color:#0096ae; flex-shrink:0; }
+.pc-app .new-order-form .new-order-section-title { font-size:15px; font-weight:800; color:var(--no-ink) !important; line-height:1.3; margin:0; }
+.pc-app .new-order-form .new-order-section-head p { font-size:11px; color:#526b7e !important; }
+.pc-app .new-order-fields label { font-size:11px; text-transform:none; letter-spacing:0; color:var(--no-ink) !important; font-weight:700; }
+.new-order-field { position:relative; }
+.new-order-field > svg { position:absolute; left:10px; top:50%; transform:translateY(-40%); width:15px; height:15px; color:#0096ae; pointer-events:none; z-index:1; }
+.pc-app .new-order-form .new-order-field input,.pc-app .new-order-form .new-order-field select { padding-left:32px; height:36px; }
+.pc-app .new-order-form input:not([type=file]),.pc-app .new-order-form select,.pc-app .new-order-form textarea { background:#fff !important; color:var(--no-ink) !important; border:1px solid #d0e2ea !important; border-radius:9px; }
+.pc-app .new-order-form input:focus,.pc-app .new-order-form select:focus,.pc-app .new-order-form textarea:focus { outline:2px solid #12b8cf55; outline-offset:1px; }
+.new-order-builder-head { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-bottom:12px; }
+.new-order-builder-head .new-order-section-head { margin:0; }
+.new-order-search { display:flex; flex:1 1 180px; align-items:center; gap:8px; max-width:440px; border:1px solid #d0e2ea; background:#eaf3f9; border-radius:24px; padding:0 12px; }
+.new-order-search svg { width:16px; color:#25465c; flex-shrink:0; }
+.pc-app .new-order-form .new-order-search input { width:100%; height:34px; border:0 !important; background:transparent !important; font-size:12px; }
+.pc-app .new-order-form .new-order-primary,.pc-app .new-order-form .new-order-secondary { display:inline-flex; align-items:center; justify-content:center; gap:6px; border-radius:22px; padding:8px 14px; font-size:12px; font-weight:700; min-height:34px; white-space:nowrap; }
+.pc-app .new-order-form .new-order-primary { background:#008da5 !important; color:white !important; border:1px solid #008da5 !important; }
+.new-order-builder-head > .new-order-primary { margin-left:auto; }
+.pc-app .new-order-form .new-order-secondary { background:#e0f7fa !important; color:#006b80 !important; border:1px solid #a4dce5 !important; }
+.pc-app .new-order-form .new-order-table { background:white !important; border:1px solid #d0e2ea !important; }
+.pc-app .new-order-form .new-order-table thead { background:#e0eef7 !important; }
+.pc-app .new-order-form .new-order-table th { color:var(--no-ink) !important; text-transform:none; letter-spacing:0; font-size:11px; }
+.pc-app .new-order-form .new-order-table td { color:var(--no-ink) !important; border-color:#dce9ef !important; }
+.new-order-qty { display:flex; align-items:center; gap:3px; min-width:100px; }
+.new-order-qty input { min-width:36px; text-align:center; padding:0 2px; }
+.new-order-qty button { display:grid; place-items:center; width:25px; height:30px; color:#008da5 !important; flex-shrink:0; }
+.new-order-qty button:disabled { opacity:.4; }
+.new-order-footer { border-top:1px solid #d8e9ef; padding-top:12px; }
+.pc-app .new-order-form .new-order-total { margin-left:auto; background:#dcf5fa !important; color:var(--no-ink) !important; border-radius:10px; padding:8px 14px; font-size:13px; font-weight:700; }
+.new-order-total span { font-size:18px; font-weight:800; }
+@media(max-width:639px) { .pc-app .new-order-form .new-order-panel { padding:12px; } .new-order-builder-head > .new-order-primary { margin-left:0; } .pc-app .new-order-form .new-order-total { margin-left:0; } }
