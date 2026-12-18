@@ -59,25 +59,27 @@ html body #root .pc-app[data-theme="dark-pro"][data-theme="dark-pro"] .track-cal
 html body #root .pc-app[data-theme="dark-pro"][data-theme="dark-pro"] .track-calendar-grid button[data-selected="true"] {background:#00677c!important;color:white!important;}
 }
 
-/* Mechanical texture supplied by the portal owner; dark theme only. */
-html body #root .pc-app[data-theme="dark-pro"][data-theme="dark-pro"] .pc-sidebar {
+/* Mechanical texture supplied by the portal owner; both themes. */
+html body #root .pc-app:is([data-theme="dark-pro"],[data-theme="light-pro"])[data-theme] .pc-sidebar {
   background-color:#080808!important;
   background-image:linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,.28)),url("/WhatsApp%20Image%202026-12-18%20at%2013.10.31.jpeg")!important;
   background-size:auto,560px auto!important;
   background-position:center,center top!important;
   background-repeat:no-repeat,repeat-y!important;
 }
-html body #root .pc-app[data-theme="dark-pro"][data-theme="dark-pro"] .pc-sidebar :is(.pc-sidebar-brand,.pc-sidebar-profile,.pc-sidebar-toggle,.pc-sidebar-signout) {
+html body #root .pc-app:is([data-theme="dark-pro"],[data-theme="light-pro"])[data-theme] .pc-sidebar :is(.pc-sidebar-brand,.pc-sidebar-profile,.pc-sidebar-toggle,.pc-sidebar-signout) {
   background:rgba(20,20,20,.82)!important;
   border-color:rgba(156,183,204,.25)!important;
 }
-html body #root .pc-app[data-theme="dark-pro"][data-theme="dark-pro"] .pc-sidebar .pc-sidebar-footer {
+html body #root .pc-app:is([data-theme="dark-pro"],[data-theme="light-pro"])[data-theme] .pc-sidebar .pc-sidebar-footer {
   background:rgba(8,8,8,.78)!important;
 }
-html body #root .pc-app[data-theme="dark-pro"][data-theme="dark-pro"] .pc-sidebar :is(.pc-nav-link,.pc-sidebar-tab,.pc-nav-submenu-link):is(.pc-sidebar-tab-selected,[aria-current="page"]) {
+html body #root .pc-app:is([data-theme="dark-pro"],[data-theme="light-pro"])[data-theme] .pc-sidebar :is(.pc-nav-link,.pc-sidebar-tab,.pc-nav-submenu-link):is(.pc-sidebar-tab-selected,[aria-current="page"]) {
   background:#008b91!important;
   color:#fff!important;
 }
+
+html body #root .pc-app:is([data-theme="dark-pro"],[data-theme="light-pro"])[data-theme] .pc-sidebar .pc-sidebar-nav-scroll {background:transparent!important;}
 
 @media screen {
 html:has(.pc-app[data-theme="dark-pro"]) {color-scheme:dark;background:#0b111b;}
