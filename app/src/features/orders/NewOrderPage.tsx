@@ -402,7 +402,7 @@ export function NewOrderPage() {
           <div className="new-order-builder-head">
             <div className="new-order-section-head"><Wrench aria-hidden="true" /><div><h2 className={sectionTitleClass}>Parts Builder</h2></div></div>
             <div className="new-order-search"><Search aria-hidden="true" /><input aria-label="Search by part number" placeholder="Search Parts..." value={partSearch} disabled={isFormBusy || partLookupLineId !== null} onChange={e => setPartSearch(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); addSearchedPart(); } }} /></div>
-            <Button type="button" className="new-order-primary" disabled={isFormBusy || partLookupLineId !== null} onClick={() => partSearch.trim() ? addSearchedPart() : addItem()}><Plus size={15} /> Add Part</Button>
+            <Button type="button" className="new-order-primary new-order-pulse" disabled={isFormBusy || partLookupLineId !== null} onClick={() => partSearch.trim() ? addSearchedPart() : addItem()}><Plus size={15} /> Add Part</Button>
           </div>
           <div className="new-order-table overflow-x-auto rounded-xl border border-[#334155] bg-[#111827]">
             <table className="w-full min-w-[850px] border-collapse text-xs">
@@ -458,8 +458,8 @@ export function NewOrderPage() {
 
           <div className="new-order-footer mt-3 flex flex-wrap items-center gap-2">
             <div className="flex flex-wrap items-center gap-2">
-              <Button type="button" className="new-order-secondary" onClick={addItem} disabled={isFormBusy}><Plus size={15} /> Add Item</Button>
-              <label className="new-order-secondary inline-flex cursor-pointer items-center gap-2">
+              <Button type="button" className="new-order-secondary new-order-pulse new-order-pulse-item" onClick={addItem} disabled={isFormBusy}><Plus size={15} /> Add Item</Button>
+              <label className="new-order-secondary new-order-pulse new-order-pulse-upload inline-flex cursor-pointer items-center gap-2">
                 <CloudUpload size={15} /> Bulk Parts Upload
                 <input className="hidden" type="file" accept=".xlsx,.xls" onChange={handleBulkUpload} disabled={isFormBusy} />
               </label>
