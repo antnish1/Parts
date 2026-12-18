@@ -36,6 +36,7 @@ import { RoleAwareNav, type NavItem } from './RoleAwareNav';
 import { MobileRoleNav } from './MobileRoleNav';
 import { PortalHeader, type ThemePreference, type LayoutPreference } from './PortalHeader';
 import './portal-preferences.css';
+import './independent-scroll.css';
 
 
 const navItems: NavItem[] = [
@@ -180,7 +181,7 @@ export function AppLayout() {
 
   return (
     <div data-theme={darkMode ? "dark-pro" : "light-pro"} data-layout={layout} className="pc-app min-h-screen bg-[#111827] text-pc-text">
-      <div className="flex min-h-screen items-start">
+      <div className="pc-viewport-shell flex min-h-screen items-start">
         <aside data-collapsed={isSidebarCollapsed ? 'true' : 'false'} className={`${isSidebarCollapsed ? 'w-16' : 'w-56'} pc-sidebar ${layout === 'top' ? '!hidden' : ''} hidden shrink-0 border-r border-[#263244] bg-[#0b1020] p-2 transition-all duration-200 lg:flex lg:flex-col`}>
           <div className="pc-sidebar-brand flex items-center gap-2"><img src={brandLogoSrc} alt="Parts Connect Portal logo" className="h-7 w-7 shrink-0 object-contain p-0.5" />{!isSidebarCollapsed ? <div className="min-w-0"><p className="pc-sidebar-brand-title truncate">Parts Connect</p><p className="pc-sidebar-brand-subtitle truncate">Operations Portal</p></div> : null}</div>
           <button type="button" className="pc-sidebar-toggle mt-2 flex h-7 w-full items-center justify-center rounded-md border border-[#263244] text-[#d8e3ee] hover:bg-[#263244] hover:text-white" onClick={() => setIsSidebarCollapsed((current) => !current)} title={isSidebarCollapsed ? 'Expand menu' : 'Collapse menu'} aria-label={isSidebarCollapsed ? 'Expand menu' : 'Collapse menu'}><Menu className="h-4 w-4" /></button>
