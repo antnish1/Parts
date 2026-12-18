@@ -1,0 +1,32 @@
+/* Desktop viewport shell: independent navigation and content scrolling. */
+@media screen and (min-width:1024px) {
+  html:has(#root .pc-app .pc-viewport-shell), body:has(#root .pc-app .pc-viewport-shell) { overflow:hidden; }
+  html body #root .pc-app:has(> .pc-viewport-shell),
+  html body #root .pc-app > .pc-viewport-shell {
+    height:100vh !important;
+    height:100dvh !important;
+    min-height:0 !important;
+    max-height:100dvh !important;
+    overflow:hidden !important;
+  }
+  html body #root .pc-app > .pc-viewport-shell { align-items:stretch !important; }
+  html body #root .pc-app .pc-viewport-shell > :is(.pc-sidebar,.pc-main) {
+    position:relative !important;
+    top:auto !important;
+    height:100% !important;
+    min-height:0 !important;
+    max-height:100% !important;
+    overflow:hidden !important;
+  }
+  html body #root .pc-app .pc-sidebar > :is(.pc-sidebar-brand,.pc-sidebar-toggle,.pc-sidebar-footer),
+  html body #root .pc-app .pc-main > :is(.pc-desktop-header,.pc-top-nav) { flex-shrink:0 !important; }
+  html body #root .pc-app .pc-sidebar > .pc-sidebar-nav-scroll,
+  html body #root .pc-app .pc-main > .pc-content {
+    flex:1 1 0% !important;
+    min-height:0 !important;
+    overflow-y:auto !important;
+    overscroll-behavior-y:contain;
+    scrollbar-width:thin;
+  }
+  html body #root .pc-app .pc-sidebar > .pc-sidebar-nav-scroll { overflow-x:hidden; }
+}

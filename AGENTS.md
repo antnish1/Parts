@@ -1020,3 +1020,7 @@ Both portal themes use adaptiveForeground.ts and adaptive-foreground.css to corr
 
 ### Complete dark theme and default (2026-12-18)
 Default to dark when no valid saved pc-theme-preference exists; retain explicit light, dark and system preferences. Load complete-dark-theme.css after the shared palette to correct legacy white surfaces in dark mode, including sidebar, headers, New Order, tables, fields and profile menus. Preserve light reference appearance, geometry, artwork and workflows. Adaptive foreground remains active. Verify page-specific surfaces and semantic states in browser before claiming full coverage.
+
+
+### Independent desktop scrolling (2026-12-18)
+Desktop AppLayout uses pc-viewport-shell and independent-scroll.css to constrain the shell to the viewport, with separate sidebar navigation and main content scroll containers. Keep branding, collapse control, profile/footer and desktop header outside scroll areas. Contain scroll chaining; preserve mobile document scrolling, top navigation, theme colours and print layout. Verify route/back scroll restoration and nested tables in browser.
