@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { AlertTriangle, ArrowDownUp, Check, CheckCircle2, Clock, CreditCard, Eye, IndianRupee, LayoutGrid, ListFilter, Plus, RotateCcw, Search, Wallet, X, XCircle } from 'lucide-react';
 import { Button } from '../../components/ui/Button';
+import { supabase } from '../../lib/supabase';
 import './CreditDispatchCompactPro.css';
 import { useAuth } from '../../auth/useAuth';
 import {
@@ -57,6 +58,13 @@ function KpiCard({ label, count, amount, icon: Icon, selected, onClick }: { labe
 function formatCompactDate(value:string) {
  const parsed = new Date(value.length===10?value+'T12:00:00':value);
  return Number.isNaN(parsed.getTime())?value:new Intl.DateTimeFormat('en-IN',{day:'2-digit',month:'short',year:'numeric'}).format(parsed);
+}
+function formatEntryDateTime(value: string) {
+ const date = new Date(value);
+ if (Number.isNaN(date.getTime())) return value;
+ const dateText = new Intl.DateTimeFormat('en-IN', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' }).format(date);
+ const timeText = new Intl.DateTimeFormat('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true, timeZone: 'Asia/Kolkata' }).format(date);
+ return `${dateText} · ${timeText}`;
 }
 function Dialog({ title, description, children, onClose }: { title: string; description?: string; children: ReactNode; onClose: () => void }) {
   return (
@@ -259,18 +267,18 @@ function getDueInDays(row: CreditDispatchRecord) {
 }
 
 type SortKey = 'due'|'balance'|'newest';
-function DesktopTable({ rows, actionProps, density, showCreated, onQuickView }: { rows: CreditDispatchRecord[]; actionProps: Omit<ActionProps, 'row'>; density:'compact'|'comfortable'; showCreated:boolean; onQuickView:(row:CreditDispatchRecord)=>void }) {
+function DesktopTable({ rows, actionProps, density, creatorNames, onQuickView }: { rows: CreditDispatchRecord[]; actionProps: Omit<ActionProps, 'row'>; density:'compact'|'comfortable'; creatorNames:Record<string,string>; onQuickView:(row:CreditDispatchRecord)=>void }) {
  return <div className="cd-pro-table-viewport hidden xl:block" data-density={density}>
   <table className="cd-pro-table">
-   <thead><tr><th>Dispatch / Branch</th><th>Customer</th><th>Document</th><th className="cd-pro-num">Credit</th><th className="cd-pro-num">Balance</th>{showCreated&&<th>Created</th>}<th>Due</th><th>Priority</th><th>Status</th><th className="cd-pro-action-head">Actions</th></tr></thead>
+   <thead><tr><th>Entry Details</th><th>Customer</th><th>Document</th><th className="cd-pro-num">Credit</th><th className="cd-pro-num">Balance</th><th>Due</th><th>Priority</th><th>Status</th><th className="cd-pro-action-head">Actions</th></tr></thead>
    <tbody>{rows.map(row=>{
     const due=getDueInDays(row),status=getCreditDispatchProgressStatus(row);
     return <tr key={row.id}>
-      <td><div className="cd-pro-cell-primary"><Link to={`/credit-dispatch/view?id=${encodeURIComponent(row.id)}`} title={row.dispatch_no||'View dispatch'} className="cd-pro-link">{row.dispatch_no||'Pending No.'}</Link>{Number(row.comment_count ?? 0) > 0 ? <span className="cd-pro-comment-badge" aria-label={String(row.comment_count)+' comments'} title={String(row.comment_count)+' comments'}>{row.comment_count}</span> : null}</div><div className="cd-pro-cell-muted">{row.branch.replace(/_/g,' ')}</div></td>
+      <td><div className="cd-pro-cell-primary cd-pro-ellipsis" title={creatorNames[row.created_by ?? ''] ?? 'Unknown user'}>{creatorNames[row.created_by ?? ''] ?? 'Unknown user'}</div><div className="cd-pro-cell-muted">{row.branch}</div><div className="cd-pro-cell-muted">{formatEntryDateTime(row.created_at)}</div></td>
       <td><div className="cd-pro-cell-primary cd-pro-ellipsis" title={row.customer_name}>{row.customer_id?<Link className="cd-pro-link" to={'/credit-dispatch/customers/ledger?id='+row.customer_id}>{row.customer_name}</Link>:row.customer_name}</div><div className="cd-pro-cell-muted cd-pro-ellipsis">{row.mobile_no} · {row.customer_type}</div></td>
       <td><div className="cd-pro-cell-primary">{row.document_type}</div><div className="cd-pro-cell-muted">{row.document_no||'—'}</div></td>
       <td className="cd-pro-num">{formatMoney(row.credit_amount)}</td><td className="cd-pro-num cd-pro-balance">{formatMoney(row.balance_amount)}</td>
-      {showCreated&&<td><div>{formatCompactDate(row.created_at)}</div><div className="cd-pro-cell-muted">{formatCreatedAt(row.created_at).time}</div></td>}
+      
       <td className="cd-pro-date">{formatCompactDate(row.due_date)}</td>
       <td><span className={`cd-pro-priority ${due.tone}`}>{due.label}</span></td>
       <td><span className={`cd-status cd-pro-status ${statusClass(status)}`} title={status}>{status}</span></td>
@@ -292,7 +300,17 @@ export function CreditDispatchListPage() {
   const [reviewTarget, setReviewTarget] = useState<CreditDispatchRecord | null>(null);
   const [paymentTarget, setPaymentTarget] = useState<CreditDispatchRecord | null>(null);
   const [density,setDensity] = useState<'compact'|'comfortable'>('compact');
-  const [showCreated,setShowCreated] = useState(false);
+  const creatorNamesQuery = useQuery({ queryKey: ['credit-dispatch-creator-names'], queryFn: async () => {
+    const { data, error } = await supabase.from('portal_profiles').select('id, auth_user_id, full_name');
+    if (error) throw error;
+    const names: Record<string,string> = {};
+    for (const user of data ?? []) {
+      if (!user.full_name) continue;
+      if (user.id) names[user.id] = user.full_name;
+      if (user.auth_user_id) names[user.auth_user_id] = user.full_name;
+    }
+    return names;
+  }, staleTime: 300000 });
   const [sortBy,setSortBy] = useState<SortKey>('newest');
   const [branchFilter,setBranchFilter] = useState('');
   const [quickView,setQuickView] = useState<CreditDispatchRecord|null>(null);
@@ -377,7 +395,7 @@ export function CreditDispatchListPage() {
         <label className="cd-pro-filter-select cd-pro-branch"><span className="sr-only">Branch</span><select aria-label="Filter by branch" value={branchFilter} onChange={event=>setBranchFilter(event.target.value)}><option value="">All branches</option>{branchOptions.map(branch=><option key={branch} value={branch}>{branch.replace(/_/g,' ')}</option>)}</select></label>
         <label className="cd-pro-filter-select cd-pro-sort"><ArrowDownUp size={15}/><span className="sr-only">Sort credits</span><select aria-label="Sort credits" value={sortBy} onChange={event=>setSortBy(event.target.value as SortKey)}><option value="newest">Newest</option><option value="due">Due first</option><option value="balance">Highest balance</option></select></label>
         <button className="cd-pro-tool-icon" type="button" aria-pressed={density==='compact'} title={density==='compact'?'Switch to comfortable density':'Switch to compact density'} aria-label="Toggle table density" onClick={()=>setDensity(density==='compact'?'comfortable':'compact')}><LayoutGrid size={17}/></button>
-        <button className="cd-pro-tool-icon" type="button" aria-pressed={showCreated} title={showCreated?'Hide created date':'Show created date'} aria-label="Toggle created date column" onClick={()=>setShowCreated(!showCreated)}><Clock size={17}/></button>
+
         {(searchText||branchFilter||statusFilter!=='All'||sortBy!=='newest')&&<button className="cd-pro-reset" type="button" onClick={()=>{setSearchText('');setBranchFilter('');setStatusFilter('All');setSortBy('newest');}} title="Clear search and filters">Clear</button>}
        </div>
        <div className="cd-pro-results"><span><strong>{filteredRows.length}</strong> records · {kpiFilter}</span><span>Amounts shown in INR · KPI totals = original credit</span></div>
@@ -386,7 +404,7 @@ export function CreditDispatchListPage() {
         dispatchQuery.error?<div className="cd-pro-error" role="alert">Could not load Credit Dispatch records.</div>:
         rows.length===0?<div className="cd-pro-empty">No credit dispatch records yet. {currentRole==='branch'&&<Link to="/credit-dispatch/new">Create a credit request</Link>}</div>:
         filteredRows.length===0?<div className="cd-pro-empty">No matching credit records. <button type="button" onClick={()=>{setSearchText('');setBranchFilter('');setStatusFilter('All');setKpiFilter('All');}}>Show all</button></div>:
-        <><DesktopTable rows={pageRows} actionProps={actionProps} density={density} showCreated={showCreated} onQuickView={setQuickView}/>
+        <><DesktopTable rows={pageRows} actionProps={actionProps} density={density} creatorNames={creatorNamesQuery.data ?? {}} onQuickView={setQuickView}/>
          <div className="cd-pro-mobile-list grid gap-2 md:grid-cols-2 xl:hidden">{pageRows.map(row=><DispatchCard key={row.id} row={row} {...actionProps}/>)}</div>
          <nav aria-label="Credit dispatch pagination" className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 px-3 py-1.5 text-[11px] text-slate-600">
            <span aria-live="polite">Showing {startRecord}–{endRecord} of {filteredRows.length}</span>
