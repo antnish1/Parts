@@ -90,7 +90,7 @@ export function AppLayout() {
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
   const [theme, setTheme] = useState<ThemePreference>(() => {
     const saved = localStorage.getItem('pc-theme-preference');
-    return saved === 'light' || saved === 'dark' || saved === 'system' ? saved : 'light';
+    return saved === 'light' || saved === 'dark' || saved === 'system' ? saved : 'dark';
   });
   const [layout, setLayout] = useState<LayoutPreference>(() => localStorage.getItem('pc-layout-preference') === 'top' ? 'top' : 'sidebar');
   const [systemDark, setSystemDark] = useState(() => window.matchMedia('(prefers-color-scheme: dark)').matches);

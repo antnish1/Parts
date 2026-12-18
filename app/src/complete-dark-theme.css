@@ -1,0 +1,32 @@
+/* Dark surfaces only. Light reference palette and geometry remain unchanged. */
+@media screen {
+html body #root .pc-app[data-theme="dark-pro"] {
+ color-scheme:dark; --pc-page:#101827; --pc-surface:#1b2638; --pc-surface-soft:#233148; --pc-text:#e8edf5; --pc-muted:#aab9ce; --pc-border:#34445d; --pc-border-strong:#52627a; --pc-nav:#090f1d; --pc-primary:#005570;
+ background-color:var(--pc-page) !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] :is(.pc-main,.pc-content) {background-color:var(--pc-page) !important;}
+html body #root .pc-app[data-theme="dark-pro"] :is(.pc-sidebar,.pc-sidebar-brand,.pc-sidebar-profile,.pc-sidebar-toggle,.pc-sidebar-signout,.pc-sidebar-footer) {background:#090f1d !important;border-color:#34445d !important;color:#e8edf5 !important;}
+html body #root .pc-app[data-theme="dark-pro"] .pc-sidebar :is(.pc-nav-link,.pc-sidebar-tab,.pc-nav-submenu-link) {background:transparent !important;border-color:#34445d !important;color:#e8edf5 !important;-webkit-text-fill-color:#e8edf5 !important;}
+html body #root .pc-app[data-theme="dark-pro"] .pc-sidebar :is(.pc-nav-link,.pc-sidebar-tab,.pc-nav-submenu-link):hover {background:#233148 !important;}
+html body #root .pc-app[data-theme="dark-pro"] .pc-sidebar :is(.pc-nav-link,.pc-sidebar-tab,.pc-nav-submenu-link):is([aria-current="page"],.pc-sidebar-tab-selected) {background:#00677c !important;color:white !important;}
+html body #root .pc-app[data-theme="dark-pro"] .pc-sidebar :is(.pc-sidebar-brand-title,.pc-sidebar-profile-name,.pc-sidebar-brand-subtitle,.pc-sidebar-profile-meta,.pc-nav-group,.min-w-0,svg) {color:#e8edf5 !important;-webkit-text-fill-color:#e8edf5 !important;}
+html body #root .pc-app[data-theme="dark-pro"] :is(.pc-desktop-header,.pc-mobile-header,.pc-top-nav,.pc-page-heading) {background:#192438 !important;border-color:#34445d !important;color:#e8edf5 !important;}
+html body #root .pc-app[data-theme="dark-pro"] :is(.pc-page-card,.new-order-panel,[role="dialog"],[role="menu"],[role="listbox"],.bg-white,.bg-slate-50,.bg-gray-50,.bg-gray-100,.bg-slate-100,[class~="bg-[#fff]"],[class~="bg-[#ffffff]"],[class~="bg-[#fdfdfd]"],[class~="bg-[#f8fafc]"]) {background-color:var(--pc-surface) !important;border-color:var(--pc-border) !important;color:var(--pc-text);}
+html body #root .pc-app[data-theme="dark-pro"] :is(.pc-page-title,h1,h2,h3,h4) {color:#f8fafc !important;}
+html body #root .pc-app[data-theme="dark-pro"] :is(input:not([type=file]):not([type=checkbox]):not([type=radio]),select,textarea,option,.new-order-search,.new-order-line-value) {background:#233148 !important;border-color:#52627a !important;color:#e8edf5 !important;}
+html body #root .pc-app[data-theme="dark-pro"] :is(input,textarea)::placeholder {color:#aab9ce !important;opacity:1;}
+html body #root .pc-app[data-theme="dark-pro"] .new-order-search input {background:transparent !important;}
+html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] :is(.pc-page-heading,form.new-order-form section.new-order-panel,.new-order-lines,.new-order-total,.new-order-footer) {background:#1b2638 !important;border-color:#34445d !important;color:#e8edf5 !important;}
+html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form :is(textarea,.new-order-line-value,.new-order-search) {background:#233148 !important;border-color:#52627a !important;color:#e8edf5 !important;}
+html body #root .pc-app[data-theme="dark-pro"] table:not(.print-table) :is(thead,th) {background:#26364c !important;color:#e8edf5 !important;border-color:#34445d !important;}
+html body #root .pc-app[data-theme="dark-pro"] table:not(.print-table) :is(tbody,tr,td) {background-color:#1b2638 !important;border-color:#34445d !important;}
+html body #root .pc-app[data-theme="dark-pro"] table:not(.print-table) tr[aria-selected="true"] td {background-color:#25465a !important;}
+html body #root .pc-app[data-theme="dark-pro"] :is(.pc-desktop-header,.pc-mobile-header) :is(.bg-white,.bg-slate-50,.bg-slate-100) {background:#233148 !important;border-color:#34445d !important;color:#e8edf5 !important;}
+html body #root .pc-app[data-theme="dark-pro"] :is(.pc-desktop-header,.pc-mobile-header) :is(button,a):hover {color:#f8fafc;}
+html body #root .pc-app[data-theme="dark-pro"] :is(.pc-desktop-header,.pc-mobile-header) button[aria-pressed="true"] {background:#00677c !important;color:#fff !important;}
+html body #root .pc-app[data-theme="dark-pro"] :is(.new-order-primary,.new-order-secondary,.pc-button--primary,.pc-button--secondary):not(:disabled) {background:#005570 !important;border-color:#028297 !important;color:#fff !important;}
+html body #root .pc-app[data-theme="dark-pro"] :is(.new-order-primary,.new-order-secondary,.pc-button--primary,.pc-button--secondary):not(:disabled) svg {color:inherit !important;}
+html body #root .pc-app[data-theme="dark-pro"] :is(.text-slate-500,.text-gray-500,.text-slate-600,.text-gray-600) {color:#aab9ce !important;}
+html body #root .pc-app[data-theme="dark-pro"] :is(.text-slate-700,.text-slate-800,.text-slate-900,.text-gray-700,.text-gray-800,.text-gray-900) {color:#e8edf5 !important;}
+html body #root .pc-app[data-theme="dark-pro"] :is(.text-blue-600,.text-blue-700,.text-blue-800) {color:#67e8f9 !important;}
+}
