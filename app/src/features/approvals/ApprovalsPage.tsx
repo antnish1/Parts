@@ -129,13 +129,6 @@ export function ApprovalsPage() {
   const currentPage = Math.min(page, totalPages);
   const pageRows = visibleOrders.slice((currentPage - 1) * 10, currentPage * 10);
   useEffect(() => { setPage(1); }, [search, reviewOrderId, typeFilter, branchFilter, minValue, maxValue]);
-  const counts = {
-    pending: pendingOrders.filter((order) => !isManagerApprovalStage(order) && isPendingWorkflow(order)).length,
-    manager: pendingOrders.filter((order) => isManagerApprovalStage(order)).length,
-    approved: pendingOrders.length,
-    rejected: visibleOrders.length,
-  };
-
   const isBlockingAction = !!busyId;
   const blockingLabel = busyId.includes('reject')
     ? 'Rejecting order'
