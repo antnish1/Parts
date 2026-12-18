@@ -44,3 +44,51 @@
 .pc-app[data-theme='dark-pro'] .pc-mobile-header button { color: #334155; }
 .pc-app[data-theme='dark-pro'] .pc-desktop-header button[aria-label='Open profile menu'],
 .pc-app[data-theme='dark-pro'] .pc-mobile-header button[aria-label='Open profile menu'] { color: #fff; }
+
+
+/* Cyan-blue desktop sidebar only; do not recolor top or mobile navigation. */
+@media (min-width: 1024px) {
+  .pc-app .pc-sidebar,
+  .pc-app[data-theme='dark-pro'] .pc-sidebar {
+    background: linear-gradient(180deg, #0891b2 0%, #0e7490 100%) !important;
+    border-right-color: #0e7490;
+    color: #ffffff;
+  }
+  .pc-app .pc-sidebar .pc-sidebar-brand-title,
+  .pc-app .pc-sidebar .pc-sidebar-brand-subtitle,
+  .pc-app .pc-sidebar .pc-nav-group,
+  .pc-app .pc-sidebar .pc-sidebar-profile-name,
+  .pc-app .pc-sidebar .pc-sidebar-profile-meta {
+    color: #ffffff;
+  }
+  .pc-app .pc-sidebar .pc-sidebar-brand-subtitle,
+  .pc-app .pc-sidebar .pc-sidebar-profile-meta { opacity: .85; }
+  .pc-app .pc-sidebar .pc-nav-link {
+    color: #ffffff;
+  }
+  .pc-app .pc-sidebar .pc-nav-link:hover {
+    background: rgba(207,250,254,.18);
+    color: #ffffff;
+  }
+  .pc-app .pc-sidebar .pc-nav-link.active,
+  .pc-app .pc-sidebar .pc-nav-link[aria-current='page'] {
+    background: #cffafe;
+    color: #164e63;
+  }
+  .pc-app .pc-sidebar .pc-sidebar-toggle,
+  .pc-app .pc-sidebar .pc-sidebar-signout {
+    border-color: rgba(207,250,254,.45);
+    color: #ffffff;
+  }
+  .pc-app .pc-sidebar .pc-sidebar-toggle:hover,
+  .pc-app .pc-sidebar .pc-sidebar-signout:hover {
+    background: rgba(207,250,254,.18);
+    color: #ffffff;
+  }
+  .pc-app .pc-sidebar .pc-sidebar-profile {
+    border-color: rgba(207,250,254,.4);
+    background: rgba(255,255,255,.1);
+  }
+  .pc-app .pc-sidebar .pc-nav-group { opacity: .9; }
+  .pc-app .pc-sidebar .pc-nav-link img { background: transparent; }
+}
