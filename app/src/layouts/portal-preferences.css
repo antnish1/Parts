@@ -156,10 +156,10 @@
   .pc-app .pc-sidebar .pc-sidebar-tab {
     display:flex !important;
     align-items:center;
-    min-height:42px;
-    height:42px;
-    padding:6px 10px !important;
-    gap:8px;
+    min-height:34px;
+    height:34px;
+    padding:3px 8px !important;
+    gap:6px;
     border:1px solid transparent;
     border-radius:9999px !important;
     box-sizing:border-box;
@@ -170,7 +170,7 @@
     background:#e3f4fb !important;
     box-shadow:none !important;
   }
-  .pc-app .pc-sidebar .pc-sidebar-tab > img { width:28px; height:28px; object-fit:contain; flex-shrink:0; }
+  .pc-app .pc-sidebar .pc-sidebar-tab > img { width:23px; height:23px; object-fit:contain; flex-shrink:0; }
   .pc-app .pc-sidebar .pc-sidebar-tab .pc-nav-badge { background:#dc2626 !important; color:#fff !important; -webkit-text-fill-color:#fff !important; }
   .pc-app .pc-sidebar .pc-nav-submenu-link[aria-current='page'] {
     background: #e3f4fb !important;
