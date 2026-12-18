@@ -1,3 +1,4 @@
+import './ApprovalQueueReference.css';
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
@@ -75,6 +76,10 @@ export function ApprovalsPage() {
   const isReviewPage = !!reviewOrderId;
   const [message, setMessage] = useState('');
   const [search, setSearch] = useState('');
+  const [typeFilter, setTypeFilter] = useState('');
+  const [branchFilter, setBranchFilter] = useState('');
+  const [minValue, setMinValue] = useState('');
+  const [maxValue, setMaxValue] = useState('');
   const [page, setPage] = useState(1);
   const [busyId, setBusyId] = useState('');
   const [editedQty, setEditedQty] = useState<Record<string, string>>({});
@@ -119,15 +124,16 @@ export function ApprovalsPage() {
     });
   }, [pendingOrders, search]);
 
-  const totalPages = Math.max(1, Math.ceil(filteredOrders.length / 10));
+  const visibleOrders = useMemo(() => filteredOrders.filter(order => (!typeFilter || order.order_type === typeFilter) && (!branchFilter || order.branch === branchFilter) && (!minValue || getOrderTotalValue(order) >= Number(minValue)) && (!maxValue || getOrderTotalValue(order) <= Number(maxValue))), [filteredOrders,typeFilter,branchFilter,minValue,maxValue]);
+  const totalPages = Math.max(1, Math.ceil(visibleOrders.length / 10));
   const currentPage = Math.min(page, totalPages);
-  const pageRows = filteredOrders.slice((currentPage - 1) * 10, currentPage * 10);
-  useEffect(() => { setPage(1); }, [search, reviewOrderId]);
+  const pageRows = visibleOrders.slice((currentPage - 1) * 10, currentPage * 10);
+  useEffect(() => { setPage(1); }, [search, reviewOrderId, typeFilter, branchFilter, minValue, maxValue]);
   const counts = {
     pending: pendingOrders.filter((order) => !isManagerApprovalStage(order) && isPendingWorkflow(order)).length,
     manager: pendingOrders.filter((order) => isManagerApprovalStage(order)).length,
     approved: pendingOrders.length,
-    rejected: filteredOrders.length,
+    rejected: visibleOrders.length,
   };
 
   const isBlockingAction = !!busyId;
@@ -218,8 +224,7 @@ export function ApprovalsPage() {
     <PageCard eyebrow="Approvals" title="Approval Queue" description="Review, approve, reject, or send orders to final manager approval.">
       <BlockingActionOverlay show={isBlockingAction} label={blockingLabel} />
 
-      {!isReviewPage ? <>
-        <div className="pc-contrast-dark mb-3 flex items-center justify-between rounded-xl bg-gradient-to-r from-[#08234a] via-[#0b438e] to-[#1475bf] px-4 py-3 text-white"><div><h2 className="text-base font-bold">Approval Queue</h2><p className="text-[11px] text-blue-100">Review and process pending approvals</p></div><span className="rounded-full bg-white px-3 py-1 text-[10px] font-bold text-[#0b3d81]">APPROVALS</span></div>
+      {!isReviewPage ? <div className="approval-reference">
         <div className="mb-3 grid grid-cols-2 gap-2 md:grid-cols-4">
           <div className="flex min-h-[70px] items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 shadow-sm"><p className="text-[10px] font-semibold uppercase text-slate-500">Pending</p><p className="text-xl font-black tabular-nums text-[#123153]">{counts.pending}</p></div>
           <div className="flex min-h-[70px] items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 shadow-sm"><p className="text-[10px] font-semibold uppercase text-slate-500">Manager</p><p className="text-xl font-black tabular-nums text-[#123153]">{counts.manager}</p></div>
@@ -235,6 +240,11 @@ export function ApprovalsPage() {
             onChange={(event) => setSearch(event.target.value)}
             disabled={isBlockingAction}
           />
+          <div className="approval-filters">
+            <select aria-label="Type" value={typeFilter} onChange={e=>setTypeFilter(e.target.value)}><option value="">Type · All</option>{Array.from(new Set(pendingOrders.map(o=>o.order_type))).filter(Boolean).map(v=><option key={v} value={v}>{v}</option>)}</select>
+            <select aria-label="Branch" value={branchFilter} onChange={e=>setBranchFilter(e.target.value)}><option value="">Branch · All</option>{Array.from(new Set(pendingOrders.map(o=>o.branch))).filter(Boolean).map(v=><option key={v} value={v}>{v}</option>)}</select>
+            <div className="approval-value-filter"><label>Value <input type="number" min="0" aria-label="Minimum order value" placeholder="Min" value={minValue} onChange={e=>setMinValue(e.target.value)}/></label><input type="number" min="0" aria-label="Maximum order value" placeholder="Max" value={maxValue} onChange={e=>setMaxValue(e.target.value)}/></div>
+          </div>
           {message ? <p className="text-xs text-[#c7d2df]">{message}</p> : null}
         </div>
 
@@ -295,7 +305,7 @@ export function ApprovalsPage() {
               </div>
             );
           })}
-          {filteredOrders.length === 0 ? <p className="rounded-xl border border-[#d9dee7] bg-white p-3 text-xs text-[#667085]">No pending orders found.</p> : null}
+          {visibleOrders.length === 0 ? <p className="rounded-xl border border-[#d9dee7] bg-white p-3 text-xs text-[#667085]">No pending orders found.</p> : null}
         </div>
 
         <div className="hidden overflow-visible rounded-xl border border-[#dce5ef] bg-white md:block">
@@ -316,7 +326,7 @@ export function ApprovalsPage() {
             </thead>
 
             <tbody className="divide-y divide-[#e2e8f0] bg-[#f8fafc]">
-              {pageRows.map((order, index) => {
+              {pageRows.map((order) => {
                 const isManagerQueue = isManagerApprovalStage(order);
                 const displayStatus = isManagerQueue ? 'pending_manager_approval' : order.status;
                 const approveAction = (role === 'manager' || role === 'director') ? 'managerApprove' : isManagerQueue ? 'managerApprove' : 'approve';
@@ -324,8 +334,6 @@ export function ApprovalsPage() {
                 const approveLabel = (role === 'manager' || role === 'director') ? 'Approve' : isManagerQueue ? 'Manager Approve' : 'Approve';
                 const totalQty = getOrderTotalQty(order);
                 const totalValue = getOrderTotalValue(order);
-                const isMenuOpen = openActionMenuId === order.id;
-                const openUpward = index >= Math.max(3, filteredOrders.length - 3);
 
                 return (
                   <tr key={order.id} className="cursor-pointer text-[#152238] transition-colors odd:bg-white even:bg-[#f4f7fb] hover:!bg-[#d9f9fc] focus-within:bg-[#d9f9fc]" onClick={() => navigate(`/orders/${order.id}`)} title="Click to open order detail">
@@ -342,61 +350,23 @@ export function ApprovalsPage() {
                     <td className="max-w-[190px] truncate px-2.5 py-2 text-[#334155]" title={order.approver?.full_name ?? '-'}>{order.approver?.full_name ?? '-'}</td>
                     <td className="px-2.5 py-2"><StatusBadge status={displayStatus} /></td>
                     <td className="relative px-2 py-1.5 text-center" onClick={(event) => event.stopPropagation()}>
-                      <button
-                        type="button"
-                        aria-label={`Actions for ${order.order_no}`}
-                        aria-expanded={isMenuOpen}
-                        disabled={isBlockingAction}
-                        className="inline-flex h-7 w-8 items-center justify-center rounded-md border border-[#cbd5e1] bg-white text-lg font-black leading-none text-[#334155] shadow-sm transition hover:bg-[#f8fafc] focus:outline-none focus:ring-2 focus:ring-[#82C8E5]/40 disabled:opacity-40"
-                        onClick={() => setOpenActionMenuId((current) => current === order.id ? '' : order.id)}
-                      >
-                        ⋮
-                      </button>
-
-                      {isMenuOpen ? (
-                        <div
-                          className={`absolute right-2 z-40 w-40 overflow-hidden rounded-lg border border-[#cbd5e1] bg-white py-1 text-left shadow-xl ${openUpward ? 'bottom-[34px]' : 'top-[34px]'}`}
-                          onClick={(event) => event.stopPropagation()}
-                        >
-                          <button
-                            type="button"
-                            className="block w-full px-3 py-2 text-left text-xs font-bold text-[#1d4ed8] hover:bg-[#eff6ff] disabled:opacity-40"
-                            disabled={isBlockingAction}
-                            onClick={() => { setOpenActionMenuId(''); navigate(`/approvals/review/${order.id}`); }}
-                          >
-                            Review
-                          </button>
-                          {(role !== 'manager' && role !== 'director') ? <>
-                            <button
-                              type="button"
-                              className="block w-full px-3 py-2 text-left text-xs font-bold text-[#0f766e] hover:bg-[#ecfdf5] disabled:opacity-40"
-                              disabled={isBlockingAction}
-                              onClick={() => void runAction(order, approveAction)}
-                            >
-                              {approveLabel}
-                            </button>
-                            <div className="mx-2 border-t border-[#e2e8f0]" />
-                            <button
-                              type="button"
-                              className="block w-full px-3 py-2 text-left text-xs font-bold text-[#dc2626] hover:bg-[#fef2f2] disabled:opacity-40"
-                              disabled={isBlockingAction}
-                              onClick={() => void runAction(order, rejectAction)}
-                            >
-                              Reject
-                            </button>
-                          </> : null}
-                        </div>
-                      ) : null}
+                      <div className="approval-direct-actions">
+                        {(role !== 'manager' && role !== 'director') ? <>
+                          <button type="button" className="approval-approve" disabled={isBlockingAction} onClick={() => void runAction(order, approveAction)}>{approveLabel}</button>
+                          <button type="button" className="approval-reject" disabled={isBlockingAction} onClick={() => void runAction(order, rejectAction)}>Reject</button>
+                        </> : null}
+                        <button type="button" className="approval-review" disabled={isBlockingAction} onClick={() => navigate(`/approvals/review/${order.id}`)}>Review</button>
+                      </div>
                     </td>
                   </tr>
                 );
               })}
             </tbody>
           </table>
-          {filteredOrders.length === 0 ? <p className="p-2.5 text-xs text-[#64748b]">No pending orders found.</p> : null}
+          {visibleOrders.length === 0 ? <p className="p-2.5 text-xs text-[#64748b]">No pending orders found.</p> : null}
         </div>
         <nav aria-label="Approval queue pagination" className="flex flex-wrap items-center justify-between gap-3 border-t border-[#e2e8f0] bg-[#f8fbff] px-3 py-3 text-xs text-[#172554]">
-          <span aria-live="polite">Showing {filteredOrders.length === 0 ? 0 : (currentPage - 1) * 10 + 1} – {Math.min(currentPage * 10, filteredOrders.length)} of {filteredOrders.length} entries</span>
+          <span aria-live="polite">Showing {visibleOrders.length === 0 ? 0 : (currentPage - 1) * 10 + 1} – {Math.min(currentPage * 10, visibleOrders.length)} of {visibleOrders.length} entries</span>
           <div className="flex items-center overflow-hidden rounded-xl border border-[#e2e8f0] bg-white shadow-sm">
             <button type="button" aria-label="Previous page" className="min-h-9 min-w-9 px-2 font-bold disabled:opacity-35" disabled={currentPage <= 1} onClick={() => setPage(currentPage - 1)}>‹</button>
             {Array.from({ length: totalPages }, (_, index) => index + 1).map((pageNumber) => (
@@ -405,7 +375,7 @@ export function ApprovalsPage() {
             <button type="button" aria-label="Next page" className="min-h-9 min-w-9 px-2 font-bold disabled:opacity-35" disabled={currentPage >= totalPages} onClick={() => setPage(currentPage + 1)}>›</button>
           </div>
         </nav>
-      </> : null}
+      </div> : null}
 
       {isReviewPage ? (
         <div className="rounded-lg border border-[#263244] bg-[#0b1020] p-3">
