@@ -53,3 +53,11 @@
 .pc-app[data-theme="light-pro"] [data-page-title="New Order"] form.new-order-form .new-order-footer { background:transparent !important; background-image:none !important; }
 .pc-app[data-theme="light-pro"] [data-page-title="New Order"] form.new-order-form .new-order-search { background:#e8f4fa !important; background-image:none !important; }
 .pc-app[data-theme="light-pro"] [data-page-title="New Order"] form.new-order-form .new-order-search input:not([type=file]) { background:transparent !important; background-image:none !important; border:0 !important; box-shadow:none !important; }
+
+/* Transparent page heading and non-layout-shifting action pulses. */
+.pc-app [data-page-title="New Order"]:has(.new-order-form) > .pc-page-heading { background:transparent !important; background-image:none !important; }
+@keyframes new-order-action-pulse { 0%,100% { box-shadow:0 0 0 0 rgba(0,141,165,0); } 50% { box-shadow:0 0 0 6px rgba(0,141,165,.16); } }
+.pc-app .new-order-form .new-order-pulse:not(:disabled):not(:has(input:disabled)) { animation:new-order-action-pulse 2.2s ease-in-out infinite; }
+.pc-app .new-order-form .new-order-pulse-item:not(:disabled) { animation-delay:.3s; }
+.pc-app .new-order-form .new-order-pulse-upload:not(:has(input:disabled)) { animation-delay:.6s; }
+@media (prefers-reduced-motion:reduce) { .pc-app .new-order-form .new-order-pulse:not(:disabled):not(:has(input:disabled)) { animation:none; } }

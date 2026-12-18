@@ -980,3 +980,7 @@ Use heading-only cards, centered table headings, ice-blue card and input backgro
 
 ### New Order reference background correction (2026-12-18)
 All three New Order cards use reference swatch #E8F4FA. Keep the footer and inner search input transparent; do not restore white backgrounds via legacy desktop positional selectors. Preserve button styling and all order behavior.
+
+
+### New Order header and action pulse (2026-12-18)
+Keep the New Order PageCard heading transparent. Apply a subtle 2.2s cyan shadow pulse only to Add Part, Add Item and Bulk Parts Upload; suppress it when disabled or reduced motion is requested. Do not animate Submit Order or change layout and business behavior.
