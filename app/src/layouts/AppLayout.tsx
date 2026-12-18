@@ -41,7 +41,6 @@ import './independent-scroll.css';
 
 
 const navItems: NavItem[] = [
-  { to: '/', label: 'Home', icon: Home, desktopIcon: LayoutDashboard, desktopGroup: 'Overview', desktopOrder: 0 },
   { to: '/orders/new', label: 'New Order', icon: FilePlus2, desktopGroup: 'Orders', desktopOrder: 10 },
   { to: '/orders/track', label: 'Track Orders', icon: PackageSearch, desktopIcon: ListOrdered, desktopGroup: 'Orders', desktopOrder: 11 },
   { to: '/parts/diary', label: 'Parts Diary', icon: NotebookPen, desktopGroup: 'Orders', desktopOrder: 11.5 },
