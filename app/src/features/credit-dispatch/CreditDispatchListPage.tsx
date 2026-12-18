@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { AlertTriangle, ArrowDownUp, CalendarDays, ChevronLeft, ChevronRight, Check, CheckCircle2, Clock, CreditCard, Eye, IndianRupee, LayoutGrid, ListFilter, Plus, RotateCcw, Search, Wallet, X, XCircle } from 'lucide-react';
 import { Button } from '../../components/ui/Button';
@@ -295,22 +295,23 @@ function getDueInDays(row: CreditDispatchRecord) {
 }
 
 type SortKey = 'due'|'balance'|'newest';
-function DesktopTable({ rows, actionProps, density, creatorNames, onQuickView }: { rows: CreditDispatchRecord[]; actionProps: Omit<ActionProps, 'row'>; density:'compact'|'comfortable'; creatorNames:Record<string,string>; onQuickView:(row:CreditDispatchRecord)=>void }) {
+function DesktopTable({ rows, actionProps, density, creatorNames }: { rows: CreditDispatchRecord[]; actionProps: Omit<ActionProps, 'row'>; density:'compact'|'comfortable'; creatorNames:Record<string,string> }) {
+ const navigate = useNavigate();
  return <div className="cd-pro-table-viewport hidden xl:block" data-density={density}>
   <table className="cd-pro-table">
    <thead><tr><th>Entry Details</th><th>Customer</th><th>Document</th><th className="cd-pro-num">Credit</th><th className="cd-pro-num">Balance</th><th>Due</th><th>Priority</th><th>Status</th><th className="cd-pro-action-head">Actions</th></tr></thead>
    <tbody>{rows.map(row=>{
     const due=getDueInDays(row),status=getCreditDispatchProgressStatus(row);
-    return <tr key={row.id}>
+    return <tr key={row.id} className="cursor-pointer hover:bg-cyan-50/60" tabIndex={0} aria-label={`Open credit dispatch ${row.dispatch_no ?? row.customer_name}`} onClick={() => navigate(`/credit-dispatch/view?id=${encodeURIComponent(row.id)}`)} onKeyDown={event => { if (event.target !== event.currentTarget) return; if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); navigate(`/credit-dispatch/view?id=${encodeURIComponent(row.id)}`); } }}>
       <td><div className="cd-pro-cell-primary cd-pro-ellipsis" title={creatorNames[row.created_by ?? ''] ?? 'Unknown user'}>{creatorNames[row.created_by ?? ''] ?? 'Unknown user'}</div><div className="cd-pro-cell-muted">{row.branch}</div><div className="cd-pro-cell-muted">{formatEntryDateTime(row.created_at)}</div></td>
-      <td><div className="cd-pro-cell-primary cd-pro-ellipsis" title={row.customer_name}>{row.customer_id?<Link className="cd-pro-link" to={'/credit-dispatch/customers/ledger?id='+row.customer_id}>{row.customer_name}</Link>:row.customer_name}</div><div className="cd-pro-cell-muted cd-pro-ellipsis">{row.mobile_no} · {row.customer_type}</div></td>
+      <td><div className="cd-pro-cell-primary cd-pro-ellipsis" title={row.customer_name}>{row.customer_id?<Link className="cd-pro-link" to={'/credit-dispatch/customers/ledger?id='+row.customer_id} onClick={event=>event.stopPropagation()}>{row.customer_name}</Link>:row.customer_name}</div><div className="cd-pro-cell-muted cd-pro-ellipsis">{row.mobile_no} · {row.customer_type}</div></td>
       <td><div className="cd-pro-cell-primary">{row.document_type}</div><div className="cd-pro-cell-muted">{row.document_no||'—'}</div></td>
       <td className="cd-pro-num">{formatMoney(row.credit_amount)}</td><td className="cd-pro-num cd-pro-balance">{formatMoney(row.balance_amount)}</td>
       
       <td className="cd-pro-date">{formatCompactDate(row.due_date)}</td>
       <td><span className={`cd-pro-priority ${due.tone}`}>{due.label}</span></td>
       <td><span className={`cd-status cd-pro-status ${statusClass(status)}`} title={status}>{status}</span></td>
-      <td><div className="cd-pro-row-actions"><button type="button" className="cd-pro-icon-action cd-pro-icon-action--view" aria-label={`Quick view ${row.dispatch_no||row.customer_name}`} title="Quick view" onClick={()=>onQuickView(row)}><Eye size={16}/></button><RowActions row={row} {...actionProps} onReviewDetails={actionProps.onReviewDetails} compact/></div></td>
+      <td onClick={event=>event.stopPropagation()}><div className="cd-pro-row-actions"><RowActions row={row} {...actionProps} onReviewDetails={actionProps.onReviewDetails} compact/></div></td>
     </tr>;
    })}</tbody>
   </table>
@@ -436,7 +437,7 @@ export function CreditDispatchListPage() {
         dispatchQuery.error?<div className="cd-pro-error" role="alert">Could not load Credit Dispatch records.</div>:
         rows.length===0?<div className="cd-pro-empty">No credit dispatch records yet. {currentRole==='branch'&&<Link to="/credit-dispatch/new">Create a credit request</Link>}</div>:
         filteredRows.length===0?<div className="cd-pro-empty">No matching credit records. <button type="button" onClick={()=>{setSearchText('');setBranchFilter('');setStatusFilter('All');setKpiFilter('All');setDateFrom('');setDateTo('');}}>Show all</button></div>:
-        <><DesktopTable rows={pageRows} actionProps={actionProps} density={density} creatorNames={creatorNamesQuery.data ?? {}} onQuickView={setQuickView}/>
+        <><DesktopTable rows={pageRows} actionProps={actionProps} density={density} creatorNames={creatorNamesQuery.data ?? {}} />
          <div className="cd-pro-mobile-list grid gap-2 md:grid-cols-2 xl:hidden">{pageRows.map(row=><DispatchCard key={row.id} row={row} {...actionProps}/>)}</div>
          <nav aria-label="Credit dispatch pagination" className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 px-3 py-1.5 text-[11px] text-slate-600">
            <span aria-live="polite">Showing {startRecord}–{endRecord} of {filteredRows.length}</span>
