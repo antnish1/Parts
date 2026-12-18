@@ -107,3 +107,32 @@
     color: currentColor !important;
   }
 }
+
+/* Reference card styles require matching specificity in light-pro. */
+@media (min-width: 1024px) {
+  body #root [data-theme='light-pro'].pc-app .pc-sidebar .pc-sidebar-tab:not(.pc-sidebar-tab-selected):not([aria-current='page']) {
+    background: #e8f1ff !important;
+    color: #3565b4 !important;
+    -webkit-text-fill-color: #3565b4 !important;
+  }
+  body #root [data-theme='light-pro'].pc-app .pc-sidebar .pc-sidebar-tab:not(.pc-sidebar-tab-selected):not([aria-current='page']):hover {
+    background: #dceaff !important;
+  }
+  body #root [data-theme='light-pro'].pc-app .pc-sidebar .pc-sidebar-tab.pc-sidebar-tab-selected,
+  body #root [data-theme='light-pro'].pc-app .pc-sidebar .pc-sidebar-tab[aria-current='page'] {
+    background: #e3f4fb !important;
+    color: #34495e !important;
+    -webkit-text-fill-color: #34495e !important;
+    box-shadow: none !important;
+  }
+  body #root [data-theme='light-pro'].pc-app .pc-sidebar .pc-sidebar-tab.pc-sidebar-tab-selected > .min-w-0,
+  body #root [data-theme='light-pro'].pc-app .pc-sidebar .pc-sidebar-tab[aria-current='page'] > .min-w-0 {
+    color: #34495e !important;
+    -webkit-text-fill-color: #34495e !important;
+  }
+  body #root [data-theme='light-pro'].pc-app .pc-sidebar .pc-sidebar-tab .pc-nav-badge {
+    background: #dc2626 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+  }
+}
