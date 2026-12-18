@@ -24,11 +24,17 @@ export function PortalHeader({ crumbs, name, role, branch, alerts, onSignOut, th
   const [menu, setMenu] = useState<'profile' | 'notifications' | null>(null);
   const [showDetails, setShowDetails] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
+  const profileMenuRef = useRef<HTMLDivElement>(null);
   const count = alerts.reduce((total, alert) => total + alert.count, 0);
   useEffect(() => {
     const sync = () => setFullscreen(Boolean(document.fullscreenElement));
     const closeOutside = (event: PointerEvent) => {
-      if (!rootRef.current?.contains(event.target as Node)) setMenu(null);
+      const target = event.target as Node;
+      if (!profileMenuRef.current?.contains(target)) {
+        setMenu((current) => current === 'profile' ? null : current);
+        setShowDetails(false);
+      }
+      if (!rootRef.current?.contains(target)) setMenu(null);
     };
     const onEscape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') { setMenu(null); setShowDetails(false); }
@@ -74,8 +80,8 @@ export function PortalHeader({ crumbs, name, role, branch, alerts, onSignOut, th
         </div>}
       </div>
       <div className="h-6 w-px bg-slate-200" />
-      <div className="relative" onMouseEnter={() => setMenu('profile')} onMouseLeave={() => { setMenu(null); setShowDetails(false); }}>
-        <button type="button" aria-label="Open profile menu" aria-expanded={menu === 'profile'} onClick={() => setMenu(menu === 'profile' ? null : 'profile')} className="flex h-9 w-9 items-center justify-center rounded-full bg-[#6038e8] text-sm font-bold text-white shadow-sm ring-2 ring-white">{initial}</button>
+      <div ref={profileMenuRef} className="relative">
+        <button type="button" aria-label="Open profile menu" aria-expanded={menu === 'profile'} onClick={() => { setShowDetails(false); setMenu((current) => current === 'profile' ? null : 'profile'); }} className="flex h-9 w-9 items-center justify-center rounded-full bg-[#6038e8] text-sm font-bold text-white shadow-sm ring-2 ring-white">{initial}</button>
         {menu === 'profile' && <div className="absolute right-0 top-full z-50 mt-3 w-[min(350px,calc(100vw-24px))] overflow-hidden rounded-2xl border border-slate-200 bg-white text-slate-800 shadow-xl">
           <div className="flex items-center gap-3 p-4"><div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#6038e8] font-bold text-white">{initial}</div><div className="min-w-0"><p className="truncate text-sm font-bold">{name}</p><p className="truncate text-xs text-slate-500">{role} · {branch}</p><button type="button" className="mt-1 text-xs text-blue-600 hover:underline" onClick={() => setShowDetails(!showDetails)}>{showDetails ? 'Hide user details' : 'View user details'}</button></div></div>
           {showDetails && <div className="border-t border-slate-100 bg-slate-50 px-4 py-3 text-xs"><p><strong>Role:</strong> {role}</p><p className="mt-1"><strong>Office:</strong> {branch}</p></div>}
