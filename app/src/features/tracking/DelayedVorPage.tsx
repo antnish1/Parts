@@ -1,3 +1,4 @@
+import { SearchAutocomplete } from '../../components/ui/SearchAutocomplete';
 import { TablePagination } from '../../components/tables/TablePagination';
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -90,7 +91,7 @@ export function DelayedVorPage() {
           </button>
         ))}
       </div>
-      <div className="mb-3 flex items-center gap-2 rounded-xl border border-[#d9dee7] bg-white px-3 py-2"><ClockAlert className="h-4 w-4 text-[#0f4c81]" /><input className="min-w-0 flex-1 bg-transparent text-sm font-semibold text-[#0f172a] outline-none" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search order, branch, customer or machine" /></div>
+      <div className="mb-3 flex items-center gap-2 rounded-xl border border-[#d9dee7] bg-white px-3 py-2"><ClockAlert className="h-4 w-4 text-[#0f4c81]" /><SearchAutocomplete className="min-w-0 flex-1 bg-transparent text-sm font-semibold text-[#0f172a] outline-none" value={search} onValueChange={setSearch} placeholder="Search order, branch, customer or machine" suggestions={delayedOrders.flatMap(({ order }) => [order.order_no, order.final_order_no, order.branch, order.customer_name, order.machine_no].map(value => String(value ?? '')).filter(Boolean))} /></div>
       {isLoading ? <p className="text-xs text-[#667085]">Loading delayed VOR orders...</p> : null}
       {error ? <p className="rounded-xl border border-red-200 bg-red-50 p-3 text-xs font-semibold text-red-700">Could not load delayed VOR orders.</p> : null}
       <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-lg border border-[#d9dee7] bg-white">
