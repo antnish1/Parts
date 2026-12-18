@@ -17,10 +17,21 @@ html body #root .dvor-table td,html body #root .dvor-table th {padding:7px 12px!
 html body #root .dvor-table tbody tr:nth-child(even) {background:#f7fafc!important;}
 html body #root .dvor-table tbody tr:hover {background:#e5f3f8!important;}
 html body #root .dvor-table nav[aria-label="Table pagination"] > div > span {display:none!important;}
-@keyframes dvor-pulse {0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-html body #root :is(.dvor-cards button,.dvor-table .pc-status-badge,.dvor-table button) {transition:transform 150ms ease-in-out;transform-origin:center;}
-@media(hover:hover) and (pointer:fine){html body #root :is(.dvor-cards button,.dvor-table .pc-status-badge,.dvor-table button):hover:not(:disabled){animation:dvor-pulse 700ms ease-in-out infinite;}}
-html body #root :is(.dvor-cards button,.dvor-table .pc-status-badge,.dvor-table button):active:not(:disabled){animation:none;transform:scale(.9);}
-@media(prefers-reduced-motion:reduce){html body #root :is(.dvor-cards button,.dvor-table .pc-status-badge,.dvor-table button){animation:none!important;transition:none!important;transform:none!important;}}
 @media(max-width:1000px){html body #root [data-page-title="Delayed VOR"] .dvor-cards{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:480px){html body #root .dvor-art{width:44px;height:44px;}html body #root [data-page-title="Delayed VOR"] .pc-page-title{font-size:20px!important;}html body #root .dvor-cards button{padding:8px!important;gap:4px;}}
+
+/* Scoped neutral surfaces override legacy bucket and global theme palettes. */
+html body #root .pc-app[data-theme] [data-page-title="Delayed VOR"] {--dvor-label:#64748b;--dvor-count:#111827;--dvor-border:#dce3e8;--dvor-selected:#008b9a;background:transparent!important;}
+html body #root .pc-app[data-theme="dark-pro"] [data-page-title="Delayed VOR"] {--dvor-label:#aab9ce;--dvor-count:#f8fafc;--dvor-border:#35465b;--dvor-selected:#67e8f9;}
+html body #root .pc-app[data-theme][data-theme] [data-page-title="Delayed VOR"] .dvor-cards button[data-bucket] {background:transparent!important;border-color:var(--dvor-border)!important;box-shadow:none!important;animation:none!important;transform:scale(1)!important;translate:none!important;transition:transform 180ms ease-in-out!important;}
+html body #root .pc-app[data-theme][data-theme] [data-page-title="Delayed VOR"] .dvor-cards button[data-bucket][aria-pressed="true"] {background:transparent!important;border-color:var(--dvor-selected)!important;box-shadow:none!important;}
+html body #root .pc-app[data-theme][data-theme] [data-page-title="Delayed VOR"] .dvor-cards button[data-bucket] .dvor-card-copy .dvor-label {color:var(--dvor-label)!important;-webkit-text-fill-color:var(--dvor-label)!important;}
+html body #root .pc-app[data-theme][data-theme] [data-page-title="Delayed VOR"] .dvor-cards button[data-bucket] .dvor-card-copy .dvor-count {color:var(--dvor-count)!important;-webkit-text-fill-color:var(--dvor-count)!important;}
+html body #root .pc-app[data-theme][data-theme] [data-page-title="Delayed VOR"] :is(.dvor-records,.dvor-table,.dvor-search) {background:transparent!important;border-color:var(--dvor-border)!important;}
+html body #root .pc-app[data-theme][data-theme] [data-page-title="Delayed VOR"] .dvor-cards button[data-bucket]:focus-visible {outline:2px solid var(--dvor-selected);outline-offset:2px;}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+html body #root .pc-app[data-theme][data-theme] [data-page-title="Delayed VOR"] .dvor-cards button[data-bucket]:hover:not(:disabled) {transform:scale(.97)!important;}
+}
+@media(prefers-reduced-motion:reduce) {
+html body #root .pc-app[data-theme][data-theme] [data-page-title="Delayed VOR"] .dvor-cards button[data-bucket] {transition:none!important;transform:none!important;}
+}

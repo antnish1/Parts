@@ -1028,3 +1028,7 @@ Desktop AppLayout uses pc-viewport-shell and independent-scroll.css to constrain
 
 ### Reports reference redesign (2026-12-18)
 ReportsPage uses scoped ReportsPage.css for four KPI cards with existing transparent 3D artwork, compact borderless clickable summary rows and gradient progress bars. Preserve counts, normalization, filters, KPI actions, export, loading/error and theme preferences. Do not fabricate monthly growth. Verify visual appearance in both themes and mobile.
+
+
+### Delayed VOR neutral cards (2026-12-18)
+Use transparent summary and records/search/table container backgrounds, neutral grey labels and theme-aware black/light counts, cyan selected border only. Summary hover scales to 97% over 180ms, no continuous pulse; respect reduced motion. Preserve artwork, layout, bucket filtering, table semantics and status badges. Scoped selectors override legacy light and dark bucket palettes.
