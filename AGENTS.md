@@ -1004,3 +1004,7 @@ Supersedes earlier side-by-side layout: Order Setup, Customer Details and Parts 
 
 - Desktop Credit Dispatch list shows Entry Details (creator's actual full name from portal_profiles, branch, and created date/time in India timezone) instead of Dispatch / Branch; remove standalone Created column and its toggle. Dispatch number remains accessible from full details.
 - Remove the density/grid and clock toolbar icons; replace them with one Date Range filter with a single month calendar selecting inclusive From and To dates for created_at. Preserve other filters, search, actions, and approval logic.
+
+
+### Frontier reference light palette (2026-12-18)
+Use frontier-reference-palette.css for shared light-theme navy sidebar, teal selection, off-white page and cards, ocean teal primary actions. Colour-only changes; preserve geometry, artwork, textures, dark theme, disabled and semantic status colours, permissions and workflows. Do not add reference decorative waves or change navigation structure.

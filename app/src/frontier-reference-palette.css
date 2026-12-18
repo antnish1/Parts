@@ -1,0 +1,40 @@
+/* Frontier reference palette: light theme only; no geometry or behavior changes. */
+@media screen {
+body #root .pc-app[data-theme="light-pro"] {
+ --pc-page:#f9fafe; --pc-surface:#fdfdfd; --pc-surface-soft:#eef5ff;
+ --pc-border:#e5e9f0; --pc-border-strong:#dce5eb; --pc-primary:#005570;
+ --pc-primary-soft:#dff5f6; --pc-nav:#002447; --pc-nav-soft:#123e59;
+ --pc-accent:#028297; --pc-interactive-dark:#005570; --pc-interactive-blue:#028297;
+ --pc-focus-ring:#028297;
+ background-color:var(--pc-page) !important;
+}
+body #root .pc-app[data-theme="light-pro"] :is(main,.pc-content) { background-color:var(--pc-page) !important; }
+body #root .pc-app[data-theme="light-pro"] :is(.pc-desktop-header,.pc-page-card) { background-color:var(--pc-surface) !important; border-color:var(--pc-border) !important; }
+body #root .pc-app[data-theme="light-pro"] .pc-page-heading { background-color:#eef5ff !important; border-color:var(--pc-border) !important; }
+body #root .pc-app[data-theme="light-pro"] aside.pc-sidebar { background:linear-gradient(165deg,#002447,#032e49) !important; border-color:#234661 !important; color:#fff !important; }
+body #root .pc-app[data-theme="light-pro"] .pc-sidebar :is(.pc-sidebar-brand,.pc-sidebar-profile,.pc-sidebar-toggle,.pc-sidebar-signout) { background:#002447 !important; border-color:#234661 !important; color:#fff !important; -webkit-text-fill-color:#fff !important; }
+body #root .pc-app[data-theme="light-pro"] .pc-sidebar :is(.pc-sidebar-brand-title,.pc-sidebar-profile-name) { color:#fff !important; -webkit-text-fill-color:#fff !important; }
+body #root .pc-app[data-theme="light-pro"] .pc-sidebar :is(.pc-sidebar-brand-subtitle,.pc-sidebar-profile-meta,.pc-nav-group) { color:#a9d4df !important; -webkit-text-fill-color:#a9d4df !important; }
+body #root .pc-app[data-theme="light-pro"] .pc-sidebar :is(.pc-nav-link,.pc-sidebar-tab):not(.pc-sidebar-tab-selected):not([aria-current="page"]) { background:transparent !important; color:#fff !important; -webkit-text-fill-color:#fff !important; }
+body #root .pc-app[data-theme="light-pro"] .pc-sidebar :is(.pc-nav-link,.pc-sidebar-tab):not(.pc-sidebar-tab-selected):not([aria-current="page"]):hover { background:#123e59 !important; }
+body #root .pc-app[data-theme="light-pro"] .pc-sidebar :is(.pc-nav-link,.pc-sidebar-tab):is([aria-current="page"],.pc-sidebar-tab-selected) { background:linear-gradient(90deg,#00677c,#028297) !important; color:#fff !important; -webkit-text-fill-color:#fff !important; box-shadow:none !important; }
+body #root .pc-app[data-theme="light-pro"] .pc-sidebar :is(.pc-nav-link,.pc-sidebar-tab) :is(svg,.min-w-0) { color:#fff !important; -webkit-text-fill-color:#fff !important; }
+body #root .pc-app[data-theme="light-pro"] .pc-sidebar .pc-nav-badge { background:#dc2626 !important; color:#fff !important; -webkit-text-fill-color:#fff !important; }
+body #root .pc-app[data-theme="light-pro"] .pc-sidebar-footer { border-color:#234661 !important; background:transparent !important; }
+body #root .pc-app[data-theme="light-pro"] .pc-page-card :is(section,div):is([class~="bg-[#111827]"],[class~="bg-[#0b1020]"],[class~="bg-white"],.new-order-panel) { background-color:var(--pc-surface) !important; }
+body #root .pc-app[data-theme="light-pro"] table:not(.print-table) thead { background-color:#e7eefc !important; }
+body #root .pc-app[data-theme="light-pro"] table:not(.print-table) thead th { background-color:#e7eefc !important; }
+body #root .pc-app[data-theme="light-pro"] table:not(.print-table) tbody { background-color:#fdfdfd !important; }
+body #root .pc-app[data-theme="light-pro"] table:not(.print-table) tbody tr[aria-selected="true"] { background-color:#dff5f6 !important; }
+body #root .pc-app[data-theme="light-pro"] :is(input[type="search"],.new-order-search) { background-color:#e7eefc !important; }
+body #root .pc-app[data-theme="light-pro"] .new-order-search input { background-color:transparent !important; }
+body #root .pc-app[data-theme="light-pro"] :is(input:not([type="file"]):not([type="checkbox"]):not([type="radio"]),select,textarea):focus { background-color:#dff5f6 !important; border-color:#028297 !important; }
+body #root .pc-app[data-theme="light-pro"] :is(input[type="checkbox"],input[type="radio"]) { accent-color:#028297; }
+body #root .pc-app[data-theme="light-pro"] :is(.pc-button--primary,.developer-create-user-button,.new-order-primary,[type="submit"].new-order-primary):not(:disabled) { background:#005570 !important; border-color:#005570 !important; color:#fff !important; }
+body #root .pc-app[data-theme="light-pro"] :is(.new-order-secondary,.pc-button--secondary):not(:disabled):not(:has(input:disabled)) { background:#028297 !important; border-color:#028297 !important; color:#fff !important; }
+body #root .pc-app[data-theme="light-pro"] :is(button,a,[role="button"]):is([class~="bg-blue-600"],[class~="bg-blue-700"],[class~="bg-[#0f5fa8]"],[class~="bg-[#075fb8]"],[class~="bg-[#0b4d8a]"]):not(:disabled) { background-color:#005570 !important; border-color:#005570 !important; color:#fff !important; }
+body #root .pc-app[data-theme="light-pro"] :is(.pc-button--primary,.pc-button--secondary,.new-order-primary,.new-order-secondary,.developer-create-user-button):not(:disabled):not(:has(input:disabled)) :is(svg,span) { color:inherit !important; }
+body #root .pc-app[data-theme="light-pro"] :is(button,[role="tab"])[aria-selected="true"]:not(:disabled) { background-color:#dff5f6 !important; border-color:#028297 !important; color:#005570 !important; }
+body #root .pc-app[data-theme="light-pro"] :is(button,[role="button"])[aria-pressed="true"]:not(:disabled):not(.pc-nav-link):not(.pc-sidebar-tab) { background-color:#dff5f6 !important; border-color:#028297 !important; color:#005570 !important; }
+body #root .pc-app[data-theme="light-pro"] [role="switch"][aria-checked="true"]:not(:disabled) { background-color:#028297 !important; }
+}
