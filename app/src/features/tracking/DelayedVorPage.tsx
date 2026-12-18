@@ -66,11 +66,11 @@ export function DelayedVorPage() {
   const isLoading = ordersLoading || itemsLoading;
   const error = ordersError || itemsError;
 
-  const cards: Array<{ key: Bucket; label: string; count: number; activeClass: string; countClass: string }> = [
-    { key: 'today', label: 'Today', count: counts.today, activeClass: 'border-[#82C8E5] bg-[#e6f4ff]', countClass: 'text-[#0f4c81]' },
-    { key: '1-2', label: 'Pending 1–2 Days', count: counts.oneToTwo, activeClass: 'border-[#93c5fd] bg-[#eff6ff]', countClass: 'text-[#1d4ed8]' },
-    { key: '3-5', label: 'Pending 3–5 Days', count: counts.threeToFive, activeClass: 'border-[#f0c36a] bg-[#fff8e7]', countClass: 'text-[#9a6700]' },
-    { key: '5+', label: 'Pending More Than 5 Days', count: counts.overFive, activeClass: 'border-[#ef6f7b] bg-[#fff1f3]', countClass: 'text-[#b42318]' },
+  const cards: Array<{ key: Bucket; label: string; count: number }> = [
+    { key: 'today', label: 'Today', count: counts.today },
+    { key: '1-2', label: 'Pending 1–2 Days', count: counts.oneToTwo },
+    { key: '3-5', label: 'Pending 3–5 Days', count: counts.threeToFive },
+    { key: '5+', label: 'Pending More Than 5 Days', count: counts.overFive },
   ];
 
   const totalPages = Math.max(1, Math.ceil(visibleOrders.length / 15));
@@ -87,17 +87,17 @@ export function DelayedVorPage() {
             aria-pressed={bucket === card.key}
             type="button"
             onClick={() => setBucket(card.key)}
-            className={`flex min-h-[76px] items-center justify-between gap-3 rounded-xl border bg-white px-3 py-2 text-left shadow-sm transition hover:-translate-y-0.5 ${bucket === card.key ? 'border-[#1766ae] bg-white ring-2 ring-blue-100 shadow-md' : 'border-[#d9dee7] bg-white hover:border-blue-300'}`}
+            className="flex min-h-[76px] items-center justify-between gap-3 rounded-xl border px-3 py-2 text-left"
           >
-            <div className="dvor-card-copy"><p className="text-[10px] font-bold uppercase tracking-[0.06em] text-[#475569]">{card.label}</p>
-            <p className={`shrink-0 text-right text-2xl font-black tabular-nums ${card.countClass}`}>{card.count}</p></div><img className="dvor-art" alt="" src={`/icons/3d/${({today:"delayed-vor","1-2":"pending","3-5":"queue","5+":"engine-breaker"})[card.key]}.png`} />
+            <div className="dvor-card-copy"><p className="dvor-label text-[10px] font-bold uppercase tracking-[0.06em]">{card.label}</p>
+            <p className="dvor-count shrink-0 text-right text-2xl font-black tabular-nums">{card.count}</p></div><img className="dvor-art" alt="" src={`/icons/3d/${({today:"delayed-vor","1-2":"pending","3-5":"queue","5+":"engine-breaker"})[card.key]}.png`} />
           </button>
         ))}
       </div>
-      <div className="dvor-records"><div className="dvor-search mb-3 flex items-center gap-2 rounded-xl border border-[#d9dee7] bg-white px-3 py-2"><Search className="h-4 w-4 text-[#0f4c81]" /><SearchAutocomplete className="min-w-0 flex-1 bg-transparent text-sm font-semibold text-[#0f172a] outline-none" value={search} onValueChange={setSearch} placeholder="Search order, branch, customer or machine" suggestions={delayedOrders.flatMap(({ order }) => [order.order_no, order.final_order_no, order.branch, order.customer_name, order.machine_no].map(value => String(value ?? '')).filter(Boolean))} /></div>
+      <div className="dvor-records"><div className="dvor-search mb-3 flex items-center gap-2 rounded-xl border border-[#d9dee7] px-3 py-2"><Search className="h-4 w-4 text-[#0f4c81]" /><SearchAutocomplete className="min-w-0 flex-1 bg-transparent text-sm font-semibold text-[#0f172a] outline-none" value={search} onValueChange={setSearch} placeholder="Search order, branch, customer or machine" suggestions={delayedOrders.flatMap(({ order }) => [order.order_no, order.final_order_no, order.branch, order.customer_name, order.machine_no].map(value => String(value ?? '')).filter(Boolean))} /></div>
       {isLoading ? <p className="text-xs text-[#667085]">Loading delayed VOR orders...</p> : null}
       {error ? <p className="rounded-xl border border-red-200 bg-red-50 p-3 text-xs font-semibold text-red-700">Could not load delayed VOR orders.</p> : null}
-      <div className="dvor-table flex min-h-0 flex-col overflow-hidden rounded-lg border border-[#d9dee7] bg-white">
+      <div className="dvor-table flex min-h-0 flex-col overflow-hidden rounded-lg border border-[#d9dee7]">
         <div className="overflow-x-auto">
         <table className="w-full min-w-[960px] border-collapse text-left text-xs">
           <thead className="bg-[#092e63] text-[10px] uppercase tracking-[0.08em] text-white"><tr><th className="px-3 py-2">Age</th><th className="px-3 py-2">Processed At</th><th className="px-3 py-2">Order No</th><th className="px-3 py-2">Branch</th><th className="px-3 py-2">Customer</th><th className="px-3 py-2">Machine</th><th className="px-3 py-2">Status</th></tr></thead>
