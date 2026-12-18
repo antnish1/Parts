@@ -13,14 +13,18 @@ export function useSlidingSearchPlaceholders() {
 
     function termsFor(placeholder: string) {
       // Never imply a search capability the underlying field does not support.
-      return [placeholder.trim(), 'Type to search'];
+      // Only rotate through fields explicitly advertised by the existing search hint.
+      const parts = placeholder.split(/\s*(?:,|\/|\bor\b)\s*/i).map(part => part.trim()).filter(Boolean);
+      if (parts.length < 2) return [placeholder.trim()];
+      const prefix = /^(search|find|filter|lookup)\b/i.exec(parts[0])?.[0] ?? 'Search';
+      return [parts[0], ...parts.slice(1).map(part => prefix + ' ' + part.replace(/^by\s+/i, 'by '))];
     }
 
     function eligible(input: HTMLInputElement) {
       const placeholder = input.getAttribute('placeholder') ?? '';
       const type = input.type.toLowerCase();
       if (input.disabled || input.readOnly || !placeholder || !['text', 'search'].includes(type)) return false;
-      if (input.closest('[role="dialog"], [data-no-sliding-placeholder]')) return false;
+      if (input.closest('[data-no-sliding-placeholder]')) return false;
       return type === 'search' || searchWords.test(placeholder) || /search|filter/i.test(input.getAttribute('aria-label') ?? '');
     }
 
@@ -74,7 +78,7 @@ export function useSlidingSearchPlaceholders() {
     observer.observe(document.getElementById('root') ?? document.body, { childList: true, subtree: true });
     const advance = window.setInterval(() => {
       for (const [input, entry] of entries) {
-        if (input.value || document.activeElement === input || entry.terms.length < 2) continue;
+        if (input.value || document.activeElement === input || input.disabled) continue;
         entry.index = (entry.index + 1) % entry.terms.length;
         entry.hint.textContent = entry.terms[entry.index];
         if (!reduceMotion.matches) {
