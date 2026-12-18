@@ -2,14 +2,14 @@
   /* The legacy light-pro theme converts all asides and dark utility classes to white.
      Keep the desktop navigation as a deliberate high-contrast surface. */
   body #root [data-theme='light-pro'].pc-app aside.pc-sidebar {
-    background: linear-gradient(180deg, #0891b2 0%, #0e7490 100%) !important;
-    border-color: #0e7490 !important;
+    background: radial-gradient(ellipse at 95% 20%, rgba(0,205,237,.16), transparent 42%), linear-gradient(165deg, #042b45 0%, #063b59 100%) !important;
+    border-color: #08728a !important;
     color: #e7eef7 !important;
   }
 
   body #root [data-theme='light-pro'].pc-app .pc-sidebar-brand {
     border-color: rgb(255 255 255 / 13%) !important;
-    background: rgba(255,255,255,.1) !important;
+    background: rgba(4,43,69,.3) !important;
   }
 
   body #root [data-theme='light-pro'].pc-app .pc-sidebar-brand-title {
@@ -18,24 +18,24 @@
   }
 
   body #root [data-theme='light-pro'].pc-app .pc-sidebar-brand-subtitle {
-    color: #ddf8ff !important;
-    -webkit-text-fill-color: #ddf8ff !important;
+    color: #b5d7e5 !important;
+    -webkit-text-fill-color: #b5d7e5 !important;
   }
 
   body #root [data-theme='light-pro'].pc-app .pc-sidebar-toggle {
     border-color: rgb(255 255 255 / 14%) !important;
-    background: rgba(255,255,255,.1) !important;
+    background: rgba(4,43,69,.3) !important;
     color: #dbe7f2 !important;
   }
 
   body #root [data-theme='light-pro'].pc-app .pc-sidebar-toggle:hover {
-    background: rgba(207,250,254,.18) !important;
+    background: #115c78 !important;
     color: #ffffff !important;
   }
 
   body #root [data-theme='light-pro'].pc-app .pc-sidebar .pc-nav-group {
-    color: #ddf8ff !important;
-    -webkit-text-fill-color: #ddf8ff !important;
+    color: #b5d7e5 !important;
+    -webkit-text-fill-color: #b5d7e5 !important;
   }
 
   body #root [data-theme='light-pro'].pc-app .pc-sidebar .pc-nav-link {
@@ -49,7 +49,7 @@
   }
 
   body #root [data-theme='light-pro'].pc-app .pc-sidebar .pc-nav-link:hover {
-    background: rgba(207,250,254,.18) !important;
+    background: #115c78 !important;
     color: #ffffff !important;
     -webkit-text-fill-color: #ffffff !important;
   }
@@ -59,14 +59,14 @@
   }
 
   body #root [data-theme='light-pro'].pc-app .pc-sidebar .pc-nav-link[aria-current='page'] {
-    background: #cffafe !important;
-    color: #164e63 !important;
-    -webkit-text-fill-color: #164e63 !important;
-    box-shadow: inset 3px 0 0 #0e7490, 0 1px 3px rgb(0 0 0 / 12%) !important;
+    background: linear-gradient(90deg, #7cefff 0%, #20d5e8 100%) !important;
+    color: #07344d !important;
+    -webkit-text-fill-color: #07344d !important;
+    box-shadow: 0 0 16px rgba(32,213,232,.45), 0 0 4px rgba(124,239,255,.6) !important;
   }
 
   body #root [data-theme='light-pro'].pc-app .pc-sidebar .pc-nav-link[aria-current='page'] svg {
-    color: #164e63 !important;
+    color: #07344d !important;
   }
 
   body #root [data-theme='light-pro'].pc-app .pc-sidebar-footer {
@@ -76,7 +76,7 @@
 
   body #root [data-theme='light-pro'].pc-app .pc-sidebar-profile {
     border-color: rgb(255 255 255 / 14%) !important;
-    background: rgba(255,255,255,.1) !important;
+    background: rgba(4,43,69,.3) !important;
   }
 
   body #root [data-theme='light-pro'].pc-app .pc-sidebar-profile-name {
@@ -85,20 +85,20 @@
   }
 
   body #root [data-theme='light-pro'].pc-app .pc-sidebar-profile-meta {
-    color: #ddf8ff !important;
-    -webkit-text-fill-color: #ddf8ff !important;
+    color: #b5d7e5 !important;
+    -webkit-text-fill-color: #b5d7e5 !important;
   }
 
   body #root [data-theme='light-pro'].pc-app .pc-sidebar-signout {
     border-color: rgba(207,250,254,.45) !important;
-    background: rgba(255,255,255,.1) !important;
+    background: rgba(4,43,69,.3) !important;
     color: #ffffff !important;
     -webkit-text-fill-color: #ffffff !important;
   }
 
   body #root [data-theme='light-pro'].pc-app .pc-sidebar-signout:hover {
     border-color: rgba(207,250,254,.6) !important;
-    background: rgba(207,250,254,.18) !important;
+    background: #115c78 !important;
     color: #ffffff !important;
     -webkit-text-fill-color: #ffffff !important;
   }
