@@ -1,0 +1,45 @@
+/* Track Orders only: retain the existing build-time KPI and workflow patches. */
+html body #root section[data-page-title="Track Orders"] { background: #f4fafc !important; }
+html body #root .track-reference { min-width:0; color:#142b36; }
+html body #root .track-reference button.pc-kpi-card { position:relative; width: clamp(126px, 11vw, 168px) !important; min-width:126px !important; height:76px; padding:9px 48px 9px 12px !important; border:1px solid #d4e5eb !important; border-radius:12px !important; background:linear-gradient(145deg,#fff,#edf7fa) !important; box-shadow:0 2px 5px #17465c16; overflow:hidden; }
+html body #root .track-reference button.pc-kpi-card::before { content:none !important; }
+html body #root .track-reference button.pc-kpi-card::after { content:"" !important; position:absolute; inset:auto 7px 8px auto !important; width:43px !important; height:43px !important; border-radius:0 !important; opacity:1 !important; background:var(--track-art) center / contain no-repeat !important; pointer-events:none; }
+.track-reference .pc-kpi-card:nth-child(1){--track-art:url('/icons/3d/inventory.png')}
+.track-reference .pc-kpi-card:nth-child(2){--track-art:url('/icons/3d/pending.png')}
+.track-reference .pc-kpi-card:nth-child(3){--track-art:url('/icons/3d/approvals.png')}
+.track-reference .pc-kpi-card:nth-child(4){--track-art:url('/icons/3d/developer.png')}
+.track-reference .pc-kpi-card:nth-child(5){--track-art:url('/icons/3d/credit-dispatch.png')}
+.track-reference .pc-kpi-card:nth-child(6){--track-art:url('/icons/3d/queue.png')}
+.track-reference .pc-kpi-card:nth-child(7){--track-art:url('/icons/3d/orders-track.png')}
+.track-reference .pc-kpi-card:nth-child(8){--track-art:url('/icons/3d/uploads.png')}
+.track-reference .pc-kpi-card:nth-child(9){--track-art:url('/icons/3d/new-order.png')}
+.track-reference .pc-kpi-card:nth-child(10){--track-art:url('/icons/3d/parts-diary.png')}
+.track-reference .pc-kpi-card:nth-child(11){--track-art:url('/icons/3d/delayed-vor.png')}
+.track-reference .pc-kpi-card:nth-child(12){--track-art:url('/icons/3d/reports.png')}
+html body #root .track-reference button.pc-kpi-card .pc-kpi-label { color:#243743 !important; font-size:10px !important; font-weight:700; line-height:1.15; white-space:normal; }
+html body #root .track-reference button.pc-kpi-card .pc-kpi-count { color:#10232e !important; font-size:20px !important; line-height:1.25; font-weight:800; }
+html body #root .track-reference button.pc-kpi-card .pc-kpi-value { display:none !important; }
+html body #root .track-reference button.pc-kpi-card[data-active="true"] { background:linear-gradient(135deg,#052b39,#087d85) !important; border-color:#42b8c3 !important; box-shadow:0 2px 5px #0b667c55; }
+html body #root .track-reference button.pc-kpi-card[data-active="true"] :is(.pc-kpi-label,.pc-kpi-count) { color:white !important; }
+html body #root .track-reference :is(input,select) { min-width:0; background-color:#fff !important; color:#172e39 !important; border:1px solid #c9dce4 !important; border-radius:8px !important; box-shadow:0 1px 3px #17465c12; }
+html body #root .track-reference input[placeholder^="Search order"] { padding-left:30px !important; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23334e5c' stroke-width='2'%3E%3Ccircle cx='10' cy='10' r='6'/%3E%3Cpath d='m15 15 5 5'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:9px center; background-size:15px; }
+html body #root .track-reference :is(input,select,button):focus-visible { outline:2px solid #008c98; outline-offset:2px; }
+html body #root .track-reference table { width:100%; min-width:980px; border-collapse:collapse; font-size:11px; }
+html body #root .track-reference div:has(>table) { overflow-x:auto !important; border:1px solid #c8dce4 !important; border-radius:10px !important; box-shadow:0 2px 5px #17465c16; }
+html body #root .track-reference table thead { background:linear-gradient(#008e98,#00606c) !important; }
+html body #root .track-reference table thead :is(th,button) { background:transparent !important; color:white !important; font-size:11px !important; text-transform:none !important; letter-spacing:0 !important; }
+html body #root .track-reference table th { padding:7px 10px !important; }
+html body #root .track-reference table tbody tr:nth-child(odd) { background:#e7f2f8 !important; }
+html body #root .track-reference table tbody tr:nth-child(even) { background:#f9fcfd !important; }
+html body #root .track-reference table tbody tr:hover { background:#d4edf1 !important; filter:none !important; }
+html body #root .track-reference table tbody td { background:transparent !important; border:0 !important; border-bottom:1px solid #c4d7e0 !important; color:#172e39 !important; padding:5px 10px !important; line-height:1.2; }
+html body #root .track-reference table tbody td:nth-child(2) { font-weight:750; }
+html body #root .track-reference table tbody td:nth-child(2)>div:last-child:not(:first-child) { color:#526775 !important; font-size:10px; }
+html body #root .track-reference table tbody td:nth-child(6) { text-align:center; }
+html body #root .track-reference .pc-status-badge { display:inline-flex; border:1px solid #c2a8eb !important; border-radius:999px !important; padding:2px 9px !important; background:#f7f1ff !important; color:#5926a2 !important; font-size:9px !important; letter-spacing:0 !important; line-height:1.25; white-space:normal; text-align:center; }
+html body #root .track-reference .pc-status-badge:is([data-status="APPROVED"],[data-status="DISPATCHED"],[data-status="RECEIVED"]) { color:#19743a !important; background:#e2f6e7 !important; border-color:#a9d8b7 !important; }
+html body #root .track-reference .pc-status-badge:is([data-status="REJECTED"],[data-status="PARTIALLY REJECTED"]) { color:#b21d28 !important; background:#fff0f0 !important; border-color:#e6a1a1 !important; }
+html body #root .track-reference .pc-status-badge:is([data-status="PARTIALLY RECEIVED"],[data-status="ISSUED"],[data-status="PARTIALLY ISSUED"]) { color:#92570c !important; background:#fff0d6 !important; border-color:#e8c78c !important; }
+html body #root .track-reference .track-comment-count-badge { background:#dc202b !important; color:#fff !important; border-radius:999px; }
+@media(min-width:1024px){html body #root .track-reference input,html body #root .track-reference select { height:34px; }}
+@media(max-width:767px){html body #root .track-reference .pc-status-badge { max-width:135px; } html body #root .track-reference button.pc-kpi-card { height:72px; }}
