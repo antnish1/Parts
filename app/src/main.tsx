@@ -28,7 +28,11 @@ import './global-interaction-contrast.css';
 import './layouts/full-height-pages.css';
 import './frontier-reference-palette.css';
 
+import { installAdaptiveForeground } from './lib/adaptiveForeground';
+import './adaptive-foreground.css';
+
 installChunkLoadRecovery();
+installAdaptiveForeground();
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
