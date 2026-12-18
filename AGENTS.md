@@ -976,3 +976,7 @@ The `/orders/new` page uses scoped `NewOrderPage.css` cyan/ice-blue styling, equ
 
 ### Create New Order refinements (2026-12-18)
 Use heading-only cards, centered table headings, ice-blue card and input backgrounds, a single outer search border with accessible focus, and internal up/down quantity arrows retaining manual entry. Optional instructions appear below the table and above footer actions. Page heading is 24px desktop/20px mobile with 64px minimum header height. Preserve build patch anchors and all existing order logic.
+
+
+### New Order reference background correction (2026-12-18)
+All three New Order cards use reference swatch #E8F4FA. Keep the footer and inner search input transparent; do not restore white backgrounds via legacy desktop positional selectors. Preserve button styling and all order behavior.
