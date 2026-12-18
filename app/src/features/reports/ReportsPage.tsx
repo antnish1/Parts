@@ -1,4 +1,6 @@
 import { useMemo, useState } from 'react';
+import { PageIcon } from '../../layouts/PageIcon';
+import './ReportsPage.css';
 import { useQuery } from '@tanstack/react-query';
 import { Building2, ChevronDown, Download, FileSpreadsheet, FileText, Filter, Layers3, Package, RotateCcw } from 'lucide-react';
 import { PageCard } from '../../components/ui/PageCard';
@@ -8,7 +10,7 @@ import { downloadOrdersCsv, downloadOrdersExcel, summarizeByBranch, summarizeByS
 
 const readable = (value: string) => value.replace(/_/g, ' ').replace(/\b\w/g, (char) => char.toUpperCase());
 const compactNumber = (value: number) => value.toLocaleString('en-IN');
-const palette = ['#2563eb', '#0d9488', '#7c3aed', '#d97706', '#0891b2'];
+const palette = ['linear-gradient(90deg,#17647c,#42b9cf)', 'linear-gradient(90deg,#087f87,#49c5c8)', 'linear-gradient(90deg,#6940b5,#a879e9)', 'linear-gradient(90deg,#c66c14,#ffb052)', 'linear-gradient(90deg,#087f87,#36b7be)'];
 type SummaryRow = { label: string; count: number };
 
 function SummaryPanel({ title, options, allLabel, rows, total, active, onSelect, accent }: {
@@ -19,22 +21,22 @@ function SummaryPanel({ title, options, allLabel, rows, total, active, onSelect,
   const sorted = useMemo(() => [...rows].sort((a, b) => b.count - a.count || a.label.localeCompare(b.label)), [rows]);
   const visible = expanded ? sorted : sorted.slice(0, 5);
   const max = Math.max(1, ...sorted.map((row) => row.count));
-  return <section className="min-w-0 rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
+  return <section className="reports-panel min-w-0">
     <div className="mb-3 flex items-center justify-between gap-2">
       <h2 className="text-[13px] font-bold text-slate-800">{title} ({sorted.length})</h2>
       <select aria-label={allLabel} value={active} onChange={(event) => onSelect(event.target.value)} className="max-w-[55%] rounded-md border border-slate-200 bg-white px-2 py-1 text-xs text-slate-700"><option value="all">{allLabel}</option>{options.map((option) => <option key={option} value={option}>{readable(option)}</option>)}</select>
     </div>
-    <div className="space-y-2.5">
-      {visible.map((row, index) => <button key={row.label} type="button" aria-pressed={active === row.label} onClick={() => onSelect(active === row.label ? 'all' : row.label)} className={`block w-full rounded-lg border px-2 py-1.5 text-left transition-colors hover:border-blue-300 hover:bg-blue-50/50 ${active === row.label ? 'border-blue-400 bg-blue-50' : 'border-transparent'}`}>
+    <div className="reports-rows">
+      {visible.map((row, index) => <button key={row.label} type="button" aria-pressed={active === row.label} onClick={() => onSelect(active === row.label ? 'all' : row.label)} className="reports-row">
         <div className="mb-1.5 flex items-center justify-between gap-2">
           <span className="min-w-0 truncate text-[11px] font-medium text-slate-700" title={row.label}>{readable(row.label)}</span>
           <span className="shrink-0 text-[11px] font-bold tabular-nums text-slate-800">{compactNumber(row.count)} <span className="font-normal text-slate-400">({total ? Math.round(row.count / total * 100) : 0}%)</span></span>
         </div>
-        <div className="h-1.5 overflow-hidden rounded-full bg-slate-100"><div className="h-full rounded-full transition-all duration-300" style={{ width: `${row.count / max * 100}%`, background: active === row.label ? '#1d4ed8' : palette[index % palette.length] ?? accent }} /></div>
+        <div className="reports-track"><div className="h-full rounded-full transition-all duration-300" style={{ width: `${row.count / max * 100}%`, background: active === row.label ? 'linear-gradient(90deg,#005570,#22b8cf)' : palette[index % palette.length] ?? accent }} /></div>
       </button>)}
       {!sorted.length && <p className="rounded-lg bg-slate-50 px-3 py-7 text-center text-xs text-slate-500">No matching data</p>}
     </div>
-    {sorted.length > 5 && <button type="button" onClick={() => setExpanded(!expanded)} className="mt-3 flex w-full items-center justify-center gap-1 border-t border-slate-100 pt-2 text-[11px] font-semibold text-blue-700 hover:text-blue-900">{expanded ? 'Show less' : `Show all ${sorted.length}`}<ChevronDown className={`h-3.5 w-3.5 transition-transform ${expanded ? 'rotate-180' : ''}`} /></button>}
+    {sorted.length > 5 && <button type="button" onClick={() => setExpanded(!expanded)} className="reports-show-all">{expanded ? 'Show less' : `Show all ${sorted.length} ${allLabel === "All Branches" ? "branches" : "statuses"}`}<ChevronDown className={`h-3.5 w-3.5 transition-transform ${expanded ? 'rotate-180' : ''}`} /></button>}
   </section>;
 }
 
@@ -66,10 +68,10 @@ export function ReportsPage() {
             </div>}
           </div>
         </div>}>
-    <div className="space-y-3 text-slate-800">
-      <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">{kpis.map(({ label, value, Icon, color, background, onClick }) => <button type="button" onClick={onClick} key={label} className="flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2.5 shadow-sm hover:border-blue-400 focus-visible:ring-2 focus-visible:ring-blue-500"><span className="shrink-0 rounded-lg p-2" style={{ background, color }}><Icon className="h-4 w-4" /></span><p className="min-w-0 flex-1 text-[10px] font-medium text-slate-500">{label}</p><p className="shrink-0 text-right text-xl font-bold tabular-nums text-slate-800">{compactNumber(value)}</p></button>)}</div>
+    <div className="reports-dashboard">
+      <div className="reports-kpis">{kpis.map(({ label, value, Icon, onClick }, index) => <button type="button" onClick={onClick} key={label} className="reports-kpi"><span className="reports-kpi-copy"><span className="reports-kpi-label">{label}</span><span className="reports-kpi-number">{compactNumber(value)}</span></span><PageIcon route={['/inventory','/parts/location-finder','/manager/dashboard','/orders/track'][index]} fallback={Icon} className="reports-artwork" /></button>)}</div>
       {orderDetail && <div className="flex items-center justify-between rounded-lg border border-blue-200 bg-blue-50 p-2 text-xs text-slate-800"><span>{orderDetail === "all" ? "Total orders" : "Filtered orders"}: {compactNumber(orderDetail === "all" ? orders.length : filteredOrders.length)} · Use Export to download these records.</span><button type="button" onClick={() => setOrderDetail(null)} className="rounded-md px-2 py-1 text-blue-700">Close</button></div>}
-      {isLoading ? <PageSkeleton variant="dashboard" /> : isError ? <p role="alert" className="rounded-lg border border-rose-200 bg-rose-50 p-3 text-xs text-rose-700">Unable to load reports. Please retry.</p> : <div className="grid items-start gap-3 lg:grid-cols-2">
+      {isLoading ? <PageSkeleton variant="dashboard" /> : isError ? <p role="alert" className="rounded-lg border border-rose-200 bg-rose-50 p-3 text-xs text-rose-700">Unable to load reports. Please retry.</p> : <div className="reports-panels">
         <SummaryPanel title="Branch performance" options={branches} allLabel="All Branches" rows={branchRows} total={filteredOrders.length} active={branchFilter} onSelect={setBranchFilter} accent="#2563eb" />
         <SummaryPanel title="Order status" options={statuses} allLabel="All Statuses" rows={statusRows} total={filteredOrders.length} active={statusFilter} onSelect={setStatusFilter} accent="#0d9488" />
       </div>}
