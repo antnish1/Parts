@@ -1,7 +1,8 @@
 import { TablePagination } from '../../components/tables/TablePagination';
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { useAuth } from '../../auth/useAuth';
-import { ChevronDown, ChevronRight } from 'lucide-react';
+import { ChevronDown, ChevronRight, Search, Plus, Square, ScanBarcode } from 'lucide-react';
+import './DocketScannerPage.css';
 import { PageCard } from '../../components/ui/PageCard';
 import { lookupTestDocketRows, normalizeDocketNo, receiveTestDocketRow, type TestDocketRow } from '../../services/testDocket.service';
 import { StatusBadge } from '../../components/tables/StatusBadge';
@@ -186,23 +187,30 @@ export function DocketScannerPage() {
   const currentPage = Math.min(page, Math.max(1, Math.ceil(rows.length / 15)));
   const pageRows = rows.slice((currentPage - 1) * 15, currentPage * 15);
   return (
-    <PageCard eyebrow="Docket" title="Docket Scanner" description="Search and receive rows by Docket No only.">
-      <div className="pc-contrast-dark mb-3 flex items-center justify-between rounded-xl bg-gradient-to-r from-[#082b57] via-[#0b4c96] to-[#1479cb] px-4 py-3 text-white"><div><h2 className="text-sm font-black text-white">Docket Scanner</h2><p className="text-[11px] text-blue-100">Scan and receive docket details</p></div><span className="rounded-full bg-white px-3 py-1 text-[10px] font-bold text-[#0b3765]">DOCKET</span></div><div className="grid gap-3 lg:grid-cols-[240px_minmax(0,1fr)]">
-        <div className="min-w-0 rounded-xl border border-[#dbe4ee] bg-white p-3 shadow-sm">
-          <p className="mb-2 rounded-lg bg-[#092e63] px-3 py-2 text-xs font-black uppercase tracking-[0.08em] text-white">Scanner Control</p>
-          <div className="relative flex h-32 min-w-0 items-center justify-center overflow-hidden rounded-lg border border-dashed border-[#b9d0e5] bg-[#f2f8ff] px-4 text-center text-xs leading-5 text-[#365676]"><video ref={videoRef} className="h-full w-full object-cover" muted playsInline />{!isScanning ? <span className="absolute inset-x-4">Camera scanner area<br />Manual docket search is active</span> : null}</div>
-          <div className="mt-3 grid grid-cols-2 gap-2"><button className="min-h-[44px] min-w-0 rounded-lg border border-[#b9d0e5] bg-[#e9f4ff] px-2 text-xs font-black leading-4 text-[#0b4c96] disabled:opacity-40" disabled={isScanning} onClick={() => void startScanner()}>Start Scanner</button><button className="min-h-[44px] min-w-0 rounded-lg border border-[#cbd5e1] bg-white px-2 text-xs font-black leading-4 text-[#475569] disabled:opacity-40" disabled={!isScanning} onClick={stopScanner}>Stop Scanner</button></div>
-          <p className="mt-2 rounded-lg border border-[#dbe4ee] bg-[#f8fafc] p-2 text-xs text-[#334155]">Status: {scannerStatus}</p>
-        </div>
-
-        <div className="min-w-0 rounded-xl border border-[#dbe4ee] bg-white p-3 shadow-sm">
-          <p className="mb-2 rounded-lg bg-[#092e63] px-3 py-2 text-xs font-black uppercase tracking-[0.08em] text-white">Docket Row Receive</p>
-          <div className="grid gap-2 lg:grid-cols-[1fr_auto_auto]">
-            <input className="min-h-[44px] rounded-md border border-[#cbd5e1] bg-white px-3 py-2 text-sm text-[#0f172a] outline-none focus:border-[#0b4c96] lg:min-h-0 lg:py-1.5 lg:text-xs" value={docketNo} onChange={(event) => setDocketNo(normalizeDocketNo(event.target.value))} placeholder="Enter docket number only" onKeyDown={(event) => { if (event.key === 'Enter') void lookupRows(); }} />
-            <button className="min-h-[44px] rounded-lg border border-[#0b4c96] bg-[#0b4c96] px-4 text-xs font-black text-white hover:bg-[#092e63] disabled:opacity-40" disabled={!!busyId} onClick={() => void lookupRows()}>Search</button>
-            <button className="min-h-[44px] rounded-xl border border-[#2f855a]/40 bg-[#dcfce7] px-4 text-xs font-black text-[#166534] hover:bg-[#bbf7d0] disabled:border-[#263244] disabled:bg-[#111827] disabled:text-[#6D8196]" disabled={!!busyId || rows.length === 0 || pendingReceiveCount === 0} onClick={() => void receiveAllRows()}>{isReceivingAll ? 'Receiving All' : pendingReceiveCount > 0 ? `Receive All (${pendingReceiveCount})` : 'All Received'}</button>
+    <PageCard eyebrow="Docket" title="Docket Scanner" description="" hideHeading>
+      <div className="ds-reference">
+        <header className="ds-hero"><h1>DOCKET SCANNER</h1></header>
+        <div className="ds-grid">
+        <section className="ds-card ds-control">
+          <h2>Scanner Control</h2>
+          <div className={`ds-camera ${isScanning ? 'ds-camera-live' : ''}`}>
+            <video ref={videoRef} className="ds-video" muted playsInline />
+            {!isScanning && <span className="ds-camera-caption">Camera scanner area<br />Manual docket search is active</span>}
           </div>
-          <p className="mt-2 text-[11px] text-[#475569]">Search is restricted to Docket No only. Invoice, order, machine, customer and part fields are not used here.</p>
+          <div className="ds-controls">
+            <button type="button" className="ds-button ds-primary" disabled={isScanning} onClick={() => void startScanner()}><Plus size={16} /> Start Scanner</button>
+            <button type="button" className="ds-button ds-stop" disabled={!isScanning} onClick={stopScanner}><Square size={14} /> Stop Scanner</button>
+          </div>
+          <p className="ds-status" role="status">Status: {scannerStatus}</p>
+        </section>
+        <section className="ds-card ds-receive">
+          <h2>Docket Row Receive</h2>
+          <div className="ds-search">
+            <input aria-label="Docket number" className="ds-input" value={docketNo} onChange={(event) => setDocketNo(normalizeDocketNo(event.target.value))} placeholder="Enter docket number only" onKeyDown={(event) => { if (event.key === 'Enter') void lookupRows(); }} />
+            <button type="button" className="ds-button ds-primary" disabled={!!busyId} onClick={() => void lookupRows()}><Search size={16} /> Search</button>
+            <button type="button" className="ds-button ds-receive-all" disabled={!!busyId || rows.length === 0 || pendingReceiveCount === 0} onClick={() => void receiveAllRows()}>{isReceivingAll ? 'Receiving All' : pendingReceiveCount > 0 ? `Receive All (${pendingReceiveCount})` : 'All Received'}</button>
+          </div>
+          {rows.length === 0 && <div className="ds-empty"><ScanBarcode size={48} strokeWidth={1.4} aria-hidden="true" /><strong>{scannerStatus.startsWith('No matching') ? 'No matching docket rows found.' : 'Ready to receive scanned dockets.'}</strong><span>Enter number or start scanner above.</span></div>}
 
           <div className="mt-3 space-y-2 md:hidden">
             {pageRows.map((row) => {
@@ -253,6 +261,7 @@ export function DocketScannerPage() {
             </table>
             <TablePagination page={currentPage} onPageChange={setPage} total={rows.length} />
           </div> : null}
+        </section>
         </div>
       </div>
     </PageCard>
