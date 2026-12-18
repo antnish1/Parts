@@ -46,53 +46,41 @@
 .pc-app[data-theme='dark-pro'] .pc-mobile-header button[aria-label='Open profile menu'] { color: #fff; }
 
 
-/* Cyan-blue desktop sidebar only; do not recolor top or mobile navigation. */
+/* Reference-inspired dark navy sidebar with cyan active-button glow.
+   Colors only: retain all navigation dimensions, positions and 3D icon assets. */
 @media (min-width: 1024px) {
   .pc-app .pc-sidebar,
   .pc-app[data-theme='dark-pro'] .pc-sidebar {
-    background: linear-gradient(180deg, #0891b2 0%, #0e7490 100%) !important;
-    border-right-color: #0e7490;
-    color: #ffffff;
+    background: radial-gradient(ellipse at 95% 20%, rgba(0,205,237,.16), transparent 42%),
+      linear-gradient(165deg, #042b45 0%, #063b59 100%) !important;
+    border-right-color: #08728a !important;
+    color: #d8edf5;
   }
   .pc-app .pc-sidebar .pc-sidebar-brand-title,
-  .pc-app .pc-sidebar .pc-sidebar-brand-subtitle,
   .pc-app .pc-sidebar .pc-nav-group,
-  .pc-app .pc-sidebar .pc-sidebar-profile-name,
-  .pc-app .pc-sidebar .pc-sidebar-profile-meta {
-    color: #ffffff;
-  }
+  .pc-app .pc-sidebar .pc-sidebar-profile-name { color: #f0fbff; }
   .pc-app .pc-sidebar .pc-sidebar-brand-subtitle,
-  .pc-app .pc-sidebar .pc-sidebar-profile-meta { opacity: .85; }
+  .pc-app .pc-sidebar .pc-sidebar-profile-meta { color: #b5d7e5; }
   .pc-app .pc-sidebar .pc-nav-link {
-    color: #ffffff;
+    background: transparent;
+    color: #d8edf5;
   }
-  .pc-app .pc-sidebar .pc-nav-link:hover {
-    background: rgba(207,250,254,.18);
+  .pc-app .pc-sidebar .pc-nav-link:hover:not([aria-current='page']) {
+    background: #115c78;
     color: #ffffff;
   }
   .pc-app .pc-sidebar .pc-nav-link.active,
   .pc-app .pc-sidebar .pc-nav-link[aria-current='page'] {
-    background: #cffafe;
-    color: #164e63;
+    background: linear-gradient(90deg, #7cefff 0%, #20d5e8 100%) !important;
+    color: #07344d !important;
+    box-shadow: 0 0 16px rgba(32,213,232,.45), 0 0 4px rgba(124,239,255,.6);
   }
-  .pc-app .pc-sidebar .pc-sidebar-toggle,
-  .pc-app .pc-sidebar .pc-sidebar-signout {
-    border-color: rgba(207,250,254,.45);
-    color: #ffffff;
-  }
-  .pc-app .pc-sidebar .pc-sidebar-toggle:hover,
-  .pc-app .pc-sidebar .pc-sidebar-signout:hover {
-    background: rgba(207,250,254,.18);
-    color: #ffffff;
-  }
-  .pc-app .pc-sidebar .pc-sidebar-profile {
-    border-color: rgba(207,250,254,.4);
-    background: rgba(255,255,255,.1);
-  }
-  .pc-app .pc-sidebar .pc-nav-group { opacity: .9; }
+  .pc-app .pc-sidebar .pc-nav-link.active svg,
+  .pc-app .pc-sidebar .pc-nav-link[aria-current='page'] svg { color: #07344d; }
+  .pc-app .pc-sidebar .pc-sidebar-profile,
+  .pc-app .pc-sidebar .pc-sidebar-brand { background: rgba(4,43,69,.3); }
   .pc-app .pc-sidebar .pc-nav-link img { background: transparent; }
 }
-
 
 /* Reusable accessible search suggestions with a subtle slide-up entrance. */
 .pc-search-autocomplete { position: relative; min-width: 0; flex: 1 1 auto; }
