@@ -73,3 +73,32 @@ html body #root .pc-app[data-theme] .pc-sidebar :is(.pc-nav-link,.pc-sidebar-tab
   outline: 2px solid #67e8f9 !important;
   outline-offset: -2px;
 }
+
+
+/* PR #446: keep the shared mechanical texture visible in light-pro despite
+   the legacy high-specificity sidebar palette. No geometry changes. */
+@media (min-width: 1024px) {
+  body #root .pc-app[data-theme="light-pro"] aside.pc-sidebar {
+    background: linear-gradient(rgba(10,23,31,.73),rgba(10,23,31,.73)), url("../WhatsApp Image 2026-12-18 at 15.33.24.jpeg") center / cover no-repeat #101c24 !important;
+    border-color: #29434b !important;
+  }
+  body #root .pc-app[data-theme="light-pro"] .pc-sidebar .pc-sidebar-tab:not(.pc-sidebar-tab-selected):not([aria-current="page"]) {
+    background: #ddf5f7 !important;
+    border-color: #b5e3e8 !important;
+    color: #173c47 !important;
+    -webkit-text-fill-color: #173c47 !important;
+  }
+  body #root .pc-app[data-theme="light-pro"] .pc-sidebar .pc-sidebar-tab:not(.pc-sidebar-tab-selected):not([aria-current="page"]):hover {
+    background: #c5eef2 !important;
+  }
+  body #root .pc-app[data-theme="light-pro"] .pc-sidebar .pc-sidebar-tab:is(.pc-sidebar-tab-selected,[aria-current="page"]) {
+    background: #28c7d8 !important;
+    border-color: #0798a7 !important;
+    color: #123942 !important;
+    -webkit-text-fill-color: #123942 !important;
+  }
+  body #root .pc-app[data-theme="light-pro"] .pc-sidebar .pc-sidebar-tab :is(svg,.min-w-0) {
+    color: #173c47 !important;
+    -webkit-text-fill-color: #173c47 !important;
+  }
+}
