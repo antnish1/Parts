@@ -984,3 +984,7 @@ All three New Order cards use reference swatch #E8F4FA. Keep the footer and inne
 
 ### New Order header and action pulse (2026-12-18)
 Keep the New Order PageCard heading transparent. Apply a subtle 2.2s cyan shadow pulse only to Add Part, Add Item and Bulk Parts Upload; suppress it when disabled or reduced motion is requested. Do not animate Submit Order or change layout and business behavior.
+
+
+### New Order white field layout (2026-12-18)
+Use white page/cards and cyan action buttons, light cyan selected fields. Parts Builder repeats individually labeled fields per item, no separate table header. In Transit, Category and Value are read-only outputs; retain quantity arrows, lookup, comments, pulse and submission logic. The legacy 30D table heading patch is obsolete for this layout.

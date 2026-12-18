@@ -404,48 +404,32 @@ export function NewOrderPage() {
             <div className="new-order-search"><Search aria-hidden="true" /><input aria-label="Search by part number" placeholder="Search Parts..." value={partSearch} disabled={isFormBusy || partLookupLineId !== null} onChange={e => setPartSearch(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); addSearchedPart(); } }} /></div>
             <Button type="button" className="new-order-primary new-order-pulse" disabled={isFormBusy || partLookupLineId !== null} onClick={() => partSearch.trim() ? addSearchedPart() : addItem()}><Plus size={15} /> Add Part</Button>
           </div>
-          <div className="new-order-table overflow-x-auto rounded-xl border border-[#334155] bg-[#111827]">
-            <table className="w-full min-w-[850px] border-collapse text-xs">
-              <thead className="bg-[#17202d] text-[10px] uppercase tracking-[0.08em] text-white">
-                <tr>
-                  <th className="px-2 py-2 text-left">Part</th>
-                  <th className="px-2 py-2 text-left">Qty</th>
-                  <th className="px-2 py-2 text-center">30D</th>
-                  <th className="px-2 py-2 text-left">Description</th>
-                  <th className="px-2 py-2 text-left">DNP</th>
-                  <th className="px-2 py-2 text-left">Category</th>
-                  <th className="px-2 py-2 text-left">Value</th>
-                  <th className="px-2 py-2 text-center"> </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#263244]">
-                {items.map((item) => {
+          <div className="new-order-lines">
+              {items.map((item) => {
                   const lineValue = Number(item.dnp || 0) * Number(item.qty || 0);
                   const isPartLoading = partLookupLineId === item.lineId;
                   return (
-                    <tr key={item.lineId} className="align-middle">
-                      <td className="px-2 py-1.5"><input className={tableInputClass} value={item.partNo} onBlur={() => void handlePartLookup(item.lineId, item.partNo)} onChange={(e) => handlePartChange(item.lineId, e.target.value)} disabled={isFormBusy || isPartLoading} placeholder="Part No + Tab" /></td>
-                      <td className="px-2 py-1.5"><div className="new-order-qty"><input aria-label="Quantity" inputMode="numeric" className={tableInputClass} value={item.qty} onChange={(e) => updateItem(item.lineId, 'qty', e.target.value)} disabled={isFormBusy} /><div className="new-order-qty-arrows"><button type="button" aria-label="Increase quantity" disabled={isFormBusy} onClick={() => updateItem(item.lineId, 'qty', String(Math.max(0, Math.floor(Number(item.qty) || 0)) + 1))}><ChevronUp size={13} /></button><button type="button" aria-label="Decrease quantity" disabled={isFormBusy || Number(item.qty || 0) <= 1} onClick={() => updateItem(item.lineId, 'qty', String(Math.max(1, Math.floor(Number(item.qty) || 1) - 1)))}><ChevronDown size={13} /></button></div></div></td>
-                      <td className="px-2 py-1.5 text-center font-black text-white">{item.previous30dQty}</td>
-                      <td className="px-2 py-1.5"><input className={tableInputClass} value={item.description} placeholder="Auto-fetched after Tab" readOnly /></td>
-                      <td className="px-2 py-1.5"><input className={tableInputClass} value={item.dnp} placeholder="Auto" readOnly /></td>
-                      <td className="px-2 py-1.5 text-[#d8e3ee]">{partCategory(item.partNo)}</td>
-                      <td className="px-2 py-1.5 font-black text-white">₹{lineValue.toFixed(2)}</td>
-                      <td className="px-2 py-1.5 text-center"><button type="button" className="text-lg font-black leading-none text-[#ff5c5c]" onClick={() => removeItem(item.lineId)} disabled={isFormBusy} aria-label="Remove item"><Trash2 size={16} /></button></td>
-                    </tr>
+                    <div key={item.lineId} className="new-order-line">
+                      <label className="new-order-line-field"><span className="new-order-line-label">Part</span><input className={tableInputClass} value={item.partNo} onBlur={() => void handlePartLookup(item.lineId, item.partNo)} onChange={(e) => handlePartChange(item.lineId, e.target.value)} disabled={isFormBusy || isPartLoading} placeholder="Part No + Tab" /></label>
+                      <div className="new-order-line-field"><span className="new-order-line-label">Qty</span><div className="new-order-qty"><input aria-label="Quantity" inputMode="numeric" className={tableInputClass} value={item.qty} onChange={(e) => updateItem(item.lineId, 'qty', e.target.value)} disabled={isFormBusy} /><div className="new-order-qty-arrows"><button type="button" aria-label="Increase quantity" disabled={isFormBusy} onClick={() => updateItem(item.lineId, 'qty', String(Math.max(0, Math.floor(Number(item.qty) || 0)) + 1))}><ChevronUp size={13} /></button><button type="button" aria-label="Decrease quantity" disabled={isFormBusy || Number(item.qty || 0) <= 1} onClick={() => updateItem(item.lineId, 'qty', String(Math.max(1, Math.floor(Number(item.qty) || 1) - 1)))}><ChevronDown size={13} /></button></div></div></div>
+                      <div className="new-order-line-field"><span className="new-order-line-label">In Transit</span><output className="new-order-line-value" aria-label="In Transit">{item.previous30dQty}</output></div>
+                      <label className="new-order-line-field"><span className="new-order-line-label">Description</span><input className={tableInputClass} value={item.description} placeholder="Auto-fetched after Tab" readOnly /></label>
+                      <label className="new-order-line-field"><span className="new-order-line-label">DNP</span><input className={tableInputClass} value={item.dnp} placeholder="Auto" readOnly /></label>
+                      <div className="new-order-line-field"><span className="new-order-line-label">Category</span><output className="new-order-line-value" aria-label="Category">{partCategory(item.partNo)}</output></div>
+                      <div className="new-order-line-field"><span className="new-order-line-label">Value</span><output className="new-order-line-value" aria-label="Value">₹{lineValue.toFixed(2)}</output></div>
+                      <div className="new-order-line-remove"><button type="button" className="text-lg font-black leading-none text-[#ff5c5c]" onClick={() => removeItem(item.lineId)} disabled={isFormBusy} aria-label="Remove item"><Trash2 size={16} /></button></div>
+                    </div>
                   );
                 })}
-              </tbody>
-            </table>
           </div>
 
-
           <div className="new-order-comment relative mt-3">
+            <label htmlFor="initial-order-comment" className="new-order-line-label">Optional Instructions</label>
             <textarea
               id="initial-order-comment"
               aria-label="Optional order comment"
               className="block h-[46px] w-full resize-y rounded-md border border-[#cbd5e1] bg-[#f0f8fc] px-3 py-2 pr-14 text-[11px] font-medium leading-4 !text-[#0f172a] outline-none placeholder:text-[#94a3b8] focus:border-[#60a5fa] focus:ring-1 focus:ring-[#93c5fd]/40 disabled:cursor-not-allowed disabled:opacity-55"
-              style={{ color: '#0f172a', backgroundColor: '#f0f8fc' }}
+              style={{ color: '#0f172a', backgroundColor: '#ffffff' }}
               rows={2}
               maxLength={2000}
               value={orderComment}
