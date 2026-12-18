@@ -1036,3 +1036,7 @@ Use transparent summary and records/search/table container backgrounds, neutral 
 
 ### Light sidebar mechanical texture (2026-12-18)
 Supersedes the navy light-theme sidebar palette only. Use light-sidebar-texture.css loaded after global theme styles, with the original uploaded JPEG copied by Git blob to app/public/textures/sidebar-light.jpeg. White base, stationary proportion-preserving texture, transparent inactive links, dark labels, teal selected links with white labels, light brand/profile controls and red badges. Preserve dark/default theme, desktop geometry, independent scrolling, artwork, mobile/top navigation and permissions. Verify texture contrast and both themes in browser.
+
+
+### Docket Scanner banner alignment (2026-12-18)
+Use original hero JPEG with contain sizing and right-center alignment, retain minimum heights and left title. Pale banner fill and dark title preserve artwork contrast in both themes. Preserve camera artwork and scanning workflows. Verify fit in browser.
