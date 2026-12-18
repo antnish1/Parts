@@ -332,11 +332,11 @@ export function NewOrderPage() {
         <span>Prepared from Parts Diary · {activeDiaryDraft.links.length} shortage(s). Review the quantities and complete all required order details.</span>
         <button type="button" className="rounded-lg border border-blue-200 bg-white px-3 py-2" onClick={() => navigate('/parts/diary')}>Back to Diary</button>
       </div>}
-      <form onSubmit={handleSubmit} className="new-order-form space-y-3" aria-busy={isFormBusy}>
-        <div className="new-order-upper grid gap-3 lg:grid-cols-2">
+      <form onSubmit={handleSubmit} className="new-order-form" aria-busy={isFormBusy}>
+        <div className="new-order-upper grid grid-cols-1 gap-2">
           <section className="new-order-panel rounded-xl border border-[#334155] bg-[#0b1020] p-3 shadow-sm shadow-black/10">
             <div className="new-order-section-head"><Settings aria-hidden="true" /><div><h2 className={sectionTitleClass}>Order Setup</h2></div></div>
-            <div className="new-order-fields grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div className="new-order-fields grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
               <div>
                 <label className={labelClass}>Order Type</label><div className="new-order-field"><Truck aria-hidden="true" />
                 <select className={inputClass} value={form.orderType} onChange={(e) => { const value = e.target.value; updateField('orderType', value); if (value === 'VOR') updateField('orderFor', 'Customer'); }} disabled={isFormBusy}>
@@ -372,7 +372,7 @@ export function NewOrderPage() {
 
           <section className="new-order-panel rounded-xl border border-[#334155] bg-[#0b1020] p-3 shadow-sm shadow-black/10">
             <div className="new-order-section-head"><Users aria-hidden="true" /><div><h2 className={sectionTitleClass}>Customer Details</h2></div></div>
-            <div className="new-order-fields grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div className="new-order-fields grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
               <div>
                 <label className={labelClass}>Machine Number</label><div className="new-order-field"><Settings aria-hidden="true" />
                 <input className={inputClass} value={form.machineNo} placeholder="Enter Machine No" onBlur={() => void lookupMachine()} onChange={(e) => { updateField('machineNo', e.target.value); updateField('customerName', ''); setMachineStatus(''); }} disabled={isFormBusy || form.orderFor === 'Stock'} /></div>
