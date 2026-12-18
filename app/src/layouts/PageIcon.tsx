@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { LucideIcon } from 'lucide-react';
 
 const artwork: Record<string, string> = {
-  '/': 'dashboard', '/orders/new': 'new-order', '/orders/track': 'orders-track',
+  '/': 'dashboard', '/orders/new': 'new-order', '/orders/track': 'queue',
   '/parts/diary': 'parts-diary', '/orders/delayed-vor': 'delayed-vor',
   '/orders/pending-issue': 'pending', '/approvals/pending': 'approvals',
   '/admin/approved': 'queue', '/credit-dispatch': 'credit-dispatch',
