@@ -109,3 +109,9 @@
 .cd-pro-dialog .cd-action {border-radius:9px!important;box-shadow:none!important;}
 .cd-pro-dialog textarea {border-radius:9px!important;}
 .cd-pro-dialog label>span {letter-spacing:.03em!important;}
+
+/* Date range stays inside the toolbar at every viewport width. */
+.cd-pro-date-range-trigger {display:flex;align-items:center;justify-content:center;gap:6px;width:auto;min-width:118px;max-width:min(260px,calc(100vw - 32px));height:35px;padding:0 10px;box-sizing:border-box;white-space:nowrap;}
+.cd-pro-date-range-trigger span {display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.2;}
+.cd-pro-date-range-trigger svg {flex-shrink:0;}
+.cd-pro-toolbar > .relative.shrink-0 {min-width:0;max-width:100%;align-self:center;}
