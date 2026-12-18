@@ -194,3 +194,46 @@
 .pc-app[data-theme] .pc-content .uploads-reference .uploads-action svg { color:#124780 !important; }
 @media (min-width:1024px) { .pc-app[data-theme] .pc-content .uploads-reference { grid-template-columns:minmax(0,2fr) minmax(0,3fr); } }
 @media (max-width:1023px) { .pc-app[data-theme] .pc-content .uploads-reference { grid-template-columns:minmax(0,1fr); } }
+
+/* Dark mode only: shared surfaces and controls, without changing layout or print. */
+@media screen {
+  html:has(.pc-app[data-theme="dark-pro"]) { color-scheme: dark; background: #101827; }
+  .pc-app[data-theme="dark-pro"] {
+    --pc-page:#101827; --pc-surface:#192638; --pc-surface-soft:#223247;
+    --pc-border:#34465c; --pc-border-strong:#52657a; --pc-text:#e7eef7;
+    --pc-muted:#a8bbcf; --pc-primary:#67d9ed; --pc-primary-soft:#164052;
+    --pc-nav:#101e30; --pc-nav-soft:#22394d;
+    --pc-success:#6ee7b7; --pc-warning:#fcd34d; --pc-danger:#fca5a5;
+    background:var(--pc-page)!important; color:var(--pc-text)!important;
+  }
+  .pc-app[data-theme="dark-pro"] :is(.pc-sidebar,.pc-desktop-header,.pc-sidebar-brand,.pc-sidebar-footer,.pc-sidebar-profile,.pc-sidebar-toggle,.pc-sidebar-signout,.pc-page-card,.pc-page-heading) {
+    background:var(--pc-surface)!important; border-color:var(--pc-border)!important; color:var(--pc-text)!important;
+  }
+  .pc-app[data-theme="dark-pro"] :is(.pc-sidebar-brand-title,.pc-sidebar-profile-name,.pc-nav-link,.pc-page-title,.pc-desktop-title) {
+    color:var(--pc-text)!important; -webkit-text-fill-color:currentColor!important;
+  }
+  .pc-app[data-theme="dark-pro"] :is(.pc-nav-group,.pc-sidebar-brand-subtitle,.pc-sidebar-profile-meta,.pc-page-eyebrow,.pc-page-description) {
+    color:var(--pc-muted)!important; -webkit-text-fill-color:currentColor!important;
+  }
+  .pc-app[data-theme="dark-pro"] .pc-nav-link { background:transparent!important; }
+  .pc-app[data-theme="dark-pro"] .pc-nav-link:hover,
+  .pc-app[data-theme="dark-pro"] .pc-nav-link[aria-current="page"] { background:#164052!important; color:#91edfa!important; }
+  .pc-app[data-theme="dark-pro"] .pc-nav-badge { background:#b91c1c!important; color:white!important; }
+  .pc-app[data-theme="dark-pro"] .pc-content :is(.bg-white,[class~="bg-[#ffffff]"],[class~="bg-[#fff]"],.bg-slate-50,.bg-slate-100,.bg-gray-50,.bg-gray-100,[class~="bg-[#f8fafc]"],[class~="bg-[#f8fbff]"],[class~="bg-[#f1f5f9]"]) {
+    background-color:var(--pc-surface)!important; color:var(--pc-text)!important; border-color:var(--pc-border)!important;
+  }
+  .pc-app[data-theme="dark-pro"] .pc-content :is([class*="text-slate-9"],[class*="text-slate-8"],[class*="text-slate-7"],[class*="text-gray-9"],[class*="text-gray-8"],[class*="text-gray-7"],[class*="text-[#0f172a]"],[class*="text-[#111827]"],[class*="text-[#334155]"],[class*="text-[#123b63]"]) { color:var(--pc-text)!important; }
+  .pc-app[data-theme="dark-pro"] .pc-content :is([class*="text-slate-5"],[class*="text-slate-6"],[class*="text-gray-5"],[class*="text-gray-6"],[class*="text-[#64748b]"],[class*="text-[#475569]"]) { color:var(--pc-muted)!important; }
+  .pc-app[data-theme="dark-pro"] .pc-content :is(table,tbody,td,th) { border-color:var(--pc-border)!important; color:var(--pc-text); }
+  .pc-app[data-theme="dark-pro"] .pc-content thead { background:var(--pc-surface-soft)!important; }
+  .pc-app[data-theme="dark-pro"] .pc-content tbody tr:hover { background:var(--pc-surface-soft)!important; }
+  :is(.pc-app[data-theme="dark-pro"],html:has(.pc-app[data-theme="dark-pro"]) [role="dialog"]) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),select,textarea,option) {
+    background: #152235!important; border-color:#52657a!important; color:#e7eef7!important; -webkit-text-fill-color:currentColor!important;
+  }
+  :is(.pc-app[data-theme="dark-pro"],html:has(.pc-app[data-theme="dark-pro"]) [role="dialog"]) :is(input,textarea)::placeholder { color:#a8bbcf!important; opacity:1!important; }
+  html:has(.pc-app[data-theme="dark-pro"]) [role="dialog"] { background:#192638!important; color:#e7eef7!important; border-color:#34465c!important; }
+  .pc-app[data-theme="dark-pro"] :is(button,input,select,textarea,a):focus-visible { outline:2px solid #67d9ed!important; outline-offset:2px; }
+  .pc-app[data-theme="dark-pro"] :is(button,select,input,textarea):disabled { color:#a8bbcf!important; opacity:.8!important; }
+  .pc-app[data-theme="dark-pro"] label:has(input[type="file"]) { background:#164052!important; border-color:#52657a!important; color:#91edfa!important; }
+  .pc-app[data-theme="dark-pro"] label:has(input[type="file"]) * { color:#91edfa!important; }
+}
