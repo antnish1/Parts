@@ -7,6 +7,7 @@ import { useAuth } from '../../auth/useAuth';
 import { PageCard } from '../../components/ui/PageCard';
 import { getPendingIssueOrderParts, getPendingIssueOrders, type PendingIssueOrder } from '../../services/pendingIssue.service';
 import { IssueOrderPartsDialog } from './IssueOrderPartsDialog';
+import './PendingIssueOrdersPage.css';
 
 function money(value: number) { return `₹${value.toLocaleString('en-IN', { maximumFractionDigits: 0 })}`; }
 function dateLabel(value: string | null) { return value ? new Date(value).toLocaleString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '-'; }
@@ -217,7 +218,7 @@ export function PendingIssueOrdersPage() {
 
       <div data-testid="unified-issue-table" className="mt-3 overflow-hidden rounded-lg border border-[#cce6e7] bg-white">
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[1100px] text-left text-xs">
+          <table className="pending-issue-records w-full min-w-[1100px] text-left text-xs">
             <thead className="bg-[#ccecef] text-[10px] font-bold uppercase tracking-wide text-[#183b46]">
               <tr>
                 <th className="px-2 py-1.5">Age</th><th className="px-2 py-1.5">Received</th>
@@ -233,21 +234,21 @@ export function PendingIssueOrdersPage() {
                 <tr key={order.id} onClick={() => navigate(`/orders/${order.id}`)}
                   className={`cursor-pointer border-t border-[#e2e8f0] transition odd:bg-white even:bg-[#f3f7fa] hover:!bg-[#e5f5f5]`}>
                   <td className="whitespace-nowrap px-2 py-1.5">
-                    <span className={`rounded-full px-2 py-1 text-[10px] font-semibold ${order.age_days > 7 ? 'bg-red-100 text-red-700' : order.age_days >= 3 ? 'bg-amber-100 text-amber-800' : 'bg-[#dce8fc] text-[#2457a8]'}`}>{ageLabel(order.age_days)}</span>
+                    <span className={`pi-motion rounded-full px-2 py-1 text-[10px] font-semibold ${order.age_days > 7 ? 'pi-pulse bg-red-100 text-red-700' : order.age_days >= 3 ? 'bg-amber-100 text-amber-800' : 'bg-[#dce8fc] text-[#2457a8]'}`}>{ageLabel(order.age_days)}</span>
                   </td>
                   <td className="whitespace-nowrap px-2 py-1.5 text-[#475569]">{dateLabel(order.received_date)}</td>
                   <td className="whitespace-nowrap px-2 py-1.5 font-semibold text-[#15374a]">{order.final_order_no || order.order_no}</td>
                   <td className="whitespace-nowrap px-2 py-1.5">{order.branch}</td>
-                  <td className="px-2 py-1.5"><span className={`inline-flex rounded-full px-2.5 py-0.5 text-[10px] font-bold ${order.order_type.toLowerCase() === 'vor' ? 'bg-[#e7d9fb] text-[#7031b5]' : 'bg-[#d9eefa] text-[#226a9a]'}`}>{order.order_type}</span></td>
+                  <td className="px-2 py-1.5"><span className={`pi-motion inline-flex rounded-full px-2.5 py-0.5 text-[10px] font-bold ${order.order_type.toLowerCase() === 'vor' ? 'bg-[#e7d9fb] text-[#7031b5]' : 'bg-[#d9eefa] text-[#226a9a]'}`}>{order.order_type}</span></td>
                   <td className="px-2 py-1.5"><p className="max-w-40 truncate font-medium">{order.customer_name || '-'}</p><p className="text-[10px] text-[#64748b]">{order.contact_no || '-'}</p></td>
                   <td className="px-2 py-1.5"><p>{order.machine_no || '-'}</p><p className="text-[10px] text-[#64748b]">{order.call_id || '-'}</p></td>
                   <td className="px-2 py-1.5 text-right font-semibold text-[#006c65]">{order.issued_qty}</td>
                   <td className="px-2 py-1.5 text-right font-bold text-[#15374a]">{order.pending_qty}</td>
                   <td className="whitespace-nowrap px-2 py-1.5 text-right font-semibold">{money(order.pending_value)}</td>
-                  <td className="px-2 py-1.5"><span className={`whitespace-nowrap rounded-full px-2 py-1 text-[10px] font-bold ${order.issue_status === 'partially_issued' ? 'bg-amber-100 text-amber-800' : 'bg-[#dce8fc] text-[#2457a8]'}`}>{order.issue_status === 'partially_issued' ? 'Partially Issued' : 'Pending Issue'}</span></td>
+                  <td className="px-2 py-1.5"><span className={`pi-motion pi-pulse whitespace-nowrap rounded-full px-2 py-1 text-[10px] font-bold ${order.issue_status === 'partially_issued' ? 'bg-amber-100 text-amber-800' : 'bg-[#dce8fc] text-[#2457a8]'}`}>{order.issue_status === 'partially_issued' ? 'Partially Issued' : 'Pending Issue'}</span></td>
                   <td className="px-2 py-1.5 text-right">
                     <button type="button" onClick={(event) => { event.stopPropagation(); setSelected(order); setMessage(''); }}
-                      className="inline-flex h-8 whitespace-nowrap items-center gap-1 rounded-md border border-[#65aaa1] bg-white px-3 text-[11px] font-semibold text-[#006c65] hover:bg-[#effafa]">
+                      className="pi-motion pi-action inline-flex h-8 whitespace-nowrap items-center gap-1 rounded-md border border-[#65aaa1] bg-white px-3 text-[11px] font-semibold text-[#006c65] hover:bg-[#effafa]">
                       <Package className="h-3.5 w-3.5" />Issue Parts
                     </button>
                   </td>
