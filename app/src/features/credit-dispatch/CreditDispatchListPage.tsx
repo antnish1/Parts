@@ -144,6 +144,41 @@ function ApprovalDialog({ row, action, isBusy, onClose, onSubmit }: { row: Credi
   );
 }
 
+function ReviewApprovalDialog({ row, isBusy, onClose, onSubmit }: { row: CreditDispatchRecord; isBusy: boolean; onClose: () => void; onSubmit: (action: CreditDispatchApprovalAction, note: string) => void }) {
+  const [action, setAction] = useState<CreditDispatchApprovalAction>('Approved');
+  const defaultNote = (value: CreditDispatchApprovalAction) => value === 'Approved' ? `Approved by ${row.approval_status === 'Pending Accounts Approval' ? 'Accounts' : 'Manager'}.` : '';
+  const [note, setNote] = useState(defaultNote('Approved'));
+  const [error, setError] = useState('');
+  const choose = (next: CreditDispatchApprovalAction) => { setAction(next); setNote(defaultNote(next)); setError(''); };
+  const submit = () => {
+    if (action !== 'Approved' && !note.trim()) { setError(action === 'Rejected' ? 'Rejection reason is required.' : 'Correction note is required.'); return; }
+    onSubmit(action, note.trim());
+  };
+  return <Dialog title="Review Credit Approval" description={`${row.dispatch_no ?? row.customer_name} • ${formatMoney(row.credit_amount)}`} onClose={onClose}>
+    <div className="rounded-xl bg-slate-50 p-3 text-sm text-slate-700">
+      <div><strong>Customer:</strong> {row.customer_name}</div>
+      <div><strong>Branch:</strong> {row.branch}</div>
+      <div><strong>Document:</strong> {row.document_type} {row.document_no || ''}</div>
+    </div>
+    <div className="mt-3 grid grid-cols-3 gap-2" role="group" aria-label="Approval decision">
+      {(['Approved', 'Rejected', 'Correction Required'] as CreditDispatchApprovalAction[]).map(value =>
+        <button key={value} type="button" disabled={isBusy} aria-pressed={action === value} onClick={() => choose(value)}
+          className={`rounded-lg border px-2 py-2 text-xs font-semibold ${action === value ? 'border-cyan-600 bg-cyan-50 text-cyan-900' : 'border-slate-200 bg-white text-slate-600'}`}>
+          {value === 'Approved' ? 'Approve' : value === 'Rejected' ? 'Reject' : 'Correction'}
+        </button>)}
+    </div>
+    <label className="mt-3 block">
+      <span className="mb-1 block text-xs font-bold uppercase tracking-wide text-slate-500">{action === 'Approved' ? 'Approval Note' : 'Note / Reason'}</span>
+      <textarea className="min-h-24 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-cyan-500" value={note} onChange={event => { setNote(event.target.value); setError(''); }} placeholder="Enter note" />
+    </label>
+    {error && <p role="alert" className="mt-1 text-xs text-red-700">{error}</p>}
+    <div className="mt-3 grid grid-cols-2 gap-2">
+      <Button type="button" variant="secondary" disabled={isBusy} onClick={onClose}>Cancel</Button>
+      <Button type="button" variant={action === 'Rejected' ? 'danger' : 'primary'} disabled={isBusy} onClick={submit}>{isBusy ? 'Saving...' : action === 'Approved' ? 'Approve Request' : action === 'Rejected' ? 'Reject Request' : 'Send for Correction'}</Button>
+    </div>
+  </Dialog>;
+}
+
 function PaymentDialog({ row, isBusy, onClose, onSubmit }: { row: CreditDispatchRecord; isBusy: boolean; onClose: () => void; onSubmit: (input: CreditDispatchPaymentInput) => void }) {
   const [receivedAmount, setReceivedAmount] = useState('');
   const [receivedDate, setReceivedDate] = useState(today);
@@ -348,7 +383,7 @@ export function CreditDispatchListPage() {
   const pageSize = 15;
 
   const dispatchQuery = useQuery({ queryKey: ['credit-dispatches'], queryFn: getCreditDispatches, refetchInterval: 30000 });
-  const approvalMutation = useMutation({ mutationFn: (input: { id: string; action: CreditDispatchApprovalAction; note: string }) => updateCreditDispatchApproval(input.id, input.action, input.note, profile?.id), onSuccess: async () => { setApprovalTarget(null);setQuickView(null); await queryClient.invalidateQueries({ queryKey: ['credit-dispatches'] }); } });
+  const approvalMutation = useMutation({ mutationFn: (input: { id: string; action: CreditDispatchApprovalAction; note: string }) => updateCreditDispatchApproval(input.id, input.action, input.note, profile?.id), onSuccess: async () => { setApprovalTarget(null);setReviewTarget(null);setQuickView(null); await queryClient.invalidateQueries({ queryKey: ['credit-dispatches'] }); } });
   const paymentMutation = useMutation({ mutationFn: (input: CreditDispatchPaymentInput) => addCreditDispatchPayment(input), onSuccess: async () => { setPaymentTarget(null); await queryClient.invalidateQueries({ queryKey: ['credit-dispatches'] }); } });
 
   const rows = dispatchQuery.data ?? [];
@@ -457,14 +492,7 @@ export function CreditDispatchListPage() {
          <div className="cd-pro-drawer-footer"><RowActions row={quickView} {...actionProps} compact/></div>
         </aside>
       </div>}
-      {reviewTarget ? <Dialog title="Review approval options" description={reviewTarget.dispatch_no ?? reviewTarget.customer_name} onClose={() => setReviewTarget(null)}>
-        <p className="mb-3 text-sm text-slate-600">{reviewTarget.customer_name} · {reviewTarget.approval_status}</p>
-        <div className="grid gap-2">
-          <button type="button" disabled={isBusy} className="flex min-h-10 items-center gap-2 rounded-lg border border-emerald-200 px-3 text-sm font-semibold text-emerald-800 hover:bg-emerald-50" onClick={() => {setApprovalTarget({row:reviewTarget,action:'Approved'});setReviewTarget(null);}}><Check size={16}/> Approve</button>
-          <button type="button" disabled={isBusy} className="flex min-h-10 items-center gap-2 rounded-lg border border-rose-200 px-3 text-sm font-semibold text-rose-800 hover:bg-rose-50" onClick={() => {setApprovalTarget({row:reviewTarget,action:'Rejected'});setReviewTarget(null);}}><XCircle size={16}/> Reject</button>
-          <button type="button" disabled={isBusy} className="flex min-h-10 items-center gap-2 rounded-lg border border-amber-200 px-3 text-sm font-semibold text-amber-800 hover:bg-amber-50" onClick={() => {setApprovalTarget({row:reviewTarget,action:'Correction Required'});setReviewTarget(null);}}><RotateCcw size={16}/> Send for Correction</button>
-        </div>
-      </Dialog> : null}
+      {reviewTarget ? <ReviewApprovalDialog row={reviewTarget} isBusy={isBusy} onClose={() => setReviewTarget(null)} onSubmit={(action, note) => approvalMutation.mutate({ id: reviewTarget.id, action, note })} /> : null}
       {approvalTarget ? <ApprovalDialog row={approvalTarget.row} action={approvalTarget.action} isBusy={isBusy} onClose={() => setApprovalTarget(null)} onSubmit={(note) => approvalMutation.mutate({ id: approvalTarget.row.id, action: approvalTarget.action, note })} /> : null}
       {paymentTarget ? <PaymentDialog row={paymentTarget} isBusy={isBusy} onClose={() => setPaymentTarget(null)} onSubmit={(input) => paymentMutation.mutate(input)} /> : null}
     </div>
