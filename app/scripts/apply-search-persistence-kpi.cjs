@@ -82,7 +82,7 @@ patch(approvalsPath, "  }, [pendingOrders, search]);", "  }, [pendingOrders, sea
 patch(
   approvalsPath,
   "  const isBlockingAction = !!busyId;",
-  "  const approvalKpiValues = useMemo(() => {\n    const pending = pendingOrders.filter((order) => !isManagerApprovalStage(order));\n    const manager = pendingOrders.filter(isManagerApprovalStage);\n    const totalValue = (rows: OrderRow[]) => rows.reduce((sum, order) => sum + getOrderTotalValue(order), 0);\n    return { pending: totalValue(pending), manager: totalValue(manager), all: totalValue(pendingOrders), showing: totalValue(filteredOrders) };\n  }, [pendingOrders, filteredOrders]);\n\n  const isBlockingAction = !!busyId;",
+  "  const approvalKpiValues = useMemo(() => {\n    const pending = pendingOrders.filter((order) => !isManagerApprovalStage(order));\n    const manager = pendingOrders.filter(isManagerApprovalStage);\n    const totalValue = (rows: OrderRow[]) => rows.reduce((sum, order) => sum + getOrderTotalValue(order), 0);\n    return { pending: totalValue(pending), manager: totalValue(manager), all: totalValue(pendingOrders), showing: totalValue(visibleOrders) };\n  }, [pendingOrders, visibleOrders]);\n\n  const isBlockingAction = !!busyId;",
   'approval KPI values',
 );
 patchRegex(

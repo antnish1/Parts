@@ -1,0 +1,33 @@
+html body #root [data-page-title="Approval Queue"]:has(.approval-reference){background:#eef6f9!important}
+html body #root [data-page-title="Approval Queue"]:has(.approval-reference) .pc-page-heading{min-height:64px;display:flex;align-items:center}
+html body #root [data-page-title="Approval Queue"]:has(.approval-reference) .pc-page-title{font-size:24px!important;color:#143c50!important}
+html body #root [data-page-title="Approval Queue"]:has(.approval-reference) .pc-page-eyebrow{display:none!important}
+html body #root .approval-reference .pc-kpi-card{position:relative;min-height:104px!important;padding:12px 90px 12px 14px!important;background:linear-gradient(135deg,#fbfdfe,#eaf5f8)!important;border:1px solid #d4e4eb!important;border-radius:12px!important;box-shadow:0 3px 8px #153e5010!important;color:#174c61!important;overflow:hidden}
+html body #root .approval-reference .pc-kpi-card[data-active=true]{background:linear-gradient(135deg,#f5fcfd,#dff2f7)!important;border-color:#1593aa!important}
+html body #root .approval-reference .pc-kpi-card .pc-kpi-label{font-size:11px!important;color:#465963!important}
+html body #root .approval-reference .pc-kpi-card .pc-kpi-count{font-size:24px!important;color:#174c61!important}
+html body #root .approval-reference .pc-kpi-card .pc-kpi-value{position:static!important;font-size:13px!important;color:#203743!important;text-align:left!important}
+html body #root .approval-reference .pc-kpi-card::after{content:"";position:absolute;right:10px;top:50%;transform:translateY(-50%);width:76px;height:76px;background:var(--approval-art) center/contain no-repeat;pointer-events:none}
+.approval-reference .pc-kpi-card:nth-child(1){--approval-art:url('/icons/3d/pending.png')}
+.approval-reference .pc-kpi-card:nth-child(2){--approval-art:url('/icons/3d/manager.png')}
+.approval-reference .pc-kpi-card:nth-child(3){--approval-art:url('/icons/3d/queue.png')}
+.approval-reference .pc-kpi-card:nth-child(4){--approval-art:url('/icons/3d/reports.png')}
+.approval-filters,.approval-value-filter,.approval-direct-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+html body #root .approval-reference input,html body #root .approval-filters select{background:white!important;color:#344854!important;border:1px solid #d4e4eb!important;border-radius:6px;padding:6px 9px;font-size:12px}
+.approval-value-filter input{width:80px}.approval-value-filter label{font-size:12px;color:#344854}
+html body #root .approval-reference table thead,html body #root .approval-reference table th{background:#eaf1f5!important;color:#435763!important}
+html body #root .approval-reference table td,html body #root .approval-reference table th{padding:7px 9px!important}
+html body #root .approval-reference table tbody tr:nth-child(even){background:#f7fafc!important}
+html body #root .approval-reference table tbody tr:hover{background:#e5f3f8!important}
+html body #root .approval-reference > div:has(>table){overflow-x:auto!important}
+html body #root .approval-direct-actions{flex-wrap:nowrap;justify-content:center}
+.approval-direct-actions button{border:1px solid #d4e4eb;border-radius:5px;padding:5px 7px;font-size:11px;font-weight:600;white-space:nowrap}
+.approval-approve{background:#e1f4ed;color:#217e68}.approval-reject{background:#fce8e8;color:#b63d3d}.approval-review{background:#f4f7fa;color:#344854}
+.approval-direct-actions button:disabled{opacity:.4}
+.approval-reference nav[aria-label="Approval queue pagination"] button[aria-label^="Page "]{display:none}
+@keyframes approval-record-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+html body #root .approval-reference :is(.pc-kpi-card,.pc-status-badge,table td span.inline-flex,button){transition:transform 150ms ease-in-out;transform-origin:center}
+@media(hover:hover) and (pointer:fine){html body #root .approval-reference :is(.pc-kpi-card,.pc-status-badge,table td span.inline-flex,button):hover:not(:disabled){animation:approval-record-pulse 700ms ease-in-out infinite}}
+html body #root .approval-reference :is(.pc-kpi-card,.pc-status-badge,table td span.inline-flex,button):active:not(:disabled){animation:none;transform:scale(.9)}
+@media(prefers-reduced-motion:reduce){html body #root .approval-reference :is(.pc-kpi-card,.pc-status-badge,table td span.inline-flex,button){animation:none!important;transition:none!important;transform:none!important}}
+@media(max-width:700px){html body #root .approval-reference .pc-kpi-card{padding-right:48px!important;min-height:90px!important}html body #root .approval-reference .pc-kpi-card::after{width:40px;height:40px;right:4px}html body #root .approval-reference .pc-kpi-card .pc-kpi-value{font-size:11px!important}}
