@@ -89,7 +89,7 @@ function SubmenuItem({ item, role, collapsed }: { item: NavItem; role?: UserRole
           key={child.to}
           to={child.to}
           style={{ color: active ? '#0b4d8a' : '#ffffff' }}
-          className={`block rounded-md px-2 py-1.5 text-[11px] font-bold transition ${active ? 'bg-white' : 'hover:bg-[#263244]'}`}
+          className={`pc-nav-submenu-link block rounded-md px-2 py-1.5 text-[11px] font-bold transition ${active ? 'bg-white' : 'hover:bg-[#263244]'}`}
         >{child.label}</NavLink>;
       })}
     </div> : null}
