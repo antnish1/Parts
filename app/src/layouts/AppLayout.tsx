@@ -1,6 +1,7 @@
 import { useSlidingSearchPlaceholders } from '../components/ui/useSlidingSearchPlaceholders';
 import { useEffect, useMemo, useState } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { RouteLoadRecovery } from '../components/ui/ChunkLoadRecovery';
 import { useQuery } from '@tanstack/react-query';
 import {
   BarChart3,
@@ -198,7 +199,7 @@ export function AppLayout() {
           </header>
           {layout === 'top' && <div className="pc-top-nav hidden border-b border-slate-200 bg-white px-3 lg:block"><RoleAwareNav items={visibleRoleNavItems} role={profile?.role} /></div>}
           <MobileRoleNav items={visibleRoleNavItems} role={profile?.role} />
-          <div data-credit-dispatch-list={isCreditDispatchListPage ? 'true' : undefined} className="pc-content flex min-h-0 flex-1 flex-col px-0 pt-1.5 pb-24 sm:pt-2 lg:pt-2 lg:pb-2"><Outlet /></div>
+          <div data-credit-dispatch-list={isCreditDispatchListPage ? 'true' : undefined} className="pc-content flex min-h-0 flex-1 flex-col px-0 pt-1.5 pb-24 sm:pt-2 lg:pt-2 lg:pb-2"><RouteLoadRecovery><Outlet /></RouteLoadRecovery></div>
         </main>
       </div>
     </div>
