@@ -100,20 +100,15 @@ export function RoleAwareNav({ items, role, collapsed = false }: RoleAwareNavPro
   const visibleItems = items
     .filter((item) => shouldShowNavItem(role, item))
     .sort((left, right) => (left.desktopOrder ?? 999) - (right.desktopOrder ?? 999));
-  let previousGroup = '';
 
   return (
     <nav className="pc-nav mt-3 space-y-0.5">
       {visibleItems.map((item) => {
         const Icon = item.desktopIcon ?? item.icon;
         const label = item.desktopLabel ?? item.label;
-        const group = item.desktopGroup ?? '';
-        const showGroup = !collapsed && !!group && group !== previousGroup;
-        if (group) previousGroup = group;
 
         return (
           <Fragment key={item.to}>
-            {showGroup ? <p className="pc-nav-group">{group}</p> : null}
             {item.children?.length ? <SubmenuItem item={item} role={role} collapsed={collapsed} /> : <NavLink
               to={item.to}
               title={collapsed ? label : undefined}
