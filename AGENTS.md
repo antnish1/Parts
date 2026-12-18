@@ -1024,3 +1024,7 @@ Default to dark when no valid saved pc-theme-preference exists; retain explicit 
 
 ### Independent desktop scrolling (2026-12-18)
 Desktop AppLayout uses pc-viewport-shell and independent-scroll.css to constrain the shell to the viewport, with separate sidebar navigation and main content scroll containers. Keep branding, collapse control, profile/footer and desktop header outside scroll areas. Contain scroll chaining; preserve mobile document scrolling, top navigation, theme colours and print layout. Verify route/back scroll restoration and nested tables in browser.
+
+
+### Reports reference redesign (2026-12-18)
+ReportsPage uses scoped ReportsPage.css for four KPI cards with existing transparent 3D artwork, compact borderless clickable summary rows and gradient progress bars. Preserve counts, normalization, filters, KPI actions, export, loading/error and theme preferences. Do not fabricate monthly growth. Verify visual appearance in both themes and mobile.
