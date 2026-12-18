@@ -1,4 +1,4 @@
-import { Settings, Users, Wrench, Truck, UserRound, ShieldCheck, Phone, Search, Plus, Minus, Trash2, CloudUpload, Send } from 'lucide-react';
+import { Settings, Users, Wrench, Truck, UserRound, ShieldCheck, Phone, Search, Plus, ChevronUp, ChevronDown, Trash2, CloudUpload, Send } from 'lucide-react';
 import './NewOrderPage.css';
 import { ChangeEvent, FormEvent, useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -335,7 +335,7 @@ export function NewOrderPage() {
       <form onSubmit={handleSubmit} className="new-order-form space-y-3" aria-busy={isFormBusy}>
         <div className="new-order-upper grid gap-3 lg:grid-cols-2">
           <section className="new-order-panel rounded-xl border border-[#334155] bg-[#0b1020] p-3 shadow-sm shadow-black/10">
-            <div className="new-order-section-head"><Settings aria-hidden="true" /><div><h2 className={sectionTitleClass}>Order Setup</h2><p>Select your order type and details</p></div></div>
+            <div className="new-order-section-head"><Settings aria-hidden="true" /><div><h2 className={sectionTitleClass}>Order Setup</h2></div></div>
             <div className="new-order-fields grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
                 <label className={labelClass}>Order Type</label><div className="new-order-field"><Truck aria-hidden="true" />
@@ -371,7 +371,7 @@ export function NewOrderPage() {
           </section>
 
           <section className="new-order-panel rounded-xl border border-[#334155] bg-[#0b1020] p-3 shadow-sm shadow-black/10">
-            <div className="new-order-section-head"><Users aria-hidden="true" /><div><h2 className={sectionTitleClass}>Customer Details</h2><p>Enter machine &amp; customer info</p></div></div>
+            <div className="new-order-section-head"><Users aria-hidden="true" /><div><h2 className={sectionTitleClass}>Customer Details</h2></div></div>
             <div className="new-order-fields grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
                 <label className={labelClass}>Machine Number</label><div className="new-order-field"><Settings aria-hidden="true" />
@@ -400,26 +400,10 @@ export function NewOrderPage() {
 
         <section className="new-order-panel new-order-builder rounded-xl border border-[#6b5b15] bg-[#0b1020] p-3 shadow-sm shadow-black/10">
           <div className="new-order-builder-head">
-            <div className="new-order-section-head"><Wrench aria-hidden="true" /><div><h2 className={sectionTitleClass}>Parts Builder</h2><p>Add parts for the order</p></div></div>
+            <div className="new-order-section-head"><Wrench aria-hidden="true" /><div><h2 className={sectionTitleClass}>Parts Builder</h2></div></div>
             <div className="new-order-search"><Search aria-hidden="true" /><input aria-label="Search by part number" placeholder="Search Parts..." value={partSearch} disabled={isFormBusy || partLookupLineId !== null} onChange={e => setPartSearch(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); addSearchedPart(); } }} /></div>
             <Button type="button" className="new-order-primary" disabled={isFormBusy || partLookupLineId !== null} onClick={() => partSearch.trim() ? addSearchedPart() : addItem()}><Plus size={15} /> Add Part</Button>
           </div>
-          <div className="relative mb-2">
-            <textarea
-              id="initial-order-comment"
-              aria-label="Optional order comment"
-              className="block h-[46px] w-full resize-y rounded-md border border-[#cbd5e1] bg-white px-3 py-2 pr-14 text-[11px] font-medium leading-4 !text-[#0f172a] outline-none placeholder:text-[#94a3b8] focus:border-[#60a5fa] focus:ring-1 focus:ring-[#93c5fd]/40 disabled:cursor-not-allowed disabled:opacity-55"
-              style={{ color: '#0f172a', backgroundColor: '#ffffff' }}
-              rows={2}
-              maxLength={2000}
-              value={orderComment}
-              onChange={(event) => setOrderComment(event.target.value)}
-              disabled={isFormBusy}
-              placeholder="Optional instructions for the approver or parts team..."
-            />
-            <span aria-hidden="true" className="pointer-events-none absolute bottom-1.5 right-2 text-[10px] font-medium !text-[#64748b]">{orderComment.length}/2000</span>
-          </div>
-
           <div className="new-order-table overflow-x-auto rounded-xl border border-[#334155] bg-[#111827]">
             <table className="w-full min-w-[850px] border-collapse text-xs">
               <thead className="bg-[#17202d] text-[10px] uppercase tracking-[0.08em] text-white">
@@ -441,7 +425,7 @@ export function NewOrderPage() {
                   return (
                     <tr key={item.lineId} className="align-middle">
                       <td className="px-2 py-1.5"><input className={tableInputClass} value={item.partNo} onBlur={() => void handlePartLookup(item.lineId, item.partNo)} onChange={(e) => handlePartChange(item.lineId, e.target.value)} disabled={isFormBusy || isPartLoading} placeholder="Part No + Tab" /></td>
-                      <td className="px-2 py-1.5"><div className="new-order-qty"><button type="button" aria-label="Decrease quantity" disabled={isFormBusy || Number(item.qty || 0) <= 1} onClick={() => updateItem(item.lineId, 'qty', String(Math.max(1, Math.floor(Number(item.qty) || 1) - 1)))}><Minus size={14} /></button><input aria-label="Quantity" inputMode="numeric" className={tableInputClass} value={item.qty} onChange={(e) => updateItem(item.lineId, 'qty', e.target.value)} disabled={isFormBusy} /><button type="button" aria-label="Increase quantity" disabled={isFormBusy} onClick={() => updateItem(item.lineId, 'qty', String(Math.max(0, Math.floor(Number(item.qty) || 0)) + 1))}><Plus size={14} /></button></div></td>
+                      <td className="px-2 py-1.5"><div className="new-order-qty"><input aria-label="Quantity" inputMode="numeric" className={tableInputClass} value={item.qty} onChange={(e) => updateItem(item.lineId, 'qty', e.target.value)} disabled={isFormBusy} /><div className="new-order-qty-arrows"><button type="button" aria-label="Increase quantity" disabled={isFormBusy} onClick={() => updateItem(item.lineId, 'qty', String(Math.max(0, Math.floor(Number(item.qty) || 0)) + 1))}><ChevronUp size={13} /></button><button type="button" aria-label="Decrease quantity" disabled={isFormBusy || Number(item.qty || 0) <= 1} onClick={() => updateItem(item.lineId, 'qty', String(Math.max(1, Math.floor(Number(item.qty) || 1) - 1)))}><ChevronDown size={13} /></button></div></div></td>
                       <td className="px-2 py-1.5 text-center font-black text-white">{item.previous30dQty}</td>
                       <td className="px-2 py-1.5"><input className={tableInputClass} value={item.description} placeholder="Auto-fetched after Tab" readOnly /></td>
                       <td className="px-2 py-1.5"><input className={tableInputClass} value={item.dnp} placeholder="Auto" readOnly /></td>
@@ -455,6 +439,22 @@ export function NewOrderPage() {
             </table>
           </div>
 
+
+          <div className="new-order-comment relative mt-3">
+            <textarea
+              id="initial-order-comment"
+              aria-label="Optional order comment"
+              className="block h-[46px] w-full resize-y rounded-md border border-[#cbd5e1] bg-[#f0f8fc] px-3 py-2 pr-14 text-[11px] font-medium leading-4 !text-[#0f172a] outline-none placeholder:text-[#94a3b8] focus:border-[#60a5fa] focus:ring-1 focus:ring-[#93c5fd]/40 disabled:cursor-not-allowed disabled:opacity-55"
+              style={{ color: '#0f172a', backgroundColor: '#f0f8fc' }}
+              rows={2}
+              maxLength={2000}
+              value={orderComment}
+              onChange={(event) => setOrderComment(event.target.value)}
+              disabled={isFormBusy}
+              placeholder="Optional instructions for the approver or parts team..."
+            />
+            <span aria-hidden="true" className="pointer-events-none absolute bottom-1.5 right-2 text-[10px] font-medium !text-[#64748b]">{orderComment.length}/2000</span>
+          </div>
 
           <div className="new-order-footer mt-3 flex flex-wrap items-center gap-2">
             <div className="flex flex-wrap items-center gap-2">
