@@ -48,7 +48,7 @@ html body #root .track-reference .track-comment-count-badge { background:#dc202b
 html body #root section[data-page-title="Track Orders"] .pc-page-heading { display:none !important; }
 html body #root .track-reference { display:flex; flex-direction:column; }
 html body #root .track-reference > div:has(> .track-date-filter) { order:-1; display:grid !important; grid-template-columns:max-content minmax(180px,1fr) minmax(120px,180px) max-content; align-items:center; gap:8px; min-height:64px; padding:8px 0; border-bottom:1px solid #d4e5eb; margin-bottom:10px; overflow:visible !important; }
-html body #root .track-reference > div:has(> .track-date-filter)::before { content:"TRACK ORDERS"; font-size:24px; font-weight:800; color:#123b4c; letter-spacing:.02em; }
+html body #root .track-reference > div:has(> .track-date-filter) > .track-header-title { text-transform:uppercase; font-size:24px; font-weight:800; color:#123b4c; letter-spacing:.02em; }
 html body #root .track-reference > div:has(> .track-date-filter) > :is(input,select) { grid-column:auto !important; height:38px; min-height:38px; width:100%; }
 html body #root .track-reference > div:has(> .track-date-filter) > input[type=date] { display:none !important; }
 html body #root .track-reference button.pc-kpi-card { width:max-content !important; min-width:0 !important; max-width:none !important; flex:0 0 auto !important; height:60px !important; min-height:60px !important; padding:7px 36px 7px 10px !important; }
@@ -74,4 +74,4 @@ html body #root .track-reference button.pc-kpi-card::after { width:28px !importa
 .track-calendar-grid button[data-selected=true] { background:#007b89; color:white; }
 .track-calendar-grid button:disabled { opacity:.35; cursor:not-allowed; }
 .track-date-reset { margin-top:8px; font-size:11px; color:#006a78; }
-@media(max-width:900px){html body #root .track-reference > div:has(> .track-date-filter){grid-template-columns:minmax(0,1fr) minmax(0,1fr);}html body #root .track-reference > div:has(> .track-date-filter)::before{grid-column:1/-1;font-size:20px;}html body #root .track-reference > div:has(> .track-date-filter)>input:not([type=date]){grid-column:1/-1 !important;} .track-date-trigger{white-space:normal; height:auto; min-height:38px;}}
+@media(max-width:900px){html body #root .track-reference > div:has(> .track-date-filter){grid-template-columns:minmax(0,1fr) minmax(0,1fr);}html body #root .track-reference > div:has(> .track-date-filter) > .track-header-title{grid-column:1/-1;font-size:20px;}html body #root .track-reference > div:has(> .track-date-filter)>input:not([type=date]){grid-column:1/-1 !important;} .track-date-trigger{white-space:normal; height:auto; min-height:38px;}}
