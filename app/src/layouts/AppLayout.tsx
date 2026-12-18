@@ -1,3 +1,4 @@
+import { useSlidingSearchPlaceholders } from '../components/ui/useSlidingSearchPlaceholders';
 import { useEffect, useMemo, useState } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
@@ -75,6 +76,7 @@ function getDesktopPageTitle(pathname: string, items: NavItem[]) {
 }
 
 export function AppLayout() {
+  useSlidingSearchPlaceholders();
   const navigate = useNavigate();
   const location = useLocation();
   const { profile } = useAuth();
