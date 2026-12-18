@@ -1012,3 +1012,7 @@ Use frontier-reference-palette.css for shared light-theme navy sidebar, teal sel
 
 ### Compact sidebar and reference contrast (2026-12-18)
 Remove the obsolete 82px selected sidebar grid in portal-preferences.css; desktop tabs use the same 42px single-row flex geometry regardless of selection. Keep artwork and badges. Light theme uses white sidebar labels, navy headings and slate table text. Delayed VOR cards use distinct teal, blue, amber and red semantic tints; preserve counts, filters and card geometry. Do not override semantic status badges.
+
+
+### Adaptive foreground contrast (2026-12-18)
+Both portal themes use adaptiveForeground.ts and adaptive-foreground.css to correct insufficient foreground contrast against computed composited backgrounds, targeting 4.5:1 and preserving existing hue where possible. Recalculate on DOM/theme and interaction changes. Do not change backgrounds, layout, disabled controls, print tables or business logic. Gradient stops are approximated; image backgrounds require visual review. Use data-adaptive-ignore for deliberate exceptions.

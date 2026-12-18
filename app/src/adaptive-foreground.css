@@ -1,0 +1,8 @@
+/* Foreground correction is opt-in per measured element; no background changes. */
+@media screen {
+html body #root .pc-app[data-theme] [data-adaptive-ink][data-adaptive-ink] {
+ color:var(--adaptive-ink) !important;
+ -webkit-text-fill-color:var(--adaptive-ink) !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] :is(input,textarea)::placeholder {color:#aab9ce !important;opacity:1;}
+}
