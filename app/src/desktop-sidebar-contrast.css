@@ -60,13 +60,13 @@
 
   body #root [data-theme='light-pro'].pc-app .pc-sidebar .pc-nav-link[aria-current='page'] {
     background: linear-gradient(90deg, #7cefff 0%, #20d5e8 100%) !important;
-    color: #07344d !important;
-    -webkit-text-fill-color: #07344d !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
     box-shadow: 0 0 12px rgba(32,213,232,.25) !important;
   }
 
   body #root [data-theme='light-pro'].pc-app .pc-sidebar .pc-nav-link[aria-current='page'] svg {
-    color: #07344d !important;
+    color: #ffffff !important;
   }
 
   body #root [data-theme='light-pro'].pc-app .pc-sidebar-footer {
@@ -121,14 +121,14 @@
   body #root [data-theme='light-pro'].pc-app .pc-sidebar .pc-sidebar-tab.pc-sidebar-tab-selected,
   body #root [data-theme='light-pro'].pc-app .pc-sidebar .pc-sidebar-tab[aria-current='page'] {
     background: #e3f4fb !important;
-    color: #34495e !important;
-    -webkit-text-fill-color: #34495e !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
     box-shadow: none !important;
   }
   body #root [data-theme='light-pro'].pc-app .pc-sidebar .pc-sidebar-tab.pc-sidebar-tab-selected > .min-w-0,
   body #root [data-theme='light-pro'].pc-app .pc-sidebar .pc-sidebar-tab[aria-current='page'] > .min-w-0 {
-    color: #34495e !important;
-    -webkit-text-fill-color: #34495e !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
   }
   body #root [data-theme='light-pro'].pc-app .pc-sidebar .pc-sidebar-tab .pc-nav-badge {
     background: #dc2626 !important;
