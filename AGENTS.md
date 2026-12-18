@@ -1016,3 +1016,7 @@ Remove the obsolete 82px selected sidebar grid in portal-preferences.css; deskto
 
 ### Adaptive foreground contrast (2026-12-18)
 Both portal themes use adaptiveForeground.ts and adaptive-foreground.css to correct insufficient foreground contrast against computed composited backgrounds, targeting 4.5:1 and preserving existing hue where possible. Recalculate on DOM/theme and interaction changes. Do not change backgrounds, layout, disabled controls, print tables or business logic. Gradient stops are approximated; image backgrounds require visual review. Use data-adaptive-ignore for deliberate exceptions.
+
+
+### Complete dark theme and default (2026-12-18)
+Default to dark when no valid saved pc-theme-preference exists; retain explicit light, dark and system preferences. Load complete-dark-theme.css after the shared palette to correct legacy white surfaces in dark mode, including sidebar, headers, New Order, tables, fields and profile menus. Preserve light reference appearance, geometry, artwork and workflows. Adaptive foreground remains active. Verify page-specific surfaces and semantic states in browser before claiming full coverage.
