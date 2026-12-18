@@ -972,3 +972,7 @@ Use the centralized `app/src/layouts/PageIcon.tsx` route registry for desktop/to
 
 ### Create New Order visual layout (2026-12-18)
 The `/orders/new` page uses scoped `NewOrderPage.css` cyan/ice-blue styling, equal desktop cards and full-width Parts Builder. Customer Details must have no decorative artwork or reserved image area. Preserve machine lookup, part lookup, numeric quantities, DNP, comments, bulk upload, diary conversion and order submission. Search accepts exact part numbers through existing lookup; quantity steppers retain manual entry. Keep build-time patch anchors intact.
+
+
+### Create New Order refinements (2026-12-18)
+Use heading-only cards, centered table headings, ice-blue card and input backgrounds, a single outer search border with accessible focus, and internal up/down quantity arrows retaining manual entry. Optional instructions appear below the table and above footer actions. Page heading is 24px desktop/20px mobile with 64px minimum header height. Preserve build patch anchors and all existing order logic.
