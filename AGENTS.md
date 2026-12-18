@@ -1008,3 +1008,7 @@ Supersedes earlier side-by-side layout: Order Setup, Customer Details and Parts 
 
 ### Frontier reference light palette (2026-12-18)
 Use frontier-reference-palette.css for shared light-theme navy sidebar, teal selection, off-white page and cards, ocean teal primary actions. Colour-only changes; preserve geometry, artwork, textures, dark theme, disabled and semantic status colours, permissions and workflows. Do not add reference decorative waves or change navigation structure.
+
+
+### Compact sidebar and reference contrast (2026-12-18)
+Remove the obsolete 82px selected sidebar grid in portal-preferences.css; desktop tabs use the same 42px single-row flex geometry regardless of selection. Keep artwork and badges. Light theme uses white sidebar labels, navy headings and slate table text. Delayed VOR cards use distinct teal, blue, amber and red semantic tints; preserve counts, filters and card geometry. Do not override semantic status badges.
