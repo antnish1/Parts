@@ -61,3 +61,15 @@ html body #root .pc-app[data-theme="light-pro"] .dvor-cards button[data-bucket] 
 html body #root .pc-app[data-theme="light-pro"] .dvor-cards button[data-bucket][aria-pressed="true"] { border-color:var(--bucket-ink) !important; box-shadow:inset 0 -2px var(--bucket-ink) !important; }
 html body #root .pc-app[data-theme="light-pro"] .dvor-cards button[data-bucket] .dvor-card-copy p { color:var(--bucket-ink) !important; }
 }
+
+/* Reference navigation geometry only; retain existing palette and layout. */
+html body #root .pc-app[data-theme] .pc-sidebar :is(.pc-nav-link,.pc-sidebar-tab),
+html body #root .pc-app[data-theme] .pc-sidebar :is(.pc-nav-link,.pc-sidebar-tab):is(:hover,:active,[aria-current="page"],.pc-sidebar-tab-selected) {
+  border-color: transparent !important;
+  border-radius: 9px !important;
+  box-shadow: none !important;
+}
+html body #root .pc-app[data-theme] .pc-sidebar :is(.pc-nav-link,.pc-sidebar-tab):focus-visible {
+  outline: 2px solid #67e8f9 !important;
+  outline-offset: -2px;
+}
