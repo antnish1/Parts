@@ -988,3 +988,7 @@ Keep the New Order PageCard heading transparent. Apply a subtle 2.2s cyan shadow
 
 ### New Order white field layout (2026-12-18)
 Use white page/cards and cyan action buttons, light cyan selected fields. Parts Builder repeats individually labeled fields per item, no separate table header. In Transit, Category and Value are read-only outputs; retain quantity arrows, lookup, comments, pulse and submission logic. The legacy 30D table heading patch is obsolete for this layout.
+
+
+### New Order compact stacked cards (2026-12-18)
+Supersedes earlier side-by-side layout: Order Setup, Customer Details and Parts Builder are full-width stacked cards. First two cards have four equal field columns on desktop, two on tablet and one on mobile. Use 6px outer PageCard padding, 8px card gaps, 12px field gaps and 12px card radius. Preserve texture, white cards, cyan actions and all order behavior.
