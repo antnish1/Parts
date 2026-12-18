@@ -9,7 +9,7 @@ export function useSlidingSearchPlaceholders() {
     if (typeof window === 'undefined') return;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const entries = new Map<HTMLInputElement, { hint: HTMLSpanElement; original: string; terms: string[]; index: number }>();
-    const searchWords = /search|find|filter|lookup|part|order|customer|machine|branch|invoice|docket|dispatch|location|reference|mobile|phone|code/i;
+    const searchWords = /^(search|find|filter|lookup)\\b/i;
 
     function termsFor(placeholder: string) {
       // Never imply a search capability the underlying field does not support.
