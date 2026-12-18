@@ -222,7 +222,7 @@
 }
 
 /* Reference diary layout: scoped to the diary workspace, not its dialogs. */
-.pc-app .pd-root {background:#eaf5f7 url("../../../WhatsApp Image 2026-12-18 at 15.33.24.jpeg") center / cover no-repeat; border-radius:12px; gap:14px;}
+.pc-app .pd-root {background:transparent; background-image:none; border-radius:12px; gap:14px;}
 .pd-root .pd-kpi-grid {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.7fr);gap:14px;}
 .pd-root .pd-kpi {display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:100px;padding:16px;border:1px solid #d9e9ed;border-radius:12px;background:#f9fcfd!important;box-shadow:0 4px 10px #14374712;}
 .pd-root .pd-kpi-content {display:flex;align-items:center;gap:14px;min-width:0;}
