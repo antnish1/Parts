@@ -287,6 +287,7 @@ export function CreditDispatchListPage() {
   const [searchText, setSearchText] = useState('');
   const [statusFilter, setStatusFilter] = useState('All');
   const [kpiFilter, setKpiFilter] = useState<KpiKey>(profile?.role === 'accounts' ? 'Pending Accounts Approval' : profile?.role === 'manager' ? 'Pending Manager Approval' : 'Pending Accounts Approval');
+  useEffect(() => { if (profile?.role === 'accounts') setKpiFilter('Pending Accounts Approval'); else if (profile?.role === 'manager') setKpiFilter('Pending Manager Approval'); }, [profile?.role]);
   const [approvalTarget, setApprovalTarget] = useState<{ row: CreditDispatchRecord; action: CreditDispatchApprovalAction } | null>(null);
   const [reviewTarget, setReviewTarget] = useState<CreditDispatchRecord | null>(null);
   const [paymentTarget, setPaymentTarget] = useState<CreditDispatchRecord | null>(null);
