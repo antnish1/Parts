@@ -1,0 +1,23 @@
+@keyframes pending-issue-soft-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 transparent; }
+  50% { box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 16%, transparent); }
+}
+.pending-issue-records .pi-motion {
+  display: inline-flex;
+  transition: transform 180ms ease-in-out, filter 180ms ease-in-out, box-shadow 180ms ease-in-out, background-color 180ms ease-in-out;
+}
+.pending-issue-records .pi-pulse { animation: pending-issue-soft-pulse 2.8s ease-in-out 1; }
+@media (hover: hover) {
+  .pending-issue-records .pi-motion:not(:disabled):hover {
+    transform: scale(1.06);
+    filter: saturate(1.2);
+    animation: pending-issue-soft-pulse 2.8s ease-in-out infinite;
+  }
+  .pending-issue-records .pi-action:not(:disabled):hover { background-color: #008d83; color: white; }
+}
+.pending-issue-records .pi-motion:not(:disabled):active { transform: scale(.94); }
+.pending-issue-records .pi-action:focus-visible { outline: 2px solid #008d83; outline-offset: 2px; }
+.pending-issue-records .pi-motion:disabled { animation: none; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .pending-issue-records .pi-motion { animation: none !important; transition: none !important; transform: none !important; }
+}
