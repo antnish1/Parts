@@ -20,5 +20,5 @@ export function PageIcon({ route, fallback: Fallback, label, className = 'h-7 w-
   const [failed, setFailed] = useState<string>();
   if (!key || failed === key) return <Fallback aria-hidden="true" className={className} />;
   return <img src={`${import.meta.env.BASE_URL}icons/3d/${key}.png`} alt="" aria-hidden="true"
-    className={`shrink-0 object-contain rounded-sm ${className}`} onError={() => setFailed(key)} />;
+    className={`shrink-0 bg-transparent object-contain ${className}`} onError={() => setFailed(key)} />;
 }
