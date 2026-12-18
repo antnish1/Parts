@@ -41,7 +41,6 @@ import './independent-scroll.css';
 
 
 const navItems: NavItem[] = [
-  { to: '/', label: 'Home', icon: Home, desktopIcon: LayoutDashboard, desktopGroup: 'Overview', desktopOrder: 0 },
   { to: '/orders/new', label: 'New Order', icon: FilePlus2, desktopGroup: 'Orders', desktopOrder: 10 },
   { to: '/orders/track', label: 'Track Orders', icon: PackageSearch, desktopIcon: ListOrdered, desktopGroup: 'Orders', desktopOrder: 11 },
   { to: '/parts/diary', label: 'Parts Diary', icon: NotebookPen, desktopGroup: 'Orders', desktopOrder: 11.5 },
@@ -90,10 +89,9 @@ export function AppLayout() {
   const normalizedBranch = (profile?.branch ?? '').trim().replace(/\s+/g, '_').toUpperCase();
   const isJabalpurParts = normalizedBranch === 'JABALPUR_PARTS';
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
-  const [theme, setTheme] = useState<ThemePreference>(() => {
-    const saved = localStorage.getItem('pc-theme-preference');
-    return saved === 'light' || saved === 'dark' || saved === 'system' ? saved : 'dark';
-  });
+  // Start each new portal session in Dark Theme, regardless of the previously saved preference.
+  // Users may still switch themes manually while using the portal.
+  const [theme, setTheme] = useState<ThemePreference>('dark');
   const [layout, setLayout] = useState<LayoutPreference>(() => localStorage.getItem('pc-layout-preference') === 'top' ? 'top' : 'sidebar');
   const [systemDark, setSystemDark] = useState(() => window.matchMedia('(prefers-color-scheme: dark)').matches);
   useEffect(() => {

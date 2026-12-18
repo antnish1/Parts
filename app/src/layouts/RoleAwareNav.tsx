@@ -63,9 +63,9 @@ function SubmenuItem({ item, role, collapsed }: { item: NavItem; role?: UserRole
     return <NavLink
       to={destination}
       title={label}
-      className={`pc-nav-link pc-sidebar-tab relative flex items-center justify-center rounded-md px-2.5 py-1.5 text-xs font-extrabold transition ${childActive ? 'bg-[#82C8E5] text-[#000080]' : 'text-[#d8e3ee] hover:bg-[#263244] hover:text-white'}`}
+      className={`pc-nav-link pc-sidebar-tab relative flex items-center justify-center rounded-md px-2 py-1 text-xs font-extrabold transition ${childActive ? 'bg-[#82C8E5] text-[#000080]' : 'text-[#d8e3ee] hover:bg-[#263244] hover:text-white'}`}
     >
-      <PageIcon route={item.to} label={label} fallback={Icon} className="h-7 w-7" />
+      <PageIcon route={item.to} label={label} fallback={Icon} className="h-5 w-5" />
       {typeof item.badge === 'number' ? <span className="pc-nav-badge absolute right-1 top-1 h-2 w-2 rounded-full bg-[#dc2626]" /> : null}
     </NavLink>;
   }
@@ -77,7 +77,7 @@ function SubmenuItem({ item, role, collapsed }: { item: NavItem; role?: UserRole
       className={`pc-nav-link pc-sidebar-tab ${childActive ? 'pc-sidebar-tab-selected' : ''} relative flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-xs font-extrabold transition ${childActive ? 'bg-[#82C8E5] text-[#000080]' : 'text-[#d8e3ee] hover:bg-[#263244] hover:text-white'}`}
       aria-expanded={open}
     >
-      <PageIcon route={item.to} label={label} fallback={Icon} className="h-7 w-7" />
+      <PageIcon route={item.to} label={label} fallback={Icon} className="h-5 w-5" />
       <span className="min-w-0 flex-1 truncate">{label}</span>
       {typeof item.badge === 'number' ? <span className="pc-nav-badge rounded-full bg-[#dc2626] px-1.5 py-0.5 text-[10px] font-black leading-none text-white shadow-sm">{item.badge}</span> : null}
       {open ? <ChevronDown className="h-3.5 w-3.5 shrink-0" /> : <ChevronRight className="h-3.5 w-3.5 shrink-0" />}
@@ -100,30 +100,25 @@ export function RoleAwareNav({ items, role, collapsed = false }: RoleAwareNavPro
   const visibleItems = items
     .filter((item) => shouldShowNavItem(role, item))
     .sort((left, right) => (left.desktopOrder ?? 999) - (right.desktopOrder ?? 999));
-  let previousGroup = '';
 
   return (
-    <nav className="pc-nav mt-3 space-y-0.5">
+    <nav className="pc-nav mt-1.5 space-y-0.5">
       {visibleItems.map((item) => {
         const Icon = item.desktopIcon ?? item.icon;
         const label = item.desktopLabel ?? item.label;
-        const group = item.desktopGroup ?? '';
-        const showGroup = !collapsed && !!group && group !== previousGroup;
-        if (group) previousGroup = group;
 
         return (
           <Fragment key={item.to}>
-            {showGroup ? <p className="pc-nav-group">{group}</p> : null}
             {item.children?.length ? <SubmenuItem item={item} role={role} collapsed={collapsed} /> : <NavLink
               to={item.to}
               title={collapsed ? label : undefined}
               className={({ isActive }) =>
-                `pc-nav-link pc-sidebar-tab relative flex items-center rounded-md px-2.5 py-1.5 text-xs font-extrabold transition ${collapsed ? 'justify-center gap-0' : 'gap-2'} ${
+                `pc-nav-link pc-sidebar-tab relative flex items-center rounded-md px-2 py-1 text-xs font-extrabold transition ${collapsed ? 'justify-center gap-0' : 'gap-2'} ${
                   isActive ? 'pc-sidebar-tab-selected bg-[#82C8E5] text-[#000080]' : 'text-[#d8e3ee] hover:bg-[#263244] hover:text-white'
                 }`
               }
             >
-              <PageIcon route={item.to} label={label} fallback={Icon} className="h-7 w-7" />
+              <PageIcon route={item.to} label={label} fallback={Icon} className="h-5 w-5" />
               {!collapsed ? <span className="min-w-0 flex-1 truncate">{label}</span> : null}
               {typeof item.badge === 'number' && !collapsed ? <span className="pc-nav-badge rounded-full bg-[#dc2626] px-1.5 py-0.5 text-[10px] font-black leading-none text-[#ffffff] shadow-sm">{item.badge}</span> : null}
               {typeof item.badge === 'number' && collapsed ? <span className="pc-nav-badge absolute right-1 top-1 h-2 w-2 rounded-full bg-[#dc2626]" /> : null}
