@@ -992,3 +992,15 @@ Use white page/cards and cyan action buttons, light cyan selected fields. Parts 
 
 ### New Order compact stacked cards (2026-12-18)
 Supersedes earlier side-by-side layout: Order Setup, Customer Details and Parts Builder are full-width stacked cards. First two cards have four equal field columns on desktop, two on tablet and one on mobile. Use 6px outer PageCard padding, 8px card gaps, 12px field gaps and 12px card radius. Preserve texture, white cards, cyan actions and all order behavior.
+
+
+## 2026-12-18 — Credit Dispatch approval KPI split
+
+- Show separate Pending Accounts Approval and Pending Manager Approval KPI cards, each counting and filtering by the exact approval stage. Do not combine the two approval stages into one KPI.
+- Accounts login defaults to Pending Accounts Approval; Manager login defaults to Pending Manager Approval after profile loading. Other roles default to Accounts stage and can select either KPI.
+- Keep existing review permissions, payment actions, other KPIs, search, branch filtering and workflow statuses unchanged.
+
+## 2026-12-18 — Credit Dispatch entry details and date range
+
+- Desktop Credit Dispatch list shows Entry Details (creator's actual full name from portal_profiles, branch, and created date/time in India timezone) instead of Dispatch / Branch; remove standalone Created column and its toggle. Dispatch number remains accessible from full details.
+- Remove the density/grid and clock toolbar icons; replace them with one Date Range filter with a single month calendar selecting inclusive From and To dates for created_at. Preserve other filters, search, actions, and approval logic.

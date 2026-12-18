@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { AlertTriangle, ArrowDownUp, Check, CheckCircle2, Clock, CreditCard, Eye, IndianRupee, LayoutGrid, ListFilter, Plus, RotateCcw, Search, Wallet, X, XCircle } from 'lucide-react';
+import { AlertTriangle, ArrowDownUp, CalendarDays, ChevronLeft, ChevronRight, Check, CheckCircle2, Clock, CreditCard, Eye, IndianRupee, LayoutGrid, ListFilter, Plus, RotateCcw, Search, Wallet, X, XCircle } from 'lucide-react';
 import { Button } from '../../components/ui/Button';
+import { supabase } from '../../lib/supabase';
 import './CreditDispatchCompactPro.css';
 import { useAuth } from '../../auth/useAuth';
 import {
@@ -33,12 +34,12 @@ function statusClass(status: string) {
   return 'cd-status cd-status--neutral';
 }
 
-type KpiKey = 'Pending Approval' | 'Overdue' | 'Pending Payment' | 'Rejected' | 'Closed' | 'Correction' | 'All';
+type KpiKey = 'Pending Accounts Approval' | 'Pending Manager Approval' | 'Overdue' | 'Pending Payment' | 'Rejected' | 'Closed' | 'Correction' | 'All';
 
 function matchesKpi(row: CreditDispatchRecord, key: KpiKey) {
   const status = getCreditDispatchProgressStatus(row);
   if (key === 'All') return true;
-  if (key === 'Pending Approval') return status === 'Pending Accounts Approval' || status === 'Pending Manager Approval';
+  if (key === 'Pending Accounts Approval' || key === 'Pending Manager Approval') return row.approval_status === key;
   if (key === 'Overdue') return status === 'Payment Overdue' || status === 'Partial Payment - Overdue';
   if (key === 'Pending Payment') return status === 'Payment Pending' || status === 'Partial Payment';
   if (key === 'Rejected') return status === 'Rejected by Accounts' || status === 'Rejected by Manager';
@@ -47,7 +48,7 @@ function matchesKpi(row: CreditDispatchRecord, key: KpiKey) {
 }
 
 function KpiCard({ label, count, amount, icon: Icon, selected, onClick }: { label: KpiKey; count: number; amount: number; icon: typeof CreditCard; selected: boolean; onClick: () => void }) {
- const tone:Record<KpiKey,string> = {'Pending Approval':'ocean','Overdue':'amber','Pending Payment':'teal','Rejected':'coral','Closed':'mint','Correction':'slate','All':'navy'};
+ const tone:Record<KpiKey,string> = {'Pending Accounts Approval':'ocean','Pending Manager Approval':'amber','Overdue':'amber','Pending Payment':'teal','Rejected':'coral','Closed':'mint','Correction':'slate','All':'navy'};
  return <button type="button" aria-pressed={selected} aria-label={`${label}: ${count} records, ${formatMoney(amount)} original credit`} title={`${label} · Original credit ${formatMoney(amount)}`}
   onClick={onClick} className={`cd-pro-kpi cd-pro-kpi--${tone[label]} ${selected?'cd-pro-kpi--active':''}`}>
   <Icon aria-hidden="true" size={16} className="cd-pro-kpi-icon"/><span className="cd-pro-kpi-copy"><span className="cd-pro-kpi-name">{label}</span><strong className="cd-pro-kpi-count">{count}</strong><small className="cd-pro-kpi-amount">{formatMoney(amount)}</small></span>
@@ -57,6 +58,41 @@ function KpiCard({ label, count, amount, icon: Icon, selected, onClick }: { labe
 function formatCompactDate(value:string) {
  const parsed = new Date(value.length===10?value+'T12:00:00':value);
  return Number.isNaN(parsed.getTime())?value:new Intl.DateTimeFormat('en-IN',{day:'2-digit',month:'short',year:'numeric'}).format(parsed);
+}
+function formatEntryDateTime(value: string) {
+ const date = new Date(value);
+ if (Number.isNaN(date.getTime())) return value;
+ const dateText = new Intl.DateTimeFormat('en-IN', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' }).format(date);
+ const timeText = new Intl.DateTimeFormat('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true, timeZone: 'Asia/Kolkata' }).format(date);
+ return `${dateText} · ${timeText}`;
+}
+function dateKeyInIndia(value: string) {
+ const date = new Date(value);
+ if (Number.isNaN(date.getTime())) return '';
+ const parts = new Intl.DateTimeFormat('en-GB', { day:'2-digit',month:'2-digit',year:'numeric',timeZone:'Asia/Kolkata' }).formatToParts(date);
+ const part = (type:string) => parts.find(item=>item.type===type)?.value ?? '';
+ return `${part('year')}-${part('month')}-${part('day')}`;
+}
+function DateRangeFilter({from,to,onChange}:{from:string;to:string;onChange:(from:string,to:string)=>void}) {
+ const [open,setOpen] = useState(false);
+ const [month,setMonth] = useState(()=>new Date(new Date().getFullYear(),new Date().getMonth(),1));
+ const firstDay = new Date(month.getFullYear(),month.getMonth(),1).getDay();
+ const days = new Date(month.getFullYear(),month.getMonth()+1,0).getDate();
+ const key = (day:number) => `${month.getFullYear()}-${String(month.getMonth()+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+ const display = (value:string) => value ? new Intl.DateTimeFormat('en-IN',{day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(value+'T12:00:00Z')) : 'Select';
+ const select = (value:string) => {
+   if (!from || to || value<from) onChange(value,'');
+   else { onChange(from,value); setOpen(false); }
+ };
+ return <div className="relative shrink-0">
+   <button type="button" className="cd-pro-tool-icon !w-auto gap-2 !px-3" aria-label="Filter by created date range" aria-expanded={open} onClick={()=>setOpen(!open)}><CalendarDays size={16}/><span className="whitespace-nowrap text-xs font-semibold">{from ? `${display(from)} – ${to?display(to):'To'}` : 'Date Range'}</span></button>
+   {open&&<><button type="button" className="fixed inset-0 z-40 cursor-default" aria-label="Close calendar" onClick={()=>setOpen(false)}/><div role="dialog" aria-label="Select created date range" className="absolute right-0 top-full z-50 mt-2 w-[320px] max-w-[calc(100vw-24px)] rounded-2xl border border-slate-200 bg-white p-3 shadow-2xl">
+     <div className="mb-3 flex items-center justify-between"><button type="button" aria-label="Previous month" className="rounded-lg border p-2" onClick={()=>setMonth(new Date(month.getFullYear(),month.getMonth()-1,1))}><ChevronLeft size={16}/></button><div className="text-center"><strong className="text-sm">{new Intl.DateTimeFormat('en-IN',{month:'long',year:'numeric'}).format(month)}</strong><p className="text-[10px] text-slate-500">Select start and end date</p></div><button type="button" aria-label="Next month" className="rounded-lg border p-2" onClick={()=>setMonth(new Date(month.getFullYear(),month.getMonth()+1,1))}><ChevronRight size={16}/></button></div>
+     <div className="grid grid-cols-7 gap-1 text-center text-[10px] font-semibold text-slate-500">{['SU','MO','TU','WE','TH','FR','SA'].map(day=><span key={day}>{day}</span>)}</div>
+     <div className="mt-2 grid grid-cols-7 gap-1">{Array.from({length:firstDay},(_,i)=><span key={'pad'+i}/>)}{Array.from({length:days},(_,i)=>{const value=key(i+1), selected=value===from||value===to,between=Boolean(from&&to&&value>from&&value<to);return <button key={value} type="button" aria-label={value} aria-pressed={selected} onClick={()=>select(value)} className={`h-9 rounded-lg text-xs font-semibold transition ${selected?'bg-cyan-700 text-white':between?'bg-cyan-50 text-cyan-900':'text-slate-700 hover:bg-slate-100'}`}>{i+1}</button>})}</div>
+     <div className="mt-3 flex items-center justify-between gap-2 border-t pt-3 text-[11px]"><div><span className="text-slate-500">From </span><strong>{display(from)}</strong></div><div><span className="text-slate-500">To </span><strong>{display(to)}</strong></div><button type="button" className="rounded-md border px-2 py-1 text-slate-600" onClick={()=>{onChange('','');setOpen(false)}}>Clear</button></div>
+   </div></>}
+ </div>;
 }
 function Dialog({ title, description, children, onClose }: { title: string; description?: string; children: ReactNode; onClose: () => void }) {
   return (
@@ -259,18 +295,18 @@ function getDueInDays(row: CreditDispatchRecord) {
 }
 
 type SortKey = 'due'|'balance'|'newest';
-function DesktopTable({ rows, actionProps, density, showCreated, onQuickView }: { rows: CreditDispatchRecord[]; actionProps: Omit<ActionProps, 'row'>; density:'compact'|'comfortable'; showCreated:boolean; onQuickView:(row:CreditDispatchRecord)=>void }) {
+function DesktopTable({ rows, actionProps, density, creatorNames, onQuickView }: { rows: CreditDispatchRecord[]; actionProps: Omit<ActionProps, 'row'>; density:'compact'|'comfortable'; creatorNames:Record<string,string>; onQuickView:(row:CreditDispatchRecord)=>void }) {
  return <div className="cd-pro-table-viewport hidden xl:block" data-density={density}>
   <table className="cd-pro-table">
-   <thead><tr><th>Dispatch / Branch</th><th>Customer</th><th>Document</th><th className="cd-pro-num">Credit</th><th className="cd-pro-num">Balance</th>{showCreated&&<th>Created</th>}<th>Due</th><th>Priority</th><th>Status</th><th className="cd-pro-action-head">Actions</th></tr></thead>
+   <thead><tr><th>Entry Details</th><th>Customer</th><th>Document</th><th className="cd-pro-num">Credit</th><th className="cd-pro-num">Balance</th><th>Due</th><th>Priority</th><th>Status</th><th className="cd-pro-action-head">Actions</th></tr></thead>
    <tbody>{rows.map(row=>{
     const due=getDueInDays(row),status=getCreditDispatchProgressStatus(row);
     return <tr key={row.id}>
-      <td><div className="cd-pro-cell-primary"><Link to={`/credit-dispatch/view?id=${encodeURIComponent(row.id)}`} title={row.dispatch_no||'View dispatch'} className="cd-pro-link">{row.dispatch_no||'Pending No.'}</Link>{Number(row.comment_count ?? 0) > 0 ? <span className="cd-pro-comment-badge" aria-label={String(row.comment_count)+' comments'} title={String(row.comment_count)+' comments'}>{row.comment_count}</span> : null}</div><div className="cd-pro-cell-muted">{row.branch.replace(/_/g,' ')}</div></td>
+      <td><div className="cd-pro-cell-primary cd-pro-ellipsis" title={creatorNames[row.created_by ?? ''] ?? 'Unknown user'}>{creatorNames[row.created_by ?? ''] ?? 'Unknown user'}</div><div className="cd-pro-cell-muted">{row.branch}</div><div className="cd-pro-cell-muted">{formatEntryDateTime(row.created_at)}</div></td>
       <td><div className="cd-pro-cell-primary cd-pro-ellipsis" title={row.customer_name}>{row.customer_id?<Link className="cd-pro-link" to={'/credit-dispatch/customers/ledger?id='+row.customer_id}>{row.customer_name}</Link>:row.customer_name}</div><div className="cd-pro-cell-muted cd-pro-ellipsis">{row.mobile_no} · {row.customer_type}</div></td>
       <td><div className="cd-pro-cell-primary">{row.document_type}</div><div className="cd-pro-cell-muted">{row.document_no||'—'}</div></td>
       <td className="cd-pro-num">{formatMoney(row.credit_amount)}</td><td className="cd-pro-num cd-pro-balance">{formatMoney(row.balance_amount)}</td>
-      {showCreated&&<td><div>{formatCompactDate(row.created_at)}</div><div className="cd-pro-cell-muted">{formatCreatedAt(row.created_at).time}</div></td>}
+      
       <td className="cd-pro-date">{formatCompactDate(row.due_date)}</td>
       <td><span className={`cd-pro-priority ${due.tone}`}>{due.label}</span></td>
       <td><span className={`cd-status cd-pro-status ${statusClass(status)}`} title={status}>{status}</span></td>
@@ -286,12 +322,25 @@ export function CreditDispatchListPage() {
   const { profile } = useAuth();
   const [searchText, setSearchText] = useState('');
   const [statusFilter, setStatusFilter] = useState('All');
-  const [kpiFilter, setKpiFilter] = useState<KpiKey>('Pending Approval');
+  const [kpiFilter, setKpiFilter] = useState<KpiKey>(profile?.role === 'accounts' ? 'Pending Accounts Approval' : profile?.role === 'manager' ? 'Pending Manager Approval' : 'Pending Accounts Approval');
+  useEffect(() => { if (profile?.role === 'accounts') setKpiFilter('Pending Accounts Approval'); else if (profile?.role === 'manager') setKpiFilter('Pending Manager Approval'); }, [profile?.role]);
   const [approvalTarget, setApprovalTarget] = useState<{ row: CreditDispatchRecord; action: CreditDispatchApprovalAction } | null>(null);
   const [reviewTarget, setReviewTarget] = useState<CreditDispatchRecord | null>(null);
   const [paymentTarget, setPaymentTarget] = useState<CreditDispatchRecord | null>(null);
-  const [density,setDensity] = useState<'compact'|'comfortable'>('compact');
-  const [showCreated,setShowCreated] = useState(false);
+  const [density] = useState<'compact'|'comfortable'>('compact');
+  const [dateFrom,setDateFrom] = useState('');
+  const [dateTo,setDateTo] = useState('');
+  const creatorNamesQuery = useQuery({ queryKey: ['credit-dispatch-creator-names'], queryFn: async () => {
+    const { data, error } = await supabase.from('portal_profiles').select('id, auth_user_id, full_name');
+    if (error) throw error;
+    const names: Record<string,string> = {};
+    for (const user of data ?? []) {
+      if (!user.full_name) continue;
+      if (user.id) names[user.id] = user.full_name;
+      if (user.auth_user_id) names[user.auth_user_id] = user.full_name;
+    }
+    return names;
+  }, staleTime: 300000 });
   const [sortBy,setSortBy] = useState<SortKey>('newest');
   const [branchFilter,setBranchFilter] = useState('');
   const [quickView,setQuickView] = useState<CreditDispatchRecord|null>(null);
@@ -304,7 +353,7 @@ export function CreditDispatchListPage() {
 
   const rows = dispatchQuery.data ?? [];
   const kpiData = useMemo(() => {
-    const keys: KpiKey[] = ['Pending Approval', 'Overdue', 'Pending Payment', 'Rejected', 'Closed', 'Correction', 'All'];
+    const keys: KpiKey[] = ['Pending Accounts Approval', 'Pending Manager Approval', 'Overdue', 'Pending Payment', 'Rejected', 'Closed', 'Correction', 'All'];
     return Object.fromEntries(keys.map((key) => {
       const matchingRows = rows.filter((row) => matchesKpi(row, key));
       return [key, {
@@ -329,14 +378,16 @@ export function CreditDispatchListPage() {
       const matchesKpiFilter = matchesKpi(row, kpiFilter);
       const matchesStatus = statusFilter === 'All' || progressStatus === statusFilter;
       const matchesBranch = !branchFilter || row.branch === branchFilter;
+      const createdDate = dateKeyInIndia(row.created_at);
+      const matchesDate = (!dateFrom || createdDate >= dateFrom) && (!dateTo || createdDate <= dateTo);
       const matchesSearch = !q || [row.dispatch_no,row.branch,row.customer_name,row.customer_type,row.mobile_no,row.document_type,row.document_no,progressStatus,row.credit_amount,row.balance_amount].some(value=>String(value??'').toLowerCase().includes(q));
-      return matchesKpiFilter&&matchesStatus&&matchesBranch&&matchesSearch;
+      return matchesKpiFilter&&matchesStatus&&matchesBranch&&matchesSearch&&matchesDate;
     });
     return [...matching].sort((a,b)=>sortBy==='balance' ? Number(b.balance_amount)-Number(a.balance_amount) :
       sortBy==='due' ? a.due_date.localeCompare(b.due_date) : new Date(b.created_at).getTime()-new Date(a.created_at).getTime());
-  }, [kpiFilter,rows,searchText,statusFilter,branchFilter,sortBy]);
+  }, [kpiFilter,rows,searchText,statusFilter,branchFilter,sortBy,dateFrom,dateTo]);
 
-  useEffect(() => { setPage(1); }, [searchText, statusFilter, kpiFilter, branchFilter, sortBy]);
+  useEffect(() => { setPage(1); }, [searchText, statusFilter, kpiFilter, branchFilter, sortBy, dateFrom, dateTo]);
   const totalPages = Math.max(1, Math.ceil(filteredRows.length / pageSize));
   const currentPage = Math.min(page, totalPages);
   const pageRows = useMemo(() => filteredRows.slice((currentPage - 1) * pageSize, currentPage * pageSize), [filteredRows, currentPage]);
@@ -359,7 +410,8 @@ export function CreditDispatchListPage() {
       </header>
       <nav className="cd-pro-kpi-scroll" aria-label="Filter credit dispatches by status">
         <div className="cd-pro-kpi-track">
-          <KpiCard label="Pending Approval" count={kpiData['Pending Approval'].count} amount={kpiData['Pending Approval'].amount} icon={Clock} selected={kpiFilter==='Pending Approval'} onClick={()=>{setKpiFilter('Pending Approval');setStatusFilter('All');}}/>
+          <KpiCard label="Pending Accounts Approval" count={kpiData['Pending Accounts Approval'].count} amount={kpiData['Pending Accounts Approval'].amount} icon={Clock} selected={kpiFilter==='Pending Accounts Approval'} onClick={()=>{setKpiFilter('Pending Accounts Approval');setStatusFilter('All');}}/>
+          <KpiCard label="Pending Manager Approval" count={kpiData['Pending Manager Approval'].count} amount={kpiData['Pending Manager Approval'].amount} icon={Check} selected={kpiFilter==='Pending Manager Approval'} onClick={()=>{setKpiFilter('Pending Manager Approval');setStatusFilter('All');}}/>
           <KpiCard label="Overdue" count={kpiData.Overdue.count} amount={kpiData.Overdue.amount} icon={AlertTriangle} selected={kpiFilter==='Overdue'} onClick={()=>{setKpiFilter('Overdue');setStatusFilter('All');}}/>
           <KpiCard label="Pending Payment" count={kpiData['Pending Payment'].count} amount={kpiData['Pending Payment'].amount} icon={IndianRupee} selected={kpiFilter==='Pending Payment'} onClick={()=>{setKpiFilter('Pending Payment');setStatusFilter('All');}}/>
           <KpiCard label="Rejected" count={kpiData.Rejected.count} amount={kpiData.Rejected.amount} icon={XCircle} selected={kpiFilter==='Rejected'} onClick={()=>{setKpiFilter('Rejected');setStatusFilter('All');}}/>
@@ -374,17 +426,17 @@ export function CreditDispatchListPage() {
         <label className="cd-pro-filter-select"><ListFilter size={15}/><span className="sr-only">Approval or payment status</span><select aria-label="Filter by status" value={statusFilter} onChange={event=>setStatusFilter(event.target.value)}><option value="All">All stages</option>{creditDispatchProgressStatuses.map(status=><option key={status} value={status}>{status}</option>)}</select></label>
         <label className="cd-pro-filter-select cd-pro-branch"><span className="sr-only">Branch</span><select aria-label="Filter by branch" value={branchFilter} onChange={event=>setBranchFilter(event.target.value)}><option value="">All branches</option>{branchOptions.map(branch=><option key={branch} value={branch}>{branch.replace(/_/g,' ')}</option>)}</select></label>
         <label className="cd-pro-filter-select cd-pro-sort"><ArrowDownUp size={15}/><span className="sr-only">Sort credits</span><select aria-label="Sort credits" value={sortBy} onChange={event=>setSortBy(event.target.value as SortKey)}><option value="newest">Newest</option><option value="due">Due first</option><option value="balance">Highest balance</option></select></label>
-        <button className="cd-pro-tool-icon" type="button" aria-pressed={density==='compact'} title={density==='compact'?'Switch to comfortable density':'Switch to compact density'} aria-label="Toggle table density" onClick={()=>setDensity(density==='compact'?'comfortable':'compact')}><LayoutGrid size={17}/></button>
-        <button className="cd-pro-tool-icon" type="button" aria-pressed={showCreated} title={showCreated?'Hide created date':'Show created date'} aria-label="Toggle created date column" onClick={()=>setShowCreated(!showCreated)}><Clock size={17}/></button>
-        {(searchText||branchFilter||statusFilter!=='All'||sortBy!=='newest')&&<button className="cd-pro-reset" type="button" onClick={()=>{setSearchText('');setBranchFilter('');setStatusFilter('All');setSortBy('newest');}} title="Clear search and filters">Clear</button>}
+        <DateRangeFilter from={dateFrom} to={dateTo} onChange={(from,to)=>{setDateFrom(from);setDateTo(to)}}/>
+
+        {(searchText||branchFilter||statusFilter!=='All'||sortBy!=='newest'||dateFrom||dateTo)&&<button className="cd-pro-reset" type="button" onClick={()=>{setSearchText('');setBranchFilter('');setStatusFilter('All');setSortBy('newest');setDateFrom('');setDateTo('');}} title="Clear search and filters">Clear</button>}
        </div>
        <div className="cd-pro-results"><span><strong>{filteredRows.length}</strong> records · {kpiFilter}</span><span>Amounts shown in INR · KPI totals = original credit</span></div>
        {approvalMutation.error||paymentMutation.error?<div className="cd-pro-error" role="alert">{((approvalMutation.error||paymentMutation.error) as Error).message||'Could not complete action.'}</div>:null}
        {dispatchQuery.isLoading?<div className="cd-pro-loading" role="status">Loading credits…</div>:
         dispatchQuery.error?<div className="cd-pro-error" role="alert">Could not load Credit Dispatch records.</div>:
         rows.length===0?<div className="cd-pro-empty">No credit dispatch records yet. {currentRole==='branch'&&<Link to="/credit-dispatch/new">Create a credit request</Link>}</div>:
-        filteredRows.length===0?<div className="cd-pro-empty">No matching credit records. <button type="button" onClick={()=>{setSearchText('');setBranchFilter('');setStatusFilter('All');setKpiFilter('All');}}>Show all</button></div>:
-        <><DesktopTable rows={pageRows} actionProps={actionProps} density={density} showCreated={showCreated} onQuickView={setQuickView}/>
+        filteredRows.length===0?<div className="cd-pro-empty">No matching credit records. <button type="button" onClick={()=>{setSearchText('');setBranchFilter('');setStatusFilter('All');setKpiFilter('All');setDateFrom('');setDateTo('');}}>Show all</button></div>:
+        <><DesktopTable rows={pageRows} actionProps={actionProps} density={density} creatorNames={creatorNamesQuery.data ?? {}} onQuickView={setQuickView}/>
          <div className="cd-pro-mobile-list grid gap-2 md:grid-cols-2 xl:hidden">{pageRows.map(row=><DispatchCard key={row.id} row={row} {...actionProps}/>)}</div>
          <nav aria-label="Credit dispatch pagination" className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 px-3 py-1.5 text-[11px] text-slate-600">
            <span aria-live="polite">Showing {startRecord}–{endRecord} of {filteredRows.length}</span>
