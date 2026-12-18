@@ -115,3 +115,24 @@
 .cd-pro-date-range-trigger span {display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.2;}
 .cd-pro-date-range-trigger svg {flex-shrink:0;}
 .cd-pro-toolbar > .relative.shrink-0 {min-width:0;max-width:100%;align-self:center;}
+
+/* Use all available desktop width for KPI cards without truncating approval stages. */
+@media (min-width:1101px) {
+ .cd-pro-kpi-track {display:grid;grid-template-columns:repeat(8,minmax(0,1fr));min-width:0;width:100%;}
+ .cd-pro-kpi {width:auto;min-width:0;gap:5px;padding:7px 7px;}
+ .cd-pro-kpi-copy {grid-template-rows:auto 15px;align-content:center;}
+ .cd-pro-kpi-name {white-space:normal;overflow:visible;text-overflow:clip;line-height:1.2;font-size:10px;overflow-wrap:normal;}
+ .cd-pro-kpi-count {align-self:start;font-size:16px;}
+ .cd-pro-kpi-amount {font-size:10px;}
+}
+@media (min-width:641px) and (max-width:1100px) {
+ .cd-pro-kpi-track {min-width:max-content;}
+ .cd-pro-kpi {width:190px;}
+ .cd-pro-kpi-name {white-space:normal;overflow:visible;text-overflow:clip;line-height:1.15;}
+ .cd-pro-kpi-copy {grid-template-rows:auto 15px;}
+}
+@media (max-width:640px) {
+ .cd-pro-kpi {width:180px;}
+ .cd-pro-kpi-copy {grid-template-rows:auto 15px;}
+ .cd-pro-kpi-name {white-space:normal;overflow:visible;text-overflow:clip;line-height:1.15;}
+}
