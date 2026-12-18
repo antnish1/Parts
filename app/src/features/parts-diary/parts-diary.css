@@ -220,14 +220,3 @@
 @media (prefers-reduced-motion:reduce) {
  .pd-root .pd-mini-tile,.pd-root button.pd-entry-kind-btn,.pd-root .pd-entry-search {transition:none!important;transform:none!important;}
 }
-
-/* Shared mechanical texture; keep data surfaces and dialogs readable. */
-.pc-app .pd-root {
-  background-color: #f8fbfc;
-  background-image: url("../../../WhatsApp Image 2026-12-18 at 15.33.24.jpeg");
-  background-position: center;
-  background-size: cover;
-  background-repeat: no-repeat;
-  border-radius: 16px;
-}
-.pc-app .pd-root .pd-empty-state { background: transparent !important; }
