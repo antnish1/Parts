@@ -33,12 +33,12 @@ function statusClass(status: string) {
   return 'cd-status cd-status--neutral';
 }
 
-type KpiKey = 'Pending Approval' | 'Overdue' | 'Pending Payment' | 'Rejected' | 'Closed' | 'Correction' | 'All';
+type KpiKey = 'Pending Accounts Approval' | 'Pending Manager Approval' | 'Overdue' | 'Pending Payment' | 'Rejected' | 'Closed' | 'Correction' | 'All';
 
 function matchesKpi(row: CreditDispatchRecord, key: KpiKey) {
   const status = getCreditDispatchProgressStatus(row);
   if (key === 'All') return true;
-  if (key === 'Pending Approval') return status === 'Pending Accounts Approval' || status === 'Pending Manager Approval';
+  if (key === 'Pending Accounts Approval' || key === 'Pending Manager Approval') return row.approval_status === key;
   if (key === 'Overdue') return status === 'Payment Overdue' || status === 'Partial Payment - Overdue';
   if (key === 'Pending Payment') return status === 'Payment Pending' || status === 'Partial Payment';
   if (key === 'Rejected') return status === 'Rejected by Accounts' || status === 'Rejected by Manager';
@@ -47,7 +47,7 @@ function matchesKpi(row: CreditDispatchRecord, key: KpiKey) {
 }
 
 function KpiCard({ label, count, amount, icon: Icon, selected, onClick }: { label: KpiKey; count: number; amount: number; icon: typeof CreditCard; selected: boolean; onClick: () => void }) {
- const tone:Record<KpiKey,string> = {'Pending Approval':'ocean','Overdue':'amber','Pending Payment':'teal','Rejected':'coral','Closed':'mint','Correction':'slate','All':'navy'};
+ const tone:Record<KpiKey,string> = {'Pending Accounts Approval':'ocean','Pending Manager Approval':'amber','Overdue':'amber','Pending Payment':'teal','Rejected':'coral','Closed':'mint','Correction':'slate','All':'navy'};
  return <button type="button" aria-pressed={selected} aria-label={`${label}: ${count} records, ${formatMoney(amount)} original credit`} title={`${label} · Original credit ${formatMoney(amount)}`}
   onClick={onClick} className={`cd-pro-kpi cd-pro-kpi--${tone[label]} ${selected?'cd-pro-kpi--active':''}`}>
   <Icon aria-hidden="true" size={16} className="cd-pro-kpi-icon"/><span className="cd-pro-kpi-copy"><span className="cd-pro-kpi-name">{label}</span><strong className="cd-pro-kpi-count">{count}</strong><small className="cd-pro-kpi-amount">{formatMoney(amount)}</small></span>
@@ -286,7 +286,7 @@ export function CreditDispatchListPage() {
   const { profile } = useAuth();
   const [searchText, setSearchText] = useState('');
   const [statusFilter, setStatusFilter] = useState('All');
-  const [kpiFilter, setKpiFilter] = useState<KpiKey>('Pending Approval');
+  const [kpiFilter, setKpiFilter] = useState<KpiKey>(profile?.role === 'accounts' ? 'Pending Accounts Approval' : profile?.role === 'manager' ? 'Pending Manager Approval' : 'Pending Accounts Approval');
   const [approvalTarget, setApprovalTarget] = useState<{ row: CreditDispatchRecord; action: CreditDispatchApprovalAction } | null>(null);
   const [reviewTarget, setReviewTarget] = useState<CreditDispatchRecord | null>(null);
   const [paymentTarget, setPaymentTarget] = useState<CreditDispatchRecord | null>(null);
@@ -304,7 +304,7 @@ export function CreditDispatchListPage() {
 
   const rows = dispatchQuery.data ?? [];
   const kpiData = useMemo(() => {
-    const keys: KpiKey[] = ['Pending Approval', 'Overdue', 'Pending Payment', 'Rejected', 'Closed', 'Correction', 'All'];
+    const keys: KpiKey[] = ['Pending Accounts Approval', 'Pending Manager Approval', 'Overdue', 'Pending Payment', 'Rejected', 'Closed', 'Correction', 'All'];
     return Object.fromEntries(keys.map((key) => {
       const matchingRows = rows.filter((row) => matchesKpi(row, key));
       return [key, {
@@ -359,7 +359,8 @@ export function CreditDispatchListPage() {
       </header>
       <nav className="cd-pro-kpi-scroll" aria-label="Filter credit dispatches by status">
         <div className="cd-pro-kpi-track">
-          <KpiCard label="Pending Approval" count={kpiData['Pending Approval'].count} amount={kpiData['Pending Approval'].amount} icon={Clock} selected={kpiFilter==='Pending Approval'} onClick={()=>{setKpiFilter('Pending Approval');setStatusFilter('All');}}/>
+          <KpiCard label="Pending Accounts Approval" count={kpiData['Pending Accounts Approval'].count} amount={kpiData['Pending Accounts Approval'].amount} icon={Clock} selected={kpiFilter==='Pending Accounts Approval'} onClick={()=>{setKpiFilter('Pending Accounts Approval');setStatusFilter('All');}}/>
+          <KpiCard label="Pending Manager Approval" count={kpiData['Pending Manager Approval'].count} amount={kpiData['Pending Manager Approval'].amount} icon={Check} selected={kpiFilter==='Pending Manager Approval'} onClick={()=>{setKpiFilter('Pending Manager Approval');setStatusFilter('All');}}/>
           <KpiCard label="Overdue" count={kpiData.Overdue.count} amount={kpiData.Overdue.amount} icon={AlertTriangle} selected={kpiFilter==='Overdue'} onClick={()=>{setKpiFilter('Overdue');setStatusFilter('All');}}/>
           <KpiCard label="Pending Payment" count={kpiData['Pending Payment'].count} amount={kpiData['Pending Payment'].amount} icon={IndianRupee} selected={kpiFilter==='Pending Payment'} onClick={()=>{setKpiFilter('Pending Payment');setStatusFilter('All');}}/>
           <KpiCard label="Rejected" count={kpiData.Rejected.count} amount={kpiData.Rejected.amount} icon={XCircle} selected={kpiFilter==='Rejected'} onClick={()=>{setKpiFilter('Rejected');setStatusFilter('All');}}/>
