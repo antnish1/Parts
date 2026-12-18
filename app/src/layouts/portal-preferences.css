@@ -132,4 +132,10 @@
 }
 
 /* Keep the placeholder attribute for layout selectors while overlay is visible. */
-.pc-has-sliding-placeholder:not(:focus)::placeholder { color: transparent !important; }
+.pc-has-sliding-placeholder:not(:focus)::placeholder {
+  opacity: 0 !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+}
+.pc-has-sliding-placeholder:focus::placeholder { opacity: 1; }
+
