@@ -21,3 +21,33 @@
 @media (prefers-reduced-motion: reduce) {
   .pending-issue-records .pi-motion { animation: none !important; transition: none !important; transform: none !important; }
 }
+
+
+/* Keep summary-card typography stable under portal-wide theme/animation rules.
+   This is intentionally scoped to the seven Pending Issue KPI cards. */
+[data-testid="unified-issue-kpis"] > button,
+[data-testid="unified-issue-kpis"] > button:hover,
+[data-testid="unified-issue-kpis"] > button:focus,
+[data-testid="unified-issue-kpis"] > button[aria-pressed="true"] {
+  opacity: 1 !important;
+  filter: none !important;
+  animation: none !important;
+  -webkit-text-fill-color: initial;
+}
+[data-testid="unified-issue-kpis"] > button > span,
+[data-testid="unified-issue-kpis"] > button > span > * {
+  opacity: 1 !important;
+  filter: none !important;
+  animation: none !important;
+  transition: none !important;
+  text-shadow: none !important;
+}
+[data-testid="unified-issue-kpis"] > button > span > span:first-child,
+[data-testid="unified-issue-kpis"] > button > span > span:last-child {
+  color: #24555d !important;
+  -webkit-text-fill-color: #24555d !important;
+}
+[data-testid="unified-issue-kpis"] > button > span > strong {
+  color: #15374a !important;
+  -webkit-text-fill-color: #15374a !important;
+}
