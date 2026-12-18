@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { FileCheck2, FileSpreadsheet, Search, X } from 'lucide-react';
+import { ClipboardList, Package, Search, X } from 'lucide-react';
 import * as XLSX from 'xlsx';
 import { useAuth } from '../../auth/useAuth';
 import { PageCard } from '../../components/ui/PageCard';
@@ -188,68 +188,71 @@ export function PendingIssueOrdersPage() {
 
   return (
     <PageCard eyebrow="Operations" title="Pending Issue Orders" description="">
-      <div className="pc-contrast-dark mb-3 flex items-center justify-between rounded-xl bg-gradient-to-r from-[#08234a] via-[#0b438e] to-[#1475bf] px-4 py-3 text-white"><div><h2 className="text-base font-bold">Pending Issue Orders</h2><p className="text-[11px] text-blue-100">Manage and track pending issue orders</p></div><span className="rounded-full bg-white px-3 py-1 text-[10px] font-bold text-[#0b3d81]">OPERATIONS</span></div><div data-testid="unified-issue-kpis" className="grid grid-cols-2 gap-2 md:grid-cols-4 xl:grid-cols-7">
-        {cards.map((card) => <button key={card.key} type="button" onClick={card.onClick} className={`relative min-h-[84px] overflow-hidden rounded-lg border p-3 text-left transition-all ${card.active ? 'border-[#1766ae] bg-white text-[#0f172a] shadow-md ring-2 ring-blue-100' : 'border-[#d5deea] bg-white text-[#0f172a] hover:-translate-y-0.5 hover:border-[#0f5fa8]'}`}>
-          <span className={`text-[10px] font-semibold uppercase tracking-wide ${'text-[#64748b]'}`}>{card.label}</span>
-          <strong className={`absolute right-3 top-3 text-right text-xl ${'!text-[#0f172a]'}`}>{card.data.count}</strong>
-          <span className={`absolute bottom-2 right-3 text-[10px] font-semibold ${'text-[#334155]'}`}>{money(card.data.value)}</span>
+      <div data-testid="unified-issue-kpis" className="grid grid-cols-2 gap-2 md:grid-cols-4 2xl:grid-cols-7">
+        {cards.map((card) => <button key={card.key} type="button" onClick={card.onClick} aria-pressed={card.active} className={`flex min-h-[88px] min-w-0 items-center gap-2 rounded-xl border bg-gradient-to-b from-white to-[#effafa] p-2 text-right shadow-sm transition hover:border-teal-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-600 ${card.active ? 'border-teal-500 ring-1 ring-teal-200' : 'border-[#cce6e7]'}`}>
+          <img alt="" aria-hidden="true" className="h-11 w-11 shrink-0 object-contain" src={`${import.meta.env.BASE_URL}icons/3d/${({all:'inventory','0-2':'pending','3-7':'parts-diary','over-7':'delayed-vor',vor:'engine-breaker',sop:'master',partial:'approvals'} as Record<string,string>)[card.key]}.png`} />
+          <span className="flex min-w-0 flex-1 flex-col items-end gap-1">
+            <span className="text-[10px] font-bold uppercase leading-tight text-[#24555d]">{card.label}</span>
+            <strong className="text-xl leading-none tabular-nums !text-[#15374a]">{card.data.count}</strong>
+            <span className="text-[11px] font-semibold tabular-nums text-[#24555d]">{money(card.data.value)}</span>
+          </span>
         </button>)}
       </div>
 
-      <div className="mt-3 rounded-lg border border-[#d8e0ea] bg-[#f8fafc] p-2">
-        <div className="mb-2 flex items-center justify-between gap-2">
-          <span className="text-[10px] font-semibold uppercase tracking-wide text-[#64748b]">{filtered.length} {view === 'partially_issued' ? 'partially issued' : 'pending issue'} orders</span>
+      <div className="mt-3 rounded-lg bg-white p-2">
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+          <h2 className="flex items-center gap-2 text-sm font-bold uppercase text-[#15374a]"><ClipboardList className="h-5 w-5 text-teal-600" />{view === 'partially_issued' ? 'Partially Issued Orders' : 'Pending Issue Orders'}</h2>
           <div className="flex items-center gap-2">
-            <button type="button" title="Export filtered order summary to Excel" aria-label="Export filtered order summary to Excel" disabled={Boolean(exporting) || !filtered.length} onClick={exportOrders} className="inline-flex h-9 items-center justify-center gap-2 rounded-md border border-[#15803d] bg-white px-3 text-xs font-semibold text-[#166534] hover:bg-[#f0fdf4] disabled:cursor-not-allowed disabled:opacity-45"><FileSpreadsheet className="h-4 w-4" /><span className="hidden sm:inline">Orders</span></button>
-            <button type="button" title="Export filtered orders with related part rows to Excel" aria-label="Export filtered orders with related part rows to Excel" disabled={Boolean(exporting) || !filtered.length} onClick={exportOrdersWithParts} className="inline-flex h-9 items-center justify-center gap-2 rounded-md bg-[#166534] px-3 text-xs font-semibold text-white hover:bg-[#14532d] disabled:cursor-not-allowed disabled:opacity-45"><FileSpreadsheet className="h-4 w-4" /><span className="hidden sm:inline">Orders + Parts</span></button>
+            <button type="button" title="Export filtered order summary to Excel" aria-label="Export filtered order summary to Excel" disabled={Boolean(exporting) || !filtered.length} onClick={exportOrders} className="inline-flex h-9 items-center justify-center gap-2 rounded-md border border-[#65aaa1] bg-white px-3 text-xs font-semibold text-[#006c65] hover:bg-[#effafa] disabled:cursor-not-allowed disabled:opacity-45"><ClipboardList className="h-4 w-4" /><span className="hidden sm:inline">Orders</span></button>
+            <button type="button" title="Export filtered orders with related part rows to Excel" aria-label="Export filtered orders with related part rows to Excel" disabled={Boolean(exporting) || !filtered.length} onClick={exportOrdersWithParts} className="inline-flex h-9 items-center justify-center gap-2 rounded-md bg-[#008d83] px-3 text-xs font-semibold text-white hover:bg-[#006c65] disabled:cursor-not-allowed disabled:opacity-45"><Package className="h-4 w-4" /><span className="hidden sm:inline">Orders + Parts</span></button>
           </div>
         </div>
-        <div className="grid gap-2 md:grid-cols-[minmax(240px,1fr)_160px_170px_170px]">
-          <label className="relative"><Search className="absolute left-3 top-2.5 h-4 w-4 text-[#64748b]" /><input value={search} onChange={(event) => updateParam('q', event.target.value)} className="h-9 w-full rounded-md border border-[#cbd5e1] bg-white pl-9 pr-3 text-sm outline-none focus:border-[#0f5fa8]" placeholder="Search order, customer, mobile, machine or call ID" /></label>
+        <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-[minmax(240px,1fr)_minmax(110px,0.2fr)_minmax(110px,0.2fr)_minmax(110px,0.2fr)]">
+          <label className="relative"><Search className="absolute left-3 top-2.5 h-4 w-4 text-[#64748b]" /><input value={search} onChange={(event) => updateParam('q', event.target.value)} className="h-9 w-full rounded-md border border-[#cbd5e1] bg-white pl-9 pr-3 text-sm outline-none focus:border-teal-600" placeholder="Search order, customer, mobile, machine or call ID" /></label>
           <select value={type} onChange={(event) => updateParam('type', event.target.value)} className="h-9 rounded-md border border-[#cbd5e1] bg-white px-3 text-sm"><option value="all">All Types</option><option value="vor">VOR</option><option value="sop">SOP</option></select>
           <select value={age} onChange={(event) => updateParam('age', event.target.value)} className="h-9 rounded-md border border-[#cbd5e1] bg-white px-3 text-sm"><option value="all">All Aging</option><option value="0-2">0–2 Days</option><option value="3-7">3–7 Days</option><option value="over-7">Over 7 Days</option></select>
           {!isBranch ? <select value={branch} onChange={(event) => updateParam('branch', event.target.value)} className="h-9 rounded-md border border-[#cbd5e1] bg-white px-3 text-sm"><option value="all">All Branches</option>{branches.map((name) => <option key={name} value={name}>{name}</option>)}</select> : <div className="hidden md:block" />}
         </div>
       </div>
 
-      {exporting ? <div className="mt-2 rounded-md border border-[#bbf7d0] bg-[#f0fdf4] px-3 py-2 text-xs font-semibold text-[#166534]">{exporting === 'parts' ? 'Preparing Excel with related part rows…' : 'Preparing order Excel…'}</div> : null}
-      {message ? <div className="mt-2 flex items-center justify-between rounded-md border border-[#b9d5ef] bg-[#eef7ff] px-3 py-2 text-xs text-[#0b4d8a]"><span>{message}</span><button type="button" onClick={() => setMessage('')}><X className="h-4 w-4" /></button></div> : null}
+      {exporting ? <div className="mt-2 rounded-md border border-[#bbf7d0] bg-[#f0fdf4] px-2 py-1.5 text-xs font-semibold text-[#006c65]">{exporting === 'parts' ? 'Preparing Excel with related part rows…' : 'Preparing order Excel…'}</div> : null}
+      {message ? <div className="mt-2 flex items-center justify-between rounded-md border border-[#b9d5ef] bg-[#eef7ff] px-2 py-1.5 text-xs text-[#0b4d8a]"><span>{message}</span><button type="button" onClick={() => setMessage('')}><X className="h-4 w-4" /></button></div> : null}
       {query.error ? <p className="mt-3 rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-700">Could not load pending issue orders.</p> : null}
 
-      <div data-testid="unified-issue-table" className="mt-3 overflow-hidden rounded-lg border border-[#d8e0ea] bg-white">
+      <div data-testid="unified-issue-table" className="mt-3 overflow-hidden rounded-lg border border-[#cce6e7] bg-white">
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[1250px] text-left text-xs">
-            <thead className="bg-[#092e63] text-[10px] uppercase tracking-wide text-white">
+          <table className="w-full min-w-[1100px] text-left text-xs">
+            <thead className="bg-[#ccecef] text-[10px] font-bold uppercase tracking-wide text-[#183b46]">
               <tr>
-                <th className="px-3 py-2">Age</th><th className="px-3 py-2">Received</th>
-                <th className="px-3 py-2">Order</th><th className="px-3 py-2">Branch</th>
-                <th className="px-3 py-2">Type</th><th className="px-3 py-2">Customer</th>
-                <th className="px-3 py-2">Machine / Call</th><th className="px-3 py-2 text-right">Issued Qty</th>
-                <th className="px-3 py-2 text-right">Pending Qty</th><th className="px-3 py-2 text-right">Pending Value</th>
-                <th className="px-3 py-2">Status</th><th className="px-3 py-2 text-right">Action</th>
+                <th className="px-2 py-1.5">Age</th><th className="px-2 py-1.5">Received</th>
+                <th className="px-2 py-1.5">Order</th><th className="px-2 py-1.5">Branch</th>
+                <th className="px-2 py-1.5">Type</th><th className="px-2 py-1.5">Customer</th>
+                <th className="px-2 py-1.5">Machine / Call</th><th className="px-2 py-1.5 text-right">Issued Qty</th>
+                <th className="px-2 py-1.5 text-right">Pending Qty</th><th className="px-2 py-1.5 text-right">Pending Value</th>
+                <th className="px-2 py-1.5">Status</th><th className="px-2 py-1.5 text-right">Action</th>
               </tr>
             </thead>
             <tbody>
               {paginated.map((order) => (
                 <tr key={order.id} onClick={() => navigate(`/orders/${order.id}`)}
-                  className={`cursor-pointer border-t border-[#e2e8f0] transition hover:bg-[#eef7ff] ${order.age_days > 7 ? 'bg-[#fff8f4]' : ''}`}>
-                  <td className="whitespace-nowrap px-3 py-2">
-                    <span className={`rounded-full px-2 py-1 text-[10px] font-semibold ${order.age_days > 7 ? 'bg-red-100 text-red-700' : order.age_days >= 3 ? 'bg-amber-100 text-amber-800' : 'bg-blue-50 text-blue-700'}`}>{ageLabel(order.age_days)}</span>
+                  className={`cursor-pointer border-t border-[#e2e8f0] transition odd:bg-white even:bg-[#f3f7fa] hover:!bg-[#e5f5f5]`}>
+                  <td className="whitespace-nowrap px-2 py-1.5">
+                    <span className={`rounded-full px-2 py-1 text-[10px] font-semibold ${order.age_days > 7 ? 'bg-red-100 text-red-700' : order.age_days >= 3 ? 'bg-amber-100 text-amber-800' : 'bg-[#dce8fc] text-[#2457a8]'}`}>{ageLabel(order.age_days)}</span>
                   </td>
-                  <td className="whitespace-nowrap px-3 py-2 text-[#475569]">{dateLabel(order.received_date)}</td>
-                  <td className="whitespace-nowrap px-3 py-2 font-semibold text-[#075fb8]">{order.final_order_no || order.order_no}</td>
-                  <td className="whitespace-nowrap px-3 py-2">{order.branch}</td>
-                  <td className="px-3 py-2 font-semibold">{order.order_type}</td>
-                  <td className="px-3 py-2"><p className="max-w-40 truncate font-medium">{order.customer_name || '-'}</p><p className="text-[10px] text-[#64748b]">{order.contact_no || '-'}</p></td>
-                  <td className="px-3 py-2"><p>{order.machine_no || '-'}</p><p className="text-[10px] text-[#64748b]">{order.call_id || '-'}</p></td>
-                  <td className="px-3 py-2 text-right font-semibold text-[#166534]">{order.issued_qty}</td>
-                  <td className="px-3 py-2 text-right font-bold text-[#92400e]">{order.pending_qty}</td>
-                  <td className="whitespace-nowrap px-3 py-2 text-right font-semibold">{money(order.pending_value)}</td>
-                  <td className="px-3 py-2"><span className={`whitespace-nowrap rounded-full px-2 py-1 text-[10px] font-bold ${order.issue_status === 'partially_issued' ? 'bg-amber-100 text-amber-800' : 'bg-blue-50 text-blue-700'}`}>{order.issue_status === 'partially_issued' ? 'Partially Issued' : 'Pending Issue'}</span></td>
-                  <td className="px-3 py-2 text-right">
+                  <td className="whitespace-nowrap px-2 py-1.5 text-[#475569]">{dateLabel(order.received_date)}</td>
+                  <td className="whitespace-nowrap px-2 py-1.5 font-semibold text-[#15374a]">{order.final_order_no || order.order_no}</td>
+                  <td className="whitespace-nowrap px-2 py-1.5">{order.branch}</td>
+                  <td className="px-2 py-1.5"><span className={`inline-flex rounded-full px-2.5 py-0.5 text-[10px] font-bold ${order.order_type.toLowerCase() === 'vor' ? 'bg-[#e7d9fb] text-[#7031b5]' : 'bg-[#d9eefa] text-[#226a9a]'}`}>{order.order_type}</span></td>
+                  <td className="px-2 py-1.5"><p className="max-w-40 truncate font-medium">{order.customer_name || '-'}</p><p className="text-[10px] text-[#64748b]">{order.contact_no || '-'}</p></td>
+                  <td className="px-2 py-1.5"><p>{order.machine_no || '-'}</p><p className="text-[10px] text-[#64748b]">{order.call_id || '-'}</p></td>
+                  <td className="px-2 py-1.5 text-right font-semibold text-[#006c65]">{order.issued_qty}</td>
+                  <td className="px-2 py-1.5 text-right font-bold text-[#15374a]">{order.pending_qty}</td>
+                  <td className="whitespace-nowrap px-2 py-1.5 text-right font-semibold">{money(order.pending_value)}</td>
+                  <td className="px-2 py-1.5"><span className={`whitespace-nowrap rounded-full px-2 py-1 text-[10px] font-bold ${order.issue_status === 'partially_issued' ? 'bg-amber-100 text-amber-800' : 'bg-[#dce8fc] text-[#2457a8]'}`}>{order.issue_status === 'partially_issued' ? 'Partially Issued' : 'Pending Issue'}</span></td>
+                  <td className="px-2 py-1.5 text-right">
                     <button type="button" onClick={(event) => { event.stopPropagation(); setSelected(order); setMessage(''); }}
-                      className="inline-flex h-8 items-center gap-1 rounded-md border border-[#15803d] bg-white px-3 text-[11px] font-semibold text-[#166534] hover:bg-[#f0fdf4]">
-                      <FileCheck2 className="h-3.5 w-3.5" />Issue Parts
+                      className="inline-flex h-8 whitespace-nowrap items-center gap-1 rounded-md border border-[#65aaa1] bg-white px-3 text-[11px] font-semibold text-[#006c65] hover:bg-[#effafa]">
+                      <Package className="h-3.5 w-3.5" />Issue Parts
                     </button>
                   </td>
                 </tr>
@@ -258,7 +261,7 @@ export function PendingIssueOrdersPage() {
           </table>
         </div>
         {!query.isLoading && (
-          <div data-page-pagination className="flex flex-wrap items-center justify-between gap-2 border-t border-[#d8e0ea] bg-[#f8fafc] px-3 py-2 text-xs text-[#475569]">
+          <div data-page-pagination className="flex flex-wrap items-center justify-between gap-2 border-t border-[#cce6e7] bg-[#f8fafc] px-2 py-1.5 text-xs text-[#475569]">
             <span>Showing {filtered.length ? (currentPage - 1) * PAGE_SIZE + 1 : 0}–{Math.min(currentPage * PAGE_SIZE, filtered.length)} of {filtered.length} orders</span>
             <div className="flex items-center gap-2">
               <button type="button" disabled={currentPage <= 1} onClick={() => updateParam('page', String(currentPage - 1))}
