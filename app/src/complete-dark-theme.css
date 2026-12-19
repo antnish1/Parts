@@ -292,3 +292,12 @@ html body #root .pc-app[data-theme="dark-pro"][data-theme="dark-pro"][data-theme
 html body #root .pc-app[data-theme="dark-pro"][data-theme="dark-pro"][data-theme] .cd-pro[data-cd-theme="tracker"] .cd-pro-kpi-count::after {content:")";}
 html body #root .pc-app[data-theme="dark-pro"][data-theme="dark-pro"][data-theme] .cd-pro[data-cd-theme="tracker"] .cd-pro-kpi-amount {display:none!important;}
 }
+
+/* Distribute flat Credit Dispatch tabs across the available width; scroll on narrow screens. */
+@media screen {
+html body #root .pc-app[data-theme="dark-pro"][data-theme="dark-pro"][data-theme] .cd-pro[data-cd-theme="tracker"] .cd-pro-kpi-scroll {width:100%!important;min-width:0!important;box-sizing:border-box!important;overflow-x:auto!important;background:#000!important;}
+html body #root .pc-app[data-theme="dark-pro"][data-theme="dark-pro"][data-theme] .cd-pro[data-cd-theme="tracker"] .cd-pro-kpi-track {width:100%!important;min-width:max-content!important;gap:8px!important;background:#000!important;}
+html body #root .pc-app[data-theme="dark-pro"][data-theme="dark-pro"][data-theme] .cd-pro[data-cd-theme="tracker"] .cd-pro-kpi {flex:1 0 auto!important;padding:8px 10px!important;justify-content:center!important;}
+html body #root .pc-app[data-theme="dark-pro"][data-theme="dark-pro"][data-theme] .cd-pro[data-cd-theme="tracker"] .cd-pro-kpi-heading {justify-content:center!important;}
+html body #root .pc-app[data-theme="dark-pro"][data-theme="dark-pro"][data-theme] .cd-pro[data-cd-theme="tracker"] .cd-pro-kpi-count {color:#ffd000!important;-webkit-text-fill-color:#ffd000!important;}
+}
