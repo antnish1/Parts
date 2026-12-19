@@ -552,3 +552,57 @@ html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] for
   }
   html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form .new-order-footer::before {display:none;}
 }
+
+/* 2026-12-19 reference: exact compact border-to-content rhythm.
+   Border wraps the complete panel; angled tab touches its top-left rim. */
+html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form,
+html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] .new-order-upper {
+  gap:13px !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form section.new-order-panel {
+  padding:0 15px 11px !important;
+  border-radius:17px !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form section.new-order-panel > .new-order-section-head,
+html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form .new-order-builder-head > .new-order-section-head {
+  height:36px !important;
+  min-width:230px;
+  margin:0 0 4px -15px !important;
+  padding-left:12px;
+}
+html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form .new-order-builder-head {
+  min-height:38px !important;
+  margin-bottom:4px !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form .new-order-fields {
+  gap:12px !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form .new-order-fields label,
+html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form .new-order-line-label {
+  margin-bottom:4px !important;
+  line-height:1.25 !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form .new-order-field input,
+html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form .new-order-field select {
+  height:35px !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form .new-order-line {
+  padding:5px 0 !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form .new-order-comment {
+  margin-top:5px !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form .new-order-comment textarea {
+  height:35px !important;
+  min-height:35px !important;
+}
+@media(max-width:639px) {
+  html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form section.new-order-panel {
+    padding:0 10px 10px !important;
+  }
+  html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form section.new-order-panel > .new-order-section-head,
+  html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form .new-order-builder-head > .new-order-section-head {
+    margin-left:-10px !important;
+    min-width:175px;
+  }
+}
