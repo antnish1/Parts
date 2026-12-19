@@ -588,3 +588,17 @@ html body #root .pc-app[data-theme="dark-pro"] .order-detail-parts table thead t
  html body #root .pc-app[data-theme="dark-pro"] .order-detail-hero-meta {padding-left:0;border-left:0}
 }
 }
+
+
+@media screen {
+html body #root .pc-app[data-theme="dark-pro"] .order-detail-actions button.order-detail-approve {
+ background:linear-gradient(#235634,#12261b) !important;border-color:#47c16d !important;
+ color:#fff !important;-webkit-text-fill-color:#fff !important;box-shadow:0 0 9px #42c86e55 !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] .order-detail-actions button.order-detail-reject {
+ background:linear-gradient(#512328,#271417) !important;border-color:#d65362 !important;
+ color:#fff !important;-webkit-text-fill-color:#fff !important;box-shadow:0 0 9px #c8445250 !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] .order-detail-actions button.order-detail-approve:hover,
+html body #root .pc-app[data-theme="dark-pro"] .order-detail-actions button.order-detail-reject:hover {filter:brightness(1.16)}
+}
