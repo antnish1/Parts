@@ -104,9 +104,9 @@ html body #root :is(.track-reference table .pc-status-badge, .track-reference ta
 
 
 /* Compact Track Orders refinements: scoped to this route in both themes. */
-html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] { padding-top:8px !important; }
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] { padding-top:4px !important; }
 html body #root .pc-app[data-theme] .track-reference > div:has(> .track-date-filter) {
-  min-height:0; padding:8px 0; margin-bottom:8px;
+  min-height:0; padding:0 0 6px; margin-bottom:8px;
 }
 @media (min-width:901px) {
   html body #root .pc-app[data-theme] .track-reference > div:has(> .track-date-filter) {
@@ -122,7 +122,7 @@ html body #root .pc-app[data-theme="dark-pro"][data-theme="dark-pro"] .track-ref
 html body #root .pc-app[data-theme="dark-pro"][data-theme="dark-pro"] .track-reference table:not(.print-table) tbody tr:nth-child(n) td {
   background:#111925 !important;
 }
-html body #root .pc-app[data-theme="light-pro"] .track-reference table tbody tr:hover td { background:#d4edf1 !important; }
+html body #root .pc-app[data-theme="light-pro"] .track-reference table tbody tr:hover td { background:#fff !important; }
 html body #root .pc-app[data-theme="dark-pro"][data-theme="dark-pro"] .track-reference table:not(.print-table) tbody tr:nth-child(n):hover td { background:#202c39 !important; }
 html body #root .pc-app[data-theme] .track-reference button.pc-kpi-card .pc-kpi-count,
 html body #root .pc-app[data-theme] .track-reference button.pc-kpi-card .pc-kpi-count * { font-weight:400 !important; }
@@ -138,5 +138,40 @@ html body #root .pc-app[data-theme] .track-reference button.pc-kpi-card .pc-kpi-
   html body #root .pc-app[data-theme] .track-reference .track-comment-count-badge {
     animation:track-comment-zoom 1.2s ease-in-out infinite !important;
     transform-origin:center;
+  }
+}
+
+/* Reference hover: neutral row with soft top/bottom elevation, no layout shift. */
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] > .pc-page-body {
+  margin-top:0 !important;
+}
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference > div:has(> .track-date-filter) {
+  min-height:0 !important;
+  padding-top:0 !important;
+  margin-top:0 !important;
+}
+@media (hover:hover) and (pointer:fine) {
+  html body #root .pc-app[data-theme="light-pro"][data-theme] section[data-page-title="Track Orders"] .track-reference table:not(.print-table) tbody tr:nth-child(n):hover,
+  html body #root .pc-app[data-theme="light-pro"][data-theme] section[data-page-title="Track Orders"] .track-reference table:not(.print-table) tbody tr:nth-child(n):hover > td {
+    background:#fff !important;
+    filter:none !important;
+  }
+  html body #root .pc-app[data-theme="dark-pro"][data-theme] section[data-page-title="Track Orders"] .track-reference table:not(.print-table) tbody tr:nth-child(n):hover,
+  html body #root .pc-app[data-theme="dark-pro"][data-theme] section[data-page-title="Track Orders"] .track-reference table:not(.print-table) tbody tr:nth-child(n):hover > td {
+    background:#111925 !important;
+    filter:none !important;
+  }
+  html body #root .pc-app[data-theme][data-theme] section[data-page-title="Track Orders"] .track-reference table:not(.print-table) tbody tr:hover {
+    position:relative;
+    z-index:1;
+    box-shadow:0 -2px 5px -2px rgb(15 23 42 / 24%), 0 3px 7px -2px rgb(15 23 42 / 25%) !important;
+  }
+  html body #root .pc-app[data-theme="dark-pro"][data-theme] section[data-page-title="Track Orders"] .track-reference table:not(.print-table) tbody tr:hover {
+    box-shadow:0 -2px 5px -2px rgb(148 163 184 / 35%), 0 3px 7px -2px rgb(0 0 0 / 65%) !important;
+  }
+}
+@media (prefers-reduced-motion:no-preference) {
+  html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference table tbody tr {
+    transition:box-shadow 150ms ease, background-color 150ms ease;
   }
 }
