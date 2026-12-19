@@ -1092,3 +1092,7 @@ The dark-pro Create New Order page uses a black/transparent industrial treatment
 
 ### Track Orders reference redesign (2026-12-19)
 Use the supplied water-glass reference as the visual basis for `/orders/track`: faded existing mechanical texture in header/content, icon left of the single Track Orders heading (no secondary subtitle), filters aligned top-right on desktop, large Total KPI spanning two rows with all remaining existing status KPIs in a glass grid, and a translucent glass table. Do NOT add a separate table title (e.g. Order Records or Data Table); retain only existing table column headings. Preserve KPI click filtering, all status categories, normal-weight counts, badges and animations, sorting, row navigation, pagination, mobile responsiveness and dark theme. Build-time tracking patch anchors must remain intact.
+
+
+### Track Orders KPI grid correction (2026-12-19)
+The Track Orders KPI build patches wrap status cards in an outer `div[aria-label="Order status cards"]` and an inner flex strip. For the reference layout, apply the grid to the INNER strip: six equal desktop columns, Total in column one spanning two rows, remaining status cards flowing to the right. Do not modify the build-time source anchors or remove status categories. Use responsive 3/2-column grids on narrower screens, preserve KPI interactions, and verify generated output after prebuild.
