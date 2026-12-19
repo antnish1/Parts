@@ -242,8 +242,8 @@ html body #root .pc-app[data-theme="light-pro"] [data-page-title="New Order"] fo
 }
 
 /* Create New Order: owner-provided banner, matching the reference layout. */
-html body #root .pc-app[data-theme="light-pro"] [data-page-title="New Order"] > .pc-page-heading,
-html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] > .pc-page-heading {
+html body #root .pc-app[data-theme="light-pro"] section[data-page-title="New Order"] > header.pc-page-heading,
+html body #root .pc-app[data-theme="dark-pro"] section[data-page-title="New Order"] > header.pc-page-heading {
   background-image:url("/Gemini_Generated_Image_9f23fd0ab2b62c1e.png") !important;
   background-color:#f5f8fb !important;
   background-position:center center !important;
@@ -256,7 +256,7 @@ html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] > .
   padding:7px 14px !important;
   border-radius:0 !important;
 }
-html body #root .pc-app [data-page-title="New Order"] > .pc-page-heading .pc-page-title {
+html body #root .pc-app section[data-page-title="New Order"] > header.pc-page-heading .pc-page-title {
   color:#101f38 !important;
   -webkit-text-fill-color:#101f38 !important;
   font-size:16px !important;
@@ -264,7 +264,7 @@ html body #root .pc-app [data-page-title="New Order"] > .pc-page-heading .pc-pag
   text-transform:none !important;
   letter-spacing:0 !important;
 }
-html body #root .pc-app [data-page-title="New Order"] > .pc-page-heading .pc-page-eyebrow {
+html body #root .pc-app section[data-page-title="New Order"] > header.pc-page-heading .pc-page-eyebrow {
   color:#006475 !important;
   -webkit-text-fill-color:#006475 !important;
 }
@@ -277,7 +277,7 @@ html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"]:has
   color:#f6f6f2 !important;
   background:linear-gradient(180deg,rgba(6,7,8,.96),rgba(5,6,7,.99)) !important;
 }
-html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] > .pc-page-heading {
+html body #root .pc-app[data-theme="dark-pro"] section[data-page-title="New Order"] > header.pc-page-heading {
   position:relative;
   overflow:hidden;
   min-height:76px;
@@ -288,7 +288,7 @@ html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] > .
   padding:12px 22px !important;
   isolation:isolate;
 }
-html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] > .pc-page-heading::before {
+html body #root .pc-app[data-theme="dark-pro"] section[data-page-title="New Order"] > header.pc-page-heading::before {
   content:"";
   position:absolute;
   inset:0;
@@ -296,14 +296,14 @@ html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] > .
   background:linear-gradient(90deg,rgba(0,0,0,.74),rgba(0,0,0,.35) 43%,transparent 75%);
   pointer-events:none;
 }
-html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] > .pc-page-heading .pc-page-title {
+html body #root .pc-app[data-theme="dark-pro"] section[data-page-title="New Order"] > header.pc-page-heading .pc-page-title {
   color:#fff !important;
   -webkit-text-fill-color:#fff !important;
   font-size:clamp(19px,2vw,25px) !important;
   font-weight:850 !important;
   text-shadow:0 2px 6px #000;
 }
-html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] > .pc-page-heading .pc-page-eyebrow {
+html body #root .pc-app[data-theme="dark-pro"] section[data-page-title="New Order"] > header.pc-page-heading .pc-page-eyebrow {
   color:#ffd21e !important;
   -webkit-text-fill-color:#ffd21e !important;
 }
@@ -436,7 +436,7 @@ html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] for
   resize:vertical;
 }
 @media(max-width:639px) {
-  html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] > .pc-page-heading {
+  html body #root .pc-app[data-theme="dark-pro"] section[data-page-title="New Order"] > header.pc-page-heading {
     min-height:66px;
     background-position:65% center !important;
     padding:10px 12px !important;
@@ -817,12 +817,12 @@ html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] for
 }
 
 /* Raise the Create New Order heading slightly to match the reference, dark only. */
-html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] > .pc-page-heading .pc-page-title {
+html body #root .pc-app[data-theme="dark-pro"] section[data-page-title="New Order"] > header.pc-page-heading .pc-page-title {
   position:relative;
   top:-5px;
 }
 @media(max-width:639px) {
-  html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] > .pc-page-heading .pc-page-title {top:-3px;}
+  html body #root .pc-app[data-theme="dark-pro"] section[data-page-title="New Order"] > header.pc-page-heading .pc-page-title {top:-3px;}
 }
 
 /* Remove duplicate upper horizontal rim; retain only the stepped tab outline. */
@@ -831,17 +831,17 @@ html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] for
 }
 
 /* New Order header: JCV hero replaces gear artwork; no Orders label. */
-html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] > .pc-page-heading {
+html body #root .pc-app[data-theme="dark-pro"] section[data-page-title="New Order"] > header.pc-page-heading {
   background-image:url("/JCV.jpeg") !important;
   background-color:#080909 !important;
   background-position:center right !important;
   background-size:cover !important;
   background-repeat:no-repeat !important;
 }
-html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] > .pc-page-heading .pc-page-eyebrow {
+html body #root .pc-app[data-theme="dark-pro"] section[data-page-title="New Order"] > header.pc-page-heading .pc-page-eyebrow {
   display:none !important;
 }
-html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] > .pc-page-heading::after {
+html body #root .pc-app[data-theme="dark-pro"] section[data-page-title="New Order"] > header.pc-page-heading::after {
   content:none !important;
   background:none !important;
 }
@@ -928,4 +928,14 @@ html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] for
 html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form .new-order-builder-head .new-order-secondary.new-order-pulse-upload:focus-within {
   outline:2px solid #ffd11a;
   outline-offset:2px;
+}
+
+/* The data-page-title belongs to the PageCard section, not its parent.
+   This exact selector overrides the shared texture and paints the JCB hero. */
+html body #root .pc-app[data-theme="dark-pro"][data-theme] .pc-content section.pc-page-card[data-page-title="New Order"] > header.pc-page-heading {
+  background:#080909 url("/JCV.jpeg") right center / cover no-repeat !important;
+  background-image:url("/JCV.jpeg") !important;
+  background-position:right center !important;
+  background-size:cover !important;
+  background-repeat:no-repeat !important;
 }
