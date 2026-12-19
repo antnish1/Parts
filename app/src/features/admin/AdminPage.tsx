@@ -1,3 +1,4 @@
+import { useFullscreenPageSize } from '../../layouts/useFullscreenPageSize';
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
@@ -10,7 +11,6 @@ import { getTestTrackingMeta, type TrackingMeta } from '../../services/testTrack
 import { getStatusRowClasses } from '../../lib/statusRowStyles';
 import type { TestOrder } from '../../services/testData.service';
 
-const pageSize = 15;
 
 type SortKey = 'created_at' | 'order_type' | 'order_for' | 'branch' | 'order_no' | 'status' | 'qty' | 'value';
 
@@ -46,6 +46,7 @@ function getOrderTotals(order: TestOrder, itemMeta?: TrackingMeta) {
 }
 
 export function AdminPage() {
+  const pageSize = useFullscreenPageSize(15);
   const navigate = useNavigate();
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
