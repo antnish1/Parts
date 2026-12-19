@@ -193,3 +193,50 @@
   color:#b5beca !important;
   border-color:#454c56 !important;
 }
+
+/* Production refinement: align both Parts Builder actions at the far right. */
+.pc-app [data-page-title="New Order"] form.new-order-form .new-order-builder-head {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:12px !important;
+}
+.pc-app [data-page-title="New Order"] form.new-order-form .new-order-builder-head > div:last-child {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:flex-end !important;
+  gap:8px !important;
+  margin-left:auto !important;
+}
+.pc-app [data-page-title="New Order"] form.new-order-form .new-order-builder-head .new-order-primary,
+.pc-app [data-page-title="New Order"] form.new-order-form .new-order-builder-head .new-order-secondary {
+  clip-path:none !important;
+  border-radius:999px !important;
+  min-height:38px !important;
+  padding:8px 16px !important;
+  transform:none;
+}
+/* Every enabled New Order dropdown has a solid white background, even on focus/selection. */
+html body #root .pc-app[data-theme="light-pro"] [data-page-title="New Order"] form.new-order-form select:not(:disabled),
+html body #root .pc-app[data-theme="light-pro"] [data-page-title="New Order"] form.new-order-form select:not(:disabled):focus {
+  background-color:#fff !important;
+  background-image:none !important;
+  color:#172b3a !important;
+  -webkit-text-fill-color:#172b3a !important;
+  color-scheme:light !important;
+}
+html body #root .pc-app[data-theme="light-pro"] [data-page-title="New Order"] form.new-order-form select option,
+html body #root .pc-app[data-theme="light-pro"] [data-page-title="New Order"] form.new-order-form select optgroup {
+  background:#fff !important;
+  color:#172b3a !important;
+}
+/* Disabled dropdowns remain visibly grey and unavailable, not falsely editable. */
+html body #root .pc-app[data-theme="light-pro"] [data-page-title="New Order"] form.new-order-form select:disabled {
+  background-color:#e9edf1 !important;
+  color:#64748b !important;
+}
+@media(max-width:639px) {
+ .pc-app [data-page-title="New Order"] form.new-order-form .new-order-builder-head > div:last-child {
+   width:100%; justify-content:flex-end !important;
+ }
+}
