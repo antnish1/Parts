@@ -184,15 +184,15 @@ export function AppLayout() {
         <aside data-collapsed={isSidebarCollapsed ? 'true' : 'false'} className={`${isSidebarCollapsed ? 'w-16' : 'w-56'} pc-sidebar ${layout === 'top' ? '!hidden' : ''} hidden shrink-0 border-r border-[#263244] bg-[#0b1020] p-2 transition-all duration-200 lg:flex lg:flex-col`}>
           <div className="pc-sidebar-brand flex items-center gap-2">
             {isSidebarCollapsed ? (
-              <button type="button" className="pc-sidebar-toggle group relative flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-transparent transition-colors hover:border-[#263244] hover:bg-[#263244] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-500" onClick={() => setIsSidebarCollapsed(false)} title="Open sidebar" aria-label="Open sidebar" aria-expanded={false}>
+              <button type="button" className="pc-sidebar-toggle group relative flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-transparent transition-colors hover:border-[#263244] hover:bg-[#263244] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-500" onClick={() => setIsSidebarCollapsed(false)} aria-label="Open sidebar" aria-expanded={false}>
                 <img src="/PCLOGO.png" alt="" className="h-7 w-7 object-contain transition-opacity group-hover:opacity-0 group-focus-visible:opacity-0" />
-                <PanelLeftOpen className="pointer-events-none absolute h-4 w-4 text-[#d8e3ee] opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" />
+                <PanelLeftOpen className="pointer-events-none absolute h-4 w-4 text-[#d8e3ee] opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" /><span role="tooltip" className="pointer-events-none absolute left-full top-1/2 z-50 ml-2 -translate-y-1/2 whitespace-nowrap rounded-lg bg-[#101827] px-3 py-2 text-xs font-semibold text-white opacity-0 shadow-xl group-hover:opacity-100 group-focus-visible:opacity-100">Open sidebar</span>
               </button>
             ) : (
               <>
                 <img src="/PCLOGO.png" alt="Parts Connect logo" className="h-7 w-7 shrink-0 object-contain p-0.5" />
                 <div className="min-w-0 flex-1"><p className="pc-sidebar-brand-title truncate">Parts Connect</p></div>
-                <button type="button" className="pc-sidebar-toggle flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#263244] text-[#d8e3ee] transition-colors hover:bg-[#263244] hover:text-white" onClick={() => setIsSidebarCollapsed(true)} title="Close sidebar" aria-label="Close sidebar" aria-expanded={true}><PanelLeftClose className="h-4 w-4" /></button>
+                <button type="button" className="pc-sidebar-toggle group relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#263244] text-[#d8e3ee] transition-colors hover:bg-[#263244] hover:text-white" onClick={() => setIsSidebarCollapsed(true)} aria-label="Close sidebar" aria-expanded={true}><PanelLeftClose className="h-4 w-4" /><span role="tooltip" className="pointer-events-none absolute right-full top-1/2 z-50 mr-2 -translate-y-1/2 whitespace-nowrap rounded-lg bg-[#101827] px-3 py-2 text-xs font-semibold text-white opacity-0 shadow-xl group-hover:opacity-100 group-focus-visible:opacity-100">Close sidebar</span></button>
               </>
             )}
           </div>
