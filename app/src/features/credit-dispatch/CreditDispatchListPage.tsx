@@ -435,7 +435,7 @@ export function CreditDispatchListPage() {
     <div data-cd-theme="tracker" className="cd-shell cd-tracker cd-pro w-full max-w-none pb-16 xl:pb-0">
       <header className="cd-pro-hero">
         <div className="cd-pro-hero-title"><div className="cd-pro-mark"><CreditCard size={19}/></div>
-          <div><p className="cd-pro-eyebrow">Parts Connect / Operations</p><h1>Credit Dispatch</h1></div>
+          <div><h1>Credit Dispatch</h1></div>
         </div>
         <div className="cd-pro-top-actions">
           <Link to="/credit-dispatch/customers" className="cd-pro-top-link" title="Customer Credit Ledger" aria-label="Customer Credit Ledger"><LayoutGrid size={17}/><span>Customer Ledger</span></Link>
