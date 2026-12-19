@@ -1023,3 +1023,52 @@ html body #root .pc-app[data-theme] .track-reference .track-orders-inline-header
     max-width:128px !important;
   }
 }
+
+/* Desktop Track Orders: use remaining viewport height for the table, not rows. */
+@media (min-width:768px) {
+  html body #root .pc-app [data-page-title="Track Orders"].pc-page-card {
+    display:flex !important;
+    flex-direction:column !important;
+    min-height:max(580px,calc(100dvh - 176px)) !important;
+    height:max(580px,calc(100dvh - 176px)) !important;
+    overflow:hidden !important;
+  }
+  html body #root .pc-app [data-page-title="Track Orders"] > .pc-page-body {
+    display:flex !important;
+    flex:1 1 auto !important;
+    flex-direction:column !important;
+    min-height:0 !important;
+    overflow:hidden !important;
+  }
+  html body #root .pc-app [data-page-title="Track Orders"] .track-reference {
+    display:flex !important;
+    flex:1 1 auto !important;
+    flex-direction:column !important;
+    min-height:0 !important;
+    overflow:hidden !important;
+  }
+  html body #root .pc-app [data-page-title="Track Orders"] .track-orders-table-viewport {
+    display:block !important;
+    flex:1 1 auto !important;
+    min-height:0 !important;
+    overflow:auto !important;
+    background:#08090b !important;
+    scrollbar-gutter:stable;
+  }
+  html body #root .pc-app [data-page-title="Track Orders"] .track-orders-table-viewport table {
+    width:100% !important;
+    height:auto !important;
+    background:#08090b !important;
+  }
+  html body #root .pc-app [data-page-title="Track Orders"] .track-orders-table-viewport thead {
+    position:sticky !important;
+    top:0 !important;
+    z-index:3 !important;
+  }
+  html body #root .pc-app [data-page-title="Track Orders"] .track-orders-table-viewport tbody {
+    height:auto !important;
+  }
+  html body #root .pc-app [data-page-title="Track Orders"] .track-reference > div:last-child {
+    flex:0 0 auto !important;
+  }
+}
