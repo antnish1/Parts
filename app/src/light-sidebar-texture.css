@@ -19,3 +19,21 @@ html body #root .pc-app[data-theme="light-pro"][data-theme] .pc-sidebar .pc-nav-
 html body #root .pc-app[data-theme="light-pro"][data-theme] .pc-sidebar-footer {background:#fff!important;border-top:1px solid #dce3e8!important;}
 html body #root .pc-app[data-theme="light-pro"][data-theme] .pc-sidebar :is(.pc-sidebar-toggle,.pc-sidebar-signout):hover {background:#e6f5f8!important;}
 }
+
+
+/* Theme textures for shared page headings and summary cards.
+   Preserve active KPI treatments and explicit banner/contrast surfaces. */
+@media screen {
+  html body #root .pc-app[data-theme="light-pro"] {
+    --pc-summary-texture: linear-gradient(rgb(255 255 255 / 35%), rgb(255 255 255 / 35%)), url('/textures/sidebar-light.jpeg');
+  }
+  html body #root .pc-app[data-theme="dark-pro"] {
+    --pc-summary-texture: linear-gradient(rgb(11 17 27 / 35%), rgb(11 17 27 / 35%)), url('/WhatsApp%20Image%202026-12-18%20at%2013.10.31.jpeg');
+  }
+  html body #root .pc-app[data-theme][data-theme] .pc-content :is(.pc-page-heading,.pc-kpi-card,.dvor-cards button[data-bucket],.cd-pro[data-cd-theme="tracker"] .cd-pro-kpi):not(.pc-contrast-dark):not(.pc-contrast-dark *):not([data-active="true"]):not([aria-pressed="true"]):not(.cd-pro-kpi--active):not([style*="background"]):not([class*="bg-[url"]):not(:has(img:not(.pc-kpi-icon img))) {
+    background-image: var(--pc-summary-texture) !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+  }
+}
