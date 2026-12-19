@@ -98,3 +98,13 @@
 .pc-app [data-page-title="New Order"] .new-order-fields { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
 @media(max-width:1023px) { .pc-app [data-page-title="New Order"] .new-order-fields { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:639px) { .pc-app [data-page-title="New Order"] .new-order-fields { grid-template-columns:minmax(0,1fr); } .pc-app [data-page-title="New Order"] form.new-order-form section.new-order-panel { padding:12px; } }
+
+/* New Order: keep native dropdown option menus white in the light theme. */
+.pc-app[data-theme="light-pro"] [data-page-title="New Order"] form.new-order-form select {
+  color-scheme:light;
+}
+.pc-app[data-theme="light-pro"] [data-page-title="New Order"] form.new-order-form select option,
+.pc-app[data-theme="light-pro"] [data-page-title="New Order"] form.new-order-form select optgroup {
+  background-color:#ffffff !important;
+  color:#172b3a !important;
+}
