@@ -1017,3 +1017,67 @@ html body #root .pc-app[data-theme="dark-pro"] .pc-content section.pc-page-card[
   }
   html body #root .pc-app[data-theme="dark-pro"] .pc-content section.pc-page-card[data-page-title="New Order"] > header.pc-page-heading .pc-page-title::after {display:none;}
 }
+
+/* 2026-12-19 final reference: compact textured dark header, right JCB,
+   no wrench, no vertical separator, no gold stripe. */
+html body #root .pc-app[data-theme="dark-pro"][data-theme] .pc-content section.pc-page-card[data-page-title="New Order"] > header.pc-page-heading {
+  position:relative !important;
+  isolation:isolate !important;
+  min-height:85px !important;
+  padding:12px 22px !important;
+  border:1px solid #263344 !important;
+  border-radius:13px !important;
+  overflow:hidden !important;
+  background-color:#101723 !important;
+  background-image:
+    linear-gradient(90deg,rgba(14,20,31,.91),rgba(14,20,31,.83) 65%,rgba(14,20,31,.48)),
+    url("/textures/sidebar-light.jpeg") !important;
+  background-size:cover,460px auto !important;
+  background-position:center,center center !important;
+  background-repeat:no-repeat,repeat !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.04) !important;
+}
+html body #root .pc-app[data-theme="dark-pro"][data-theme] .pc-content section.pc-page-card[data-page-title="New Order"] > header.pc-page-heading::before {
+  content:"" !important;
+  position:absolute !important;
+  inset:0 0 0 auto !important;
+  width:min(35%,390px) !important;
+  z-index:-1 !important;
+  pointer-events:none !important;
+  background-image:linear-gradient(90deg,#111925 0%,rgba(17,25,37,.13) 40%,rgba(17,25,37,.18) 100%),url("/JCV.jpeg") !important;
+  background-position:center,right center !important;
+  background-size:cover,contain !important;
+  background-repeat:no-repeat !important;
+  background-blend-mode:normal,multiply !important;
+  opacity:.95 !important;
+  filter:contrast(1.12) saturate(1.13) brightness(.78) !important;
+}
+html body #root .pc-app[data-theme="dark-pro"][data-theme] .pc-content section.pc-page-card[data-page-title="New Order"] > header.pc-page-heading::after {
+  content:none !important;
+  display:none !important;
+}
+html body #root .pc-app[data-theme="dark-pro"][data-theme] .pc-content section.pc-page-card[data-page-title="New Order"] > header.pc-page-heading .pc-page-title {
+  position:relative !important;
+  z-index:1 !important;
+  top:0 !important;
+  margin:0 !important;
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+  font-size:clamp(19px,1.8vw,25px) !important;
+  font-weight:800 !important;
+  text-shadow:0 1px 3px #080b10 !important;
+}
+html body #root .pc-app[data-theme="dark-pro"][data-theme] .pc-content section.pc-page-card[data-page-title="New Order"] > header.pc-page-heading .pc-page-title::after {
+  content:none !important;
+  display:none !important;
+}
+@media(max-width:639px) {
+  html body #root .pc-app[data-theme="dark-pro"][data-theme] .pc-content section.pc-page-card[data-page-title="New Order"] > header.pc-page-heading {
+    min-height:70px !important;
+    padding:10px 13px !important;
+  }
+  html body #root .pc-app[data-theme="dark-pro"][data-theme] .pc-content section.pc-page-card[data-page-title="New Order"] > header.pc-page-heading::before {
+    width:44% !important;
+    opacity:.58 !important;
+  }
+}
