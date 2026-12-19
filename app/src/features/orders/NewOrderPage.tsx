@@ -335,7 +335,7 @@ export function NewOrderPage() {
               </div>
               <div>
                 <label className={labelClass}>Order For <span aria-hidden="true" className="ml-0.5 text-red-600">*</span></label><div className="new-order-field"><UserRound aria-hidden="true" />
-                <select className={inputClass} value={form.orderFor} disabled={isFormBusy || form.orderType === 'VOR'} onChange={(e) => updateField('orderFor', e.target.value)}>
+                <select className={`${inputClass} new-order-for-select`} value={form.orderFor} disabled={isFormBusy || form.orderType === 'VOR'} onChange={(e) => updateField('orderFor', e.target.value)}>
                   <option value="" disabled hidden>Select Order For</option>
                   <option>Customer</option>
                   <option>Stock</option>
