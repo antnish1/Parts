@@ -13,49 +13,49 @@
 
 /* Credit dispatch detail: true-black dark theme. Screen-only so PDF stays white. */
 @media screen {
-  .pc-app[data-theme="dark"] .cdd-shell {
+  .pc-app[data-theme="dark-pro"] .cdd-shell {
     --cdd-ink:#f1f3f6;--cdd-muted:#a0a7b2;--cdd-line:#34383e;
     color:#f1f3f6;
   }
-  .pc-app[data-theme="dark"] .cdd-document,
-  .pc-app[data-theme="dark"] .cdd-panel,
-  .pc-app[data-theme="dark"] .cdd-shell > section.bg-white {
+  .pc-app[data-theme="dark-pro"] .cdd-document,
+  .pc-app[data-theme="dark-pro"] .cdd-panel,
+  .pc-app[data-theme="dark-pro"] .cdd-shell > section.bg-white {
     background:#090909 !important;border-color:#34383e !important;box-shadow:none !important;color:#f1f3f6;
   }
-  .pc-app[data-theme="dark"] .cdd-document-header {
+  .pc-app[data-theme="dark-pro"] .cdd-document-header {
     background:linear-gradient(105deg,#171717,#242424 75%,#181818) !important;
     border:1px solid #45403a;
   }
-  .pc-app[data-theme="dark"] .cdd-info,
-  .pc-app[data-theme="dark"] .cdd-financial .cdd-info,
-  .pc-app[data-theme="dark"] .cdd-remarks,
-  .pc-app[data-theme="dark"] .cdd-signature,
-  .pc-app[data-theme="dark"] .cdd-activity-item,
-  .pc-app[data-theme="dark"] .cdd-comment,
-  .pc-app[data-theme="dark"] .cdd-shell .bg-slate-50 {
+  .pc-app[data-theme="dark-pro"] .cdd-info,
+  .pc-app[data-theme="dark-pro"] .cdd-financial .cdd-info,
+  .pc-app[data-theme="dark-pro"] .cdd-remarks,
+  .pc-app[data-theme="dark-pro"] .cdd-signature,
+  .pc-app[data-theme="dark-pro"] .cdd-activity-item,
+  .pc-app[data-theme="dark-pro"] .cdd-comment,
+  .pc-app[data-theme="dark-pro"] .cdd-shell .bg-slate-50 {
     background:#151515 !important;border-color:#373737 !important;
   }
-  .pc-app[data-theme="dark"] .cdd-financial .cdd-info:nth-child(1){border-left-color:#eab308 !important}
-  .pc-app[data-theme="dark"] .cdd-financial .cdd-info:nth-child(2){border-left-color:#33c5a3 !important}
-  .pc-app[data-theme="dark"] .cdd-financial .cdd-info:nth-child(3){border-left-color:#73b9ee !important}
-  .pc-app[data-theme="dark"] .cdd-value,
-  .pc-app[data-theme="dark"] .cdd-financial .cdd-value,
-  .pc-app[data-theme="dark"] .cdd-remarks p:last-child,
-  .pc-app[data-theme="dark"] .cdd-activity-item,
-  .pc-app[data-theme="dark"] .cdd-shell .text-slate-700,
-  .pc-app[data-theme="dark"] .cdd-shell .text-slate-800,
-  .pc-app[data-theme="dark"] .cdd-shell .text-slate-900 {color:#f1f3f6 !important}
-  .pc-app[data-theme="dark"] .cdd-financial .cdd-info:nth-child(2) .cdd-value {color:#51d6b7 !important}
-  .pc-app[data-theme="dark"] .cdd-label,
-  .pc-app[data-theme="dark"] .cdd-shell .text-slate-400,
-  .pc-app[data-theme="dark"] .cdd-shell .text-slate-500,
-  .pc-app[data-theme="dark"] .cdd-shell .text-slate-600 {color:#a8afb8 !important}
-  .pc-app[data-theme="dark"] .cdd-panel-title,
-  .pc-app[data-theme="dark"] .cdd-back {color:#f4d35e !important}
-  .pc-app[data-theme="dark"] .cdd-shell [role="dialog"] {
+  .pc-app[data-theme="dark-pro"] .cdd-financial .cdd-info:nth-child(1){border-left-color:#eab308 !important}
+  .pc-app[data-theme="dark-pro"] .cdd-financial .cdd-info:nth-child(2){border-left-color:#33c5a3 !important}
+  .pc-app[data-theme="dark-pro"] .cdd-financial .cdd-info:nth-child(3){border-left-color:#73b9ee !important}
+  .pc-app[data-theme="dark-pro"] .cdd-value,
+  .pc-app[data-theme="dark-pro"] .cdd-financial .cdd-value,
+  .pc-app[data-theme="dark-pro"] .cdd-remarks p:last-child,
+  .pc-app[data-theme="dark-pro"] .cdd-activity-item,
+  .pc-app[data-theme="dark-pro"] .cdd-shell .text-slate-700,
+  .pc-app[data-theme="dark-pro"] .cdd-shell .text-slate-800,
+  .pc-app[data-theme="dark-pro"] .cdd-shell .text-slate-900 {color:#f1f3f6 !important}
+  .pc-app[data-theme="dark-pro"] .cdd-financial .cdd-info:nth-child(2) .cdd-value {color:#51d6b7 !important}
+  .pc-app[data-theme="dark-pro"] .cdd-label,
+  .pc-app[data-theme="dark-pro"] .cdd-shell .text-slate-400,
+  .pc-app[data-theme="dark-pro"] .cdd-shell .text-slate-500,
+  .pc-app[data-theme="dark-pro"] .cdd-shell .text-slate-600 {color:#a8afb8 !important}
+  .pc-app[data-theme="dark-pro"] .cdd-panel-title,
+  .pc-app[data-theme="dark-pro"] .cdd-back {color:#f4d35e !important}
+  .pc-app[data-theme="dark-pro"] .cdd-shell [role="dialog"] {
     background:#111 !important;border-color:#454545 !important;color:#f1f3f6 !important;
   }
-  .pc-app[data-theme="dark"] .cdd-shell [role="dialog"] textarea {
+  .pc-app[data-theme="dark-pro"] .cdd-shell [role="dialog"] textarea {
     background:#1b1b1b !important;border-color:#555 !important;color:#fff !important;
   }
 }
