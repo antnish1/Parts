@@ -544,7 +544,7 @@ export function OrderDetailPage() {
   }
 
   return (
-    <PageCard eyebrow="Orders" title="Order Detail" description="Shared order review workspace.">
+    <PageCard eyebrow="Orders" title="Order Detail" description="Shared order review workspace." headerAction={<div className="order-detail-hero-meta"><span className="order-detail-hero-number">{order.final_order_no || order.order_no}</span><span className="order-detail-hero-date">{formatDate(order.created_at)}</span><span className="order-detail-hero-tag">ORDERS</span></div>}>
       <BlockingActionOverlay show={isBlockingAction} label={blockingLabel} />
 
       <div className="order-detail-actions no-print mb-2 flex flex-wrap items-center gap-2 rounded-lg border border-[#d9dee7] bg-white px-2.5 py-2">
