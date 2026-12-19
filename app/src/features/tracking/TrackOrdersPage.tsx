@@ -1,3 +1,4 @@
+import { useFullscreenPageSize } from '../../layouts/useFullscreenPageSize';
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
@@ -18,7 +19,6 @@ function CommentCountBadge({ count }: { count: number }) {
   return <span className="track-comment-count-badge inline-flex shrink-0 items-center gap-1 rounded-md bg-red-600 px-1.5 py-0.5 text-[10px] font-black leading-none text-white" title={`${count} comment${count === 1 ? '' : 's'}`} aria-label={`${count} comments`}><MessageCircle aria-hidden="true" className="h-3 w-3 !text-white" style={{ color: "#fff", stroke: "#fff" }} /><span className="!text-white" style={{ color: "#fff" }}>{count}</span></span>;
 }
 
-const pageSize = 15;
 type SortKey = 'created_at' | 'order_no' | 'branch' | 'order_type' | 'status' | 'qty' | 'value' | 'comments';
 
 function formatMoney(value: number) {
@@ -55,6 +55,7 @@ function getTrackingMeta(order: TestOrder, itemMeta?: TrackingMeta): TrackingMet
 }
 
 export function TrackOrdersPage() {
+  const pageSize = useFullscreenPageSize(15);
   const { profile, role } = useAuth();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
