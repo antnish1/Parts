@@ -59,29 +59,3 @@
   [data-theme='light-pro'] :is(button, [role='button'])[disabled],
   [data-theme='light-pro'] label:has(input:disabled) { color: #526173 !important; }
 }
-
-
-/* Existing action buttons: industrial nut silhouette, neutral bevel and
-   mechanical press. No changes to action labels, handlers or layout sizing. */
-:is(button.pc-button:not(.pc-button--ghost), button[type='submit'], button.pd-primary, button.pd-outline, button.developer-create-user-button, button[class*='rounded'][class*='px-']:is([class*='bg-'],[class*='border']):not([class*='w-full']), a[class*='rounded'][class*='px-']:is([class*='bg-'],[class*='border']):not([class*='w-full'])):not([role='tab'],[role='option'],[aria-selected],[aria-pressed],[aria-expanded],[class*='text-left'],[class*='rounded-full'],[class*='underline'],[class*='bg-transparent'],[class*='pd-quiet'],[class*='pagination'],[class*='sidebar'],[class*='kpi'],[class*='tab-']):not(nav *, aside *, [role='tablist'] *, [role='listbox'] *, [role='menu'] *) {
-  --pc-nut-shape: polygon(9px 0, calc(100% - 9px) 0, calc(100% - 7px) 1px, 100% calc(50% - 1px), 100% calc(50% + 1px), calc(100% - 7px) calc(100% - 1px), calc(100% - 9px) 100%, 9px 100%, 7px calc(100% - 1px), 0 calc(50% + 1px), 0 calc(50% - 1px), 7px 1px);
-  clip-path: var(--pc-nut-shape);
-  border-radius: 0 !important;
-  box-shadow: inset 0 0 0 1px rgb(128 128 128 / .35), inset 0 2px 0 rgb(255 255 255 / .20), inset 0 -2px 0 rgb(0 0 0 / .16);
-  transition-property: background-color, color, border-color, box-shadow, filter, transform, scale;
-  transition-duration: 110ms;
-  transition-timing-function: ease-out;
-}
-:is(button.pc-button:not(.pc-button--ghost), button[type='submit'], button.pd-primary, button.pd-outline, button.developer-create-user-button, button[class*='rounded'][class*='px-']:is([class*='bg-'],[class*='border']):not([class*='w-full']), a[class*='rounded'][class*='px-']:is([class*='bg-'],[class*='border']):not([class*='w-full'])):not([role='tab'],[role='option'],[aria-selected],[aria-pressed],[aria-expanded],[class*='text-left'],[class*='rounded-full'],[class*='underline'],[class*='bg-transparent'],[class*='pd-quiet'],[class*='pagination'],[class*='sidebar'],[class*='kpi'],[class*='tab-']):not(nav *, aside *, [role='tablist'] *, [role='listbox'] *, [role='menu'] *):not(:disabled,[aria-disabled='true']):active {
-  scale: .96;
-  box-shadow: inset 0 3px 5px rgb(0 0 0 / .32), inset 0 0 0 2px rgb(128 128 128 / .35);
-}
-:is(button.pc-button:not(.pc-button--ghost), button[type='submit'], button.pd-primary, button.pd-outline, button.developer-create-user-button, button[class*='rounded'][class*='px-']:is([class*='bg-'],[class*='border']):not([class*='w-full']), a[class*='rounded'][class*='px-']:is([class*='bg-'],[class*='border']):not([class*='w-full'])):not([role='tab'],[role='option'],[aria-selected],[aria-pressed],[aria-expanded],[class*='text-left'],[class*='rounded-full'],[class*='underline'],[class*='bg-transparent'],[class*='pd-quiet'],[class*='pagination'],[class*='sidebar'],[class*='kpi'],[class*='tab-']):not(nav *, aside *, [role='tablist'] *, [role='listbox'] *, [role='menu'] *):focus-visible {
-  outline-offset: -4px !important;
-  outline: 2px solid var(--pc-focus-ring) !important;
-  outline-offset: -4px !important;
-}
-@media (prefers-reduced-motion: reduce) {
-  :is(button.pc-button:not(.pc-button--ghost), button[type='submit'], button.pd-primary, button.pd-outline, button.developer-create-user-button, button[class*='rounded'][class*='px-']:is([class*='bg-'],[class*='border']):not([class*='w-full']), a[class*='rounded'][class*='px-']:is([class*='bg-'],[class*='border']):not([class*='w-full'])):not([role='tab'],[role='option'],[aria-selected],[aria-pressed],[aria-expanded],[class*='text-left'],[class*='rounded-full'],[class*='underline'],[class*='bg-transparent'],[class*='pd-quiet'],[class*='pagination'],[class*='sidebar'],[class*='kpi'],[class*='tab-']):not(nav *, aside *, [role='tablist'] *, [role='listbox'] *, [role='menu'] *) { transition-duration: 0ms; }
-  :is(button.pc-button:not(.pc-button--ghost), button[type='submit'], button.pd-primary, button.pd-outline, button.developer-create-user-button, button[class*='rounded'][class*='px-']:is([class*='bg-'],[class*='border']):not([class*='w-full']), a[class*='rounded'][class*='px-']:is([class*='bg-'],[class*='border']):not([class*='w-full'])):not([role='tab'],[role='option'],[aria-selected],[aria-pressed],[aria-expanded],[class*='text-left'],[class*='rounded-full'],[class*='underline'],[class*='bg-transparent'],[class*='pd-quiet'],[class*='pagination'],[class*='sidebar'],[class*='kpi'],[class*='tab-']):not(nav *, aside *, [role='tablist'] *, [role='listbox'] *, [role='menu'] *):not(:disabled,[aria-disabled='true']):active { scale: 1; }
-}
