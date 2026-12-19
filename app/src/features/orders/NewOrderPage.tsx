@@ -442,7 +442,6 @@ export function NewOrderPage() {
 
           <div className="new-order-footer mt-3 flex flex-wrap items-center gap-2">
             <div className="flex flex-wrap items-center gap-2">
-              <Button type="button" className="new-order-secondary new-order-pulse new-order-pulse-item" onClick={addItem} disabled={isFormBusy}><Plus size={15} /> Add Item</Button>
               <label className="new-order-secondary new-order-pulse new-order-pulse-upload inline-flex cursor-pointer items-center gap-2">
                 <CloudUpload size={15} /> Bulk Parts Upload
                 <input className="hidden" type="file" accept=".xlsx,.xls" onChange={handleBulkUpload} disabled={isFormBusy} />
