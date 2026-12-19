@@ -942,3 +942,84 @@ html body #root .pc-app[data-theme] .track-reference .space-y-2[class~="md:hidde
     gap:clamp(10px,2vw,20px) !important;
   }
 }
+
+
+/* Track Orders header is intentionally unboxed: heading + search left,
+   compact date filter right. This class is produced by the final build patch. */
+html body #root .pc-app[data-theme] .track-reference .track-orders-inline-header {
+  display:flex !important;
+  flex-flow:row nowrap !important;
+  align-items:center !important;
+  gap:12px !important;
+  width:100% !important;
+  min-width:0 !important;
+  padding:4px 0 10px !important;
+  margin:0 0 4px !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  background-image:none !important;
+  box-shadow:none !important;
+}
+html body #root .pc-app[data-theme] .track-reference .track-orders-inline-header .track-header-title {
+  display:inline-flex !important;
+  flex:0 0 auto !important;
+  align-items:center !important;
+  gap:8px !important;
+  width:auto !important;
+  min-width:0 !important;
+  margin:0 !important;
+  padding:0 !important;
+}
+html body #root .pc-app[data-theme] .track-reference .track-orders-inline-header .track-orders-inline-search {
+  display:block !important;
+  flex:0 1 290px !important;
+  width:290px !important;
+  max-width:100% !important;
+  min-width:140px !important;
+  height:40px !important;
+  padding:8px 12px !important;
+  border:1px solid var(--track-input-border,#a7b5c3) !important;
+  border-radius:7px !important;
+  background:transparent !important;
+  background-color:transparent !important;
+  background-image:none !important;
+  box-shadow:none !important;
+  outline-offset:2px !important;
+}
+html body #root .pc-app[data-theme] .track-reference .track-orders-inline-header .track-orders-inline-search:is(:hover,:focus,:active) {
+  background:transparent !important;
+  background-color:transparent !important;
+  background-image:none !important;
+  box-shadow:none !important;
+}
+html body #root .pc-app[data-theme] .track-reference .track-orders-inline-header .track-orders-inline-date {
+  flex:0 0 148px !important;
+  width:148px !important;
+  max-width:148px !important;
+  min-width:0 !important;
+  margin-left:auto !important;
+}
+html body #root .pc-app[data-theme] .track-reference .track-orders-inline-header .track-date-filter {
+  width:100% !important;
+  min-width:0 !important;
+  max-width:100% !important;
+}
+@media (max-width:720px) {
+  html body #root .pc-app[data-theme] .track-reference .track-orders-inline-header {
+    flex-wrap:wrap !important;
+    gap:8px !important;
+  }
+  html body #root .pc-app[data-theme] .track-reference .track-orders-inline-header .track-header-title {
+    flex-basis:100% !important;
+  }
+  html body #root .pc-app[data-theme] .track-reference .track-orders-inline-header .track-orders-inline-search {
+    flex:1 1 170px !important;
+    width:auto !important;
+  }
+  html body #root .pc-app[data-theme] .track-reference .track-orders-inline-header .track-orders-inline-date {
+    flex:0 0 128px !important;
+    width:128px !important;
+    max-width:128px !important;
+  }
+}
