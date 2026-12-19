@@ -1088,3 +1088,7 @@ Remove the redundant footer Add Item button. Place Bulk Parts Upload immediately
 
 ### 2026-12-19 — New Order JCB industrial dark reference
 The dark-pro Create New Order page uses a black/transparent industrial treatment scoped in `app/src/features/orders/NewOrderPage.css`: dark translucent cards with yellow metallic borders, yellow section icons/actions, dark readable fields and a JCB image header from existing `app/public/JCV.jpeg`. This is dark-theme-only; light-pro remains unchanged. Preserve all existing field placement, order submission, part/machine lookup, bulk upload, comments, totals, disabled states, and mobile layout. Do not replace the hero with the earlier Gemini image in dark mode. Verify desktop/mobile and both themes visually after deployment.
+
+
+### Track Orders reference redesign (2026-12-19)
+Use the supplied water-glass reference as the visual basis for `/orders/track`: faded existing mechanical texture in header/content, icon left of the single Track Orders heading (no secondary subtitle), filters aligned top-right on desktop, large Total KPI spanning two rows with all remaining existing status KPIs in a glass grid, and a translucent glass table. Do NOT add a separate table title (e.g. Order Records or Data Table); retain only existing table column headings. Preserve KPI click filtering, all status categories, normal-weight counts, badges and animations, sorting, row navigation, pagination, mobile responsiveness and dark theme. Build-time tracking patch anchors must remain intact.
