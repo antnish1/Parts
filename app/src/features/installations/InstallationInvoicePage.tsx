@@ -121,7 +121,7 @@ export function InstallationInvoicePage() {
 
   const dropdown = inputRef.current?.getBoundingClientRect();
 
-  return <PageCard eyebrow="Engine & Breaker" title="Invoice" description="" hideHeading>
+  return <PageCard eyebrow="Engine & Breaker" title="Invoice" description="">
     <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
       {[
         ['Total Invoices', invoices.data?.length, '/reports', 'All invoices'],
