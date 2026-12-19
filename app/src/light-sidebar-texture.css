@@ -36,7 +36,7 @@ html body #root .pc-app[data-theme="light-pro"][data-theme] .pc-sidebar :is(.pc-
   }
   html body #root .pc-app[data-theme][data-theme] .pc-content :is(
     .pc-page-heading, .pd-page-heading, .cd-hero, .cd-pro-hero, .clp-hero
-  ):not(.pc-contrast-dark):not(.pc-contrast-dark *):not([data-active="true"]):not([aria-pressed="true"]):not([data-banner]):not([style*="background"]):not([class*="bg-[url"]):not(:has(img)) {
+  ):not([data-page-title="New Order"] > .pc-page-heading):not(.pc-contrast-dark):not(.pc-contrast-dark *):not([data-active="true"]):not([aria-pressed="true"]):not([data-banner]):not([style*="background"]):not([class*="bg-[url"]):not(:has(img)) {
     background-image: var(--pc-summary-texture) !important;
     background-size: cover !important;
     background-position: center !important;
