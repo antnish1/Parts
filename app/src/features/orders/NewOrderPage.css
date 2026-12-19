@@ -99,8 +99,97 @@
 @media(max-width:1023px) { .pc-app [data-page-title="New Order"] .new-order-fields { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:639px) { .pc-app [data-page-title="New Order"] .new-order-fields { grid-template-columns:minmax(0,1fr); } .pc-app [data-page-title="New Order"] form.new-order-form section.new-order-panel { padding:12px; } }
 
-/* Keep the upload and add actions together at the right of the builder header. */
-.new-order-builder-head > .new-order-builder-actions { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:8px; margin-left:auto; }
-.pc-app .new-order-form .new-order-builder-actions > :is(.new-order-primary,.new-order-secondary) { min-height:38px; height:38px; box-sizing:border-box; }
-.new-order-footer { justify-content:flex-end; }
-@media(max-width:639px) { .new-order-builder-head > .new-order-builder-actions { width:100%; margin-left:0; } }
+/* New Order: keep native dropdown option menus white in the light theme. */
+.pc-app[data-theme="light-pro"] [data-page-title="New Order"] form.new-order-form select {
+  color-scheme:light;
+}
+.pc-app[data-theme="light-pro"] [data-page-title="New Order"] form.new-order-form select option,
+.pc-app[data-theme="light-pro"] [data-page-title="New Order"] form.new-order-form select optgroup {
+  background-color:#ffffff !important;
+  color:#172b3a !important;
+}
+
+/* White Theme: Order For selector stays white, including its placeholder state. */
+.pc-app[data-theme="light-pro"] [data-page-title="New Order"] form.new-order-form .new-order-for-select,
+.pc-app[data-theme="light-pro"] [data-page-title="New Order"] form.new-order-form .new-order-for-select:focus,
+.pc-app[data-theme="light-pro"] [data-page-title="New Order"] form.new-order-form .new-order-for-select:has(option:checked:not([value=""])) {
+  background-color:#ffffff !important;
+  color:#172b3a !important;
+}
+
+/* New Order footer: amount left, actions grouped on the far right. */
+.pc-app [data-page-title="New Order"] form.new-order-form .new-order-footer .new-order-total { margin-left:0 !important; }
+.pc-app [data-page-title="New Order"] form.new-order-form .new-order-footer-actions { margin-left:auto; }
+.pc-app [data-page-title="New Order"] form.new-order-form .new-order-cancel {
+  border:1px solid #cbd5e1 !important;
+  background:#ffffff !important;
+  color:#334155 !important;
+  border-radius:10px;
+  padding:8px 18px;
+  font-weight:700;
+}
+.pc-app [data-page-title="New Order"] form.new-order-form .new-order-cancel:hover { background:#f1f5f9 !important; }
+@media(max-width:639px) { .pc-app [data-page-title="New Order"] form.new-order-form .new-order-footer { justify-content:space-between; } }
+
+/* Industrial 3D hexagonal Submit Order button; isolated from other actions. */
+.pc-app [data-page-title="New Order"] form.new-order-form .new-order-industrial-submit {
+  position:relative;
+  isolation:isolate;
+  min-height:42px;
+  padding:9px 27px !important;
+  border:0 !important;
+  border-radius:0 !important;
+  clip-path:polygon(10% 0,90% 0,100% 50%,90% 100%,10% 100%,0 50%);
+  background:linear-gradient(180deg,#f6f9fc 0%,#8b99a5 15%,#27313b 27%,#f5b900 30%,#ffe553 43%,#ffcd00 72%,#dc9500 84%,#34404a 87%,#9cabb5 100%) !important;
+  color:#0e1d2c !important;
+  box-shadow:none !important;
+  text-shadow:0 1px 0 rgba(255,255,255,.35);
+  font-weight:850 !important;
+  letter-spacing:.01em;
+  transition:filter .16s ease, transform .16s ease;
+}
+.pc-app [data-page-title="New Order"] form.new-order-form .new-order-industrial-submit::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:5px 9px;
+  clip-path:polygon(8% 0,92% 0,100% 50%,92% 100%,8% 100%,0 50%);
+  background:linear-gradient(180deg,#ffec68 0%,#ffcc0a 55%,#e4a000 100%);
+  border:1px solid rgba(75,58,16,.5);
+}
+.pc-app [data-page-title="New Order"] form.new-order-form .new-order-industrial-submit:hover:not(:disabled) {
+  filter:brightness(1.06);
+  transform:translateY(-1px);
+}
+.pc-app [data-page-title="New Order"] form.new-order-form .new-order-industrial-submit:active:not(:disabled) {
+  transform:translateY(1px);
+}
+.pc-app [data-page-title="New Order"] form.new-order-form .new-order-industrial-submit:disabled {
+  opacity:.65;
+  cursor:not-allowed;
+}
+
+/* Read-only / workflow-blocked fields: muted grey, no lock icons. */
+.pc-app [data-page-title="New Order"] form.new-order-form input[readonly],
+.pc-app [data-page-title="New Order"] form.new-order-form input:disabled,
+.pc-app [data-page-title="New Order"] form.new-order-form select:disabled,
+.pc-app [data-page-title="New Order"] form.new-order-form textarea:disabled {
+  background:#e9edf1 !important;
+  color:#64748b !important;
+  border-color:#d6dde4 !important;
+  box-shadow:none !important;
+  cursor:not-allowed;
+  opacity:1 !important;
+}
+.pc-app [data-page-title="New Order"] form.new-order-form input[readonly]:focus,
+.pc-app [data-page-title="New Order"] form.new-order-form input:disabled:focus,
+.pc-app [data-page-title="New Order"] form.new-order-form select:disabled:focus {
+  outline:none !important;
+}
+.pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form input[readonly],
+.pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form input:disabled,
+.pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form select:disabled {
+  background:#30343b !important;
+  color:#b5beca !important;
+  border-color:#454c56 !important;
+}
