@@ -130,3 +130,8 @@ html body #root .pc-app[data-theme="dark-pro"][data-theme="dark-pro"] .cd-pro[da
 html body #root .pc-app[data-theme="dark-pro"][data-theme="dark-pro"] .cd-pro[data-cd-theme="tracker"] .cd-pro-kpi.cd-pro-kpi--active {box-shadow:inset 0 -2px #c49a45!important;}
 html body #root .pc-app[data-theme="dark-pro"][data-theme="dark-pro"] .cd-pro[data-cd-theme="tracker"] .cd-pro-hero {background:#111925!important;}
 }
+
+/* Light theme: soften the mechanical sidebar texture by 10% without affecting dark mode. */
+html body #root .pc-app[data-theme="light-pro"][data-theme="light-pro"] .pc-sidebar {
+  background-image:linear-gradient(rgba(255,255,255,.10),rgba(255,255,255,.10)),url("/WhatsApp%20Image%202026-12-18%20at%2013.10.31.jpeg")!important;
+}

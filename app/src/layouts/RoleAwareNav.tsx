@@ -1,5 +1,6 @@
 import { PageIcon } from './PageIcon';
 import { Fragment, useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { ChevronDown, ChevronRight } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import type { LucideIcon } from 'lucide-react';
@@ -61,7 +62,8 @@ function SubmenuItem({ item, role, collapsed, activeTo }: { item: NavItem; role?
     const destination = children[0]?.to ?? item.to;
     return <Link
       to={destination}
-      title={label}
+      title={undefined}
+      data-sidebar-tooltip={label}
       aria-current={childActive ? 'page' : undefined}
       className={`pc-nav-link pc-sidebar-tab relative flex items-center justify-center rounded-md px-2 py-1 text-xs font-extrabold transition ${childActive ? 'bg-[#82C8E5] text-[#000080]' : 'text-[#d8e3ee] hover:bg-[#263244] hover:text-white'}`}
     >
@@ -98,6 +100,12 @@ function SubmenuItem({ item, role, collapsed, activeTo }: { item: NavItem; role?
 
 export function RoleAwareNav({ items, role, collapsed = false }: RoleAwareNavProps) {
   const { pathname } = useLocation();
+  const [tooltip, setTooltip] = useState<{ label: string; top: number; left: number } | null>(null);
+  const showTooltip = (event: React.MouseEvent<HTMLElement>, label: string) => {
+    if (!collapsed) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    setTooltip({ label, top: rect.top + rect.height / 2, left: rect.right + 8 });
+  };
   const visibleItems = items
     .filter((item) => shouldShowNavItem(role, item))
     .sort((left, right) => (left.desktopOrder ?? 999) - (right.desktopOrder ?? 999));
@@ -109,7 +117,8 @@ export function RoleAwareNav({ items, role, collapsed = false }: RoleAwareNavPro
     .sort((left, right) => right.to.length - left.to.length)[0]?.to;
 
   return (
-    <nav className="pc-nav mt-1.5 space-y-0.5">
+    <>
+    <nav className="pc-nav mt-1.5 space-y-0.5" onMouseLeave={() => setTooltip(null)} onFocusCapture={(event) => { const el = (event.target as HTMLElement).closest<HTMLElement>('[data-sidebar-tooltip]'); if (el && collapsed) { const rect = el.getBoundingClientRect(); setTooltip({ label: el.dataset.sidebarTooltip ?? '', top: rect.top + rect.height / 2, left: rect.right + 8 }); } }} onBlurCapture={() => setTooltip(null)} onMouseOver={(event) => { const el = (event.target as HTMLElement).closest<HTMLElement>('[data-sidebar-tooltip]'); if (el && collapsed) { const rect = el.getBoundingClientRect(); setTooltip({ label: el.dataset.sidebarTooltip ?? '', top: rect.top + rect.height / 2, left: rect.right + 8 }); } }}>
       {visibleItems.map((item) => {
         const Icon = item.desktopIcon ?? item.icon;
         const label = item.desktopLabel ?? item.label;
@@ -118,7 +127,8 @@ export function RoleAwareNav({ items, role, collapsed = false }: RoleAwareNavPro
           <Fragment key={item.to}>
             {item.children?.length ? <SubmenuItem item={item} role={role} collapsed={collapsed} activeTo={activeTo} /> : <Link
               to={item.to}
-              title={collapsed ? label : undefined}
+              title={undefined}
+              data-sidebar-tooltip={collapsed ? label : undefined}
               aria-current={item.to === activeTo ? 'page' : undefined}
               className={
                 `pc-nav-link pc-sidebar-tab relative flex items-center rounded-md px-2 py-1 text-xs font-extrabold transition ${collapsed ? 'justify-center gap-0' : 'gap-2'} ${
@@ -135,5 +145,7 @@ export function RoleAwareNav({ items, role, collapsed = false }: RoleAwareNavPro
         );
       })}
     </nav>
+    {collapsed && tooltip ? createPortal(<div role="tooltip" className="pointer-events-none fixed z-[9999] -translate-y-1/2 whitespace-nowrap rounded-lg bg-[#101827] px-3 py-2 text-xs font-semibold text-white shadow-xl" style={{ top: tooltip.top, left: tooltip.left }}>{tooltip.label}</div>, document.body) : null}
+    </>
   );
 }
