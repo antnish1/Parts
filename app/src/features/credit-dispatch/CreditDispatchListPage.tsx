@@ -1,3 +1,4 @@
+import { useFullscreenPageSize } from '../../layouts/useFullscreenPageSize';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -380,7 +381,7 @@ export function CreditDispatchListPage() {
   const [branchFilter,setBranchFilter] = useState('');
   const [quickView,setQuickView] = useState<CreditDispatchRecord|null>(null);
   const [page, setPage] = useState(1);
-  const pageSize = 15;
+  const pageSize = useFullscreenPageSize(15);
 
   const dispatchQuery = useQuery({ queryKey: ['credit-dispatches'], queryFn: getCreditDispatches, refetchInterval: 30000 });
   const approvalMutation = useMutation({ mutationFn: (input: { id: string; action: CreditDispatchApprovalAction; note: string }) => updateCreditDispatchApproval(input.id, input.action, input.note, profile?.id), onSuccess: async () => { setApprovalTarget(null);setReviewTarget(null);setQuickView(null); await queryClient.invalidateQueries({ queryKey: ['credit-dispatches'] }); } });
@@ -424,7 +425,7 @@ export function CreditDispatchListPage() {
   useEffect(() => { setPage(1); }, [searchText, kpiFilter, branchFilter, sortBy, dateFrom, dateTo]);
   const totalPages = Math.max(1, Math.ceil(filteredRows.length / pageSize));
   const currentPage = Math.min(page, totalPages);
-  const pageRows = useMemo(() => filteredRows.slice((currentPage - 1) * pageSize, currentPage * pageSize), [filteredRows, currentPage]);
+  const pageRows = useMemo(() => filteredRows.slice((currentPage - 1) * pageSize, currentPage * pageSize), [filteredRows, currentPage, pageSize]);
   const startRecord = filteredRows.length ? (currentPage - 1) * pageSize + 1 : 0;
   const endRecord = Math.min(currentPage * pageSize, filteredRows.length);
 
