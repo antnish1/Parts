@@ -242,3 +242,13 @@
   .pc-app[data-theme='dark-pro'] .cd-pro-date-range-trigger {min-width:125px !important;}
   .pc-app[data-theme='dark-pro'] .cd-pro-kpi {min-width:175px !important;}
 }
+
+/* Keep the tracker workspace full-height even with zero matching records. */
+@media screen and (min-width:1024px) {
+ html body #root .pc-app .pc-content .cd-pro[data-cd-theme="tracker"] {display:flex!important;flex-direction:column!important;min-height:100%!important;flex:1 0 auto!important;box-sizing:border-box;}
+ html body #root .pc-app .pc-content .cd-pro[data-cd-theme="tracker"] > :is(.cd-pro-hero,.cd-pro-kpi-scroll) {flex:0 0 auto!important;}
+ html body #root .pc-app .pc-content .cd-pro[data-cd-theme="tracker"] > .cd-pro-workspace {display:flex!important;flex-direction:column!important;flex:1 0 auto!important;min-height:0!important;}
+ html body #root .pc-app .pc-content .cd-pro[data-cd-theme="tracker"] .cd-pro-workspace > :is(.cd-pro-toolbar,.cd-pro-results) {flex:0 0 auto!important;}
+ html body #root .pc-app .pc-content .cd-pro[data-cd-theme="tracker"] .cd-pro-workspace > :is(.cd-pro-empty,.cd-pro-loading) {flex:1 0 auto!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px;}
+ html body #root .pc-app .pc-content .cd-pro[data-cd-theme="tracker"] .cd-pro-workspace > nav[aria-label="Credit dispatch pagination"] {margin-top:auto!important;flex-shrink:0;}
+}
