@@ -69,3 +69,26 @@ html body #root .pc-app[data-theme="light-pro"][data-theme] aside.pc-sidebar > .
 html body #root .pc-app[data-theme="dark-pro"][data-theme] aside.pc-sidebar > .pc-sidebar-footer {
  background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;
 }
+
+/* Sidebar hover: no tinted background; subtle raised, bolder text instead. */
+@media (min-width:1024px) {
+ html body #root .pc-app[data-theme] .pc-sidebar :is(.pc-nav-link,.pc-sidebar-tab,.pc-nav-submenu-link):not([aria-current="page"]):not(.pc-sidebar-tab-selected):hover {
+   background:transparent !important;
+   background-color:transparent !important;
+   background-image:none !important;
+   box-shadow:none !important;
+ }
+ html body #root .pc-app[data-theme] .pc-sidebar :is(.pc-nav-link,.pc-sidebar-tab,.pc-nav-submenu-link) {
+   transition:background-color .16s ease, transform .16s ease, filter .16s ease;
+ }
+ html body #root .pc-app[data-theme] .pc-sidebar :is(.pc-nav-link,.pc-sidebar-tab,.pc-nav-submenu-link):not([aria-current="page"]):not(.pc-sidebar-tab-selected):hover {
+   transform:translateY(-2px);
+ }
+ html body #root .pc-app[data-theme] .pc-sidebar :is(.pc-nav-link,.pc-sidebar-tab,.pc-nav-submenu-link):not([aria-current="page"]):not(.pc-sidebar-tab-selected):hover :is(span,.min-w-0) {
+   font-weight:750 !important;
+ }
+}
+@media (prefers-reduced-motion:reduce) {
+ html body #root .pc-app[data-theme] .pc-sidebar :is(.pc-nav-link,.pc-sidebar-tab,.pc-nav-submenu-link) {transition:none !important;}
+ html body #root .pc-app[data-theme] .pc-sidebar :is(.pc-nav-link,.pc-sidebar-tab,.pc-nav-submenu-link):hover {transform:none !important;}
+}
