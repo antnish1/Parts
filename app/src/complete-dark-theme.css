@@ -249,3 +249,18 @@ html body #root .pc-app[data-theme="dark-pro"][data-theme="dark-pro"][data-theme
 html body #root .pc-app[data-theme="dark-pro"][data-theme="dark-pro"][data-theme] :is(.pc-desktop-header,.pc-mobile-header) button[aria-pressed="true"],html body #root .pc-app[data-theme="dark-pro"][data-theme="dark-pro"][data-theme] .track-calendar-grid button[data-selected="true"] {background:#ffd000!important;color:#111!important;-webkit-text-fill-color:#111!important;}
 html body #root .pc-app[data-theme="dark-pro"][data-theme="dark-pro"][data-theme] :is(.text-blue-600,.text-blue-700,.text-blue-800) {color:#ffda52!important;-webkit-text-fill-color:#ffda52!important;}
 }
+
+/* Credit Dispatch: one continuous pure-black workspace, without nested panel frames. */
+@media screen {
+html body #root .pc-app[data-theme="dark-pro"][data-theme="dark-pro"][data-theme] .cd-pro[data-cd-theme="tracker"] {background:#000!important;border:0!important;box-shadow:none!important;}
+html body #root .pc-app[data-theme="dark-pro"][data-theme="dark-pro"][data-theme] .cd-pro[data-cd-theme="tracker"] > :is(.cd-pro-hero,.cd-pro-kpi-scroll,.cd-pro-workspace),html body #root .pc-app[data-theme="dark-pro"][data-theme="dark-pro"][data-theme] .cd-pro[data-cd-theme="tracker"] :is(.cd-pro-toolbar,.cd-pro-results,.cd-pro-table-viewport,.cd-pro-mobile-list,.cd-pro-empty,.cd-pro-loading),html body #root .pc-app[data-theme="dark-pro"][data-theme="dark-pro"][data-theme] .cd-pro[data-cd-theme="tracker"] .cd-pro-workspace > nav {background:#000!important;border:0!important;border-radius:0!important;box-shadow:none!important;}
+html body #root .pc-app[data-theme="dark-pro"][data-theme="dark-pro"][data-theme] .cd-pro[data-cd-theme="tracker"] .cd-pro-kpi {background:#000!important;border:1px solid #393939!important;box-shadow:none!important;}
+html body #root .pc-app[data-theme="dark-pro"][data-theme="dark-pro"][data-theme] .cd-pro[data-cd-theme="tracker"] .cd-pro-kpi--active {background:#000!important;border-color:#ffd000!important;box-shadow:inset 0 -2px #ffd000!important;}
+html body #root .pc-app[data-theme="dark-pro"][data-theme="dark-pro"][data-theme] .cd-pro[data-cd-theme="tracker"] :is(.cd-pro-search,.cd-pro-filter-select,.cd-pro-tool-icon,.cd-pro-date-trigger) {background:#000!important;border-color:#444!important;box-shadow:none!important;}
+html body #root .pc-app[data-theme="dark-pro"][data-theme="dark-pro"][data-theme] .cd-pro[data-cd-theme="tracker"] :is(.cd-pro-search input,.cd-pro-filter-select select) {background:transparent!important;border:0!important;box-shadow:none!important;}
+html body #root .pc-app[data-theme="dark-pro"][data-theme="dark-pro"][data-theme] .cd-pro[data-cd-theme="tracker"] .cd-pro-table {background:#000!important;border:0!important;border-radius:0!important;}
+html body #root .pc-app[data-theme="dark-pro"][data-theme="dark-pro"][data-theme] .cd-pro[data-cd-theme="tracker"] .cd-pro-table :is(thead,th,tbody,tr,td) {background:#000!important;border-color:#292929!important;}
+html body #root .pc-app[data-theme="dark-pro"][data-theme="dark-pro"][data-theme] .cd-pro[data-cd-theme="tracker"] .cd-pro-table tbody tr:hover td {background:#15130a!important;}
+html body #root .pc-app[data-theme="dark-pro"][data-theme="dark-pro"][data-theme] .cd-pro[data-cd-theme="tracker"] .cd-pro-workspace > nav {border-top:1px solid #292929!important;}
+html body #root .pc-app[data-theme="dark-pro"][data-theme="dark-pro"][data-theme] .cd-pro[data-cd-theme="tracker"] .cd-pro-empty :is(a,button) {color:#ffd000!important;}
+}
