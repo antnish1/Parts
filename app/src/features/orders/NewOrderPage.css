@@ -130,3 +130,41 @@
 }
 .pc-app [data-page-title="New Order"] form.new-order-form .new-order-cancel:hover { background:#f1f5f9 !important; }
 @media(max-width:639px) { .pc-app [data-page-title="New Order"] form.new-order-form .new-order-footer { justify-content:space-between; } }
+
+/* Industrial 3D hexagonal Submit Order button; isolated from other actions. */
+.pc-app [data-page-title="New Order"] form.new-order-form .new-order-industrial-submit {
+  position:relative;
+  isolation:isolate;
+  min-height:42px;
+  padding:9px 27px !important;
+  border:0 !important;
+  border-radius:0 !important;
+  clip-path:polygon(10% 0,90% 0,100% 50%,90% 100%,10% 100%,0 50%);
+  background:linear-gradient(180deg,#f6f9fc 0%,#8b99a5 15%,#27313b 27%,#f5b900 30%,#ffe553 43%,#ffcd00 72%,#dc9500 84%,#34404a 87%,#9cabb5 100%) !important;
+  color:#0e1d2c !important;
+  box-shadow:none !important;
+  text-shadow:0 1px 0 rgba(255,255,255,.35);
+  font-weight:850 !important;
+  letter-spacing:.01em;
+  transition:filter .16s ease, transform .16s ease;
+}
+.pc-app [data-page-title="New Order"] form.new-order-form .new-order-industrial-submit::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:5px 9px;
+  clip-path:polygon(8% 0,92% 0,100% 50%,92% 100%,8% 100%,0 50%);
+  background:linear-gradient(180deg,#ffec68 0%,#ffcc0a 55%,#e4a000 100%);
+  border:1px solid rgba(75,58,16,.5);
+}
+.pc-app [data-page-title="New Order"] form.new-order-form .new-order-industrial-submit:hover:not(:disabled) {
+  filter:brightness(1.06);
+  transform:translateY(-1px);
+}
+.pc-app [data-page-title="New Order"] form.new-order-form .new-order-industrial-submit:active:not(:disabled) {
+  transform:translateY(1px);
+}
+.pc-app [data-page-title="New Order"] form.new-order-form .new-order-industrial-submit:disabled {
+  opacity:.65;
+  cursor:not-allowed;
+}
