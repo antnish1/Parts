@@ -183,8 +183,18 @@ export function AppLayout() {
       <div className="pc-viewport-shell flex min-h-screen items-start">
         <aside data-collapsed={isSidebarCollapsed ? 'true' : 'false'} className={`${isSidebarCollapsed ? 'w-16' : 'w-56'} pc-sidebar ${layout === 'top' ? '!hidden' : ''} hidden shrink-0 border-r border-[#263244] bg-[#0b1020] p-2 transition-all duration-200 lg:flex lg:flex-col`}>
           <div className="pc-sidebar-brand flex items-center gap-2">
-            {!isSidebarCollapsed && <><img src="/PCLOGO.png" alt="Parts Connect logo" className="h-7 w-7 shrink-0 object-contain p-0.5" /><div className="min-w-0 flex-1"><p className="pc-sidebar-brand-title truncate">Parts Connect</p></div></>}
-            <button type="button" className="pc-sidebar-toggle flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#263244] text-[#d8e3ee] transition-colors hover:bg-[#263244] hover:text-white" onClick={() => setIsSidebarCollapsed((current) => !current)} title={isSidebarCollapsed ? 'Open sidebar' : 'Close sidebar'} aria-label={isSidebarCollapsed ? 'Open sidebar' : 'Close sidebar'} aria-expanded={!isSidebarCollapsed}>{isSidebarCollapsed ? <PanelLeftOpen className="h-4 w-4" /> : <PanelLeftClose className="h-4 w-4" />}</button>
+            {isSidebarCollapsed ? (
+              <button type="button" className="pc-sidebar-toggle group relative flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-transparent transition-colors hover:border-[#263244] hover:bg-[#263244] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-500" onClick={() => setIsSidebarCollapsed(false)} title="Open sidebar" aria-label="Open sidebar" aria-expanded={false}>
+                <img src="/PCLOGO.png" alt="" className="h-7 w-7 object-contain transition-opacity group-hover:opacity-0 group-focus-visible:opacity-0" />
+                <PanelLeftOpen className="pointer-events-none absolute h-4 w-4 text-[#d8e3ee] opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" />
+              </button>
+            ) : (
+              <>
+                <img src="/PCLOGO.png" alt="Parts Connect logo" className="h-7 w-7 shrink-0 object-contain p-0.5" />
+                <div className="min-w-0 flex-1"><p className="pc-sidebar-brand-title truncate">Parts Connect</p></div>
+                <button type="button" className="pc-sidebar-toggle flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#263244] text-[#d8e3ee] transition-colors hover:bg-[#263244] hover:text-white" onClick={() => setIsSidebarCollapsed(true)} title="Close sidebar" aria-label="Close sidebar" aria-expanded={true}><PanelLeftClose className="h-4 w-4" /></button>
+              </>
+            )}
           </div>
           <div className="pc-sidebar-nav-scroll min-h-0 flex-1 overflow-y-auto"><RoleAwareNav items={visibleRoleNavItems} role={profile?.role} collapsed={isSidebarCollapsed} /></div>
           <div className="pc-sidebar-footer mt-2 space-y-1.5"><button type="button" className={`pc-sidebar-signout flex h-8 w-full items-center rounded-md border border-[#263244] px-2 text-xs font-bold ${isSidebarCollapsed ? 'justify-center' : 'gap-2'}`} onClick={handleSignOut} title={isSidebarCollapsed ? 'Sign Out' : undefined}><LogOut className="h-3.5 w-3.5 shrink-0" />{!isSidebarCollapsed ? <span>Sign Out</span> : null}</button></div>
