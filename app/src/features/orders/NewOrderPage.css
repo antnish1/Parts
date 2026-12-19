@@ -1189,3 +1189,23 @@ html body #root .pc-app[data-theme="dark-pro"][data-theme] .pc-content section.p
   -webkit-mask-image:none !important;
   mask-image:none !important;
 }
+
+/* Fullscreen order workspace: compact fixed sections, flexible parts area and bottom actions. */
+@media screen and (min-width:1024px) {
+  html:fullscreen body #root .pc-app[data-theme][data-theme] .pc-content section.pc-page-card[data-page-title="New Order"] {display:flex!important;flex-direction:column!important;flex:1 0 auto!important;min-height:100%!important;max-width:none!important;box-sizing:border-box;}
+  html:fullscreen body #root .pc-app[data-theme][data-theme] .pc-content section.pc-page-card[data-page-title="New Order"] > .pc-page-heading {flex:0 0 auto!important;}
+  html:fullscreen body #root .pc-app[data-theme][data-theme] .pc-content section.pc-page-card[data-page-title="New Order"] > .pc-page-body {display:flex!important;flex-direction:column!important;flex:1 0 auto!important;min-height:0!important;}
+  html:fullscreen body #root .pc-app[data-theme][data-theme] .pc-content section.pc-page-card[data-page-title="New Order"] form.new-order-form {display:flex!important;flex-direction:column!important;flex:1 0 auto!important;min-height:0!important;}
+  html:fullscreen body #root .pc-app[data-theme][data-theme] .pc-content section.pc-page-card[data-page-title="New Order"] form.new-order-form > .new-order-upper {flex:0 0 auto!important;}
+  html:fullscreen body #root .pc-app[data-theme][data-theme] .pc-content section.pc-page-card[data-page-title="New Order"] form.new-order-form > section.new-order-builder {display:flex!important;flex-direction:column!important;flex:1 0 auto!important;min-height:0!important;}
+  html:fullscreen body #root .pc-app[data-theme][data-theme] .pc-content section.pc-page-card[data-page-title="New Order"] form.new-order-form .new-order-builder-head {flex:0 0 auto!important;}
+  html:fullscreen body #root .pc-app[data-theme][data-theme] .pc-content section.pc-page-card[data-page-title="New Order"] form.new-order-form .new-order-lines {flex:1 0 auto!important;align-content:start!important;align-items:start!important;}
+  html:fullscreen body #root .pc-app[data-theme][data-theme] .pc-content section.pc-page-card[data-page-title="New Order"] form.new-order-form .new-order-comment {flex:0 0 auto!important;margin-top:auto!important;padding-top:8px;}
+  html:fullscreen body #root .pc-app[data-theme][data-theme] .pc-content section.pc-page-card[data-page-title="New Order"] form.new-order-form > .new-order-footer {flex:0 0 auto!important;margin-top:10px!important;}
+}
+
+/* Give optional instructions a comfortable multiline writing area in both themes. */
+html body #root .pc-app[data-theme][data-theme] .pc-content section.pc-page-card[data-page-title="New Order"] form.new-order-form .new-order-comment {padding-top:12px!important;}
+html body #root .pc-app[data-theme][data-theme] .pc-content section.pc-page-card[data-page-title="New Order"] form.new-order-form .new-order-comment-label {margin-bottom:8px!important;line-height:24px!important;}
+html body #root .pc-app[data-theme][data-theme] .pc-content section.pc-page-card[data-page-title="New Order"] form.new-order-form .new-order-comment textarea {height:84px!important;min-height:84px!important;padding:10px 14px 20px!important;line-height:20px!important;font-size:13px!important;resize:vertical!important;}
+html body #root .pc-app[data-theme][data-theme] .pc-content section.pc-page-card[data-page-title="New Order"] form.new-order-form .new-order-comment > span {bottom:8px!important;right:12px!important;}
