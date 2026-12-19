@@ -1096,3 +1096,7 @@ Use the supplied water-glass reference as the visual basis for `/orders/track`: 
 
 ### Track Orders KPI grid correction (2026-12-19)
 The Track Orders KPI build patches wrap status cards in an outer `div[aria-label="Order status cards"]` and an inner flex strip. For the reference layout, apply the grid to the INNER strip: six equal desktop columns, Total in column one spanning two rows, remaining status cards flowing to the right. Do not modify the build-time source anchors or remove status categories. Use responsive 3/2-column grids on narrower screens, preserve KPI interactions, and verify generated output after prebuild.
+
+
+### Track Orders compact 3D status cards and header (2026-12-19)
+Desktop header order: existing approved `icons/3d/orders-track.png` illustration, Track Orders title, immediately adjacent search input, then status and date filters at right. Keep 44px filter/input height and fade the existing mechanical header texture to ~10% visibility. Desktop KPIs: all twelve cards including Other in exactly two rows of six equal cells; Total is a single standard-height cell, not a two-row span. KPI content order is existing approved 3D PNG artwork at left, status label in middle, normal-weight count at right. Preserve the generated KPI inner wrapper from build scripts and all filtering, statuses, animations, dark theme and mobile behaviour. The reference icon is a user-supplied visual; verify the existing orders-track artwork matches it before claiming pixel-perfect fidelity.
