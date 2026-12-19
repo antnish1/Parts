@@ -263,3 +263,26 @@
 .pc-app[data-theme="dark-pro"] .pd-root .pd-table-wrap tbody td {border-color:#30485c!important;}
 .pc-app[data-theme="dark-pro"] .pd-root .pd-table-wrap button.pd-quiet {background:#20384c!important;color:#d5e6f1!important;border-color:#38566b!important;}
 .pc-app[data-theme="dark-pro"] .pd-root .pd-table-wrap button.pd-quiet:first-of-type {background:#16483e!important;color:#a6ead4!important;}
+
+
+/* Match the Credit Dispatch list hero typography and theme surfaces. */
+.pd-root .pd-page-heading {
+  display:flex; align-items:center; flex-shrink:0; min-height:49px;
+  padding:8px 15px; border:1px solid #214e6a; border-radius:12px 12px 0 0;
+  background:linear-gradient(110deg,#102a43 0%,#174564 70%,#176b88 100%);
+  font-family:Inter,"Segoe UI",system-ui,sans-serif;
+}
+.pd-root .pd-page-heading h1 {
+  font-size:17px; font-weight:750; letter-spacing:-.03em; line-height:1.15;
+  margin:2px 0 0; color:#fff !important; -webkit-text-fill-color:#fff !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] .pd-root .pd-page-heading {
+  background:#111925 !important; border-color:#293746 !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] .pd-root .pd-page-heading h1 {
+  color:#f5f5f5 !important; -webkit-text-fill-color:#f5f5f5 !important;
+}
+@media(max-width:640px) {
+  .pd-root .pd-page-heading {padding:9px 11px;}
+  .pd-root .pd-page-heading h1 {font-size:16px;}
+}
