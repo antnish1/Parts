@@ -175,3 +175,14 @@ html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .tra
     transition:box-shadow 150ms ease, background-color 150ms ease;
   }
 }
+
+/* The visible Track Orders header is the custom filter row, not PageCard's hidden heading. */
+html body #root .pc-app[data-theme][data-theme] section[data-page-title="Track Orders"] .track-reference > div:has(> .track-date-filter) {
+  background-image:var(--pc-summary-texture) !important;
+  background-size:cover !important;
+  background-position:center !important;
+  background-repeat:no-repeat !important;
+}
+html body #root .pc-app[data-theme="dark-pro"][data-theme] section[data-page-title="Track Orders"] .track-reference .track-header-title {
+  color:#f1f5f9 !important;
+}
