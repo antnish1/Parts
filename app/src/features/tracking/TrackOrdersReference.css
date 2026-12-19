@@ -564,3 +564,39 @@ html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order sta
     height:32px !important;
   }
 }
+
+
+/* Track Orders: keep search immediately after title, without a tinted fill. */
+@media (min-width:1101px) {
+  html body #root .pc-app[data-theme] .track-reference > div:has(> .track-date-filter) {
+    grid-template-columns:max-content minmax(220px,340px) minmax(0,1fr) minmax(140px,190px) minmax(115px,160px) !important;
+  }
+}
+html body #root .pc-app[data-theme] .track-reference > div:has(> .track-date-filter) > input:not([type=date]) {
+  background-color:transparent !important;
+  background-image:none !important;
+  box-shadow:none !important;
+  caret-color:currentColor !important;
+}
+html body #root .pc-app[data-theme] .track-reference > div:has(> .track-date-filter) > input:not([type=date]):focus {
+  outline:2px solid #168aa4 !important;
+  outline-offset:1px !important;
+}
+@keyframes track-status-subtle-shrink {
+  0%,100% { transform:scale(1); }
+  50% { transform:scale(.98); }
+}
+@media (prefers-reduced-motion:no-preference) {
+  html body #root .pc-app[data-theme] .track-reference table tbody .pc-status-badge,
+  html body #root .pc-app[data-theme] .track-reference .space-y-2[class~="md:hidden"] .pc-status-badge {
+    animation:track-status-subtle-shrink 1.5s ease-in-out infinite !important;
+    transform-origin:center center;
+    will-change:transform;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  html body #root .pc-app[data-theme] .track-reference table tbody .pc-status-badge,
+  html body #root .pc-app[data-theme] .track-reference .space-y-2[class~="md:hidden"] .pc-status-badge {
+    animation:none !important;
+  }
+}
