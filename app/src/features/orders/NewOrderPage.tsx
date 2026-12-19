@@ -434,7 +434,7 @@ export function NewOrderPage() {
             {isOrderSubmitting ? <ActionLoader variant="matrix" label="Creating order" /> : <p className="new-order-total">Total: ₹ <span>{totalValue.toFixed(2)}</span></p>}
             <div className="new-order-footer-actions ml-auto flex items-center gap-2">
               <Button type="button" className="new-order-cancel" disabled={isFormBusy} onClick={() => navigate('/orders/track')}>Cancel</Button>
-              <Button type="submit" disabled={isFormBusy || partLookupLineId !== null} className="new-order-primary">{isOrderSubmitting ? <><ButtonLoader /> Creating...</> : <><Send size={15} /> Submit Order</>}</Button>
+              <Button type="submit" disabled={isFormBusy || partLookupLineId !== null} className="new-order-primary new-order-industrial-submit">{isOrderSubmitting ? <><ButtonLoader /> Creating...</> : <><Send size={15} /> Submit Order</>}</Button>
             </div>
           </div>
         </section>
