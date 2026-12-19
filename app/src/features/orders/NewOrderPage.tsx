@@ -429,6 +429,8 @@ export function NewOrderPage() {
             <span aria-hidden="true" className="pointer-events-none absolute bottom-1.5 right-2 text-[10px] font-medium !text-[#64748b]">{orderComment.length}/2000</span>
           </div>
 
+        </section>
+
           <div className="new-order-footer mt-3 flex flex-wrap items-center gap-2">
             {isOrderSubmitting ? <ActionLoader variant="matrix" label="Creating order" /> : <p className="new-order-total"><Calculator className="new-order-total-icon" aria-hidden="true" /> Total: ₹ <span>{totalValue.toFixed(2)}</span></p>}
             <div className="new-order-footer-actions ml-auto flex items-center gap-2">
@@ -436,7 +438,6 @@ export function NewOrderPage() {
               <Button type="submit" disabled={isFormBusy || partLookupLineId !== null} className="new-order-primary new-order-industrial-submit">{isOrderSubmitting ? <><ButtonLoader /> Creating...</> : <><Send size={15} /> Submit Order</>}</Button>
             </div>
           </div>
-        </section>
       </form>
 
       {machineLookupLoading ? (
