@@ -116,3 +116,17 @@
   background-color:#ffffff !important;
   color:#172b3a !important;
 }
+
+/* New Order footer: amount left, actions grouped on the far right. */
+.pc-app [data-page-title="New Order"] form.new-order-form .new-order-footer .new-order-total { margin-left:0 !important; }
+.pc-app [data-page-title="New Order"] form.new-order-form .new-order-footer-actions { margin-left:auto; }
+.pc-app [data-page-title="New Order"] form.new-order-form .new-order-cancel {
+  border:1px solid #cbd5e1 !important;
+  background:#ffffff !important;
+  color:#334155 !important;
+  border-radius:10px;
+  padding:8px 18px;
+  font-weight:700;
+}
+.pc-app [data-page-title="New Order"] form.new-order-form .new-order-cancel:hover { background:#f1f5f9 !important; }
+@media(max-width:639px) { .pc-app [data-page-title="New Order"] form.new-order-form .new-order-footer { justify-content:space-between; } }
