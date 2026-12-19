@@ -451,3 +451,104 @@ html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] for
 @media(prefers-reduced-motion:reduce) {
   html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form .new-order-pulse { animation:none !important; }
 }
+
+/* 2026-12-19 reference fidelity pass: industrial tabs, luminous rims and compact proportions. */
+html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form {
+  gap:12px !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] .new-order-upper {
+  gap:12px !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form section.new-order-panel {
+  padding:0 16px 12px !important;
+  background:linear-gradient(165deg,rgba(23,24,23,.82) 0%,rgba(9,10,10,.91) 46%,rgba(3,4,4,.94) 100%) !important;
+  border-color:rgba(255,211,50,.65) !important;
+  box-shadow:inset 0 2px 0 rgba(255,221,95,.18),0 0 13px rgba(247,191,0,.16),0 7px 18px rgba(0,0,0,.4) !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form section.new-order-panel > .new-order-section-head,
+html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form .new-order-builder-head > .new-order-section-head {
+  position:relative;
+  width:max-content;
+  min-width:225px;
+  max-width:100%;
+  height:39px;
+  padding:0 33px 0 12px;
+  margin:0 0 6px -16px !important;
+  background:linear-gradient(180deg,rgba(91,72,10,.74),rgba(19,20,18,.94) 43%,rgba(8,9,9,.98)) !important;
+  border-top:1px solid rgba(255,211,23,.92);
+  border-bottom:1px solid rgba(255,201,0,.28);
+  border-radius:15px 0 0 0;
+  clip-path:polygon(0 0,85% 0,100% 100%,0 100%);
+  filter:drop-shadow(0 0 5px rgba(255,193,0,.35));
+}
+html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form .new-order-builder-head > .new-order-section-head {
+  margin-bottom:0 !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form .new-order-builder-head {
+  min-height:42px;
+  margin-bottom:5px !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form .new-order-section-head > svg {
+  width:28px;
+  height:28px;
+  color:#ffd21a !important;
+  stroke-width:2.8px;
+  filter:drop-shadow(0 0 4px rgba(255,208,0,.65));
+}
+html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form .new-order-section-title {
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+  font-size:14px !important;
+  font-weight:800 !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form .new-order-fields {
+  gap:12px !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form .new-order-line {
+  gap:10px;
+  padding:6px 0;
+}
+html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form .new-order-line-field input,
+html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form .new-order-line-value {
+  min-height:34px;
+}
+html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form .new-order-comment {
+  margin-top:6px !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form .new-order-comment textarea {
+  height:36px !important;
+  min-height:36px !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form .new-order-footer {
+  position:relative;
+  overflow:hidden;
+  min-height:59px;
+  margin-top:0 !important;
+  padding:8px 13px !important;
+  background:linear-gradient(122deg,rgba(25,26,24,.97) 0%,rgba(5,6,6,.96) 65%) !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form .new-order-footer::before {
+  content:"";
+  position:absolute;
+  inset:0 auto 0 22%;
+  width:23px;
+  background:linear-gradient(90deg,#e3a900,#ffe02c,#bd8500);
+  transform:skewX(-35deg);
+  pointer-events:none;
+}
+html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form .new-order-footer > * {
+  position:relative;
+  z-index:1;
+}
+html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form .new-order-primary:not(:disabled):hover {
+  filter:brightness(1.09);
+}
+@media(max-width:639px) {
+  html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form section.new-order-panel {padding:0 11px 11px !important;}
+  html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form section.new-order-panel > .new-order-section-head,
+  html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form .new-order-builder-head > .new-order-section-head {
+    margin-left:-11px !important;
+    min-width:175px;
+  }
+  html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form .new-order-footer::before {display:none;}
+}
