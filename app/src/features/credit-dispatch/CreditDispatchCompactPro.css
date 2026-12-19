@@ -152,3 +152,93 @@
  .cd-pro-kpi {flex:0 0 auto;width:auto;min-width:155px;}
  .cd-pro-kpi-name {white-space:nowrap;overflow:visible;line-height:19px;}
 }
+
+/* Credit Dispatch: spacious reference-inspired KPI and filter layout.
+   Dark theme only; existing 8 KPI filters, counts, actions and mobile scrolling remain. */
+.pc-app[data-theme='dark-pro'] .cd-pro-kpi-scroll {
+  background:#0a1119 !important;
+  padding:12px 12px 11px !important;
+  border-color:#26323f !important;
+}
+.pc-app[data-theme='dark-pro'] .cd-pro-kpi-track {
+  gap:9px !important;
+}
+.pc-app[data-theme='dark-pro'] .cd-pro-kpi {
+  min-height:76px !important;
+  padding:12px 13px !important;
+  border:1px solid #304354 !important;
+  border-radius:14px !important;
+  background:linear-gradient(135deg,#1a2c3b,#14202e) !important;
+  box-shadow:inset 0 1px #ffffff0a,0 2px 7px #0003 !important;
+  gap:10px !important;
+}
+.pc-app[data-theme='dark-pro'] .cd-pro-kpi--active {
+  border-color:#f4cb19 !important;
+  background:linear-gradient(145deg,#211d0f,#0c0c0c) !important;
+  box-shadow:inset 0 0 0 1px #c9a218,0 4px 13px #ffc40020 !important;
+}
+.pc-app[data-theme='dark-pro'] .cd-pro-kpi-icon {width:22px;height:22px;}
+.pc-app[data-theme='dark-pro'] .cd-pro-kpi-copy {grid-template-rows:minmax(22px,auto) 17px !important;gap:3px 6px !important;}
+.pc-app[data-theme='dark-pro'] .cd-pro-kpi-name {
+  color:#e5eaf1 !important;
+  font-size:11px !important;
+  line-height:1.3 !important;
+  white-space:normal !important;
+  overflow-wrap:normal !important;
+}
+.pc-app[data-theme='dark-pro'] .cd-pro-kpi-count {color:#fff !important;font-size:21px !important;line-height:1.2 !important;}
+.pc-app[data-theme='dark-pro'] .cd-pro-kpi-amount {color:#c5cdd7 !important;font-size:11px !important;}
+.pc-app[data-theme='dark-pro'] .cd-pro-toolbar {
+  background:#111d2a !important;
+  padding:13px 12px !important;
+  gap:12px !important;
+  flex-wrap:wrap !important;
+}
+.pc-app[data-theme='dark-pro'] .cd-pro-search {
+  height:49px !important;
+  padding:0 15px !important;
+  border-radius:12px !important;
+  border-color:#8296a9 !important;
+  background:#132433 !important;
+  gap:12px !important;
+}
+.pc-app[data-theme='dark-pro'] .cd-pro-search input {
+  font-size:14px !important;
+  line-height:1.4 !important;
+  color:#f5f7fb !important;
+  -webkit-text-fill-color:#f5f7fb !important;
+}
+.pc-app[data-theme='dark-pro'] .cd-pro-search input::placeholder {color:#aab7c6 !important;-webkit-text-fill-color:#aab7c6 !important;}
+.pc-app[data-theme='dark-pro'] .cd-pro-filter-select,
+.pc-app[data-theme='dark-pro'] .cd-pro-date-range-trigger {
+  height:49px !important;
+  min-height:49px !important;
+  padding:0 14px !important;
+  border-radius:12px !important;
+  border:1px solid #71889d !important;
+  background:#142432 !important;
+  color:#f5f7fb !important;
+  gap:10px !important;
+}
+.pc-app[data-theme='dark-pro'] .cd-pro-filter-select select {
+  color:#f5f7fb !important;
+  -webkit-text-fill-color:#f5f7fb !important;
+  font-size:13px !important;
+}
+.pc-app[data-theme='dark-pro'] .cd-pro-branch {min-width:165px !important;}
+.pc-app[data-theme='dark-pro'] .cd-pro-sort {min-width:155px !important;}
+.pc-app[data-theme='dark-pro'] .cd-pro-date-range-trigger {min-width:155px !important;font-size:13px !important;}
+.pc-app[data-theme='dark-pro'] .cd-pro-search:focus-within {
+  border-color:#f4cc20 !important;
+  box-shadow:0 0 0 2px #f4cc2033 !important;
+}
+@media(max-width:1100px) {
+  .pc-app[data-theme='dark-pro'] .cd-pro-kpi {min-width:175px !important;}
+}
+@media(max-width:640px) {
+  .pc-app[data-theme='dark-pro'] .cd-pro-toolbar {gap:8px !important;padding:10px !important;}
+  .pc-app[data-theme='dark-pro'] .cd-pro-search {flex-basis:100% !important;}
+  .pc-app[data-theme='dark-pro'] .cd-pro-filter-select {flex:1 1 130px !important;min-width:0 !important;}
+  .pc-app[data-theme='dark-pro'] .cd-pro-date-range-trigger {min-width:125px !important;}
+  .pc-app[data-theme='dark-pro'] .cd-pro-kpi {min-width:175px !important;}
+}
