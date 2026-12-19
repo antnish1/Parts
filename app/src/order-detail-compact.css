@@ -455,3 +455,136 @@
  padding:5px 9px;border:1px solid #d9dee7;border-radius:8px;background:#f8fbff;color:#344054;font-size:11px;
 }
 }
+
+
+/* Reference-fidelity pass: scoped Order Detail hero, actions, and unified gold panels. */
+@media screen {
+html body #root .pc-app[data-theme="dark-pro"] .pc-page-card[data-page-title="Order Detail"] {
+ background:#090909 !important; border-color:#181818 !important; padding:0 10px 10px !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] .pc-page-card[data-page-title="Order Detail"] > .pc-page-heading {
+ display:flex !important; justify-content:flex-start !important; align-items:center !important;
+ flex-wrap:wrap; gap:12px !important; min-height:100px !important;
+ padding:15px 22px 15px 84px !important;
+ background:#070707 url('/JCV.jpeg') right center / cover no-repeat !important;
+ border:0 !important; border-bottom:2px solid #d5a319 !important;
+ border-radius:0 0 10px 10px !important; box-shadow:0 4px 15px #0009 !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] .pc-page-card[data-page-title="Order Detail"] > .pc-page-heading::before {
+ background:linear-gradient(90deg,#080808 0%,#080808 26%,#080808de 43%,#0808083b 68%,transparent 88%) !important;
+ z-index:-1 !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] .pc-page-card[data-page-title="Order Detail"] > .pc-page-heading::after {
+ content:"⚙" !important; position:absolute !important; left:18px !important;
+ top:50% !important; transform:translateY(-50%) !important;
+ font-size:43px !important; color:#ffbc19 !important; text-shadow:0 0 10px #ffc02b9c !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] .pc-page-card[data-page-title="Order Detail"] .pc-page-title::before {
+ content:none !important; display:none !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] .pc-page-card[data-page-title="Order Detail"] .pc-page-title {
+ font-size:clamp(20px,2vw,27px) !important; white-space:nowrap !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] .pc-page-card[data-page-title="Order Detail"] .pc-page-heading > div {
+ display:flex !important; flex-wrap:wrap; align-items:center; justify-content:flex-start;
+ gap:10px !important; min-width:0;
+}
+html body #root .pc-app[data-theme="dark-pro"] .order-detail-hero-meta {
+ display:flex !important; align-items:center; flex-wrap:wrap; gap:9px !important;
+ border-left:1px solid #807350; padding-left:13px; color:#c2bdb4;
+ font-size:11px; font-weight:500;
+}
+html body #root .pc-app[data-theme="dark-pro"] .order-detail-hero-number {color:#d5d1c8;overflow-wrap:anywhere}
+html body #root .pc-app[data-theme="dark-pro"] .order-detail-hero-date {color:#b7b3ad}
+html body #root .pc-app[data-theme="dark-pro"] .order-detail-hero-tag {
+ border:1px solid #927125; border-radius:12px; padding:2px 8px;
+ color:#eec15d; background:#453416a8; font-size:10px;
+}
+html body #root .pc-app[data-theme="light-pro"] .order-detail-hero-meta {
+ display:flex; align-items:center; flex-wrap:wrap; gap:7px; font-size:11px; color:#64748b;
+}
+html body #root .pc-app[data-theme="light-pro"] .order-detail-hero-tag {
+ border-radius:12px; padding:2px 7px; background:#f0f5fa; border:1px solid #cbd5e1;
+}
+html body #root .pc-app[data-theme="dark-pro"] .order-detail-actions {
+ background:#151515 !important; border:1px solid #544529 !important; border-radius:10px !important;
+ box-shadow:none !important; padding:8px !important; gap:8px !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] .order-detail-actions button {
+ background:linear-gradient(#292827,#141414) !important; border:1px solid #8d723e !important;
+ color:#fff !important; -webkit-text-fill-color:#fff !important;
+ box-shadow:inset 0 1px #ffffff18 !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] .order-detail-actions button:nth-of-type(1):not(:last-child) {border-color:#77704c !important}
+html body #root .pc-app[data-theme="dark-pro"] .order-detail-actions button:nth-last-child(2) {
+ background:#f5b722 !important; color:#1d1709 !important; -webkit-text-fill-color:#1d1709 !important;
+ border-color:#e1a11c !important; box-shadow:0 0 10px #f4ba2569 !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] .order-detail-actions button:hover:not(:disabled) {
+ filter:brightness(1.13);
+}
+html body #root .pc-app[data-theme="dark-pro"] :is(.order-detail-summary,.order-detail-comments,.order-detail-parts) {
+ background:linear-gradient(145deg,#1a1a19,#101011) !important;
+ border:1px solid #9c792c !important; border-radius:15px !important;
+ box-shadow:0 0 14px #e4a72235,inset 0 1px #ffd56355 !important;
+ margin-top:14px !important; padding:13px 14px !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] .order-detail-summary > div:first-child,
+html body #root .pc-app[data-theme="dark-pro"] .order-detail-comments > div:first-child,
+html body #root .pc-app[data-theme="dark-pro"] .order-detail-parts > p:first-child {
+ border-bottom:1px solid #665022 !important; padding-bottom:12px !important;
+ margin-bottom:12px !important; min-height:37px !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] .order-detail-summary > div:first-child::after,
+html body #root .pc-app[data-theme="dark-pro"] .order-detail-comments > div:first-child::after,
+html body #root .pc-app[data-theme="dark-pro"] .order-detail-parts > p:first-child::after {
+ content:"" !important; display:inline-block !important; width:27px !important; height:13px !important;
+ transform:skew(35deg) !important; border-left:7px solid #f3b51c !important;
+ border-right:7px solid #f3b51c !important; margin-left:10px !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] .order-detail-summary > div:first-child > p:first-child::before {
+ content:"▤"; display:inline-block; margin-right:9px; color:#ffbd23; font-size:20px; vertical-align:middle;
+}
+html body #root .pc-app[data-theme="dark-pro"] .order-detail-comments > div:first-child > p:first-child::before {
+ content:"▣"; display:inline-block; margin-right:9px; color:#ffbd23; font-size:20px; vertical-align:middle;
+}
+html body #root .pc-app[data-theme="dark-pro"] .order-detail-parts > p:first-child::before {
+ content:"🔧"; display:inline-block; margin-right:9px; font-size:18px; vertical-align:middle;
+}
+html body #root .pc-app[data-theme="dark-pro"] .order-detail-summary > div:nth-child(2) > div {
+ background:#222225 !important; border-color:#45433f !important; border-radius:9px !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] .order-detail-summary > div:nth-child(2) > div:has(.status-badge),
+html body #root .pc-app[data-theme="dark-pro"] .order-detail-summary > div:nth-child(2) > div:nth-child(5) {
+ background:linear-gradient(120deg,#48371c,#332b1d) !important;
+ border-color:#a47d29 !important; box-shadow:inset 0 0 10px #f4bb2319 !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] .order-detail-summary > div:nth-child(2) > div:nth-child(5) :is(span,div) {
+ color:#f8d279 !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] .order-detail-comments form input {
+ background:#0d0e11 !important; min-height:42px !important; border-color:#665632 !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] .order-detail-comments form label {
+ border-color:#a07c38 !important; color:#fff !important; background:#1b1b1b !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] .order-detail-comments form button[type="submit"] {
+ background:#f5b821 !important; color:#181208 !important; -webkit-text-fill-color:#181208 !important;
+ box-shadow:0 0 10px #f4b82280 !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] .order-detail-parts table thead {
+ background:#28251c !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] .order-detail-parts table thead th {
+ color:#f5d16b !important; -webkit-text-fill-color:#f5d16b !important;
+}
+@media(max-width:760px) {
+ html body #root .pc-app[data-theme="dark-pro"] .pc-page-card[data-page-title="Order Detail"] > .pc-page-heading {
+  min-height:110px !important; padding:12px 14px 12px 65px !important;
+ }
+ html body #root .pc-app[data-theme="dark-pro"] .pc-page-card[data-page-title="Order Detail"] > .pc-page-heading::after {
+  left:10px !important;font-size:34px !important;
+ }
+ html body #root .pc-app[data-theme="dark-pro"] .order-detail-hero-meta {padding-left:0;border-left:0}
+}
+}
