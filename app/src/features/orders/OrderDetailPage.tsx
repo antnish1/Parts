@@ -649,6 +649,7 @@ export function OrderDetailPage() {
           <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#0f4c81]">Order Summary</p>
           <p className="break-all text-sm font-semibold tracking-tight text-[#0f172a]">{order.final_order_no || order.order_no}</p>
           <span className="text-xs font-normal text-[#667085]">{formatDate(order.created_at)}</span>
+          <div className="order-detail-total-badges"><span>TOTAL ORDERED QTY: <strong>{totalQty}</strong></span><span>TOTAL VALUE: <strong>{formatMoney(totalValue)}</strong></span></div>
         </div>
 
         <div className="grid gap-x-8 gap-y-2 text-xs sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
