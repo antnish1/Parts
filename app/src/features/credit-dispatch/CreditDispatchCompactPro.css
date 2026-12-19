@@ -448,3 +448,42 @@
 .pc-app[data-theme='dark-pro'] .cd-pro .cd-pro-kpi-amount {color:#a9a9a9 !important;}
 .cd-pro .cd-pro-kpi:hover {color:#e0b22c !important;}
 @media(max-width:700px){.cd-pro .cd-pro-kpi-track{gap:17px;}.cd-pro .cd-pro-kpi-name,.cd-pro .cd-pro-kpi-count{font-size:12px !important;}}
+
+/* One visible outline per filter: remove decorative outer shells. */
+.pc-app[data-theme='dark-pro'] .cd-pro-toolbar > .cd-pro-search,
+.pc-app[data-theme='dark-pro'] .cd-pro-toolbar > .cd-pro-filter-select {
+  border:0 !important;
+  box-shadow:none !important;
+  outline:0 !important;
+  background:transparent !important;
+  padding:0 !important;
+}
+.pc-app[data-theme='dark-pro'] .cd-pro-toolbar > .cd-pro-search:focus-within,
+.pc-app[data-theme='dark-pro'] .cd-pro-toolbar > .cd-pro-filter-select:focus-within {
+  border:0 !important;
+  box-shadow:none !important;
+}
+.pc-app[data-theme='dark-pro'] .cd-pro-toolbar .cd-pro-search input,
+.pc-app[data-theme='dark-pro'] .cd-pro-toolbar .cd-pro-filter-select select {
+  height:54px !important;
+  min-height:54px !important;
+  box-sizing:border-box !important;
+  border:1px solid #565656 !important;
+  border-radius:11px !important;
+  background:#171717 !important;
+  box-shadow:none !important;
+  outline:0 !important;
+}
+.pc-app[data-theme='dark-pro'] .cd-pro-toolbar .cd-pro-search input {
+  padding:0 14px !important;
+}
+.pc-app[data-theme='dark-pro'] .cd-pro-toolbar .cd-pro-filter-select select {
+  padding:0 14px !important;
+  width:100% !important;
+}
+.pc-app[data-theme='dark-pro'] .cd-pro-toolbar .cd-pro-search input:focus,
+.pc-app[data-theme='dark-pro'] .cd-pro-toolbar .cd-pro-filter-select select:focus {
+  border-color:#f5c542 !important;
+  box-shadow:none !important;
+  outline:0 !important;
+}
