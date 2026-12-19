@@ -85,8 +85,8 @@ if (!source.includes('))}</div></div>\n      <div className="mb-2 grid grid-cols
 }
 
 // Text-only scroll tabs: retain the existing KPI map and click-to-filter handlers.
-const tabOrder = ['total', 'pending', 'processed', 'issued', 'approved', 'dispatched', 'partially_dispatched', 'received', 'partially_received', 'partially_issued', 'rejected', 'other'];
-const tabArrayStart = source.indexOf("['total', 'Total',");
+const tabOrder = ['all', 'pending', 'processed', 'issued', 'approved', 'dispatched', 'partially_dispatched', 'received', 'partially_received', 'partially_issued', 'rejected', 'other'];
+const tabArrayStart = source.indexOf("['all', 'Total',");
 if (tabArrayStart < 0) throw new Error('Track KPI tabs: missing Total KPI entry');
 const tabArrayEnd = source.indexOf('].map(([key, label, count, value])', tabArrayStart);
 if (tabArrayEnd < 0) throw new Error('Track KPI tabs: missing KPI map');
