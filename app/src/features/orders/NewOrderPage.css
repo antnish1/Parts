@@ -824,3 +824,8 @@ html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] > .
 @media(max-width:639px) {
   html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] > .pc-page-heading .pc-page-title {top:-3px;}
 }
+
+/* Remove duplicate upper horizontal rim; retain only the stepped tab outline. */
+html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form section.new-order-panel {
+  border-top:0 !important;
+}
