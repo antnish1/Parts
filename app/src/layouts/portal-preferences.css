@@ -187,3 +187,21 @@
     border-radius: 9999px !important;
   }
 }
+
+/* Keep the sidebar footer on the same mechanical texture as the navigation.
+   The footer must not paint a separate dark rectangle in light mode. */
+@media (min-width: 1024px) {
+  .pc-app .pc-sidebar .pc-sidebar-footer {
+    background: transparent !important;
+    background-image: none !important;
+    border-top: 0 !important;
+    box-shadow: none !important;
+    padding-top: 0 !important;
+  }
+  .pc-app .pc-sidebar .pc-sidebar-signout {
+    background: rgba(255, 255, 255, 0.88) !important;
+  }
+  .pc-app[data-theme='dark-pro'] .pc-sidebar .pc-sidebar-signout {
+    background: rgba(15, 23, 42, 0.82) !important;
+  }
+}
