@@ -7,23 +7,43 @@ function isChunkError(value: unknown) {
   return /Failed to fetch dynamically imported module|Importing a module script failed|ChunkLoadError|Loading chunk [^ ]+ failed|Failed to load module script|error loading dynamically imported module|Unable to preload CSS/i.test(message);
 }
 
-type State = { error: Error | null };
+type State = { error: Error | null; recovering?: boolean };
+const recoveryKey = 'pc-route-recovery';
 export class ChunkLoadRecovery extends Component<{ children: ReactNode }, State> {
   state: State = { error: null };
   static getDerivedStateFromError(error: Error): State { return { error }; }
   componentDidCatch(error: Error, info: ErrorInfo) {
     console.error('Parts Connect route failure', { kind: isChunkError(error) ? 'asset-loading' : 'runtime', path: location.pathname, error, componentStack: info.componentStack });
+    // Reload only on read-only list routes; preserve potentially unsaved forms.
+    if (isChunkError(error) && /^(\/credit-dispatch|\/approvals\/[^/]+|\/orders\/(track|delayed-vor|pending-issue)|\/inventory|\/reports)$/.test(location.pathname) && !location.pathname.includes('/review/')) this.recover();
   }
+  private timer?: number;
+  componentWillUnmount() { window.clearTimeout(this.timer); }
+  private recover = () => {
+    if (!navigator.onLine) return;
+    try {
+      const last = Number(sessionStorage.getItem(recoveryKey) || 0);
+      if (Date.now() - last < 120000) return;
+      sessionStorage.setItem(recoveryKey, String(Date.now()));
+    } catch { return; }
+    this.setState({ recovering: true });
+    this.timer = window.setTimeout(() => location.reload(), 900);
+  };
   render() {
     const { error } = this.state;
     if (!error) return this.props.children;
     const chunk = isChunkError(error);
     return (
-      <div role="alert" className="mx-auto mt-8 max-w-md rounded-xl border border-slate-200 bg-white p-6 text-center text-slate-800">
-        <p className="font-semibold">{chunk ? 'This page could not load its application files.' : 'This page encountered an unexpected error.'}</p>
-        <p className="mt-2 text-sm text-slate-500">{chunk ? 'Check your connection or reload to get the latest version.' : 'Try opening another page or reload to try again.'} Reloading may discard unsaved changes.</p>
-        <button type="button" className="mt-4 rounded-lg bg-blue-900 px-4 py-2 text-sm font-bold text-white" onClick={() => { if (window.confirm('Reload the portal? Unsaved changes may be lost.')) location.reload(); }}>Reload page</button>
-        {!chunk && <button type="button" className="ml-2 mt-4 rounded-lg border px-4 py-2 text-sm" onClick={() => this.setState({ error: null })}>Try again</button>}
+      <div className="pc-route-recovery">
+        <div role="alert" className="pc-route-recovery-notice">
+          <span>{this.state.recovering ? 'Reconnecting…' : 'Connection interrupted. Please try again.'}</span>
+          {!this.state.recovering && <button type="button" onClick={() => {
+            if (chunk) {
+              if (window.confirm('Refresh the portal? Unsaved changes may be lost.')) location.reload();
+            } else this.setState({ error: null });
+          }}>Retry</button>}
+        </div>
+        <PageSkeleton paused={!this.state.recovering} />
       </div>
     );
   }
