@@ -1,3 +1,4 @@
+import { useFullscreenPageSize } from '../../layouts/useFullscreenPageSize';
 import './ApprovalQueueReference.css';
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -70,6 +71,7 @@ function getOrderTotalValue(order: { total_value?: number | string | null }) {
 }
 
 export function ApprovalsPage() {
+  const fullscreenPageSize = useFullscreenPageSize(10);
   const navigate = useNavigate();
   const { role, profile } = useAuth();
   const { reviewOrderId = '' } = useParams();
@@ -125,9 +127,9 @@ export function ApprovalsPage() {
   }, [pendingOrders, search]);
 
   const visibleOrders = useMemo(() => filteredOrders.filter(order => (!typeFilter || order.order_type === typeFilter) && (!branchFilter || order.branch === branchFilter) && (!minValue || getOrderTotalValue(order) >= Number(minValue)) && (!maxValue || getOrderTotalValue(order) <= Number(maxValue))), [filteredOrders,typeFilter,branchFilter,minValue,maxValue]);
-  const totalPages = Math.max(1, Math.ceil(visibleOrders.length / 10));
+  const totalPages = Math.max(1, Math.ceil(visibleOrders.length / fullscreenPageSize));
   const currentPage = Math.min(page, totalPages);
-  const pageRows = visibleOrders.slice((currentPage - 1) * 10, currentPage * 10);
+  const pageRows = visibleOrders.slice((currentPage - 1) * fullscreenPageSize, currentPage * fullscreenPageSize);
   useEffect(() => { setPage(1); }, [search, reviewOrderId, typeFilter, branchFilter, minValue, maxValue]);
   const isBlockingAction = !!busyId;
   const blockingLabel = busyId.includes('reject')
@@ -352,7 +354,7 @@ export function ApprovalsPage() {
           {visibleOrders.length === 0 ? <p className="p-2.5 text-xs text-[#64748b]">No pending orders found.</p> : null}
         </div>
         <nav aria-label="Approval queue pagination" className="flex flex-wrap items-center justify-between gap-3 border-t border-[#e2e8f0] bg-[#f8fbff] px-3 py-3 text-xs text-[#172554]">
-          <span aria-live="polite">Showing {visibleOrders.length === 0 ? 0 : (currentPage - 1) * 10 + 1} – {Math.min(currentPage * 10, visibleOrders.length)} of {visibleOrders.length} entries</span>
+          <span aria-live="polite">Showing {visibleOrders.length === 0 ? 0 : (currentPage - 1) * fullscreenPageSize + 1} – {Math.min(currentPage * fullscreenPageSize, visibleOrders.length)} of {visibleOrders.length} entries</span>
           <div className="flex items-center overflow-hidden rounded-xl border border-[#e2e8f0] bg-white shadow-sm">
             <button type="button" aria-label="Previous page" className="min-h-9 min-w-9 px-2 font-bold disabled:opacity-35" disabled={currentPage <= 1} onClick={() => setPage(currentPage - 1)}>‹</button>
             {Array.from({ length: totalPages }, (_, index) => index + 1).map((pageNumber) => (
