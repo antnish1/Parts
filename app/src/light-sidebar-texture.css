@@ -37,3 +37,25 @@ html body #root .pc-app[data-theme="light-pro"][data-theme] .pc-sidebar :is(.pc-
     background-repeat: no-repeat !important;
   }
 }
+
+/* Custom route surfaces that do not use PageCard or the shared KPI class.
+   Keep image banners opt-out explicit; decorative KPI icons are not banners. */
+@media screen {
+  html body #root .pc-app[data-theme][data-theme] .pc-content :is(
+    .pd-page-heading, .pd-kpi, .cd-hero, .cd-pro-hero, .clp-hero, .clp-stat,
+    [data-testid="unified-issue-kpis"] > button,
+    [data-cd-theme="aging"] > .grid > div.rounded-3xl:has(> p:first-child + p:last-child),
+    [data-cd-theme="reports"] > .grid > div.rounded-3xl:has(> p:first-child + p:last-child),
+    [data-cd-theme="profile"] > .grid > div.rounded-3xl:has(> p:first-child + p:last-child)
+  ):not([data-active="true"]):not([aria-pressed="true"]):not([data-banner]):not([style*="background"]):not([class*="bg-[url"]):not(.pc-contrast-dark):not(.pc-contrast-dark *) {
+    background-image: var(--pc-summary-texture) !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+  }
+  /* These custom headers previously used white text on blue gradients. */
+  html body #root .pc-app[data-theme="light-pro"] .pc-content :is(.pd-page-heading,.cd-pro-hero,.clp-hero):not([data-banner]):not([style*="background"]):not([class*="bg-[url"]),
+  html body #root .pc-app[data-theme="light-pro"] .pc-content :is(.pd-page-heading,.cd-pro-hero,.clp-hero):not([data-banner]):not([style*="background"]):not([class*="bg-[url"]) :is(h1,.cd-pro-eyebrow,.clp-eyebrow,.clp-identity-copy p) {
+    color: #20384c !important;
+  }
+}
