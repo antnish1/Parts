@@ -77,11 +77,14 @@ replaceOnce(
   'fixed card width within scroller',
 );
 
-// Scope the extra closing tag to the KPI strip, not the search form.
-if (!source.includes('))}</div></div>\n      <div className="mb-2 grid grid-cols-2 gap-2 lg:grid-cols-')) {
-  const marker = '))}</div>\n      <div className="mb-2 grid grid-cols-2 gap-2 lg:grid-cols-';
-  if (!source.includes(marker)) throw new Error('Track KPI partial-status patch: KPI strip closing marker missing');
-  source = source.replace(marker, '))}</div></div>\n      <div className="mb-2 grid grid-cols-2 gap-2 lg:grid-cols-');
+// Close the KPI scroller independently of whether the header is before or after it.
+// Match the status-card map's end, not the following header layout.
+if (!source.includes('))}</div></div>')) {
+  const marker = '))}</div>';
+  const stripStart = source.indexOf('aria-label="Order status cards"');
+  const closingAt = source.indexOf(marker, stripStart);
+  if (stripStart < 0 || closingAt < 0) throw new Error('Track KPI partial-status patch: KPI strip closing marker missing');
+  source = source.slice(0, closingAt) + '))}</div></div>' + source.slice(closingAt + marker.length);
 }
 
 // Text-only scroll tabs: retain the existing KPI map and click-to-filter handlers.
