@@ -153,3 +153,12 @@ html body #root .pc-app[data-theme="dark-pro"][data-theme="dark-pro"] .pc-sideba
   background:rgba(20,20,20,.65)!important;
   color:#e5eef7!important;
 }
+
+/* Page heading strip: reuse the mechanical texture in the light theme only. */
+html body #root .pc-app[data-theme="light-pro"][data-theme="light-pro"] .pc-page-card > .pc-page-heading {
+  background-color:#f2f7fb!important;
+  background-image:linear-gradient(rgba(255,255,255,.82),rgba(255,255,255,.82)),url("/WhatsApp%20Image%202026-12-18%20at%2013.10.31.jpeg")!important;
+  background-size:auto,560px auto!important;
+  background-position:center,center!important;
+  background-repeat:no-repeat,repeat!important;
+}
