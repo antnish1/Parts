@@ -717,3 +717,19 @@ html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] for
   html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form .new-order-cancel,
   html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form .new-order-industrial-submit {min-height:40px !important;padding:8px 12px !important;}
 }
+
+/* Footer is a sibling of Parts Builder, not a child. Keep it full width and separate. */
+.pc-app [data-page-title="New Order"] form.new-order-form > .new-order-footer {
+  grid-column:1 / -1;
+  width:100%;
+  box-sizing:border-box;
+  margin:0 !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form > .new-order-footer {
+  margin:0 !important;
+  border-radius:19px !important;
+  min-height:65px !important;
+}
+@media(max-width:639px) {
+  html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form > .new-order-footer {margin:0 !important;}
+}
