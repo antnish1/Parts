@@ -186,3 +186,192 @@ html body #root .pc-app[data-theme][data-theme] section[data-page-title="Track O
 html body #root .pc-app[data-theme="dark-pro"][data-theme] section[data-page-title="Track Orders"] .track-reference .track-header-title {
   color:#f1f5f9 !important;
 }
+
+
+/* Reference redesign: faded mechanical texture, glass KPI grid and records.
+   Preserve the original filter elements, KPI buttons and table column headers. */
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] {
+  background-image:linear-gradient(rgb(246 250 253 / 82%),rgb(246 250 253 / 82%)),var(--pc-summary-texture) !important;
+  background-size:cover !important;
+  background-position:center top !important;
+  background-attachment:local !important;
+}
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference > div:has(> .track-date-filter) {
+  display:grid !important;
+  grid-template-columns:minmax(180px,1fr) minmax(180px,280px) minmax(135px,170px) minmax(105px,140px) !important;
+  align-items:center !important;
+  justify-content:stretch !important;
+  gap:10px !important;
+  min-height:72px !important;
+  padding:12px 14px !important;
+  border:1px solid rgb(185 205 224 / 45%) !important;
+  border-radius:12px !important;
+  margin-bottom:12px !important;
+  background-image:linear-gradient(rgb(255 255 255 / 76%),rgb(255 255 255 / 76%)),var(--pc-summary-texture) !important;
+  background-size:cover !important;
+  background-position:center !important;
+}
+html body #root .pc-app[data-theme] .track-reference .track-header-title {
+  display:flex !important;
+  align-items:center;
+  gap:9px;
+  min-width:0;
+  margin:0 !important;
+  font-size:17px !important;
+  font-weight:750 !important;
+  letter-spacing:-.03em !important;
+  line-height:1.15 !important;
+  color:#17344c !important;
+}
+html body #root .pc-app[data-theme] .track-reference .track-header-icon {
+  width:21px;
+  height:21px;
+  flex:none;
+  color:#008eaa;
+}
+html body #root .pc-app[data-theme] .track-reference > div:has(> .track-date-filter) > :is(input:not([type=date]),select,.track-date-filter) {
+  width:100% !important;
+  min-width:0 !important;
+  max-width:none !important;
+  grid-column:auto !important;
+  margin:0 !important;
+}
+html body #root .pc-app[data-theme] .track-reference > div:has(> .track-date-filter) > input[type=date] {
+  display:none !important;
+}
+/* The build pipeline supplies the full status KPI set. Keep every category. */
+html body #root .pc-app[data-theme] .track-reference > div:has(> button.pc-kpi-card) {
+  display:grid !important;
+  grid-template-columns:repeat(6,minmax(0,1fr)) !important;
+  grid-auto-flow:row !important;
+  grid-auto-rows:minmax(70px,auto) !important;
+  gap:10px !important;
+  margin-bottom:12px !important;
+}
+html body #root .pc-app[data-theme] .track-reference button.pc-kpi-card {
+  width:100% !important;
+  max-width:none !important;
+  min-width:0 !important;
+  height:100% !important;
+  min-height:70px !important;
+  padding:12px 14px !important;
+  border-radius:12px !important;
+  border:1px solid rgb(160 141 204 / 64%) !important;
+  background:rgb(255 255 255 / 60%) !important;
+  box-shadow:0 2px 7px rgb(64 53 115 / 12%) !important;
+  backdrop-filter:blur(8px);
+}
+html body #root .pc-app[data-theme] .track-reference button.pc-kpi-card:first-child {
+  grid-row:span 2;
+  min-height:150px !important;
+  background:linear-gradient(135deg,rgb(225 250 255 / 72%),rgb(237 225 255 / 65%)) !important;
+  border-color:rgb(75 178 200 / 66%) !important;
+}
+html body #root .pc-app[data-theme] .track-reference button.pc-kpi-card::after { opacity:.14 !important; }
+html body #root .pc-app[data-theme] .track-reference button.pc-kpi-card .pc-kpi-label {
+  font-size:11px !important;
+  font-weight:500 !important;
+  white-space:normal !important;
+}
+html body #root .pc-app[data-theme] .track-reference button.pc-kpi-card .pc-kpi-count {
+  font-size:22px !important;
+  font-weight:400 !important;
+  color:#35345e !important;
+}
+html body #root .pc-app[data-theme] .track-reference button.pc-kpi-card:first-child .pc-kpi-count {
+  font-size:38px !important;
+  color:#008eaa !important;
+}
+html body #root .pc-app[data-theme] .track-reference button.pc-kpi-card[data-active="true"] {
+  border-color:#31a9c4 !important;
+  background:linear-gradient(135deg,rgb(209 245 252 / 90%),rgb(224 213 255 / 88%)) !important;
+}
+html body #root .pc-app[data-theme] .track-reference button.pc-kpi-card[data-active="true"] :is(.pc-kpi-label,.pc-kpi-count) {
+  color:#18344e !important;
+}
+html body #root .pc-app[data-theme] .track-reference div:has(>table) {
+  border:1px solid rgb(183 200 217 / 65%) !important;
+  background:rgb(255 255 255 / 48%) !important;
+  backdrop-filter:blur(7px);
+  border-radius:12px !important;
+}
+html body #root .pc-app[data-theme="light-pro"] .track-reference table thead {
+  background:rgb(221 233 246 / 80%) !important;
+}
+html body #root .pc-app[data-theme="light-pro"] .track-reference table thead :is(th,button) {
+  color:#43536b !important;
+}
+html body #root .pc-app[data-theme="light-pro"] .track-reference table tbody tr:nth-child(n),
+html body #root .pc-app[data-theme="light-pro"] .track-reference table tbody tr:nth-child(n) td {
+  background:rgb(255 255 255 / 30%) !important;
+}
+html body #root .pc-app[data-theme="light-pro"] .track-reference table tbody tr:nth-child(n):hover,
+html body #root .pc-app[data-theme="light-pro"] .track-reference table tbody tr:nth-child(n):hover td {
+  background:rgb(230 245 252 / 67%) !important;
+}
+html body #root .pc-app[data-theme] .track-reference table tbody td {
+  border-bottom:1px solid rgb(163 184 204 / 34%) !important;
+}
+@media (max-width:1100px) {
+  html body #root .pc-app[data-theme] .track-reference > div:has(> button.pc-kpi-card) {
+    grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+  }
+  html body #root .pc-app[data-theme] .track-reference > div:has(> .track-date-filter) {
+    grid-template-columns:minmax(0,1fr) minmax(150px,1fr) minmax(120px,1fr) !important;
+  }
+  html body #root .pc-app[data-theme] .track-reference .track-header-title { grid-column:1/-1 !important; }
+}
+@media (max-width:640px) {
+  html body #root .pc-app[data-theme] .track-reference > div:has(> button.pc-kpi-card) {
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  }
+  html body #root .pc-app[data-theme] .track-reference > div:has(> .track-date-filter) {
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  }
+  html body #root .pc-app[data-theme] .track-reference > div:has(> .track-date-filter) > input:not([type=date]) {
+    grid-column:1/-1 !important;
+  }
+  html body #root .pc-app[data-theme] .track-reference button.pc-kpi-card:first-child {
+    grid-row:auto !important;
+    grid-column:1/-1 !important;
+    min-height:100px !important;
+  }
+}
+html body #root .pc-app[data-theme="dark-pro"] section[data-page-title="Track Orders"] {
+  background-image:linear-gradient(rgb(13 23 36 / 86%),rgb(13 23 36 / 86%)),var(--pc-summary-texture) !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] .track-reference > div:has(> .track-date-filter) {
+  background-image:linear-gradient(rgb(20 32 49 / 84%),rgb(20 32 49 / 84%)),var(--pc-summary-texture) !important;
+  border-color:rgb(113 139 169 / 38%) !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] .track-reference .track-header-title { color:#edf4ff !important; }
+html body #root .pc-app[data-theme="dark-pro"] .track-reference button.pc-kpi-card {
+  background:rgb(27 40 60 / 70%) !important;
+  border-color:rgb(142 123 192 / 60%) !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] .track-reference button.pc-kpi-card:first-child {
+  background:linear-gradient(135deg,rgb(19 78 95 / 70%),rgb(53 39 83 / 70%)) !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] .track-reference button.pc-kpi-card :is(.pc-kpi-label,.pc-kpi-count) {
+  color:#e3eaf8 !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] .track-reference button.pc-kpi-card:first-child .pc-kpi-count {
+  color:#76d7ee !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] .track-reference div:has(>table) {
+  background:rgb(22 33 50 / 68%) !important;
+  border-color:rgb(112 133 165 / 50%) !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] .track-reference table thead {
+  background:rgb(45 62 86 / 87%) !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] .track-reference table thead :is(th,button) {
+  color:#dbe7f5 !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] .track-reference table:not(.print-table) tbody tr:nth-child(n),
+html body #root .pc-app[data-theme="dark-pro"] .track-reference table:not(.print-table) tbody tr:nth-child(n) td {
+  background:rgb(26 39 57 / 42%) !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] .track-reference table:not(.print-table) tbody tr:nth-child(n):hover td {
+  background:rgb(49 66 88 / 70%) !important;
+}
