@@ -893,3 +893,39 @@ html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] for
   color:#a8adb0 !important;
   -webkit-text-fill-color:#a8adb0 !important;
 }
+
+/* Reference: compact black chrome Bulk Parts Upload pill, dark theme only. */
+html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form .new-order-builder-head .new-order-secondary.new-order-pulse-upload {
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:7px !important;
+  min-height:35px !important;
+  padding:6px 16px !important;
+  border:1px solid #65696b !important;
+  border-radius:999px !important;
+  background:linear-gradient(180deg,#27292a 0%,#111213 40%,#030404 100%) !important;
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+  font-size:12px !important;
+  font-weight:750 !important;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.23),0 1px 5px rgba(0,0,0,.65) !important;
+  animation:none !important;
+  cursor:pointer;
+}
+html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form .new-order-builder-head .new-order-secondary.new-order-pulse-upload > svg {
+  width:21px !important;
+  height:19px !important;
+  color:#fff !important;
+  fill:#fff;
+  stroke:#111;
+  stroke-width:2.5px;
+}
+html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form .new-order-builder-head .new-order-secondary.new-order-pulse-upload:hover {
+  background:linear-gradient(180deg,#353738,#17191a,#090a0b) !important;
+  border-color:#a3a5a6 !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form .new-order-builder-head .new-order-secondary.new-order-pulse-upload:focus-within {
+  outline:2px solid #ffd11a;
+  outline-offset:2px;
+}
