@@ -46,11 +46,9 @@ export class ChunkLoadRecovery extends Component<{ children: ReactNode }, State>
   render() {
     if (!this.state.error) return this.props.children;
     if (this.state.recovering) return <PageSkeleton />;
-    // No disruptive connection banner or Retry button. Keep an accessible,
-    // non-blocking terminal state rather than a skeleton that spins forever.
-    return <div role="status" aria-live="polite" className="pc-route-recovery">
-      <div className="pc-route-recovery-fallback">This page is temporarily unavailable. Your unsaved work has not been deliberately refreshed.</div>
-    </div>;
+    // Keep the same non-disruptive skeleton for both transient and terminal route failures.
+    // Preserve console diagnostics; never expose the raw recovery message in the UI.
+    return <PageSkeleton />;
   }
 }
 
