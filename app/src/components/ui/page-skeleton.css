@@ -4,3 +4,10 @@
 .pc-app[data-theme='dark-pro'] .pc-page-skeleton { background: #1b2638 !important; border-color: #34445d !important; }
 .pc-app[data-theme='dark-pro'] .pc-skeleton-block { background-image: linear-gradient(100deg,#2a3a50 8%,#3a4a60 38%,#2a3a50 68%); }
 @media (prefers-reduced-motion: reduce) { .pc-skeleton-block { animation: none; background: #e9eef5; } .pc-app[data-theme='dark-pro'] .pc-skeleton-block { background: #2a3a50; } }
+
+.pc-route-recovery-notice { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:8px 12px; margin-bottom:8px; border:1px solid #cbd5e1; border-radius:8px; background:#f8fafc; color:#334155; font-size:13px; }
+.pc-route-recovery-notice button { border:1px solid currentColor; border-radius:6px; padding:4px 12px; color:inherit; }
+.pc-page-skeleton[data-paused="true"] .pc-skeleton-block { animation:none; }
+.pc-app[data-theme="dark-pro"] .pc-route-recovery-notice { background:#111925!important; color:#e5edf6!important; border-color:#354454!important; }
+.pc-app[data-theme="dark-pro"] .pc-page-skeleton { background:#111925!important; border-color:#293746!important; }
+.pc-app[data-theme="dark-pro"] .pc-skeleton-block { background-image:linear-gradient(100deg,#1c2937 8%,#354454 38%,#1c2937 68%); }
