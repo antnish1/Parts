@@ -1,7 +1,7 @@
 import { PageIcon } from './PageIcon';
 import { Fragment, useEffect, useState } from 'react';
 import { ChevronDown, ChevronRight } from 'lucide-react';
-import { NavLink, useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import type { LucideIcon } from 'lucide-react';
 import { canAccessRoute, type UserRole } from '../auth/roleGuards';
 
@@ -46,12 +46,11 @@ function isChildRouteActive(to: string, pathname: string) {
   return pathname === to || pathname.startsWith(`${to}/`);
 }
 
-function SubmenuItem({ item, role, collapsed }: { item: NavItem; role?: UserRole; collapsed: boolean }) {
-  const location = useLocation();
+function SubmenuItem({ item, role, collapsed, activeTo }: { item: NavItem; role?: UserRole; collapsed: boolean; activeTo?: string }) {
   const Icon = item.desktopIcon ?? item.icon;
   const label = item.desktopLabel ?? item.label;
   const children = (item.children ?? []).filter((child) => shouldShowRoute(role, child.to));
-  const childActive = children.some((child) => isChildRouteActive(child.to, location.pathname));
+  const childActive = children.some((child) => child.to === activeTo);
   const [open, setOpen] = useState(childActive);
 
   useEffect(() => {
@@ -60,21 +59,22 @@ function SubmenuItem({ item, role, collapsed }: { item: NavItem; role?: UserRole
 
   if (collapsed) {
     const destination = children[0]?.to ?? item.to;
-    return <NavLink
+    return <Link
       to={destination}
       title={label}
+      aria-current={childActive ? 'page' : undefined}
       className={`pc-nav-link pc-sidebar-tab relative flex items-center justify-center rounded-md px-2 py-1 text-xs font-extrabold transition ${childActive ? 'bg-[#82C8E5] text-[#000080]' : 'text-[#d8e3ee] hover:bg-[#263244] hover:text-white'}`}
     >
       <PageIcon route={item.to} label={label} fallback={Icon} className="h-5 w-5" />
       {typeof item.badge === 'number' ? <span className="pc-nav-badge absolute right-1 top-1 h-2 w-2 rounded-full bg-[#dc2626]" /> : null}
-    </NavLink>;
+    </Link>;
   }
 
   return <div className="space-y-0.5">
     <button
       type="button"
       onClick={() => setOpen((value) => !value)}
-      className={`pc-nav-link pc-sidebar-tab ${childActive ? 'pc-sidebar-tab-selected' : ''} relative flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-xs font-extrabold transition ${childActive ? 'bg-[#82C8E5] text-[#000080]' : 'text-[#d8e3ee] hover:bg-[#263244] hover:text-white'}`}
+      className={`pc-nav-link pc-sidebar-tab relative flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-xs font-extrabold transition text-[#d8e3ee] hover:bg-[#263244] hover:text-white`}
       aria-expanded={open}
     >
       <PageIcon route={item.to} label={label} fallback={Icon} className="h-5 w-5" />
@@ -84,22 +84,29 @@ function SubmenuItem({ item, role, collapsed }: { item: NavItem; role?: UserRole
     </button>
     {open ? <div className="ml-5 space-y-0.5 border-l border-[#314158] pl-2">
       {children.map((child) => {
-        const active = isChildRouteActive(child.to, location.pathname);
-        return <NavLink
+        const active = child.to === activeTo;
+        return <Link
           key={child.to}
           to={child.to}
-          style={{ color: active ? '#0b4d8a' : '#ffffff' }}
+          aria-current={active ? 'page' : undefined}
           className={`pc-nav-submenu-link block rounded-md px-2 py-1.5 text-[11px] font-bold transition ${active ? 'bg-white' : 'hover:bg-[#263244]'}`}
-        >{child.label}</NavLink>;
+        >{child.label}</Link>;
       })}
     </div> : null}
   </div>;
 }
 
 export function RoleAwareNav({ items, role, collapsed = false }: RoleAwareNavProps) {
+  const { pathname } = useLocation();
   const visibleItems = items
     .filter((item) => shouldShowNavItem(role, item))
     .sort((left, right) => (left.desktopOrder ?? 999) - (right.desktopOrder ?? 999));
+
+  const activeTo = visibleItems.flatMap((item) => item.children?.length
+    ? item.children.filter((child) => shouldShowRoute(role, child.to))
+    : [item])
+    .filter((item) => isChildRouteActive(item.to, pathname))
+    .sort((left, right) => right.to.length - left.to.length)[0]?.to;
 
   return (
     <nav className="pc-nav mt-1.5 space-y-0.5">
@@ -109,12 +116,13 @@ export function RoleAwareNav({ items, role, collapsed = false }: RoleAwareNavPro
 
         return (
           <Fragment key={item.to}>
-            {item.children?.length ? <SubmenuItem item={item} role={role} collapsed={collapsed} /> : <NavLink
+            {item.children?.length ? <SubmenuItem item={item} role={role} collapsed={collapsed} activeTo={activeTo} /> : <Link
               to={item.to}
               title={collapsed ? label : undefined}
-              className={({ isActive }) =>
+              aria-current={item.to === activeTo ? 'page' : undefined}
+              className={
                 `pc-nav-link pc-sidebar-tab relative flex items-center rounded-md px-2 py-1 text-xs font-extrabold transition ${collapsed ? 'justify-center gap-0' : 'gap-2'} ${
-                  isActive ? 'pc-sidebar-tab-selected bg-[#82C8E5] text-[#000080]' : 'text-[#d8e3ee] hover:bg-[#263244] hover:text-white'
+                  item.to === activeTo ? 'pc-sidebar-tab-selected bg-[#82C8E5] text-[#000080]' : 'text-[#d8e3ee] hover:bg-[#263244] hover:text-white'
                 }`
               }
             >
@@ -122,7 +130,7 @@ export function RoleAwareNav({ items, role, collapsed = false }: RoleAwareNavPro
               {!collapsed ? <span className="min-w-0 flex-1 truncate">{label}</span> : null}
               {typeof item.badge === 'number' && !collapsed ? <span className="pc-nav-badge rounded-full bg-[#dc2626] px-1.5 py-0.5 text-[10px] font-black leading-none text-[#ffffff] shadow-sm">{item.badge}</span> : null}
               {typeof item.badge === 'number' && collapsed ? <span className="pc-nav-badge absolute right-1 top-1 h-2 w-2 rounded-full bg-[#dc2626]" /> : null}
-            </NavLink>}
+            </Link>}
           </Fragment>
         );
       })}
