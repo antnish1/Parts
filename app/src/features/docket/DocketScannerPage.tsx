@@ -1,3 +1,4 @@
+import { useFullscreenPageSize } from '../../layouts/useFullscreenPageSize';
 import { TablePagination } from '../../components/tables/TablePagination';
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { useAuth } from '../../auth/useAuth';
@@ -44,6 +45,7 @@ function isCustomerOrder(row: TestDocketRow) {
 }
 
 export function DocketScannerPage() {
+  const fullscreenPageSize = useFullscreenPageSize(15);
   const { profile, role } = useAuth();
   const canReceiveRow = (row: TestDocketRow) => Boolean(profile?.isActive && (role === 'admin' || role === 'developer' || (role === 'branch' && profile.branch?.trim().toUpperCase() === row.branch.trim().toUpperCase())));
   const [docketNo, setDocketNo] = useState('');
@@ -184,8 +186,8 @@ export function DocketScannerPage() {
   const isReceivingAll = busyId === '__all__';
   const showCustomerColumn = rows.some((row) => isCustomerOrder(row));
 
-  const currentPage = Math.min(page, Math.max(1, Math.ceil(rows.length / 15)));
-  const pageRows = rows.slice((currentPage - 1) * 15, currentPage * 15);
+  const currentPage = Math.min(page, Math.max(1, Math.ceil(rows.length / fullscreenPageSize)));
+  const pageRows = rows.slice((currentPage - 1) * fullscreenPageSize, currentPage * fullscreenPageSize);
   return (
     <PageCard eyebrow="Docket" title="Docket Scanner" description="" hideHeading>
       <div className="ds-reference">
