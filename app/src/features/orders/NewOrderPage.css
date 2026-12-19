@@ -1154,3 +1154,23 @@ html body #root .pc-app[data-theme="dark-pro"][data-theme] .pc-content section.p
     opacity:1 !important;
   }
 }
+
+/* JCB 100% visibility: no darkening, fading, transparency or clipping mask. */
+html body #root .pc-app[data-theme="dark-pro"][data-theme] .pc-content section.pc-page-card[data-page-title="New Order"] > header.pc-page-heading::before {
+  opacity:1 !important;
+  filter:none !important;
+  mix-blend-mode:normal !important;
+  background-blend-mode:normal !important;
+  -webkit-mask-image:none !important;
+  mask-image:none !important;
+  background-size:contain !important;
+  background-position:right center !important;
+}
+@media(max-width:639px) {
+  html body #root .pc-app[data-theme="dark-pro"][data-theme] .pc-content section.pc-page-card[data-page-title="New Order"] > header.pc-page-heading::before {
+    opacity:1 !important;
+    filter:none !important;
+    -webkit-mask-image:none !important;
+    mask-image:none !important;
+  }
+}
