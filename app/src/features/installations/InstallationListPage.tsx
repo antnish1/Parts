@@ -1,3 +1,4 @@
+import { useFullscreenPageSize } from '../../layouts/useFullscreenPageSize';
 import { useMemo, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNavigate, useSearchParams } from 'react-router-dom';
@@ -8,11 +9,11 @@ import { developerDeleteInstallationEntry } from '../../services/developerOverri
 import { INSTALLATION_VIEWER_PROFILE_ID, listInstallationEntries, type InstallationEntry, type InstallationStatus } from '../../services/installations.service';
 import { InstallationDeveloperDeleteDialog } from './InstallationDeveloperDeleteDialog';
 
-const PAGE_SIZE = 15;
 const normalizeBranch = (value?: string | null) => String(value ?? '').trim().toUpperCase().replace(/\s+/g, '_');
 const displayStatus = (value: InstallationStatus) => value === 'ACCEPTANCE_PENDING' ? 'Acceptance Pending' : value.charAt(0) + value.slice(1).toLowerCase();
 
 export function InstallationListPage() {
+  const PAGE_SIZE = useFullscreenPageSize(15);
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const { profile, session } = useAuth();
