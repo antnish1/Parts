@@ -1,3 +1,4 @@
+import { useFullscreenPageSize } from '../../layouts/useFullscreenPageSize';
 import { FormEvent, useMemo, useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Activity, Building2, CheckCircle2, ClipboardList, Code2, FileText, MessageSquare, Package, Plus, RefreshCw, Search, ShieldCheck, Users, UserRoundPlus, Pencil, ChevronLeft, ChevronRight, Clock, Zap, X, UserRoundX, UserRoundCheck } from 'lucide-react';
@@ -100,7 +101,8 @@ export function DeveloperWorkspacePage() {
         .some((value) => String(value ?? '').toLowerCase().includes(term))),
     );
   }, [profiles, profileSearch, profileBranchFilter, profileRoleFilter, profileActiveFilter]);
-  const profileLimit = profilePageSize === 'all' ? Math.max(1, matchingProfiles.length) : Number(profilePageSize);
+  const fullscreenProfileLimit = useFullscreenPageSize(Number(profilePageSize) || 25);
+  const profileLimit = profilePageSize === 'all' ? Math.max(1, matchingProfiles.length) : fullscreenProfileLimit;
   const totalProfilePages = Math.max(1, Math.ceil(matchingProfiles.length / profileLimit));
   const visibleProfilePage = Math.min(profilePage, totalProfilePages);
   const visibleProfiles = matchingProfiles.slice(
