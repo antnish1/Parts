@@ -438,3 +438,20 @@
  .pc-app[data-theme="dark-pro"] .order-detail-actions {width:100%}
 }
 }
+
+
+@media screen {
+.pc-app[data-theme="dark-pro"] .order-detail-summary > div:first-child {display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.pc-app[data-theme="dark-pro"] .order-detail-summary .order-detail-total-badges {display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.pc-app[data-theme="dark-pro"] .order-detail-summary .order-detail-total-badges > span {
+ display:inline-flex;align-items:center;gap:5px;padding:8px 12px;border-radius:22px;
+ border:1px solid #dba528;background:linear-gradient(#4b3919,#292116);
+ color:#f5e3b5 !important;font-size:11px;font-weight:700;
+ box-shadow:0 0 11px #eebc375c,inset 0 0 7px #f0bf302a;
+}
+.pc-app[data-theme="dark-pro"] .order-detail-summary .order-detail-total-badges strong {color:#ffd15a;font-size:13px}
+.pc-app[data-theme="light-pro"] .order-detail-summary .order-detail-total-badges {display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+.pc-app[data-theme="light-pro"] .order-detail-summary .order-detail-total-badges > span {
+ padding:5px 9px;border:1px solid #d9dee7;border-radius:8px;background:#f8fbff;color:#344054;font-size:11px;
+}
+}
