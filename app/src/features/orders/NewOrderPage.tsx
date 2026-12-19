@@ -119,7 +119,6 @@ export function NewOrderPage() {
       setForm(buildInitialForm(resetBranch));
       setItems([createDefaultItem()]);
       setOrderComment('');
-      setPartSearch('');
       if (activeDiaryDraft) {
         setActiveDiaryDraft(null);
         navigate('/orders/new', { replace: true, state: null });
