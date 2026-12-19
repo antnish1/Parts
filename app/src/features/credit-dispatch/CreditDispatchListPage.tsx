@@ -52,7 +52,7 @@ function KpiCard({ label, count, amount, icon: Icon, selected, onClick }: { labe
  const tone:Record<KpiKey,string> = {'Pending Accounts Approval':'ocean','Pending Manager Approval':'amber','Overdue':'amber','Pending Payment':'teal','Rejected':'coral','Closed':'mint','Correction':'slate','All':'navy'};
  return <button type="button" aria-pressed={selected} aria-label={`${label}: ${count} records, ${formatMoney(amount)} original credit`} title={`${label} · Original credit ${formatMoney(amount)}`}
   onClick={onClick} className={`cd-pro-kpi cd-pro-kpi--${tone[label]} ${selected?'cd-pro-kpi--active':''}`}>
-  <Icon aria-hidden="true" size={16} className="cd-pro-kpi-icon"/><span className="cd-pro-kpi-copy"><span className="cd-pro-kpi-name">{label}</span><strong className="cd-pro-kpi-count">{count}</strong><small className="cd-pro-kpi-amount">{formatMoney(amount)}</small></span>
+  <span className="cd-pro-kpi-copy"><span className="cd-pro-kpi-heading"><span className="cd-pro-kpi-name">{label}</span> <strong className="cd-pro-kpi-count">({count})</strong></span><small className="cd-pro-kpi-amount">{formatMoney(amount)}</small></span>
  </button>;
 }
 
