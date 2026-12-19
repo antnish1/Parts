@@ -93,3 +93,25 @@ html body #root .pc-app[data-theme="dark-pro"][data-theme] aside.pc-sidebar > .p
    letter-spacing:.01em;
  }
 }
+
+/* Override the legacy light-blue idle pill, not just its hover state.
+   Keep active-route styling intact. */
+@media(min-width:1024px) {
+ html body #root .pc-app[data-theme="light-pro"][data-theme] aside.pc-sidebar .pc-sidebar-tab:not(.pc-sidebar-tab-selected):not([aria-current="page"]),
+ html body #root .pc-app[data-theme="dark-pro"][data-theme] aside.pc-sidebar .pc-sidebar-tab:not(.pc-sidebar-tab-selected):not([aria-current="page"]),
+ html body #root .pc-app[data-theme] aside.pc-sidebar .pc-nav-submenu-link:not([aria-current="page"]) {
+   background:transparent!important;
+   background-color:transparent!important;
+   background-image:none!important;
+   border-color:transparent!important;
+   box-shadow:none!important;
+ }
+ html body #root .pc-app[data-theme] aside.pc-sidebar .pc-sidebar-tab:not(.pc-sidebar-tab-selected):not([aria-current="page"]):hover,
+ html body #root .pc-app[data-theme] aside.pc-sidebar .pc-nav-submenu-link:not([aria-current="page"]):hover {
+   background:transparent!important;
+   background-color:transparent!important;
+   background-image:none!important;
+   box-shadow:none!important;
+   transform:translateY(-2px);
+ }
+}
