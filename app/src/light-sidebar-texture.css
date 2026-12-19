@@ -77,3 +77,19 @@ html body #root .pc-app[data-theme="dark-pro"][data-theme] aside.pc-sidebar > .p
  html body #root .pc-app[data-theme] .pc-sidebar :is(.pc-nav-link,.pc-sidebar-tab,.pc-nav-submenu-link) {transition:none !important;}
  html body #root .pc-app[data-theme] .pc-sidebar :is(.pc-nav-link,.pc-sidebar-tab,.pc-nav-submenu-link):hover {transform:none !important;}
 }
+
+/* Transparent Parts Connect brand strip; stronger wordmark, retain logo and toggle. */
+@media(min-width:1024px) {
+ html body #root .pc-app[data-theme="light-pro"] .pc-sidebar .pc-sidebar-brand,
+ html body #root .pc-app[data-theme="dark-pro"] .pc-sidebar .pc-sidebar-brand {
+   background:transparent!important;
+   background-color:transparent!important;
+   background-image:none!important;
+   box-shadow:none!important;
+   border-color:transparent!important;
+ }
+ html body #root .pc-app[data-theme] .pc-sidebar .pc-sidebar-brand-title {
+   font-weight:850!important;
+   letter-spacing:.01em;
+ }
+}
