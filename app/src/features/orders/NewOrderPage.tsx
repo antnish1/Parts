@@ -311,7 +311,7 @@ export function NewOrderPage() {
   }
 
   return (
-    <PageCard eyebrow="Orders" title="New Order" description="Create branch order.">
+    <PageCard eyebrow="" title="New Order" description="Create branch order.">
       {activeDiaryDraft && <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 text-xs font-bold text-blue-900">
         <span>Prepared from Parts Diary · {activeDiaryDraft.links.length} shortage(s). Review the quantities and complete all required order details.</span>
         <button type="button" className="rounded-lg border border-blue-200 bg-white px-3 py-2" onClick={() => navigate('/parts/diary')}>Back to Diary</button>
