@@ -1048,3 +1048,7 @@ Use uniform white light-theme and dark surface record backgrounds, retaining hov
 
 ### New Order builder actions (2026-12-19)
 Remove the redundant footer Add Item button. Place Bulk Parts Upload immediately left of Add Part in the Parts Builder header, retaining the original file input, handler, disabled state and pulse. Add Part with empty search still adds a blank row. Footer retains total and Submit Order; preserve responsive layout and existing workflows.
+
+
+### 2026-12-19 — New Order JCB industrial dark reference
+The dark-pro Create New Order page uses a black/transparent industrial treatment scoped in `app/src/features/orders/NewOrderPage.css`: dark translucent cards with yellow metallic borders, yellow section icons/actions, dark readable fields and a JCB image header from existing `app/public/JCV.jpeg`. This is dark-theme-only; light-pro remains unchanged. Preserve all existing field placement, order submission, part/machine lookup, bulk upload, comments, totals, disabled states, and mobile layout. Do not replace the hero with the earlier Gemini image in dark mode. Verify desktop/mobile and both themes visually after deployment.
