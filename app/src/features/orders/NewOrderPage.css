@@ -1209,3 +1209,16 @@ html body #root .pc-app[data-theme][data-theme] .pc-content section.pc-page-card
 html body #root .pc-app[data-theme][data-theme] .pc-content section.pc-page-card[data-page-title="New Order"] form.new-order-form .new-order-comment-label {margin-bottom:8px!important;line-height:24px!important;}
 html body #root .pc-app[data-theme][data-theme] .pc-content section.pc-page-card[data-page-title="New Order"] form.new-order-form .new-order-comment textarea {height:84px!important;min-height:84px!important;padding:10px 14px 20px!important;line-height:20px!important;font-size:13px!important;resize:vertical!important;}
 html body #root .pc-app[data-theme][data-theme] .pc-content section.pc-page-card[data-page-title="New Order"] form.new-order-form .new-order-comment > span {bottom:8px!important;right:12px!important;}
+
+/* JCB excavator offset: shift the transparent cutout slightly left while
+   retaining its original size, opacity and dark textured header. */
+html body #root .pc-app[data-theme="dark-pro"][data-theme] .pc-content section.pc-page-card[data-page-title="New Order"] > header.pc-page-heading::before {
+  right: 44px !important;
+  left: auto !important;
+  background-position: right center !important;
+}
+@media(max-width:639px) {
+  html body #root .pc-app[data-theme="dark-pro"][data-theme] .pc-content section.pc-page-card[data-page-title="New Order"] > header.pc-page-heading::before {
+    right: 12px !important;
+  }
+}
