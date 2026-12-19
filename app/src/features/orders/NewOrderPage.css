@@ -939,3 +939,81 @@ html body #root .pc-app[data-theme="dark-pro"][data-theme] .pc-content section.p
   background-size:cover !important;
   background-repeat:no-repeat !important;
 }
+
+/* 2026-12-19 compact industrial JCB header reference.
+   Separate right-hand photo from black left title area, no cover crop. */
+html body #root .pc-app[data-theme="dark-pro"] .pc-content section.pc-page-card[data-page-title="New Order"] > header.pc-page-heading {
+  position:relative !important;
+  isolation:isolate !important;
+  min-height:82px !important;
+  padding:12px 24px 12px 83px !important;
+  display:flex !important;
+  align-items:center !important;
+  overflow:hidden !important;
+  background:#070809 !important;
+  border:0 !important;
+  border-bottom:1px solid rgba(255,194,0,.6) !important;
+  border-radius:0 !important;
+  box-shadow:inset 0 -2px 5px rgba(255,194,0,.2) !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] .pc-content section.pc-page-card[data-page-title="New Order"] > header.pc-page-heading::before {
+  content:"" !important;
+  position:absolute !important;
+  z-index:-1 !important;
+  inset:0 !important;
+  background:
+    linear-gradient(90deg,#050606 0%,#080909 34%,rgba(5,6,7,.82) 46%,rgba(5,6,7,.2) 67%,rgba(5,6,7,.2) 100%),
+    linear-gradient(135deg,transparent 43%,rgba(255,205,0,.12) 44%,rgba(255,205,0,.85) 45%,rgba(255,205,0,.95) 46%,transparent 48%),
+    url("/JCV.jpeg") right 43% / auto 220% no-repeat !important;
+  pointer-events:none !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] .pc-content section.pc-page-card[data-page-title="New Order"] > header.pc-page-heading::after {
+  content:"🔧" !important;
+  display:flex !important;
+  position:absolute !important;
+  left:19px !important;
+  top:50% !important;
+  transform:translateY(-50%) !important;
+  width:48px !important;
+  height:48px !important;
+  align-items:center !important;
+  justify-content:center !important;
+  font-size:37px !important;
+  line-height:1 !important;
+  filter:sepia(1) saturate(5) hue-rotate(355deg) drop-shadow(0 0 6px rgba(255,210,0,.8)) !important;
+  background:none !important;
+  pointer-events:none !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] .pc-content section.pc-page-card[data-page-title="New Order"] > header.pc-page-heading .pc-page-title {
+  position:relative !important;
+  top:-2px !important;
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+  font-size:clamp(19px,1.9vw,27px) !important;
+  letter-spacing:normal !important;
+  text-transform:none !important;
+  font-weight:850 !important;
+  text-shadow:0 2px 4px #000 !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] .pc-content section.pc-page-card[data-page-title="New Order"] > header.pc-page-heading .pc-page-title::after {
+  content:"";
+  display:inline-block;
+  width:1px;
+  height:32px;
+  margin-left:26px;
+  vertical-align:middle;
+  background:rgba(255,255,255,.75);
+}
+@media(max-width:639px) {
+  html body #root .pc-app[data-theme="dark-pro"] .pc-content section.pc-page-card[data-page-title="New Order"] > header.pc-page-heading {
+    min-height:68px !important;
+    padding:10px 9px 10px 52px !important;
+  }
+  html body #root .pc-app[data-theme="dark-pro"] .pc-content section.pc-page-card[data-page-title="New Order"] > header.pc-page-heading::after {
+    left:8px !important;width:35px !important;height:35px !important;font-size:28px !important;
+  }
+  html body #root .pc-app[data-theme="dark-pro"] .pc-content section.pc-page-card[data-page-title="New Order"] > header.pc-page-heading::before {
+    background:linear-gradient(90deg,#050606 0%,rgba(5,6,7,.92) 45%,rgba(5,6,7,.25) 100%),url("/JCV.jpeg") right center / auto 150% no-repeat !important;
+  }
+  html body #root .pc-app[data-theme="dark-pro"] .pc-content section.pc-page-card[data-page-title="New Order"] > header.pc-page-heading .pc-page-title::after {display:none;}
+}
