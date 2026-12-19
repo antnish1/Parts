@@ -8,6 +8,7 @@ export type TestOrder = {
   branch: string;
   order_type: string;
   order_for: string;
+  warranty_status?: string | null;
   machine_no: string | null;
   customer_name: string | null;
   status: string;

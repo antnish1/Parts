@@ -31,3 +31,10 @@ html body #root .approval-reference :is(.pc-kpi-card,.pc-status-badge,table td s
 html body #root .approval-reference :is(.pc-kpi-card,.pc-status-badge,table td span.inline-flex,button):active:not(:disabled){animation:none;transform:scale(.9)}
 @media(prefers-reduced-motion:reduce){html body #root .approval-reference :is(.pc-kpi-card,.pc-status-badge,table td span.inline-flex,button){animation:none!important;transition:none!important;transform:none!important}}
 @media(max-width:700px){html body #root .approval-reference .pc-kpi-card{padding-right:48px!important;min-height:90px!important}html body #root .approval-reference .pc-kpi-card::after{width:40px;height:40px;right:4px}html body #root .approval-reference .pc-kpi-card .pc-kpi-value{font-size:11px!important}}
+
+.approval-group-tabs {display:flex;gap:24px;align-items:center;margin-bottom:8px;border-bottom:1px solid #8884;}
+.approval-group-tabs button {padding:8px 4px;border:0;border-bottom:2px solid transparent;background:transparent;color:inherit;font-size:13px;font-weight:600;}
+.approval-group-tabs button[aria-pressed="true"] {border-bottom-color:#078ca2;color:#078ca2;}
+.pc-app[data-theme="dark-pro"] .approval-group-tabs button {color:#eee!important;background:transparent!important;}
+.pc-app[data-theme="dark-pro"] .approval-group-tabs button span {color:#ffd000!important;}
+.pc-app[data-theme="dark-pro"] .approval-group-tabs button[aria-pressed="true"] {border-bottom-color:#ffd000!important;}
