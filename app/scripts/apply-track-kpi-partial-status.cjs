@@ -84,5 +84,20 @@ if (!source.includes('))}</div></div>\n      <div className="mb-2 grid grid-cols
   source = source.replace(marker, '))}</div></div>\n      <div className="mb-2 grid grid-cols-2 gap-2 lg:grid-cols-');
 }
 
+// Text-only scroll tabs: retain the existing KPI map and click-to-filter handlers.
+const tabOrder = ['total', 'pending', 'processed', 'issued', 'approved', 'dispatched', 'partially_dispatched', 'received', 'partially_received', 'partially_issued', 'rejected', 'other'];
+const tabArrayStart = source.indexOf("['total', 'Total',");
+if (tabArrayStart < 0) throw new Error('Track KPI tabs: missing Total KPI entry');
+const tabArrayEnd = source.indexOf('].map(([key, label, count, value])', tabArrayStart);
+if (tabArrayEnd < 0) throw new Error('Track KPI tabs: missing KPI map');
+const tabArrayText = source.slice(tabArrayStart, tabArrayEnd);
+const entryRegex = /\['([^']+)',\s*'([^']+)',\s*counts\.([a-z_]+),\s*kpiValues\.([a-z_]+)\],?/g;
+const entries = [...tabArrayText.matchAll(entryRegex)];
+if (entries.length !== tabOrder.length) throw new Error('Track KPI tabs: expected 12 status entries, found ' + entries.length);
+const byKey = new Map(entries.map((match) => [match[1], match[0].replace(/,$/, '')]));
+if (tabOrder.some((key) => !byKey.has(key))) throw new Error('Track KPI tabs: status key mismatch');
+const newArray = tabOrder.map((key) => byKey.get(key)).join(',\n        ') + ',\n      ';
+source = source.slice(0, tabArrayStart) + newArray + source.slice(tabArrayEnd);
+
 fs.writeFileSync(filePath, source);
 console.log('Track Orders partial-status KPI cards and horizontal scrolling applied.');
