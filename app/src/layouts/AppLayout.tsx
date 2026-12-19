@@ -89,9 +89,9 @@ export function AppLayout() {
   const normalizedBranch = (profile?.branch ?? '').trim().replace(/\s+/g, '_').toUpperCase();
   const isJabalpurParts = normalizedBranch === 'JABALPUR_PARTS';
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
-  // Start each new portal session in Dark Theme, regardless of the previously saved preference.
+  // Start each new portal session in Light Theme, regardless of the previously saved preference.
   // Users may still switch themes manually while using the portal.
-  const [theme, setTheme] = useState<ThemePreference>('dark');
+  const [theme, setTheme] = useState<ThemePreference>('light');
   const [layout, setLayout] = useState<LayoutPreference>(() => localStorage.getItem('pc-layout-preference') === 'top' ? 'top' : 'sidebar');
   const [systemDark, setSystemDark] = useState(() => window.matchMedia('(prefers-color-scheme: dark)').matches);
   useEffect(() => {
