@@ -544,14 +544,14 @@ export function OrderDetailPage() {
   }
 
   return (
-    <PageCard eyebrow="Orders" title="Order Detail" description="Shared order review workspace.">
+    <PageCard eyebrow="Orders" title="Order Detail" description="Shared order review workspace." headerAction={<div className="order-detail-hero-meta"><span className="order-detail-hero-number">{order.final_order_no || order.order_no}</span><span className="order-detail-hero-date">{formatDate(order.created_at)}</span><span className="order-detail-hero-tag">ORDERS</span></div>}>
       <BlockingActionOverlay show={isBlockingAction} label={blockingLabel} />
 
       <div className="order-detail-actions no-print mb-2 flex flex-wrap items-center gap-2 rounded-lg border border-[#d9dee7] bg-white px-2.5 py-2">
         {canProcess ? <input className="h-8 w-48 rounded-md border border-[#cfd8e3] bg-white px-2.5 text-xs font-medium uppercase text-[#0f172a] outline-none focus:border-[#0f4c81]" placeholder="DBMS Order No." value={processReference} onChange={(event) => setProcessReference(event.target.value)} disabled={isBlockingAction} /> : null}
         {canProcess ? <button type="button" className="h-8 rounded-md border border-[#cfd8e3] bg-white px-3 text-xs font-medium text-[#0f172a] hover:bg-[#f3f8ff] disabled:opacity-50" disabled={isBlockingAction} onClick={() => void runProcessAction()}>{busyAction === 'process' ? 'Processing' : 'Process'}</button> : null}
-        {canApprove ? <button type="button" className="h-8 rounded-md border border-[#b7d7c3] bg-white px-3 text-xs font-medium text-[#14532d] hover:bg-[#f0fdf4] disabled:opacity-50" disabled={isBlockingAction} onClick={() => void runApprovalAction('approve')}>Approve</button> : null}
-        {canApprove ? <button type="button" className="h-8 rounded-md border border-[#f2c8c8] bg-white px-3 text-xs font-medium text-[#b42318] hover:bg-[#fff1f3] disabled:opacity-50" disabled={isBlockingAction} onClick={() => void runApprovalAction('reject')}>Reject</button> : null}
+        {canApprove ? <button type="button" className="order-detail-approve h-8 rounded-md border border-[#b7d7c3] bg-white px-3 text-xs font-medium text-[#14532d] hover:bg-[#f0fdf4] disabled:opacity-50" disabled={isBlockingAction} onClick={() => void runApprovalAction('approve')}>Approve</button> : null}
+        {canApprove ? <button type="button" className="order-detail-reject h-8 rounded-md border border-[#f2c8c8] bg-white px-3 text-xs font-medium text-[#b42318] hover:bg-[#fff1f3] disabled:opacity-50" disabled={isBlockingAction} onClick={() => void runApprovalAction('reject')}>Reject</button> : null}
         <button type="button" className="h-8 rounded-md border border-[#cfd8e3] bg-white px-3 text-xs font-medium text-[#0f172a] hover:bg-[#f3f8ff]" disabled={isBlockingAction} onClick={downloadOrderWorkbook}>Download</button>
         <button type="button" className="h-8 rounded-md border border-[#cfd8e3] bg-white px-3 text-xs font-medium text-[#0f172a] hover:bg-[#f3f8ff]" disabled={isBlockingAction} onClick={() => window.print()}>Print</button>
         <button type="button" className="h-8 rounded-md border border-[#cfd8e3] bg-white px-3 text-xs font-medium text-[#0f172a] hover:bg-[#f3f8ff]" disabled={isBlockingAction} onClick={() => document.getElementById('order-comments')?.scrollIntoView({ behavior: 'smooth' })}>Comment</button>
