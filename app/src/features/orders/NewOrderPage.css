@@ -815,3 +815,12 @@ html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] for
       linear-gradient(90deg,rgba(104,102,82,.72),rgba(30,33,32,.35)) 194px 36px / calc(100% - 194px) 1px no-repeat !important;
   }
 }
+
+/* Raise the Create New Order heading slightly to match the reference, dark only. */
+html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] > .pc-page-heading .pc-page-title {
+  position:relative;
+  top:-5px;
+}
+@media(max-width:639px) {
+  html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] > .pc-page-heading .pc-page-title {top:-3px;}
+}
