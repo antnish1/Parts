@@ -10,6 +10,42 @@ Default branch: `main`
 
 ---
 
+## AI agent usage and GitHub review budget (2026-12-19)
+
+> **MANDATORY FOR ALL CODING AGENTS — COST CONTROL WITHOUT REDUCING SAFETY**
+>
+> The user has disabled automatic Codex GitHub code review at repository and personal settings level. Keep it disabled. This instruction governs discretionary agent behavior; it cannot enforce platform plan limits or override repository-required checks.
+
+### Default: targeted investigation and minimal context
+- Begin every task in **targeted mode**. Reuse relevant context already obtained in this task and inspect the smallest set of affected files/functions before widening scope.
+- Read applicable agent instructions once per task. Do not repeatedly retrieve AGENTS.md, repository-wide listings, complete histories, full logs, or unrelated files.
+- Prefer specific paths, targeted search, relevant diffs, and focused queries; do not pull complete large files when a small relevant range is sufficient.
+- Expand investigation only when the evidence, dependencies, or severity of the issue requires it. Never pretend a partial inspection is a complete audit.
+- Avoid duplicate tool calls, repeated builds on unchanged code, multiple agents inspecting the same code, and unrequested lengthy narrative reports.
+
+### GitHub/Codex review controls — default OFF
+- **Do not initiate automatic, exhaustive, whole-repository, or repetitive AI code reviews** for routine tasks. Do not call `@codex review`, request an additional AI reviewer, or enable automatic review settings unless the user explicitly requests it.
+- A request to **fix, implement, commit, merge, or deploy is NOT a request for a full GitHub code review**.
+- For normal changes, validate affected diffs and tests yourself; do not launch a separately metered GitHub review as a standard step.
+- For changes to authentication, RLS, permissions, security, finances/payments, order approval state, migrations, destructive writes, or other high-risk behavior, perform sufficiently thorough **focused** code and data-integrity checks. Explain when wider inspection is required. Ask before initiating an additional plan-consuming full AI review.
+- Do not bypass mandatory CI, branch protection, required human reviews, or necessary security checks. GitHub automatic review switches are controlled in ChatGPT/Codex settings, not by this file.
+
+### Efficient task execution and verification
+1. Identify scope and affected files; inspect only relevant implementation and dependencies.
+2. Make the smallest safe change while preserving existing workflows, roles, production data, build patch scripts, and mobile behavior.
+3. Run the narrowest meaningful checks first. Escalate to broader tests/builds when shared code or risk warrants it; never sacrifice critical verification to save usage.
+4. When asked to merge/deploy, use applicable required checks and verify the resulting commit/deployment. Do **not** initiate an optional full AI review.
+5. Report concisely: **Changed / Validated / Review scope / Merge or deployment status / Remaining risks**. Do not claim unperformed work succeeded.
+
+### Review effort guide
+- **Routine** (CSS, icons, copy, local UI): relevant files + focused checks; no separate AI review.
+- **Moderate** (shared components, business logic, API integration): relevant dependencies + regression tests; no automatic full AI review.
+- **Critical** (DB/RLS/auth/payments/migrations/security): complete necessary impact and rollback checks, scoped testing and escalation; separate full AI review only with explicit user authorization.
+
+**Operating principle: minimum necessary repository context and review calls; preserve correctness, critical validation, and established product behavior.**
+
+---
+
 ## 1. Project identity and purpose
 
 **Parts Connect Portal** is Frontier Commercial Vehicles' internal parts/order operations portal. It supports branch order entry, approvals, admin processing, order tracking, delayed/VOR tracking, pending-issue management, installations/Engine & Breaker workflows, inventory, reports, docket scanning, credit dispatch, customer ledgers/aging, user management, and developer/admin functions.
