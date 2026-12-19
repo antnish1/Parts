@@ -404,3 +404,47 @@
  .pc-app[data-theme='dark-pro'] .cd-pro-toolbar > .cd-pro-branch,
  .pc-app[data-theme='dark-pro'] .cd-pro-toolbar > .cd-pro-sort {min-width:0 !important;}
 }
+
+/* Flat horizontal status tabs: count alongside label, amount on next line. */
+.cd-pro .cd-pro-kpi-scroll {
+  background:transparent !important;
+  border:0 !important;
+  border-bottom:1px solid #484848 !important;
+  padding:4px 10px 0 !important;
+  overflow-x:auto;
+}
+.cd-pro .cd-pro-kpi-track {display:flex;align-items:stretch;gap:22px;min-width:max-content;}
+.cd-pro .cd-pro-kpi,
+.pc-app[data-theme='dark-pro'] .cd-pro .cd-pro-kpi,
+.pc-app[data-theme='dark-pro'] .cd-pro .cd-pro-kpi--active {
+  display:block !important;
+  width:auto !important;
+  min-width:0 !important;
+  min-height:0 !important;
+  flex:0 0 auto !important;
+  padding:9px 2px 12px !important;
+  border:0 !important;
+  border-bottom:2px solid transparent !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  background-image:none !important;
+  box-shadow:none !important;
+  text-align:left !important;
+}
+.cd-pro .cd-pro-kpi--active,
+.pc-app[data-theme='dark-pro'] .cd-pro .cd-pro-kpi--active {
+  border-bottom-color:#f5c542 !important;
+  box-shadow:none !important;
+}
+.cd-pro .cd-pro-kpi-copy {display:flex !important;flex-direction:column !important;gap:4px !important;}
+.cd-pro .cd-pro-kpi-heading {display:flex;align-items:baseline;gap:4px;white-space:nowrap;}
+.cd-pro .cd-pro-kpi-name {display:inline !important;overflow:visible !important;font-size:13px !important;line-height:19px !important;font-weight:550 !important;color:inherit !important;}
+.cd-pro .cd-pro-kpi-count {display:inline !important;font-size:13px !important;line-height:19px !important;font-weight:550 !important;color:inherit !important;}
+.cd-pro .cd-pro-kpi-amount {display:block !important;font-size:12px !important;line-height:16px !important;font-weight:500 !important;color:#858585 !important;}
+.cd-pro .cd-pro-kpi {color:#454545 !important;}
+.cd-pro .cd-pro-kpi--active {color:#171717 !important;}
+.pc-app[data-theme='dark-pro'] .cd-pro .cd-pro-kpi {color:#d2d2d2 !important;}
+.pc-app[data-theme='dark-pro'] .cd-pro .cd-pro-kpi--active {color:#fff !important;}
+.pc-app[data-theme='dark-pro'] .cd-pro .cd-pro-kpi-amount {color:#a9a9a9 !important;}
+.cd-pro .cd-pro-kpi:hover {color:#e0b22c !important;}
+@media(max-width:700px){.cd-pro .cd-pro-kpi-track{gap:17px;}.cd-pro .cd-pro-kpi-name,.cd-pro .cd-pro-kpi-count{font-size:12px !important;}}
