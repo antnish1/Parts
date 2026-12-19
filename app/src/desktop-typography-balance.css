@@ -82,3 +82,30 @@
     font-weight: 700 !important;
   }
 }
+
+/* Portal typography contract: match the Credit Dispatch list heading's existing
+   desktop light override and its native responsive typography in other modes. */
+html body #root .pc-app[data-theme] .pc-sidebar,
+html body #root .pc-app[data-theme] .pc-sidebar * {
+  font-weight: 400 !important;
+}
+
+html body #root .pc-app[data-theme] .pc-content :is(h1, .pc-page-title, .track-header-title, .pc-desktop-title):not(:is([role="dialog"], dialog, .cd-pro-drawer, .print-table) *) {
+  font-family: Inter, "Segoe UI", system-ui, sans-serif !important;
+  font-size: 17px !important;
+  font-weight: 750 !important;
+  letter-spacing: -.03em !important;
+  line-height: 1.15 !important;
+}
+@media (max-width: 640px) {
+  html body #root .pc-app[data-theme] .pc-content :is(h1, .pc-page-title, .track-header-title, .pc-desktop-title):not(:is([role="dialog"], dialog, .cd-pro-drawer, .print-table) *) {
+    font-size: 16px !important;
+  }
+}
+@media (min-width: 1024px) {
+  html body #root .pc-app[data-theme="light-pro"] .pc-content :is(h1, .pc-page-title, .track-header-title, .pc-desktop-title):not(:is([role="dialog"], dialog, .cd-pro-drawer, .print-table) *) {
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    line-height: 20px !important;
+  }
+}
