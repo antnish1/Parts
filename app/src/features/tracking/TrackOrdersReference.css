@@ -436,3 +436,131 @@ html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order sta
     min-height:100px !important;
   }
 }
+
+
+/* Track Orders compact two-row status layout, using the existing approved 3D
+   PNG artwork prepared by app/scripts/prepare-3d-icons.cjs. */
+@media (min-width:1101px) {
+  html body #root .pc-app[data-theme] .track-reference > div:has(> .track-date-filter) {
+    grid-template-columns:max-content minmax(180px,320px) minmax(0,1fr) minmax(140px,190px) minmax(115px,160px) !important;
+    justify-content:stretch !important;
+    gap:12px !important;
+  }
+  html body #root .pc-app[data-theme] .track-reference > div:has(> .track-date-filter) > select {
+    grid-column:4 !important;
+  }
+  html body #root .pc-app[data-theme] .track-reference > div:has(> .track-date-filter) > .track-date-filter {
+    grid-column:5 !important;
+  }
+}
+html body #root .pc-app[data-theme] .track-reference > div:has(> .track-date-filter) {
+  background-image:linear-gradient(rgb(255 255 255 / 90%),rgb(255 255 255 / 90%)),var(--pc-summary-texture) !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] .track-reference > div:has(> .track-date-filter) {
+  background-image:linear-gradient(rgb(20 32 49 / 90%),rgb(20 32 49 / 90%)),var(--pc-summary-texture) !important;
+}
+html body #root .pc-app[data-theme] .track-reference .track-header-icon {
+  width:27px !important;
+  height:27px !important;
+  object-fit:contain;
+  background:transparent;
+}
+html body #root .pc-app[data-theme] .track-reference > div:has(> .track-date-filter) > :is(input:not([type=date]),select,.track-date-filter) {
+  height:44px !important;
+  min-height:44px !important;
+}
+html body #root .pc-app[data-theme] .track-reference .track-date-trigger {
+  height:44px !important;
+  min-height:44px !important;
+}
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div {
+  grid-template-columns:repeat(6,minmax(0,1fr)) !important;
+  grid-template-rows:repeat(2,minmax(76px,auto)) !important;
+  grid-auto-flow:row !important;
+}
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card:first-child {
+  grid-column:auto !important;
+  grid-row:auto !important;
+  min-height:76px !important;
+  background:linear-gradient(135deg,rgb(225 250 255 / 72%),rgb(237 225 255 / 65%)) !important;
+}
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card {
+  display:grid !important;
+  grid-template-columns:36px minmax(0,1fr) max-content !important;
+  grid-template-rows:1fr !important;
+  align-items:center !important;
+  justify-items:stretch !important;
+  column-gap:7px !important;
+  padding:10px 10px !important;
+  min-height:76px !important;
+  height:100% !important;
+  text-align:left !important;
+}
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card::after {
+  content:"" !important;
+  position:static !important;
+  display:block !important;
+  grid-column:1 !important;
+  grid-row:1 !important;
+  width:36px !important;
+  height:40px !important;
+  opacity:1 !important;
+  background:var(--track-art) center / contain no-repeat !important;
+  filter:drop-shadow(0 2px 2px rgb(0 0 0 / 13%));
+}
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card .pc-kpi-label {
+  grid-column:2 !important;
+  grid-row:1 !important;
+  min-width:0 !important;
+  font-size:10px !important;
+  font-weight:500 !important;
+  line-height:1.2 !important;
+  white-space:normal !important;
+  overflow-wrap:anywhere;
+}
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card .pc-kpi-count {
+  grid-column:3 !important;
+  grid-row:1 !important;
+  justify-self:end !important;
+  font-size:20px !important;
+  font-weight:400 !important;
+  line-height:1.15 !important;
+  white-space:nowrap !important;
+}
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card:first-child .pc-kpi-count {
+  font-size:24px !important;
+}
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card .pc-kpi-value {
+  display:none !important;
+}
+@media (max-width:1100px) and (min-width:641px) {
+  html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div {
+    grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+    grid-template-rows:none !important;
+  }
+  html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card:first-child {
+    grid-column:auto !important;
+    grid-row:auto !important;
+    min-height:76px !important;
+  }
+}
+@media (max-width:640px) {
+  html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div {
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    grid-template-rows:none !important;
+  }
+  html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card:first-child {
+    grid-column:auto !important;
+    grid-row:auto !important;
+    min-height:76px !important;
+  }
+  html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card {
+    grid-template-columns:28px minmax(0,1fr) max-content !important;
+    column-gap:4px !important;
+    padding:8px !important;
+  }
+  html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card::after {
+    width:28px !important;
+    height:32px !important;
+  }
+}
