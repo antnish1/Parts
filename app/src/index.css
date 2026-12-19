@@ -691,3 +691,57 @@ html::-webkit-scrollbar, body::-webkit-scrollbar,
   color: #ffffff !important;
   stroke: #ffffff !important;
 }
+
+/* Dark theme: table surfaces remain solid black even with zero or one row.
+   Keep light mode, dialogs, print tables and mobile card layouts unchanged. */
+@media (min-width: 768px) {
+  .pc-app[data-theme='dark-pro'] :is(
+    .responsive-card-table-shell,
+    .cd-pro-table-viewport,
+    .table-container,
+    .table-wrapper,
+    .table-responsive,
+    .overflow-x-auto:has(> table:not(.print-table)),
+    .overflow-auto:has(> table:not(.print-table))
+  ) {
+    background-color: #08090b !important;
+  }
+  .pc-app[data-theme='dark-pro'] :is(
+    .responsive-card-table-shell,
+    .cd-pro-table-viewport,
+    .table-container,
+    .table-wrapper,
+    .table-responsive
+  ):has(table:not(.print-table)) {
+    min-height: 220px;
+  }
+  .pc-app[data-theme='dark-pro'] table:not(.print-table) {
+    background-color: #08090b !important;
+  }
+  .pc-app[data-theme='dark-pro'] table:not(.print-table) tbody {
+    background-color: #08090b !important;
+  }
+}
+/* Credit Dispatch is a full-height workspace, not a table floating above a navy void. */
+.pc-app[data-theme='dark-pro'] .cd-pro-workspace {
+  background-color: #08090b !important;
+  min-height: max(420px, calc(100dvh - 355px));
+  display: flex;
+  flex-direction: column;
+}
+.pc-app[data-theme='dark-pro'] .cd-pro-workspace .cd-pro-table-viewport {
+  background-color: #08090b !important;
+  flex: 1 1 auto;
+}
+.pc-app[data-theme='dark-pro'] .cd-pro-workspace .cd-pro-empty,
+.pc-app[data-theme='dark-pro'] .cd-pro-workspace .cd-pro-loading {
+  background-color: #08090b !important;
+  color: #cbd5e1 !important;
+  flex: 1 1 auto;
+  display: grid;
+  place-content: center;
+}
+.pc-app[data-theme='dark-pro'] .cd-pro-workspace nav[aria-label='Credit dispatch pagination'] {
+  margin-top: auto;
+  background-color: #08090b !important;
+}
