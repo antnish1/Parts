@@ -168,3 +168,28 @@
   opacity:.65;
   cursor:not-allowed;
 }
+
+/* Read-only / workflow-blocked fields: muted grey, no lock icons. */
+.pc-app [data-page-title="New Order"] form.new-order-form input[readonly],
+.pc-app [data-page-title="New Order"] form.new-order-form input:disabled,
+.pc-app [data-page-title="New Order"] form.new-order-form select:disabled,
+.pc-app [data-page-title="New Order"] form.new-order-form textarea:disabled {
+  background:#e9edf1 !important;
+  color:#64748b !important;
+  border-color:#d6dde4 !important;
+  box-shadow:none !important;
+  cursor:not-allowed;
+  opacity:1 !important;
+}
+.pc-app [data-page-title="New Order"] form.new-order-form input[readonly]:focus,
+.pc-app [data-page-title="New Order"] form.new-order-form input:disabled:focus,
+.pc-app [data-page-title="New Order"] form.new-order-form select:disabled:focus {
+  outline:none !important;
+}
+.pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form input[readonly],
+.pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form input:disabled,
+.pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form select:disabled {
+  background:#30343b !important;
+  color:#b5beca !important;
+  border-color:#454c56 !important;
+}
