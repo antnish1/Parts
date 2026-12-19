@@ -547,7 +547,7 @@ export function OrderDetailPage() {
     <PageCard eyebrow="Orders" title="Order Detail" description="Shared order review workspace.">
       <BlockingActionOverlay show={isBlockingAction} label={blockingLabel} />
 
-      <div className="no-print mb-2 flex flex-wrap items-center gap-2 rounded-lg border border-[#d9dee7] bg-white px-2.5 py-2">
+      <div className="order-detail-actions no-print mb-2 flex flex-wrap items-center gap-2 rounded-lg border border-[#d9dee7] bg-white px-2.5 py-2">
         {canProcess ? <input className="h-8 w-48 rounded-md border border-[#cfd8e3] bg-white px-2.5 text-xs font-medium uppercase text-[#0f172a] outline-none focus:border-[#0f4c81]" placeholder="DBMS Order No." value={processReference} onChange={(event) => setProcessReference(event.target.value)} disabled={isBlockingAction} /> : null}
         {canProcess ? <button type="button" className="h-8 rounded-md border border-[#cfd8e3] bg-white px-3 text-xs font-medium text-[#0f172a] hover:bg-[#f3f8ff] disabled:opacity-50" disabled={isBlockingAction} onClick={() => void runProcessAction()}>{busyAction === 'process' ? 'Processing' : 'Process'}</button> : null}
         {canApprove ? <button type="button" className="h-8 rounded-md border border-[#b7d7c3] bg-white px-3 text-xs font-medium text-[#14532d] hover:bg-[#f0fdf4] disabled:opacity-50" disabled={isBlockingAction} onClick={() => void runApprovalAction('approve')}>Approve</button> : null}
@@ -644,11 +644,12 @@ export function OrderDetailPage() {
         </div>
       </article>
 
-      <section className="rounded-lg border border-[#d9dee7] bg-white px-4 py-3">
+      <section className="order-detail-summary rounded-lg border border-[#d9dee7] bg-white px-4 py-3">
         <div className="mb-3 flex flex-wrap items-center gap-2 border-b border-[#eef2f6] pb-2">
           <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#0f4c81]">Order Summary</p>
           <p className="break-all text-sm font-semibold tracking-tight text-[#0f172a]">{order.final_order_no || order.order_no}</p>
           <span className="text-xs font-normal text-[#667085]">{formatDate(order.created_at)}</span>
+          <div className="order-detail-total-badges"><span>TOTAL ORDERED QTY: <strong>{totalQty}</strong></span><span>TOTAL VALUE: <strong>{formatMoney(totalValue)}</strong></span></div>
         </div>
 
         <div className="grid gap-x-8 gap-y-2 text-xs sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
@@ -665,7 +666,7 @@ export function OrderDetailPage() {
         </div>
       </section>
 
-      <section id="order-comments" className="mt-3 rounded-xl border border-[#d9dee7] bg-white p-3">
+      <section id="order-comments" className="order-detail-comments mt-3 rounded-xl border border-[#d9dee7] bg-white p-3">
         <div className="mb-2 flex flex-wrap items-center gap-2">
           <p className="text-xs font-black uppercase tracking-[0.16em] text-[#0f4c81]">Comments ({comments.length})</p>
           <button type="button" disabled={isBlockingAction} className="rounded-md border border-[#d9dee7] px-2 py-1 text-[10px] font-black text-[#0f172a]" onClick={() => setShowLogs((current) => !current)}>{showLogs ? 'Hide Logs' : 'Show Logs'}</button>
@@ -715,7 +716,7 @@ export function OrderDetailPage() {
         {showLogs ? <div className="mt-3"><OrderActivityPanel events={events} /></div> : null}
       </section>
 
-      <section className="mt-3 rounded-xl border border-[#d9dee7] bg-white p-3">
+      <section className="order-detail-parts mt-3 rounded-xl border border-[#d9dee7] bg-white p-3">
         <p className="mb-2 text-xs font-black uppercase tracking-[0.16em] text-[#0f4c81]">Part Details</p>
         {inTransitQuery.isError ? <p className="mb-2 rounded-md border border-[#f2c8c8] bg-[#fff7f7] px-2.5 py-1.5 text-[11px] font-semibold text-[#b42318]">In Transit quantity could not be loaded. Refresh the page or contact Developer support.</p> : null}
         {inventoryQuery.isError ? <p className="mb-2 text-[11px] font-semibold text-[#b42318]">Current inventory could not be loaded. Refresh to retry.</p> : null}
