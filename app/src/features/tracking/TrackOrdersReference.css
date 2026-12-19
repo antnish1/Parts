@@ -101,3 +101,42 @@ html body #root :is(.track-reference table .pc-status-badge, .track-reference ta
     transform:none !important;
   }
 }
+
+
+/* Compact Track Orders refinements: scoped to this route in both themes. */
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] { padding-top:8px !important; }
+html body #root .pc-app[data-theme] .track-reference > div:has(> .track-date-filter) {
+  min-height:0; padding:8px 0; margin-bottom:8px;
+}
+@media (min-width:901px) {
+  html body #root .pc-app[data-theme] .track-reference > div:has(> .track-date-filter) {
+    grid-template-columns:max-content minmax(120px,280px) minmax(120px,180px) max-content;
+    justify-content:start;
+  }
+}
+html body #root .pc-app[data-theme="light-pro"] .track-reference table tbody tr,
+html body #root .pc-app[data-theme="light-pro"] .track-reference table tbody tr td {
+  background:#fff !important;
+}
+html body #root .pc-app[data-theme="dark-pro"][data-theme="dark-pro"] .track-reference table:not(.print-table) tbody tr,
+html body #root .pc-app[data-theme="dark-pro"][data-theme="dark-pro"] .track-reference table:not(.print-table) tbody tr:nth-child(n) td {
+  background:#111925 !important;
+}
+html body #root .pc-app[data-theme="light-pro"] .track-reference table tbody tr:hover td { background:#d4edf1 !important; }
+html body #root .pc-app[data-theme="dark-pro"][data-theme="dark-pro"] .track-reference table:not(.print-table) tbody tr:nth-child(n):hover td { background:#202c39 !important; }
+html body #root .pc-app[data-theme] .track-reference button.pc-kpi-card .pc-kpi-count,
+html body #root .pc-app[data-theme] .track-reference button.pc-kpi-card .pc-kpi-count * { font-weight:400 !important; }
+
+@keyframes track-comment-zoom {
+  0%,100% { transform:scale(1); }
+  50% { transform:scale(1.13); }
+}
+@media (prefers-reduced-motion:no-preference) {
+  html body #root .pc-app[data-theme] .track-reference :is(table .pc-status-badge, table td:nth-child(4) > span.inline-flex, .space-y-2[class~="md:hidden"] .pc-status-badge, .space-y-2[class~="md:hidden"] span.inline-flex.rounded-full) {
+    animation:track-record-pulse 700ms ease-in-out infinite !important;
+  }
+  html body #root .pc-app[data-theme] .track-reference .track-comment-count-badge {
+    animation:track-comment-zoom 1.2s ease-in-out infinite !important;
+    transform-origin:center;
+  }
+}
