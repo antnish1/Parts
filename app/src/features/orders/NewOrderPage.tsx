@@ -1,4 +1,4 @@
-import { Settings, Users, Wrench, Truck, UserRound, ShieldCheck, Phone, Calculator, X, Plus, ChevronUp, ChevronDown, Trash2, CloudUpload, Send } from 'lucide-react';
+import { Settings, Users, Wrench, Truck, UserRound, ShieldCheck, Phone, FileText, Calculator, X, Plus, ChevronUp, ChevronDown, Trash2, CloudUpload, Send } from 'lucide-react';
 import './NewOrderPage.css';
 import { ChangeEvent, FormEvent, useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -413,7 +413,7 @@ export function NewOrderPage() {
           </div>
 
           <div className="new-order-comment relative mt-3">
-            <label htmlFor="initial-order-comment" className="new-order-line-label">Optional Instructions</label>
+            <label htmlFor="initial-order-comment" className="new-order-line-label new-order-comment-label"><FileText aria-hidden="true" className="new-order-comment-icon" /> Optional Instructions</label>
             <textarea
               id="initial-order-comment"
               aria-label="Optional order comment"
