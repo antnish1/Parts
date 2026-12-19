@@ -879,3 +879,66 @@ html body #root .pc-app[data-theme] .track-date-fields strong {
   min-width:0 !important;
   overflow-wrap:anywhere !important;
 }
+
+
+/* Track Orders selected-only underline and responsive tab strip.
+   Explicitly clear old card/hover underlines before styling active status. */
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] {
+  width:100% !important;
+  max-width:100% !important;
+  min-width:0 !important;
+  overflow-x:auto !important;
+  overflow-y:hidden !important;
+  scrollbar-width:thin;
+}
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div {
+  display:flex !important;
+  flex-flow:row nowrap !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:clamp(8px,1.1vw,18px) !important;
+  width:max-content !important;
+  min-width:100% !important;
+  max-width:none !important;
+}
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card,
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card:first-child,
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card:not([data-active="true"]),
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card:not([data-active="true"]):is(:hover,:focus,:active) {
+  flex:0 0 auto !important;
+  width:auto !important;
+  min-width:0 !important;
+  max-width:none !important;
+  padding:8px 1px 10px !important;
+  margin:0 !important;
+  border:0 !important;
+  border-bottom:3px solid transparent !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  background-image:none !important;
+  box-shadow:none !important;
+  text-decoration:none !important;
+}
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card:not([data-active="true"])::before,
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card:not([data-active="true"])::after {
+  display:none !important;
+  content:none !important;
+}
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card[data-active="true"],
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card[data-active="true"]:is(:hover,:focus,:active) {
+  border:0 !important;
+  border-bottom:3px solid #eab308 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+html body #root .pc-app[data-theme] .track-reference table tbody td:nth-child(4) > span.inline-flex,
+html body #root .pc-app[data-theme] .track-reference .space-y-2[class~="md:hidden"] span.inline-flex.rounded-full {
+  font-weight:400 !important;
+}
+@media (max-width:1100px) {
+  html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div {
+    justify-content:flex-start !important;
+    gap:clamp(10px,2vw,20px) !important;
+  }
+}
