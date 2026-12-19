@@ -1,3 +1,4 @@
+import { useFullscreenPageSize } from '../../layouts/useFullscreenPageSize';
 import { TablePagination } from '../../components/tables/TablePagination';
 import { FormEvent, useEffect, useMemo, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -86,6 +87,7 @@ function HeaderMetric({value,label,icon}:{value:number;label:string;icon:string}
  return <div className="pd-kpi-content"><img alt="" aria-hidden="true" src={`${import.meta.env.BASE_URL}icons/3d/${icon}.png`}/><div><p className="pd-kpi-label">{label}</p><p className="pd-kpi-value">{value}</p></div></div>;
 }
 export function PartsDiaryPage() {
+  const fullscreenPageSize = useFullscreenPageSize(15);
  const {profile}=useAuth();
  const canViewAll=['admin','director','developer'].includes(profile?.role||'');
  const [viewBranch,setViewBranch]=useState('');
@@ -142,9 +144,9 @@ export function PartsDiaryPage() {
   const q=search.trim().toLowerCase();
   return src.filter(r=>(!requirementFilter||r.requirement_for===requirementFilter)&&(!q||[r.part_no,r.description,r.customer_name,r.machine_no,r.remarks,r.entered_by_name].some(v=>String(v||'').toLowerCase().includes(q))));
  },[entries,pending,tab,search,today,requirementFilter]);
- const totalPages=Math.max(1,Math.ceil(filtered.length/15));
+ const totalPages=Math.max(1,Math.ceil(filtered.length/fullscreenPageSize));
  const currentPage=Math.min(page,totalPages);
- const pageRows=filtered.slice((currentPage-1)*15,currentPage*15);
+ const pageRows=filtered.slice((currentPage-1)*fullscreenPageSize,currentPage*fullscreenPageSize);
  useEffect(()=>{setPage(1);},[tab,search,viewBranch,requirementFilter]);
  const countToday=entries.filter(r=>r.entry_date===today&&!r.cancelled_at).length;
  const countConverted=entries.filter(r=>r.converted_qty>0).length;
