@@ -26,7 +26,7 @@ async function fetchPortalOrders(options: OrderListOptions = {}): Promise<TestOr
   for (let from = 0; ; from += ORDER_PAGE_SIZE) {
     let query = supabase
       .from('portal_orders')
-      .select(ORDER_COLUMNS)
+      .select(options.pendingOnly ? ORDER_COLUMNS + ', warranty_status' : ORDER_COLUMNS)
       .order('created_at', { ascending: false })
       .order('id', { ascending: false })
       .range(from, from + ORDER_PAGE_SIZE - 1);

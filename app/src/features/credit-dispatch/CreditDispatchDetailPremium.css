@@ -10,3 +10,52 @@
 .cdd-panel{border:1px solid var(--cdd-line);border-radius:10px;background:#fff;padding:13px 15px;box-shadow:0 2px 12px #21455e0a}.cdd-panel-title{display:flex;align-items:center;gap:8px;color:#1d506e;font-size:13px;font-weight:850}.cdd-activity-list{display:grid;gap:7px}.cdd-activity-item{padding:10px 12px;background:#f7fafc;border:1px solid #e6edf2;border-radius:7px;font-size:11px;font-weight:650;color:#48677b}.cdd-comment{padding:10px 12px;border:1px solid #cfe8f0;border-radius:8px;background:#f2f9fc}
 @media(max-width:740px){.cdd-document{padding:9px}.cdd-document-header{padding:12px}.cdd-heading{font-size:16px}.cdd-approval{max-width:150px;white-space:normal;font-size:9px}.cdd-info-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cdd-financial{grid-template-columns:repeat(3,minmax(0,1fr))}.cdd-financial .cdd-info{padding:8px}.cdd-financial .cdd-value{font-size:15px}.cdd-financial .cdd-label{font-size:8px}.cdd-toolbar-actions button{padding:7px!important;font-size:10px!important}.cdd-signature-grid{grid-template-columns:1fr}}
 @media print{.cdd-shell{font-family:Arial,sans-serif!important;color:#111!important}.cdd-document{border:0!important;box-shadow:none!important;padding:0!important}.cdd-document-header{background:#fff!important;color:#111!important;border-bottom:1px solid #999!important;border-radius:0!important;padding:0 0 7px!important;print-color-adjust:exact}.cdd-eyebrow,.cdd-document-number{color:#444!important}.cdd-heading{color:#111!important}.cdd-approval{color:#111!important;background:#fff!important;border:1px solid #aaa!important}.cdd-approval-dot{background:#888!important;box-shadow:none!important}.cdd-info{background:#fff!important;border:1px solid #ccc!important;border-radius:0!important;min-height:0!important}.cdd-financial .cdd-info{border-left:1px solid #ccc!important}.cdd-financial .cdd-value{font-size:13px!important;color:#111!important}.cdd-label{color:#666!important}.cdd-value{color:#111!important}.cdd-remarks,.cdd-signature{background:#fff!important;border:1px solid #ccc!important;border-radius:0!important}.cdd-info-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.cdd-financial{grid-template-columns:repeat(3,minmax(0,1fr))!important}.cdd-signature-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
+/* Credit dispatch detail: true-black dark theme. Screen-only so PDF stays white. */
+@media screen {
+  .pc-app[data-theme="dark-pro"] .cdd-shell {
+    --cdd-ink:#f1f3f6;--cdd-muted:#a0a7b2;--cdd-line:#34383e;
+    color:#f1f3f6;
+  }
+  .pc-app[data-theme="dark-pro"] .cdd-document,
+  .pc-app[data-theme="dark-pro"] .cdd-panel,
+  .pc-app[data-theme="dark-pro"] .cdd-shell > section.bg-white {
+    background:#090909 !important;border-color:#34383e !important;box-shadow:none !important;color:#f1f3f6;
+  }
+  .pc-app[data-theme="dark-pro"] .cdd-document-header {
+    background:linear-gradient(105deg,#171717,#242424 75%,#181818) !important;
+    border:1px solid #45403a;
+  }
+  .pc-app[data-theme="dark-pro"] .cdd-info,
+  .pc-app[data-theme="dark-pro"] .cdd-financial .cdd-info,
+  .pc-app[data-theme="dark-pro"] .cdd-remarks,
+  .pc-app[data-theme="dark-pro"] .cdd-signature,
+  .pc-app[data-theme="dark-pro"] .cdd-activity-item,
+  .pc-app[data-theme="dark-pro"] .cdd-comment,
+  .pc-app[data-theme="dark-pro"] .cdd-shell .bg-slate-50 {
+    background:#151515 !important;border-color:#373737 !important;
+  }
+  .pc-app[data-theme="dark-pro"] .cdd-financial .cdd-info:nth-child(1){border-left-color:#eab308 !important}
+  .pc-app[data-theme="dark-pro"] .cdd-financial .cdd-info:nth-child(2){border-left-color:#33c5a3 !important}
+  .pc-app[data-theme="dark-pro"] .cdd-financial .cdd-info:nth-child(3){border-left-color:#73b9ee !important}
+  .pc-app[data-theme="dark-pro"] .cdd-value,
+  .pc-app[data-theme="dark-pro"] .cdd-financial .cdd-value,
+  .pc-app[data-theme="dark-pro"] .cdd-remarks p:last-child,
+  .pc-app[data-theme="dark-pro"] .cdd-activity-item,
+  .pc-app[data-theme="dark-pro"] .cdd-shell .text-slate-700,
+  .pc-app[data-theme="dark-pro"] .cdd-shell .text-slate-800,
+  .pc-app[data-theme="dark-pro"] .cdd-shell .text-slate-900 {color:#f1f3f6 !important}
+  .pc-app[data-theme="dark-pro"] .cdd-financial .cdd-info:nth-child(2) .cdd-value {color:#51d6b7 !important}
+  .pc-app[data-theme="dark-pro"] .cdd-label,
+  .pc-app[data-theme="dark-pro"] .cdd-shell .text-slate-400,
+  .pc-app[data-theme="dark-pro"] .cdd-shell .text-slate-500,
+  .pc-app[data-theme="dark-pro"] .cdd-shell .text-slate-600 {color:#a8afb8 !important}
+  .pc-app[data-theme="dark-pro"] .cdd-panel-title,
+  .pc-app[data-theme="dark-pro"] .cdd-back {color:#f4d35e !important}
+  .pc-app[data-theme="dark-pro"] .cdd-shell [role="dialog"] {
+    background:#111 !important;border-color:#454545 !important;color:#f1f3f6 !important;
+  }
+  .pc-app[data-theme="dark-pro"] .cdd-shell [role="dialog"] textarea {
+    background:#1b1b1b !important;border-color:#555 !important;color:#fff !important;
+  }
+}

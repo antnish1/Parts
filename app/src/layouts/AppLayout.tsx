@@ -92,7 +92,7 @@ export function AppLayout() {
   // Restore the user's explicit theme choice across refreshes and new sessions.
   const [theme, setTheme] = useState<ThemePreference>(() => {
     const saved = localStorage.getItem('pc-theme-preference');
-    return saved === 'dark' || saved === 'light' || saved === 'system' ? saved : 'light';
+    return saved === 'dark' || saved === 'light' || saved === 'system' ? saved : 'dark';
   });
   const [layout, setLayout] = useState<LayoutPreference>(() => localStorage.getItem('pc-layout-preference') === 'top' ? 'top' : 'sidebar');
   const [systemDark, setSystemDark] = useState(() => window.matchMedia('(prefers-color-scheme: dark)').matches);
