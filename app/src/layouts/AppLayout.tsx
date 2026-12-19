@@ -32,7 +32,6 @@ import { supabase } from '../lib/supabase';
 import { useAuth } from '../auth/useAuth';
 import { getOrderList } from '../services/orderList.service';
 import { getTadaDispatches } from '../services/tada.service';
-import { brandLogoSrc } from '../assets/brandLogo';
 import { RoleAwareNav, type NavItem } from './RoleAwareNav';
 import { MobileRoleNav } from './MobileRoleNav';
 import { PortalHeader, type ThemePreference, type LayoutPreference } from './PortalHeader';
@@ -182,10 +181,10 @@ export function AppLayout() {
     <div data-theme={darkMode ? "dark-pro" : "light-pro"} data-layout={layout} className="pc-app min-h-screen bg-[#111827] text-pc-text">
       <div className="pc-viewport-shell flex min-h-screen items-start">
         <aside data-collapsed={isSidebarCollapsed ? 'true' : 'false'} className={`${isSidebarCollapsed ? 'w-16' : 'w-56'} pc-sidebar ${layout === 'top' ? '!hidden' : ''} hidden shrink-0 border-r border-[#263244] bg-[#0b1020] p-2 transition-all duration-200 lg:flex lg:flex-col`}>
-          <div className="pc-sidebar-brand flex items-center gap-2"><img src={brandLogoSrc} alt="Parts Connect Portal logo" className="h-7 w-7 shrink-0 object-contain p-0.5" />{!isSidebarCollapsed ? <div className="min-w-0"><p className="pc-sidebar-brand-title truncate">Parts Connect</p><p className="pc-sidebar-brand-subtitle truncate">Operations Portal</p></div> : null}</div>
+          <div className="pc-sidebar-brand flex items-center gap-2"><img src="/PCLOGO.png" alt="Parts Connect logo" className="h-7 w-7 shrink-0 object-contain p-0.5" />{!isSidebarCollapsed ? <div className="min-w-0"><p className="pc-sidebar-brand-title truncate">Parts Connect</p></div> : null}</div>
           <button type="button" className="pc-sidebar-toggle mt-2 flex h-7 w-full items-center justify-center rounded-md border border-[#263244] text-[#d8e3ee] hover:bg-[#263244] hover:text-white" onClick={() => setIsSidebarCollapsed((current) => !current)} title={isSidebarCollapsed ? 'Expand menu' : 'Collapse menu'} aria-label={isSidebarCollapsed ? 'Expand menu' : 'Collapse menu'}><Menu className="h-4 w-4" /></button>
           <div className="pc-sidebar-nav-scroll min-h-0 flex-1 overflow-y-auto"><RoleAwareNav items={visibleRoleNavItems} role={profile?.role} collapsed={isSidebarCollapsed} /></div>
-          <div className="pc-sidebar-footer mt-2 space-y-1.5">{!isSidebarCollapsed ? <div className="pc-sidebar-profile rounded-lg border border-[#263244] px-2.5 py-2 text-xs"><p className="pc-sidebar-profile-name truncate font-black">{profile?.fullName ?? 'User'}</p><p className="pc-sidebar-profile-meta truncate text-[10px] font-semibold">{profile?.role ?? 'role'} • {profile?.branch ?? 'branch'}</p></div> : null}<button type="button" className={`pc-sidebar-signout flex h-8 w-full items-center rounded-md border border-[#263244] px-2 text-xs font-bold ${isSidebarCollapsed ? 'justify-center' : 'gap-2'}`} onClick={handleSignOut} title={isSidebarCollapsed ? 'Sign Out' : undefined}><LogOut className="h-3.5 w-3.5 shrink-0" />{!isSidebarCollapsed ? <span>Sign Out</span> : null}</button></div>
+          <div className="pc-sidebar-footer mt-2 space-y-1.5"><button type="button" className={`pc-sidebar-signout flex h-8 w-full items-center rounded-md border border-[#263244] px-2 text-xs font-bold ${isSidebarCollapsed ? 'justify-center' : 'gap-2'}`} onClick={handleSignOut} title={isSidebarCollapsed ? 'Sign Out' : undefined}><LogOut className="h-3.5 w-3.5 shrink-0" />{!isSidebarCollapsed ? <span>Sign Out</span> : null}</button></div>
         </aside>
 
         <main className="pc-main flex min-h-screen min-w-0 flex-1 flex-col">
