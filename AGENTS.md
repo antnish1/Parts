@@ -1044,3 +1044,7 @@ Use original hero JPEG with contain sizing and right-center alignment, retain mi
 
 ### Track Orders compact neutral records (2026-12-19)
 Use uniform white light-theme and dark surface record backgrounds, retaining hover and semantic badges. Compact the filter header with 8px vertical padding and a desktop search column capped at 280px. KPI counts use normal 400 weight. Type/status badges reuse the idle 700ms pulse; red comment counts zoom at 1.2s. Respect reduced motion and preserve all filters, counts, workflow and build patch anchors. Verify both themes and mobile in browser.
+
+
+### New Order builder actions (2026-12-19)
+Remove the redundant footer Add Item button. Place Bulk Parts Upload immediately left of Add Part in the Parts Builder header, retaining the original file input, handler, disabled state and pulse. Add Part with empty search still adds a blank row. Footer retains total and Submit Order; preserve responsive layout and existing workflows.
