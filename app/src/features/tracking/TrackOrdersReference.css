@@ -600,3 +600,137 @@ html body #root .pc-app[data-theme] .track-reference > div:has(> .track-date-fil
     animation:none !important;
   }
 }
+
+
+/* Text-only status navigation: one independently scrolling row, no card chrome. */
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] {
+  order:0 !important;
+  display:block !important;
+  width:100% !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  overflow-x:auto !important;
+  overflow-y:hidden !important;
+  overscroll-behavior-x:contain;
+  scrollbar-width:thin;
+  background:transparent !important;
+  border:0 !important;
+  box-shadow:none !important;
+  padding:0 !important;
+  margin:0 0 10px !important;
+}
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div {
+  display:flex !important;
+  flex-flow:row nowrap !important;
+  align-items:stretch !important;
+  justify-content:flex-start !important;
+  gap:24px !important;
+  width:max-content !important;
+  min-width:100% !important;
+  max-width:none !important;
+  overflow:visible !important;
+  grid-template-columns:none !important;
+  grid-template-rows:none !important;
+}
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card,
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card:first-child {
+  display:inline-flex !important;
+  position:relative !important;
+  align-items:center !important;
+  justify-content:center !important;
+  flex:0 0 auto !important;
+  gap:4px !important;
+  width:max-content !important;
+  min-width:0 !important;
+  max-width:none !important;
+  height:52px !important;
+  min-height:52px !important;
+  padding:10px 2px 12px !important;
+  margin:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  background-image:none !important;
+  box-shadow:none !important;
+  transform:none !important;
+  overflow:visible !important;
+  text-align:center !important;
+}
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card::after {
+  display:none !important;
+  content:none !important;
+  background:none !important;
+}
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card::before {
+  display:none !important;
+  content:none !important;
+}
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card .pc-kpi-label,
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card .pc-kpi-count {
+  display:inline !important;
+  position:static !important;
+  grid-column:auto !important;
+  grid-row:auto !important;
+  color:#253445 !important;
+  font-size:15px !important;
+  line-height:1.3 !important;
+  font-weight:400 !important;
+  text-transform:none !important;
+  white-space:nowrap !important;
+  letter-spacing:0 !important;
+}
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card .pc-kpi-count::before { content:"(" !important; }
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card .pc-kpi-count::after { content:")" !important; }
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card[data-active="true"] {
+  background:transparent !important;
+  background-image:none !important;
+  border:0 !important;
+  box-shadow:none !important;
+}
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card[data-active="true"] :is(.pc-kpi-label,.pc-kpi-count) {
+  color:#c9274a !important;
+  font-weight:600 !important;
+}
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card[data-active="true"] {
+  border-bottom:4px solid #c9274a !important;
+}
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card:nth-child(5) {
+  margin-left:14px !important;
+}
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card:nth-child(5)::before {
+  display:block !important;
+  content:"" !important;
+  position:absolute !important;
+  width:1px !important;
+  height:24px !important;
+  left:-20px !important;
+  top:14px !important;
+  background:#b7c3cf !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card:not([data-active="true"]) :is(.pc-kpi-label,.pc-kpi-count) {
+  color:#e1e7f0 !important;
+}
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card .pc-kpi-value { display:none !important; }
+@media (max-width:640px) {
+  html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div { gap:18px !important; }
+  html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card .pc-kpi-label,
+  html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card .pc-kpi-count { font-size:13px !important; }
+}
+/* Keep the search immediately after the heading; no tint on hover, focus or typing. */
+@media (min-width:1101px) {
+  html body #root .pc-app[data-theme] .track-reference > div:has(> .track-date-filter) {
+    grid-template-columns:max-content minmax(220px,340px) minmax(0,1fr) minmax(140px,190px) minmax(115px,160px) !important;
+  }
+  html body #root .pc-app[data-theme] .track-reference > div:has(> .track-date-filter) > input:not([type=date]) {
+    grid-column:2 !important;
+    justify-self:start !important;
+    width:100% !important;
+  }
+}
+html body #root .pc-app[data-theme] .track-reference > div:has(> .track-date-filter) > input:not([type=date]),
+html body #root .pc-app[data-theme] .track-reference > div:has(> .track-date-filter) > input:not([type=date]):is(:hover,:focus,:active) {
+  background:transparent !important;
+  background-color:transparent !important;
+  background-image:none !important;
+  box-shadow:none !important;
+}
