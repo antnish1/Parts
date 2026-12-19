@@ -17,7 +17,7 @@ const end = endAt + '/></div>'.length;
 const header = source.slice(wrapperAt, end);
 if (!header.includes('track-orders-inline-header')) {
   const title = header.match(/<h1 className="track-header-title"[\s\S]*?<\/h1>/)?.[0];
-  const search = header.match(/<input\b[^>]*\bvalue=\{search\}[^>]*\/>/)?.[0];
+  const search = header.match(/<input\b[^>]*\bvalue=\{search\}[\s\S]*?\/>/)?.[0];
   const date = header.match(/<TrackDateFilter\b[\s\S]*?\/>/)?.[0];
   if (!title || !search || !date) throw new Error('Track header: expected heading, search input and date filter');
   const cleanSearch = search.replace(/className="[^"]*"/, 'className="track-orders-inline-search"');
