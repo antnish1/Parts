@@ -7,45 +7,50 @@ function isChunkError(value: unknown) {
   return /Failed to fetch dynamically imported module|Importing a module script failed|ChunkLoadError|Loading chunk [^ ]+ failed|Failed to load module script|error loading dynamically imported module|Unable to preload CSS/i.test(message);
 }
 
-type State = { error: Error | null; recovering?: boolean };
+type State = { error: Error | null; attempts: number; recovering: boolean };
 const recoveryKey = 'pc-route-recovery';
+const safeReadOnlyRoute = /^(\/credit-dispatch|\/approvals\/[^/]+|\/orders\/(track|delayed-vor|pending-issue)|\/inventory|\/reports)$/;
+
 export class ChunkLoadRecovery extends Component<{ children: ReactNode }, State> {
-  state: State = { error: null };
-  static getDerivedStateFromError(error: Error): State { return { error }; }
-  componentDidCatch(error: Error, info: ErrorInfo) {
-    console.error('Parts Connect route failure', { kind: isChunkError(error) ? 'asset-loading' : 'runtime', path: location.pathname, error, componentStack: info.componentStack });
-    // Reload only on read-only list routes; preserve potentially unsaved forms.
-    if (isChunkError(error) && /^(\/credit-dispatch|\/approvals\/[^/]+|\/orders\/(track|delayed-vor|pending-issue)|\/inventory|\/reports)$/.test(location.pathname) && !location.pathname.includes('/review/')) this.recover();
-  }
+  state: State = { error: null, attempts: 0, recovering: false };
   private timer?: number;
-  componentWillUnmount() { window.clearTimeout(this.timer); }
-  private recover = () => {
-    if (!navigator.onLine) return;
-    try {
-      const last = Number(sessionStorage.getItem(recoveryKey) || 0);
-      if (Date.now() - last < 120000) return;
-      sessionStorage.setItem(recoveryKey, String(Date.now()));
-    } catch { return; }
-    this.setState({ recovering: true });
-    this.timer = window.setTimeout(() => location.reload(), 900);
-  };
-  render() {
-    const { error } = this.state;
-    if (!error) return this.props.children;
+  static getDerivedStateFromError(error: Error): Partial<State> { return { error }; }
+  componentDidCatch(error: Error, info: ErrorInfo) {
     const chunk = isChunkError(error);
-    return (
-      <div className="pc-route-recovery">
-        <div role="alert" className="pc-route-recovery-notice">
-          <span>{this.state.recovering ? 'Reconnecting…' : 'Connection interrupted. Please try again.'}</span>
-          {!this.state.recovering && <button type="button" onClick={() => {
-            if (chunk) {
-              if (window.confirm('Refresh the portal? Unsaved changes may be lost.')) location.reload();
-            } else this.setState({ error: null });
-          }}>Retry</button>}
-        </div>
-        <PageSkeleton paused={!this.state.recovering} />
-      </div>
-    );
+    console.error('Parts Connect route failure', { kind: chunk ? 'asset-loading' : 'runtime', path: location.pathname, error, componentStack: info.componentStack });
+    // A stale deployment chunk cannot be retried without a document reload.
+    // Do that at most once, only for read-only routes, and never show a confirm dialog.
+    if (chunk && safeReadOnlyRoute.test(location.pathname) && !location.pathname.includes('/review/')) {
+      if (navigator.onLine) {
+        try {
+          const last = Number(sessionStorage.getItem(recoveryKey) || 0);
+          if (Date.now() - last > 120000) {
+            sessionStorage.setItem(recoveryKey, String(Date.now()));
+            this.setState({ recovering: true });
+            this.timer = window.setTimeout(() => location.reload(), 900);
+            return;
+          }
+        } catch { /* session storage may be blocked */ }
+      }
+    }
+    // Silently retry transient route failures; bounded to avoid infinite reload loops.
+    if (!chunk && this.state.attempts < 3) {
+      const next = this.state.attempts + 1;
+      this.setState({ recovering: true, attempts: next });
+      this.timer = window.setTimeout(() => {
+        this.setState({ error: null, recovering: false });
+      }, 600 * next);
+    }
+  }
+  componentWillUnmount() { window.clearTimeout(this.timer); }
+  render() {
+    if (!this.state.error) return this.props.children;
+    if (this.state.recovering) return <PageSkeleton />;
+    // No disruptive connection banner or Retry button. Keep an accessible,
+    // non-blocking terminal state rather than a skeleton that spins forever.
+    return <div role="status" aria-live="polite" className="pc-route-recovery">
+      <div className="pc-route-recovery-fallback">This page is temporarily unavailable. Your unsaved work has not been deliberately refreshed.</div>
+    </div>;
   }
 }
 
@@ -55,8 +60,6 @@ export function RouteLoadRecovery({ children }: { children: ReactNode }) {
 }
 
 export function installChunkLoadRecovery() {
-  // Let Vite propagate the failure to React rather than suppressing the rejection.
-  // Never automatically reload: another form or pending operation may be unsaved.
   window.addEventListener('vite:preloadError', (event) => {
     console.error('Parts Connect asset preload failed', (event as Event & { payload?: unknown }).payload);
   });
