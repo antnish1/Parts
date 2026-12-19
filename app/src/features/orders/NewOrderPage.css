@@ -240,3 +240,31 @@ html body #root .pc-app[data-theme="light-pro"] [data-page-title="New Order"] fo
    width:100%; justify-content:flex-end !important;
  }
 }
+
+/* Create New Order: owner-provided banner, matching the reference layout. */
+html body #root .pc-app[data-theme="light-pro"] [data-page-title="New Order"] > .pc-page-heading,
+html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] > .pc-page-heading {
+  background-image:url("/Gemini_Generated_Image_9f23fd0ab2b62c1e.png") !important;
+  background-color:#f5f8fb !important;
+  background-position:center center !important;
+  background-size:cover !important;
+  background-repeat:no-repeat !important;
+  min-height:46px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:7px 14px !important;
+  border-radius:0 !important;
+}
+html body #root .pc-app [data-page-title="New Order"] > .pc-page-heading .pc-page-title {
+  color:#101f38 !important;
+  -webkit-text-fill-color:#101f38 !important;
+  font-size:16px !important;
+  font-weight:800 !important;
+  text-transform:none !important;
+  letter-spacing:0 !important;
+}
+html body #root .pc-app [data-page-title="New Order"] > .pc-page-heading .pc-page-eyebrow {
+  color:#006475 !important;
+  -webkit-text-fill-color:#006475 !important;
+}
