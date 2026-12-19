@@ -30,3 +30,10 @@
   }
   html body #root .pc-app .pc-sidebar > .pc-sidebar-nav-scroll { overflow-x:hidden; }
 }
+
+/* Fullscreen: use available viewport without stretching individual controls. */
+@media screen and (min-width:1024px) {
+ html:fullscreen #root .pc-app .pc-content > :not([role='dialog']) {width:100%;max-width:none!important;min-width:0;}
+ html:fullscreen #root .pc-app .pc-content > :has([data-page-pagination]) {flex:1 0 auto;display:flex;flex-direction:column;}
+ html:fullscreen #root .pc-app .pc-content [data-page-pagination] {margin-top:auto!important;flex-shrink:0;}
+}
