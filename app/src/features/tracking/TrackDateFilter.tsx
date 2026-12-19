@@ -28,7 +28,7 @@ export function TrackDateFilter({from,to,onChange}: {from:string;to:string;onCha
   const offset=new Date(y,m,1).getDay(), count=new Date(y,m+1,0).getDate();
   function finish(a:string,b:string){onChange(a,b);setOpen(false);trigger.current?.focus();}
   return <div className="track-date-filter" ref={root}>
-    <button ref={trigger} type="button" className="track-date-trigger" aria-expanded={open} aria-label={'Date filter: '+label} onClick={()=>{setOpen(!open);setCustom(false);setEnd('');}}><CalendarDays size={16}/><span>{label}</span><ChevronDown size={14}/></button>
+    <button ref={trigger} type="button" className="track-date-trigger" aria-expanded={open} aria-label={'Date filter: '+label} onClick={()=>{setOpen(!open);setCustom(false);setEnd('');}}><CalendarDays size={16}/><span className="track-date-label" title={label}>{label}</span><ChevronDown size={14} className="track-date-chevron"/></button>
     {open && <div className="track-date-popup" role="dialog" aria-label="Date filter">
       {!custom ? <div className="track-date-options">
         <button type="button" onClick={()=>finish('','')}>All</button>
