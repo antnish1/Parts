@@ -1072,3 +1072,23 @@ html body #root .pc-app[data-theme] .track-reference .track-orders-inline-header
     flex:0 0 auto !important;
   }
 }
+
+html body #root .pc-app[data-theme] .track-reference.track-orders-full-height {
+  display:flex !important;
+  flex-direction:column !important;
+  min-height:max(520px, calc(100dvh - 185px)) !important;
+}
+html body #root .pc-app[data-theme] .track-reference.track-orders-full-height > .track-orders-records {
+  flex:1 1 auto !important;
+  min-height:180px !important;
+  max-height:calc(100dvh - 315px) !important;
+  overflow:auto !important;
+}
+html body #root .pc-app[data-theme] .track-reference.track-orders-full-height > .track-orders-pagination {
+  flex:0 0 auto !important;
+  margin-top:auto !important;
+  padding-top:8px !important;
+}
+@media (max-width:767px) {
+  html body #root .pc-app[data-theme] .track-reference.track-orders-full-height { min-height:calc(100dvh - 170px) !important; }
+}
