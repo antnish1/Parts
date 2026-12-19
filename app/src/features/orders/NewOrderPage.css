@@ -829,3 +829,19 @@ html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] > .
 html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form section.new-order-panel {
   border-top:0 !important;
 }
+
+/* New Order header: JCV hero replaces gear artwork; no Orders label. */
+html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] > .pc-page-heading {
+  background-image:url("/JCV.jpeg") !important;
+  background-color:#080909 !important;
+  background-position:center right !important;
+  background-size:cover !important;
+  background-repeat:no-repeat !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] > .pc-page-heading .pc-page-eyebrow {
+  display:none !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] > .pc-page-heading::after {
+  content:none !important;
+  background:none !important;
+}
