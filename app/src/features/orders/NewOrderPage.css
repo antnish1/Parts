@@ -108,3 +108,11 @@
   background-color:#ffffff !important;
   color:#172b3a !important;
 }
+
+/* White Theme: Order For selector stays white, including its placeholder state. */
+.pc-app[data-theme="light-pro"] [data-page-title="New Order"] form.new-order-form .new-order-for-select,
+.pc-app[data-theme="light-pro"] [data-page-title="New Order"] form.new-order-form .new-order-for-select:focus,
+.pc-app[data-theme="light-pro"] [data-page-title="New Order"] form.new-order-form .new-order-for-select:has(option:checked:not([value=""])) {
+  background-color:#ffffff !important;
+  color:#172b3a !important;
+}
