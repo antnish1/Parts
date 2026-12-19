@@ -1,3 +1,4 @@
+import { useFullscreenPageSize } from '../../layouts/useFullscreenPageSize';
 import { Boxes, Building2, IndianRupee, Package, Search, X } from 'lucide-react';
 import { TablePagination } from '../../components/tables/TablePagination';
 import { useEffect, useMemo, useState } from 'react';
@@ -6,6 +7,7 @@ import { PageCard } from '../../components/ui/PageCard';
 import { getTestInventory } from '../../services/testInventory.service';
 
 export function InventoryUploadPage() {
+  const fullscreenPageSize = useFullscreenPageSize(15);
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
   const { data: rows = [], isLoading } = useQuery({ queryKey: ['test-inventory'], queryFn: getTestInventory });
@@ -19,8 +21,8 @@ export function InventoryUploadPage() {
     return rows.filter((row) => `${row.branch_code} ${row.item_code} ${row.item_name ?? ''} ${row.item_group ?? ''}`.toLowerCase().includes(term));
   }, [rows, search]);
 
-  const currentPage = Math.min(page, Math.max(1, Math.ceil(filteredRows.length / 15)));
-  const pageRows = filteredRows.slice((currentPage - 1) * 15, currentPage * 15);
+  const currentPage = Math.min(page, Math.max(1, Math.ceil(filteredRows.length / fullscreenPageSize)));
+  const pageRows = filteredRows.slice((currentPage - 1) * fullscreenPageSize, currentPage * fullscreenPageSize);
   useEffect(() => { setPage(1); }, [search]);
   return (
     <PageCard hideHeading eyebrow="Inventory" title="Inventory Lookup" description="Branch and item stock review workspace.">

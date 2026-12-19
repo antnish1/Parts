@@ -1,3 +1,4 @@
+import { useFullscreenPageSize } from '../../layouts/useFullscreenPageSize';
 import { useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useNavigate, useSearchParams } from 'react-router-dom';
@@ -30,11 +31,11 @@ function writeWorkbook(rows: Record<string, unknown>[], sheetName: string, filen
 // UNIFIED_PENDING_ISSUE_V2: keep one dashboard/table and one selective issue dialog.
 type AgeFilter = 'all' | '0-2' | '3-7' | 'over-7';
 type IssueView = 'pending' | 'partially_issued';
-const PAGE_SIZE = 15;
 
 type ExportMode = 'orders' | 'parts' | null;
 
 export function PendingIssueOrdersPage() {
+  const PAGE_SIZE = useFullscreenPageSize(15);
   const navigate = useNavigate();
   const { role } = useAuth();
   const [params, setParams] = useSearchParams();
@@ -71,7 +72,7 @@ export function PendingIssueOrdersPage() {
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const currentPage = Math.min(requestedPage, totalPages);
-  const paginated = useMemo(() => filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE), [currentPage, filtered]);
+  const paginated = useMemo(() => filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE), [currentPage, filtered, PAGE_SIZE]);
 
   const totals = useMemo(() => {
     const calculate = (rows: PendingIssueOrder[]) => ({

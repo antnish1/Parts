@@ -1,3 +1,4 @@
+import { useFullscreenPageSize } from '../../layouts/useFullscreenPageSize';
 import { TablePagination } from '../../components/tables/TablePagination';
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
@@ -16,6 +17,7 @@ const today = () => new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Kolkata',ye
 function Stat({label,value,accent='neutral'}:{label:string;value:string;accent?:string}) {return <div className={'clp-stat clp-stat--'+accent}><span>{label}</span><strong>{value}</strong></div>}
 const dateLabel=(v:string)=>{const d=new Date(v+'T12:00:00');return Number.isNaN(d.getTime())?v:new Intl.DateTimeFormat('en-IN',{day:'2-digit',month:'short',year:'numeric'}).format(d)};
 export function CreditCustomerLedgerPage() {
+  const fullscreenPageSize = useFullscreenPageSize(15);
  const customerId = new URLSearchParams(window.location.search).get('id') ?? '';
  const {role}=useAuth();
  const canMerge=['admin','manager','developer'].includes(role??'');
@@ -46,9 +48,9 @@ export function CreditCustomerLedgerPage() {
  const eligible=scoped.filter(included);
  const transactions=ledger.filter(row=>office==='All'||row.branch===office).reduce<Array<typeof ledger[number]>>((acc,row)=>{acc.push({...row,balance:(acc[acc.length-1]?.balance??0)+Number(row.debit)-Number(row.credit)});return acc},[]);
  const totalRows=tab==='Credit Dispatch History'?searched.length:transactions.length;
- const currentPage=Math.min(page,Math.max(1,Math.ceil(totalRows/15)));
- const creditPageRows=searched.slice((currentPage-1)*15,currentPage*15);
- const transactionPageRows=transactions.slice((currentPage-1)*15,currentPage*15);
+ const currentPage=Math.min(page,Math.max(1,Math.ceil(totalRows/fullscreenPageSize)));
+ const creditPageRows=searched.slice((currentPage-1)*fullscreenPageSize,currentPage*fullscreenPageSize);
+ const transactionPageRows=transactions.slice((currentPage-1)*fullscreenPageSize,currentPage*fullscreenPageSize);
  const exportLedger=()=>{const book=XLSX.utils.book_new();XLSX.utils.book_append_sheet(book,XLSX.utils.json_to_sheet(filtered.map(row=>({Dispatch:row.dispatch_no,Office:row.branch,Document:row.document_no,Issued:row.document_date,Due:row.due_date,Credit:row.credit_amount,Received:row.total_received_amount,Balance:row.balance_amount,Approval:row.approval_status,Status:statusOf(row)}))),'Credits');XLSX.utils.book_append_sheet(book,XLSX.utils.json_to_sheet(transactions),'Transactions');XLSX.writeFile(book,'customer-ledger.xlsx')};
  return <div data-cd-theme="ledger" className="cd-shell clp-shell">
  <header className="clp-hero">

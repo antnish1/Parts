@@ -1,3 +1,4 @@
+import { useFullscreenPageSize } from '../../layouts/useFullscreenPageSize';
 import { TablePagination } from '../../components/tables/TablePagination';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -19,6 +20,7 @@ function AgingCard({ row }: { row: CreditCustomerAging }) {
 }
 
 export function CreditAgingPage() {
+  const fullscreenPageSize = useFullscreenPageSize(15);
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
   const [filter, setFilter] = useState('Overdue');
@@ -33,8 +35,8 @@ export function CreditAgingPage() {
       return [row.customer_name, row.mobile_no, row.default_branch, row.customer_type, row.risk_category].some((value) => String(value ?? '').toLowerCase().includes(q));
     });
   }, [rows, search, filter]);
-  const currentPage = Math.min(page, Math.max(1, Math.ceil(filtered.length / 15)));
-  const pageRows = filtered.slice((currentPage - 1) * 15, currentPage * 15);
+  const currentPage = Math.min(page, Math.max(1, Math.ceil(filtered.length / fullscreenPageSize)));
+  const pageRows = filtered.slice((currentPage - 1) * fullscreenPageSize, currentPage * fullscreenPageSize);
   useEffect(() => { setPage(1); }, [search, filter]);
   const totals = filtered.reduce((acc, row) => ({ outstanding: acc.outstanding + Number(row.outstanding || 0), overdue: acc.overdue + Number(row.overdue || 0), thirty: acc.thirty + Number(row.bucket_30_plus || 0) }), { outstanding: 0, overdue: 0, thirty: 0 });
 

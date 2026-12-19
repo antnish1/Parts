@@ -1,3 +1,4 @@
+import { useFullscreenPageSize } from '../../layouts/useFullscreenPageSize';
 import { SearchAutocomplete } from '../../components/ui/SearchAutocomplete';
 import * as XLSX from 'xlsx';
 import { TablePagination } from '../../components/tables/TablePagination';
@@ -31,6 +32,7 @@ function CustomerCard({ row }: { row: CreditCustomerOutstanding }) {
 }
 
 export function CreditCustomersPage() {
+  const fullscreenPageSize = useFullscreenPageSize(15);
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
   const [office,setOffice]=useState('All');
@@ -50,8 +52,8 @@ export function CreditCustomersPage() {
     });
   }, [rows, search, filter]);
 
-  const currentPage = Math.min(page, Math.max(1, Math.ceil(filtered.length / 15)));
-  const pageRows = filtered.slice((currentPage - 1) * 15, currentPage * 15);
+  const currentPage = Math.min(page, Math.max(1, Math.ceil(filtered.length / fullscreenPageSize)));
+  const pageRows = filtered.slice((currentPage - 1) * fullscreenPageSize, currentPage * fullscreenPageSize);
   useEffect(() => { setPage(1); }, [search, office, filter]);
   const totalOutstanding = filtered.reduce((sum, row) => sum + Number(row.outstanding || 0), 0);
   const totalOverdue = filtered.reduce((sum, row) => sum + Number(row.overdue || 0), 0);

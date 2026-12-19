@@ -1,3 +1,4 @@
+import { useFullscreenPageSize } from '../../layouts/useFullscreenPageSize';
 import { TablePagination } from '../../components/tables/TablePagination';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -17,6 +18,7 @@ function csvCell(value: unknown) {
 }
 
 export function RequestReportsPage() {
+  const fullscreenPageSize = useFullscreenPageSize(15);
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
   const [branch, setBranch] = useState('All');
@@ -60,9 +62,9 @@ export function RequestReportsPage() {
     URL.revokeObjectURL(url);
   }
 
-  const totalPages = Math.max(1, Math.ceil(filtered.length / 15));
+  const totalPages = Math.max(1, Math.ceil(filtered.length / fullscreenPageSize));
   const currentPage = Math.min(page, totalPages);
-  const pageRows = filtered.slice((currentPage - 1) * 15, currentPage * 15);
+  const pageRows = filtered.slice((currentPage - 1) * fullscreenPageSize, currentPage * fullscreenPageSize);
   useEffect(() => { setPage(1); }, [search, branch, status, fromDate, toDate]);
   return (
     <div data-cd-theme="reports" className="cd-shell cd-reports mx-auto max-w-7xl space-y-4 pb-20">

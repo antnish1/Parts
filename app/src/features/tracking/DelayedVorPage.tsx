@@ -1,3 +1,4 @@
+import { useFullscreenPageSize } from '../../layouts/useFullscreenPageSize';
 import { SearchAutocomplete } from '../../components/ui/SearchAutocomplete';
 import { TablePagination } from '../../components/tables/TablePagination';
 import { useEffect, useMemo, useState } from 'react';
@@ -35,6 +36,7 @@ function ageLabel(days: number) {
 }
 
 export function DelayedVorPage() {
+  const fullscreenPageSize = useFullscreenPageSize(15);
   const navigate = useNavigate();
   const [bucket, setBucket] = useState<Bucket>('today');
   const [search, setSearch] = useState('');
@@ -73,9 +75,9 @@ export function DelayedVorPage() {
     { key: '5+', label: 'Pending More Than 5 Days', count: counts.overFive },
   ];
 
-  const totalPages = Math.max(1, Math.ceil(visibleOrders.length / 15));
+  const totalPages = Math.max(1, Math.ceil(visibleOrders.length / fullscreenPageSize));
   const currentPage = Math.min(page, totalPages);
-  const pageRows = visibleOrders.slice((currentPage - 1) * 15, currentPage * 15);
+  const pageRows = visibleOrders.slice((currentPage - 1) * fullscreenPageSize, currentPage * fullscreenPageSize);
   useEffect(() => { setPage(1); }, [search, bucket]);
   return (
     <PageCard eyebrow="VOR Monitoring" title="Delayed VOR" description="VOR orders where at least one item row is Processed or Partially Dispatched, grouped by processing age.">

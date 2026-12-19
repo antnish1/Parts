@@ -1,3 +1,4 @@
+import { useFullscreenPageSize } from '../../layouts/useFullscreenPageSize';
 import { TablePagination } from '../../components/tables/TablePagination';
 import { useEffect, useMemo, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -22,6 +23,7 @@ const statusOrder = [
 type StatusFilter = 'ALL' | typeof statusOrder[number];
 
 export function TadaTrackingPage() {
+  const fullscreenPageSize = useFullscreenPageSize(15);
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const { profile } = useAuth();
@@ -81,9 +83,9 @@ export function TadaTrackingPage() {
     navigate(`/ta-da/${item.id}`);
   }
 
-  const totalPages = Math.max(1, Math.ceil(visible.length / 15));
+  const totalPages = Math.max(1, Math.ceil(visible.length / fullscreenPageSize));
   const currentPage = Math.min(page, totalPages);
-  const pageRows = visible.slice((currentPage - 1) * 15, currentPage * 15);
+  const pageRows = visible.slice((currentPage - 1) * fullscreenPageSize, currentPage * fullscreenPageSize);
   useEffect(() => { setPage(1); }, [search, statusFilter]);
   return (
     <PageCard eyebrow="Operations" title="TA/DA Bill Tracking" description="Track SVR movement from branch dispatch through HQ and Accounts receipt.">
