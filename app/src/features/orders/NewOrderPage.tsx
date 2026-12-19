@@ -1,4 +1,4 @@
-import { Settings, Users, Wrench, Truck, UserRound, ShieldCheck, Phone, Plus, ChevronUp, ChevronDown, Trash2, CloudUpload, Send } from 'lucide-react';
+import { Settings, Users, Wrench, Truck, UserRound, ShieldCheck, Phone, Calculator, X, Plus, ChevronUp, ChevronDown, Trash2, CloudUpload, Send } from 'lucide-react';
 import './NewOrderPage.css';
 import { ChangeEvent, FormEvent, useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -430,9 +430,9 @@ export function NewOrderPage() {
           </div>
 
           <div className="new-order-footer mt-3 flex flex-wrap items-center gap-2">
-            {isOrderSubmitting ? <ActionLoader variant="matrix" label="Creating order" /> : <p className="new-order-total">Total: ₹ <span>{totalValue.toFixed(2)}</span></p>}
+            {isOrderSubmitting ? <ActionLoader variant="matrix" label="Creating order" /> : <p className="new-order-total"><Calculator className="new-order-total-icon" aria-hidden="true" /> Total: ₹ <span>{totalValue.toFixed(2)}</span></p>}
             <div className="new-order-footer-actions ml-auto flex items-center gap-2">
-              <Button type="button" className="new-order-cancel" disabled={isFormBusy} onClick={() => navigate('/orders/track')}>Cancel</Button>
+              <Button type="button" className="new-order-cancel" disabled={isFormBusy} onClick={() => navigate('/orders/track')}><X className="new-order-cancel-icon" size={19} aria-hidden="true" /> Cancel</Button>
               <Button type="submit" disabled={isFormBusy || partLookupLineId !== null} className="new-order-primary new-order-industrial-submit">{isOrderSubmitting ? <><ButtonLoader /> Creating...</> : <><Send size={15} /> Submit Order</>}</Button>
             </div>
           </div>
