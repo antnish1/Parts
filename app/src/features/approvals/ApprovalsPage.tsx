@@ -76,9 +76,9 @@ export function ApprovalsPage() {
   const { role, profile } = useAuth();
   const { reviewOrderId = '' } = useParams();
   const isReviewPage = !!reviewOrderId;
-  const [message, setMessage] = useState('');
   const [orderGroup, setOrderGroup] = useState<'customer' | 'stock'>('customer');
   const [warrantyFilter, setWarrantyFilter] = useState('');
+  const [message, setMessage] = useState('');
   const [search, setSearch] = useState('');
   const [typeFilter, setTypeFilter] = useState('');
   const [branchFilter, setBranchFilter] = useState('');
