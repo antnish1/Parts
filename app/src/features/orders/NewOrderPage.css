@@ -1130,3 +1130,27 @@ html body #root .pc-app[data-theme="dark-pro"][data-theme] .pc-content section.p
   html body #root .pc-app[data-theme="dark-pro"][data-theme] .pc-content section.pc-page-card[data-page-title="New Order"] > header.pc-page-heading::after {left:12px !important;width:30px !important;height:30px !important;}
   html body #root .pc-app[data-theme="dark-pro"][data-theme] .pc-content section.pc-page-card[data-page-title="New Order"] > header.pc-page-heading::before {width:46% !important;opacity:.9 !important;}
 }
+
+/* JCB foreground fix: do not multiply the vehicle into the gears.
+   Separate photo layer, feather its rectangular edges into the header. */
+html body #root .pc-app[data-theme="dark-pro"][data-theme] .pc-content section.pc-page-card[data-page-title="New Order"] > header.pc-page-heading::before {
+  z-index:1 !important;
+  inset:0 10px 0 auto !important;
+  width:clamp(270px,31%,490px) !important;
+  background-image:url("/JCV.jpeg") !important;
+  background-size:contain !important;
+  background-position:right center !important;
+  background-repeat:no-repeat !important;
+  background-blend-mode:normal !important;
+  mix-blend-mode:normal !important;
+  filter:contrast(1.12) saturate(1.2) !important;
+  opacity:1 !important;
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 18%,#000 96%,transparent 100%) !important;
+  mask-image:linear-gradient(to right,transparent 0%,#000 18%,#000 96%,transparent 100%) !important;
+}
+@media(max-width:639px) {
+  html body #root .pc-app[data-theme="dark-pro"][data-theme] .pc-content section.pc-page-card[data-page-title="New Order"] > header.pc-page-heading::before {
+    width:46% !important;
+    opacity:1 !important;
+  }
+}
