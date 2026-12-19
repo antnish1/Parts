@@ -185,7 +185,7 @@ export function PartsDiaryPage() {
  }
  const tabs:Array<{id:Tab;label:string;count:number}>=[{id:'today',label:"Today's Diary",count:countToday},{id:'pending',label:'Pending Review',count:pending.length},{id:'history',label:'History',count:entries.length}];
  return <div className="pd-root flex w-full min-w-0 flex-1 flex-col gap-2 pb-4 text-[#152c46]">
-  <h1 className="sr-only">Daily Parts Diary</h1>
+  <header className="pd-page-heading"><h1>Parts Diary</h1></header>
   <div className="pd-kpi-grid">
    <div className="pd-kpi"><HeaderMetric value={countToday} label="Today" icon="parts-diary"/></div>
    <div className="pd-kpi"><HeaderMetric value={pending.length} label="Pending" icon="pending"/></div>
