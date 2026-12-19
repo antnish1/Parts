@@ -1174,3 +1174,18 @@ html body #root .pc-app[data-theme="dark-pro"][data-theme] .pc-content section.p
     mask-image:none !important;
   }
 }
+
+/* Use the uploaded transparent JCB cutout from app root.
+   Vite resolves this relative CSS URL and bundles the PNG into production assets. */
+html body #root .pc-app[data-theme="dark-pro"][data-theme] .pc-content section.pc-page-card[data-page-title="New Order"] > header.pc-page-heading::before {
+  background-image:url("../../../Yellow JCB 220LC Excavator Cutout.png") !important;
+  background-position:right center !important;
+  background-size:contain !important;
+  background-repeat:no-repeat !important;
+  background-blend-mode:normal !important;
+  mix-blend-mode:normal !important;
+  opacity:1 !important;
+  filter:none !important;
+  -webkit-mask-image:none !important;
+  mask-image:none !important;
+}
