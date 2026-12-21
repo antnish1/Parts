@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, ClipboardCheck, FileSignature, IndianRupee, Save, Send, X } from 'lucide-react';
+import { ArrowLeft, ClipboardCheck, IndianRupee, Save, Send, X } from 'lucide-react';
 import { Button } from '../../components/ui/Button';
 import { useAuth } from '../../auth/useAuth';
 import { calculateDueDate, createCreditDispatch, formatMoney, type CreditDispatchFormInput } from '../../services/creditDispatch.service';
@@ -49,6 +49,7 @@ export function NewCreditDispatchPage() {
   const { profile } = useAuth();
   const draftKey = `credit-dispatch-draft:${profile?.id ?? 'guest'}`;
   const [form, setForm] = useState<FormState>(() => initialState(profile?.branch ?? ''));
+  const [reviewOpen, setReviewOpen] = useState(false);
 
   useEffect(() => {
     const saved = localStorage.getItem(draftKey);
@@ -90,10 +91,12 @@ export function NewCreditDispatchPage() {
       if (!/^\d{10}$/.test(form.mobileNo.trim())) return 'Enter a valid 10 digit mobile number.';
     }
     if (targetStep === 1) {
+      if (!form.documentType || !form.documentNo.trim()) return 'Document type and number are required.';
       if (!form.documentDate) return 'Document date is required.';
       if (!creditAmountNumber || creditAmountNumber <= 0) return 'Credit amount must be greater than zero.';
     }
     if (targetStep === 2) {
+      if (!(form.salesEmployeeName ?? '').trim()) return 'Sales employee name is required.';
       if (!form.customerSignatureDataUrl) return 'Customer signature is required.';
       if (!form.issuerSignatureDataUrl) return 'Issuing official signature is required.';
     }
@@ -107,6 +110,15 @@ export function NewCreditDispatchPage() {
         alert(error);
         return;
       }
+    }
+    setReviewOpen(true);
+  }
+
+  function confirmSubmit() {
+    if (createMutation.isPending) return;
+    for (let index = 0; index <= 2; index += 1) {
+      const error = validate(index);
+      if (error) { setReviewOpen(false); alert(error); return; }
     }
     createMutation.mutate();
   }
@@ -136,9 +148,9 @@ export function NewCreditDispatchPage() {
         </div>
       </section>
 
-      <div className="mt-3 grid gap-3 lg:grid-cols-2 lg:items-stretch">
-        <div className="flex min-w-0 flex-col gap-3">
-          <section className="flex-1 rounded-[1.5rem] border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
+      <div className="mt-3 flex flex-col gap-3">
+
+          <section className="rounded-[1.5rem] border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
             <div className="mb-3 flex items-center gap-2">
               <div className="grid h-11 w-11 place-items-center rounded-2xl bg-blue-50 text-blue-600"><ClipboardCheck className="h-5 w-5" /></div>
               <div>
@@ -146,7 +158,7 @@ export function NewCreditDispatchPage() {
                 
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
               <Field label="Customer Name"><input className={inputClass} value={form.customerName} onChange={(event) => update('customerName', event.target.value.toUpperCase())} placeholder="Enter customer name" /></Field>
               <Field label="Mobile No."><input className={inputClass} inputMode="numeric" maxLength={10} value={form.mobileNo} onChange={(event) => update('mobileNo', event.target.value.replace(/\D/g, '').slice(0, 10))} placeholder="10 digit mobile no." /></Field>
               <Field label="Customer Type"><select className={inputClass} value={form.customerType} onChange={(event) => update('customerType', event.target.value as FormState['customerType'])}>{customerTypes.map((item) => <option key={item} value={item}>{item}</option>)}</select></Field>
@@ -157,7 +169,6 @@ export function NewCreditDispatchPage() {
             <h2 className="mb-2 text-sm font-black text-slate-950">Sales Employee Name</h2>
             <SalesEmployeeAutocomplete inputClassName={inputClass} value={form.salesEmployeeName ?? ''} onChange={(value) => update('salesEmployeeName', value)} />
           </section>
-        </div>
 
           <section className="rounded-[2rem] border border-slate-200 bg-white p-4 shadow-sm sm:p-6 credit-dispatch-document-plain">
             <div className="mb-2 flex items-center gap-2">
@@ -167,14 +178,14 @@ export function NewCreditDispatchPage() {
                 
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 xl:grid-cols-6">
               <Field label="Document Type"><select className={inputClass} value={form.documentType} onChange={(event) => update('documentType', event.target.value as FormState['documentType'])}>{documentTypes.map((item) => <option key={item} value={item}>{item}</option>)}</select></Field>
               <Field label="Document No."><input className={inputClass} value={form.documentNo} onChange={(event) => update('documentNo', event.target.value.toUpperCase())} placeholder="DC / Invoice / PI number" /></Field>
               <Field label="Document Date"><input className={inputClass} type="date" value={form.documentDate} onChange={(event) => update('documentDate', event.target.value)} /></Field>
               <Field label="Credit Amount"><input className={inputClass} type="number" min="0" inputMode="decimal" value={form.creditAmount} onChange={(event) => update('creditAmount', event.target.value)} placeholder="0" /></Field>
               <Field label="Tentative Closure"><select className={inputClass} value={form.tentativeClosureDays} onChange={(event) => update('tentativeClosureDays', Number(event.target.value) as FormState['tentativeClosureDays'])}>{closureOptions.map((days) => <option key={days} value={days}>Within {days} Days</option>)}</select></Field>
               <Field label="Due Date"><input className={`${inputClass} bg-slate-50`} value={dueDate} readOnly /></Field>
-              <div className="sm:col-span-2"><Field label="Remarks"><textarea className={`${inputClass} min-h-16 resize-y`} value={form.remarks} onChange={(event) => update('remarks', event.target.value.toUpperCase())} placeholder="Optional remarks" /></Field></div>
+              <div className="sm:col-span-3 xl:col-span-6"><Field label="Remarks"><textarea className={`${inputClass} min-h-16 resize-y`} value={form.remarks} onChange={(event) => update('remarks', event.target.value.toUpperCase())} placeholder="Optional remarks" /></Field></div>
             </div>
           </section>
       </div>
@@ -184,32 +195,41 @@ export function NewCreditDispatchPage() {
             <SignaturePad title="Issuer Signature" subtitle="Issuing official confirmation" agreement="I confirm that this credit dispatch entry is correct and submitted for Accounts approval first." value={form.issuerSignatureDataUrl} onChange={(value) => update('issuerSignatureDataUrl', value)} />
       </div>
 
-      <div className="mt-2">
-          <section className="rounded-[2rem] border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
-            <div className="mb-4 flex items-center gap-3">
-              <div className="grid h-11 w-11 place-items-center rounded-2xl bg-emerald-50 text-emerald-600"><FileSignature className="h-5 w-5" /></div>
-              <div>
-                <h2 className="text-lg font-black text-slate-950">Review & submit</h2>
-                
-              </div>
-            </div>
-            <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
-              {[
-                ['Customer', form.customerName], ['Mobile', form.mobileNo], ['Customer Type', form.customerType],
-                ['Document', `${form.documentType}${form.documentNo ? ` • ${form.documentNo}` : ''}`], ['Credit Amount', formatMoney(creditAmountNumber)], ['Due Date', dueDate],
-              ].map(([label, value]) => <div key={label} className="rounded-lg bg-slate-50 p-2"><p className="text-[10px] font-black uppercase tracking-[0.16em] text-slate-400">{label}</p><p className="mt-1 break-words text-sm font-black text-slate-900">{value}</p></div>)}
-            </div>
-            {createMutation.error ? <div className="mt-4 rounded-2xl border border-red-200 bg-red-50 p-3 text-sm font-bold text-red-700">{(createMutation.error as Error).message || 'Could not submit credit dispatch request.'}</div> : null}
-          </section>
-      </div>
-
       <div className="mt-3 w-full rounded-xl border border-slate-200/60 bg-transparent px-2 py-2 dark:border-slate-700/60">
         <div className="mx-auto flex w-full items-center justify-between gap-3">
-          <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">Review all details before submitting</span>
+          <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">Submit to review your completed entry</span>
           <div className="hidden items-center gap-2 text-xs font-bold text-slate-600 dark:text-slate-300 sm:flex"><Save className="h-4 w-4" />Draft auto-saved on this device</div>
           <Button type="button" onClick={submit} disabled={createMutation.isPending}><Send className="h-4 w-4" />{createMutation.isPending ? 'Submitting...' : 'Submit'}</Button>
         </div>
       </div>
+      {reviewOpen ? (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/75 p-3 sm:p-6" onMouseDown={(event) => { if (event.target === event.currentTarget && !createMutation.isPending) setReviewOpen(false); }}>
+          <section role="dialog" aria-modal="true" aria-labelledby="credit-review-title" className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-slate-300 bg-white p-4 shadow-2xl dark:border-slate-700 dark:bg-slate-900 sm:p-6">
+            <div className="mb-3 flex items-center justify-between gap-3">
+              <h2 id="credit-review-title" className="text-lg font-black text-slate-900 dark:text-white">Review Credit Dispatch</h2>
+              <button type="button" aria-label="Close review" disabled={createMutation.isPending} onClick={() => setReviewOpen(false)} className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"><X className="h-5 w-5" /></button>
+            </div>
+            <p className="mb-4 text-xs font-semibold text-slate-600 dark:text-slate-300">Verify the details before sending to Accounts for approval.</p>
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+              {[
+                ['Customer', form.customerName], ['Mobile', form.mobileNo], ['Customer Type', form.customerType],
+                ['Branch', form.branch], ['Sales Employee', form.salesEmployeeName ?? ''],
+                ['Document', `${form.documentType} • ${form.documentNo}`], ['Document Date', form.documentDate],
+                ['Credit Amount', formatMoney(creditAmountNumber)], ['Closure', `Within ${form.tentativeClosureDays} Days`],
+                ['Due Date', dueDate], ['Remarks', form.remarks || '—'],
+                ['Customer Signature', form.customerSignatureDataUrl ? 'Signed' : 'Missing'],
+                ['Issuer Signature', form.issuerSignatureDataUrl ? 'Signed' : 'Missing'],
+              ].map(([label, value]) => <div key={label} className="min-w-0 rounded-lg bg-slate-50 p-2 dark:bg-slate-800"><p className="text-[10px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">{label}</p><p className="mt-1 break-words text-sm font-bold text-slate-900 dark:text-white">{value}</p></div>)}
+            </div>
+            <p className="mt-4 text-xs text-slate-600 dark:text-slate-300">Accounts approval is required before Manager approval.</p>
+            {createMutation.error ? <p role="alert" className="mt-3 text-sm font-semibold text-red-600">{(createMutation.error as Error).message || 'Could not submit credit dispatch.'}</p> : null}
+            <div className="mt-4 flex justify-end gap-2 border-t border-slate-200 pt-3 dark:border-slate-700">
+              <Button type="button" variant="secondary" disabled={createMutation.isPending} onClick={() => setReviewOpen(false)}>Edit Details</Button>
+              <Button type="button" disabled={createMutation.isPending} onClick={confirmSubmit}><Send className="h-4 w-4" />{createMutation.isPending ? 'Submitting...' : 'Confirm & Submit'}</Button>
+            </div>
+          </section>
+        </div>
+      ) : null}
     </div>
   );
 }
