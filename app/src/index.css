@@ -866,3 +866,13 @@ html body #root .pc-app section.pc-page-card[data-page-title="Pending Issue Orde
   outline: 0 !important;
   box-shadow: none !important;
 }
+
+/* Credit Dispatch document card: keep this panel texture-free in both themes. */
+.pc-content .credit-dispatch-document-plain {
+  background-image: none !important;
+  background-color: #ffffff;
+}
+[data-theme='dark'] .pc-content .credit-dispatch-document-plain,
+[data-theme='dark-pro'] .pc-content .credit-dispatch-document-plain {
+  background-color: #111827 !important;
+}
