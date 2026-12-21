@@ -74,3 +74,24 @@ html body #root .pc-app[data-theme="dark-pro"] .reports-dashboard > .flex.items-
 html body #root .pc-app[data-theme="dark-pro"] .reports-dashboard > .flex.items-center.justify-between button {
   color:#ffd21a !important;
 }
+
+/* PageCard header actions: keep export and reset consistent with dark palette. */
+html body #root .pc-app[data-theme="dark-pro"] :has(> .reports-dashboard) button[aria-expanded] {
+  background:#ffd21a !important;
+  border:1px solid #ffd21a !important;
+  color:#111 !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] :has(> .reports-dashboard) button[aria-expanded] :is(span,svg) {
+  color:#111 !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] :has(> .reports-dashboard) .absolute.right-0.top-full {
+  background:#141414 !important;
+  border-color:#66551c !important;
+  color:#f5f5f5 !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] :has(> .reports-dashboard) .absolute.right-0.top-full button {
+  color:#f5f5f5 !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] :has(> .reports-dashboard) .absolute.right-0.top-full button:hover {
+  background:#29220d !important;
+}
