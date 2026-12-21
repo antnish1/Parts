@@ -130,20 +130,18 @@ export function NewCreditDispatchPage() {
           <ArrowLeft className="h-4 w-4" />
           Back
         </button>
-        <span className="rounded-full border border-blue-100 bg-blue-50 px-3 py-1 text-[11px] font-black uppercase tracking-[0.14em] text-blue-700">
-          Branch: {profile?.branch ?? 'Unassigned'}
-        </span>
+
       </div>
 
-      <section className="rounded-[1.5rem] border border-slate-200 bg-white p-2 shadow-sm sm:p-3">
+      <section className="rounded-[1.5rem] border border-slate-200 bg-white px-3 py-2 shadow-sm">
         <div className="flex items-center justify-between gap-3">
-          <div>
+          <div className="flex min-w-0 flex-wrap items-center gap-2 sm:gap-3">
             <p className="text-sm font-black uppercase tracking-[0.12em] text-slate-900 dark:text-slate-100">Credit Dispatch</p>
-            
+            <span className="rounded-full border border-blue-100 bg-blue-50 px-3 py-1 text-[11px] font-black uppercase tracking-wide text-blue-700 dark:border-slate-600 dark:bg-slate-800 dark:text-yellow-300">{profile?.branch ?? 'Unassigned'}</span>
           </div>
-          <div className="rounded-2xl bg-slate-950 px-3 py-2 text-white">
+          <div className="flex shrink-0 items-center gap-2 rounded-xl bg-slate-950 px-3 py-2 text-white">
             <p className="text-[10px] font-black uppercase tracking-[0.18em] text-blue-200">Amount</p>
-            <p className="text-xl font-black">{formatMoney(creditAmountNumber)}</p>
+            <p className="text-lg font-black">{formatMoney(creditAmountNumber)}</p>
           </div>
         </div>
       </section>
@@ -158,7 +156,7 @@ export function NewCreditDispatchPage() {
                 
               </div>
             </div>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
               <Field label="Customer Name"><input className={inputClass} value={form.customerName} onChange={(event) => update('customerName', event.target.value.toUpperCase())} placeholder="Enter customer name" /></Field>
               <Field label="Mobile No."><input className={inputClass} inputMode="numeric" maxLength={10} value={form.mobileNo} onChange={(event) => update('mobileNo', event.target.value.replace(/\D/g, '').slice(0, 10))} placeholder="10 digit mobile no." /></Field>
               <Field label="Customer Type"><select className={inputClass} value={form.customerType} onChange={(event) => update('customerType', event.target.value as FormState['customerType'])}>{customerTypes.map((item) => <option key={item} value={item}>{item}</option>)}</select></Field>
@@ -225,7 +223,7 @@ export function NewCreditDispatchPage() {
             {createMutation.error ? <p role="alert" className="mt-3 text-sm font-semibold text-red-600">{(createMutation.error as Error).message || 'Could not submit credit dispatch.'}</p> : null}
             <div className="mt-4 flex justify-end gap-2 border-t border-slate-200 pt-3 dark:border-slate-700">
               <Button type="button" variant="secondary" disabled={createMutation.isPending} onClick={() => setReviewOpen(false)}>Edit Details</Button>
-              <Button type="button" disabled={createMutation.isPending} onClick={confirmSubmit}><Send className="h-4 w-4" />{createMutation.isPending ? 'Submitting...' : 'Confirm & Submit'}</Button>
+              <Button type="button" disabled={createMutation.isPending} onClick={confirmSubmit}><Send className="h-4 w-4" />{createMutation.isPending ? 'Submitting...' : 'Submit Details'}</Button>
             </div>
           </section>
         </div>
