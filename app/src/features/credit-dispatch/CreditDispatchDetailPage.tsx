@@ -1,9 +1,8 @@
 import { useState } from 'react';
 import { useAuth } from '../../auth/useAuth';
 import { supabase } from '../../lib/supabase';
-import { Link } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { ArrowLeft, MessageSquarePlus, Printer, X, FileText, Wallet, Clock3 } from 'lucide-react';
+import { MessageSquarePlus, Printer, X, FileText, Wallet, Clock3 } from 'lucide-react';
 import { Button } from '../../components/ui/Button';
 import './CreditDispatchDetailPremium.css';
 import { formatMoney } from '../../services/creditDispatch.service';
@@ -76,15 +75,8 @@ export function CreditDispatchDetailPage() {
   return (
     <div className="cdd-shell w-full space-y-3 pb-12 print:max-w-none print:space-y-0 print:pb-0">
       <style>{'@media print { @page { size: A4; margin: 10mm; } html, body { background: white !important; } }'}</style>
-      <div className="cdd-toolbar flex items-center justify-between gap-3 print:hidden">
-        <Link to="/credit-dispatch" className="cdd-back inline-flex items-center gap-2"><ArrowLeft className="h-4 w-4" />Back</Link>
-        <div className="flex items-center gap-2">
-          {canComment ? <Button type="button" variant="secondary" onClick={openComment}><MessageSquarePlus className="h-4 w-4" />Add Comment</Button> : null}
-          <Button type="button" onClick={() => window.print()}><Printer className="h-4 w-4" />Print / PDF</Button>
-        </div>
-      </div>
       <section className="cdd-document print:border-none print:p-0 print:shadow-none">
-        <div className="cdd-document-header print:pb-2"><div className="cdd-document-identity"><div className="cdd-document-icon print:hidden"><FileText size={20}/></div><div><p className="cdd-eyebrow print:text-[9px] print:leading-3">FRONTIER COMMERCIAL VEHICLE PVT. LTD.</p><h1 className="cdd-heading print:text-lg print:leading-5">Credit Dispatch Slip</h1><p className="cdd-document-number print:text-[10px] print:leading-4">{dispatch.dispatch_no ?? 'Pending No.'}</p></div></div><div className="cdd-approval"><span className="cdd-approval-dot"/>{dispatch.approval_status}</div></div>
+        <div className="cdd-document-header print:pb-2"><div className="cdd-document-identity"><div className="cdd-document-icon print:hidden"><FileText size={20}/></div><div><p className="cdd-eyebrow print:text-[9px] print:leading-3">FRONTIER COMMERCIAL VEHICLE PVT. LTD.</p><h1 className="cdd-heading print:text-lg print:leading-5">Credit Dispatch Slip</h1><p className="cdd-document-number print:text-[10px] print:leading-4">{dispatch.dispatch_no ?? 'Pending No.'}</p></div></div><div className="cdd-header-actions"><div className="cdd-approval"><span className="cdd-approval-dot"/>{dispatch.approval_status}</div><div className="cdd-toolbar-actions flex items-center justify-end gap-2 print:hidden">{canComment ? <Button type="button" variant="secondary" onClick={openComment}><MessageSquarePlus className="h-4 w-4" />Add Comment</Button> : null}<Button type="button" onClick={() => window.print()}><Printer className="h-4 w-4" />Print / PDF</Button></div></div></div>
         <div className="cdd-info-grid mt-3 grid gap-2 md:grid-cols-4 print:mt-2 print:grid-cols-2 print:gap-1.5"><Box label="Branch" value={dispatch.branch} /><Box label="Customer" value={dispatch.customer_name} /><Box label="Mobile" value={dispatch.mobile_no} /><Box label="Customer Type" value={dispatch.customer_type} /><Box label="Document" value={`${dispatch.document_type} ${dispatch.document_no || ''}`} /><Box label="Document Date" value={dispatch.document_date} /><Box label="Closure" value={`Within ${dispatch.tentative_closure_days} Days`} /><Box label="Due Date" value={dispatch.due_date} /><Box label="Status" value={`${dispatch.approval_status} / ${dispatch.recovery_status}`} /><Box label="Created At" value={formatDateTime(dispatch.created_at)} /></div>
         <div className="cdd-financial mt-3 grid gap-2 md:grid-cols-3 print:mt-2 print:grid-cols-3 print:gap-1.5"><Box label="Credit Amount" value={formatMoney(dispatch.credit_amount)} /><Box label="Received" value={formatMoney(dispatch.total_received_amount)} /><Box label="Balance" value={formatMoney(dispatch.balance_amount)} /></div>
         {dispatch.remarks ? <div className="cdd-remarks mt-3 print:mt-2 print:rounded-none print:border print:border-slate-200 print:bg-white print:p-1.5"><p className="text-[10px] font-black uppercase tracking-[0.16em] text-slate-400 print:text-[8px] print:leading-3">Remarks</p><p className="mt-1 text-sm font-bold text-slate-700 print:mt-0.5 print:text-[10px] print:leading-4">{dispatch.remarks}</p></div> : null}
