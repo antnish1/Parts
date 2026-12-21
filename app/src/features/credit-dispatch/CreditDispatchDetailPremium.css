@@ -113,3 +113,15 @@
   .pc-app[data-theme="dark-pro"] .cdd-shell {min-height:calc(100dvh - 85px);padding:8px;}
   .pc-app[data-theme="dark-pro"] .cdd-info-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
 }
+
+/* Detail header actions sit directly beneath approval status. */
+.cdd-header-actions{display:flex;flex-direction:column;align-items:flex-end;gap:9px;flex:none}
+.cdd-header-actions .cdd-toolbar-actions{display:flex;flex-wrap:wrap}
+@media screen and (max-width:650px){
+  .cdd-document-header{flex-wrap:wrap}
+  .cdd-header-actions{align-items:flex-start;width:100%}
+  .cdd-header-actions .cdd-toolbar-actions{justify-content:flex-start}
+}
+@media print{
+  .cdd-header-actions .cdd-toolbar-actions{display:none!important}
+}
