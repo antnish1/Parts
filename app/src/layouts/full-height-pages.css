@@ -194,3 +194,65 @@
 .pc-app[data-theme] .pc-content .uploads-reference .uploads-action svg { color:#124780 !important; }
 @media (min-width:1024px) { .pc-app[data-theme] .pc-content .uploads-reference { grid-template-columns:minmax(0,2fr) minmax(0,3fr); } }
 @media (max-width:1023px) { .pc-app[data-theme] .pc-content .uploads-reference { grid-template-columns:minmax(0,1fr); } }
+
+/* Unified integrated table footer. Shared across all paginated workspaces. */
+@media screen {
+  .pc-app .pc-content .pc-integrated-pagination,
+  .pc-app .pc-content nav[aria-label="Table pagination"],
+  .pc-app .pc-content nav[aria-label$="pagination"],
+  .pc-app .pc-content [data-page-pagination] {
+    box-sizing: border-box;
+    width: 100%;
+    margin-top: auto !important;
+    flex-shrink: 0;
+    border: 0 !important;
+    border-top: 1px solid #3b3524 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    padding: 7px 12px !important;
+    color: #cbd5e1;
+  }
+  .pc-app[data-theme='dark-pro'] .pc-content .pc-integrated-pagination,
+  .pc-app[data-theme='dark-pro'] .pc-content nav[aria-label$="pagination"],
+  .pc-app[data-theme='dark-pro'] .pc-content [data-page-pagination] {
+    background: #0b0b0c !important;
+    color: #e5e7eb !important;
+  }
+  .pc-app .pc-content .pc-integrated-pagination button,
+  .pc-app .pc-content nav[aria-label$="pagination"] button,
+  .pc-app .pc-content [data-page-pagination] button {
+    border-radius: 6px;
+    border: 1px solid #4a4230;
+    background: #191919;
+    color: #facc15;
+  }
+  .pc-app .pc-content .pc-integrated-pagination button:disabled,
+  .pc-app .pc-content nav[aria-label$="pagination"] button:disabled {
+    opacity: .4;
+  }
+  .pc-app .pc-content .track-orders-table-frame {
+    flex: 1 1 auto;
+    min-height: 220px;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #49402b;
+    border-radius: 10px;
+    background: #0b0b0c;
+  }
+  .pc-app .pc-content .track-orders-table-frame .track-orders-table-viewport {
+    min-height: 0;
+  }
+  .pc-app .pc-content .track-orders-full-height {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .pc-app .pc-content .track-orders-full-height > .track-orders-table-frame {
+    margin-top: 4px;
+  }
+  .pc-app .pc-content .track-orders-table-frame > .pc-integrated-pagination {
+    margin-top: auto !important;
+  }
+}
