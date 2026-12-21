@@ -852,3 +852,17 @@ html::-webkit-scrollbar, body::-webkit-scrollbar,
   border-color: transparent !important;
   box-shadow: none !important;
 }
+
+/* Remove the outline and decorative edge from Pending Issue heading only. */
+html body #root .pc-app section.pc-page-card[data-page-title="Pending Issue Orders"] > header.pc-page-heading {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background-clip: padding-box !important;
+}
+html body #root .pc-app section.pc-page-card[data-page-title="Pending Issue Orders"] > header.pc-page-heading::before,
+html body #root .pc-app section.pc-page-card[data-page-title="Pending Issue Orders"] > header.pc-page-heading::after {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
