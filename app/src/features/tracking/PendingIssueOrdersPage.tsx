@@ -190,14 +190,13 @@ export function PendingIssueOrdersPage() {
 
   return (
     <PageCard eyebrow="Operations" title="Pending Issue Orders" description="">
-      <div data-testid="unified-issue-kpis" className="grid grid-cols-2 gap-2 md:grid-cols-4 2xl:grid-cols-7">
-        {cards.map((card) => <button key={card.key} type="button" onClick={card.onClick} aria-pressed={card.active} className={`flex min-h-[88px] min-w-0 items-center gap-2 rounded-xl border bg-gradient-to-b from-white to-[#effafa] p-2 text-right shadow-sm transition hover:border-teal-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-600 ${card.active ? 'border-teal-500 ring-1 ring-teal-200' : 'border-[#cce6e7]'}`}>
-          <img alt="" aria-hidden="true" className="h-11 w-11 shrink-0 object-contain" src={`${import.meta.env.BASE_URL}icons/3d/${({all:'inventory','0-2':'pending','3-7':'parts-diary','over-7':'delayed-vor',vor:'engine-breaker',sop:'master',partial:'approvals'} as Record<string,string>)[card.key]}.png`} />
-          <span className="flex min-w-0 flex-1 flex-col items-end gap-1">
-            <span className="text-[10px] font-bold uppercase leading-tight text-[#24555d]">{card.label}</span>
-            <strong className="text-xl leading-none tabular-nums !text-[#15374a]">{card.data.count}</strong>
-            <span className="text-[11px] font-semibold tabular-nums text-[#24555d]">{money(card.data.value)}</span>
+      <div data-testid="unified-issue-kpis" className="grid grid-cols-2 gap-1 overflow-hidden rounded-md bg-[#080b10] md:grid-cols-4 2xl:grid-cols-7">
+        {cards.map((card) => <button key={card.key} type="button" onClick={card.onClick} aria-pressed={card.active} className={`min-w-0 border-b-2 px-3 py-2 text-left transition-colors hover:bg-[#18212d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-400 ${card.active ? 'border-[#facc15] bg-[#131b26]' : 'border-transparent bg-[#080b10]'}`}>
+          <span className="flex min-w-0 items-baseline gap-2">
+            <span className="min-w-0 text-[11px] font-bold uppercase leading-tight text-[#9cb3bf]">{card.label}</span>
+            <strong className="shrink-0 text-lg font-bold leading-none tabular-nums text-white">{card.data.count}</strong>
           </span>
+          <span className="mt-1 block text-xs font-medium tabular-nums text-[#9cb3bf]">{money(card.data.value)}</span>
         </button>)}
       </div>
 
@@ -208,8 +207,8 @@ export function PendingIssueOrdersPage() {
           <select aria-label="Order aging" value={age} onChange={(event) => updateParam('age', event.target.value)} className="h-9 w-[110px] min-w-0 rounded-md border border-[#cbd5e1] bg-white px-2 text-sm"><option value="all">All Aging</option><option value="0-2">0–2 Days</option><option value="3-7">3–7 Days</option><option value="over-7">Over 7 Days</option></select>
           {!isBranch ? <select aria-label="Branch" value={branch} onChange={(event) => updateParam('branch', event.target.value)} className="h-9 w-[140px] max-w-full min-w-0 rounded-md border border-[#cbd5e1] bg-white px-2 text-sm"><option value="all">All Branches</option>{branches.map((name) => <option key={name} value={name}>{name}</option>)}</select> : null}
           <div className="flex shrink-0 items-center gap-2">
-            <button type="button" title="Export filtered order summary to Excel" aria-label="Export filtered order summary to Excel" disabled={Boolean(exporting) || !filtered.length} onClick={exportOrders} className="inline-flex h-9 items-center justify-center gap-2 rounded-md border border-[#65aaa1] bg-white px-3 text-xs font-semibold text-[#006c65] hover:bg-[#effafa] disabled:cursor-not-allowed disabled:opacity-45"><ClipboardList className="h-4 w-4" /><span className="hidden sm:inline">Orders</span></button>
-            <button type="button" title="Export filtered orders with related part rows to Excel" aria-label="Export filtered orders with related part rows to Excel" disabled={Boolean(exporting) || !filtered.length} onClick={exportOrdersWithParts} className="inline-flex h-9 items-center justify-center gap-2 rounded-md bg-[#008d83] px-3 text-xs font-semibold text-white hover:bg-[#006c65] disabled:cursor-not-allowed disabled:opacity-45"><Package className="h-4 w-4" /><span className="hidden sm:inline">Orders + Parts</span></button>
+            <button type="button" title="Export filtered order summary to Excel" aria-label="Export filtered order summary to Excel" disabled={Boolean(exporting) || !filtered.length} onClick={exportOrders} className="inline-flex h-9 items-center justify-center gap-2 rounded-md border border-[#526477] bg-[#263545] px-3 text-xs font-semibold text-white hover:bg-[#34475b] disabled:cursor-not-allowed disabled:opacity-45"><ClipboardList className="h-4 w-4" /><span className="hidden sm:inline">Orders</span></button>
+            <button type="button" title="Export filtered orders with related part rows to Excel" aria-label="Export filtered orders with related part rows to Excel" disabled={Boolean(exporting) || !filtered.length} onClick={exportOrdersWithParts} className="inline-flex h-9 items-center justify-center gap-2 rounded-md bg-[#facc15] px-3 text-xs font-semibold text-[#111827] hover:bg-[#eabf0b] disabled:cursor-not-allowed disabled:opacity-45"><Package className="h-4 w-4" /><span className="hidden sm:inline">Orders + Parts</span></button>
           </div>
       </div>
 

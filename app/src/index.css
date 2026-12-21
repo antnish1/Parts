@@ -846,3 +846,9 @@ html::-webkit-scrollbar, body::-webkit-scrollbar,
     left:12px;font-size:28px;
   }
 }
+
+/* Pending Issue Orders: keep textured heading, remove its yellow outline. */
+.pc-app .pc-page-card[data-page-title='Pending Issue Orders'] > .pc-page-heading {
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
