@@ -256,3 +256,71 @@
     margin-top: auto !important;
   }
 }
+
+/* Table and pager are one visual container. Keep viewport scrolling independent
+   and retain the existing bottom-docked pager / pagination behavior. */
+@media screen {
+  .pc-app[data-theme] .pc-content {
+    --pc-table-shell-bg:#fff;
+    --pc-table-shell-border:#d5dce5;
+    --pc-table-footer-ink:#334155;
+  }
+  .pc-app[data-theme="dark-pro"] .pc-content {
+    --pc-table-shell-bg:#000;
+    --pc-table-shell-border:#353535;
+    --pc-table-footer-ink:#e5e7eb;
+  }
+  /* Track Orders already renders the table viewport and pager in one DOM frame. */
+  .pc-app[data-theme] .pc-content .track-orders-table-frame {
+    display:flex!important;
+    flex-direction:column!important;
+    border:1px solid var(--pc-table-shell-border)!important;
+    border-radius:9px!important;
+    background:var(--pc-table-shell-bg)!important;
+    overflow:hidden!important;
+  }
+  .pc-app[data-theme] .pc-content .track-orders-table-frame > .track-orders-table-viewport {
+    flex:1 1 auto!important;
+    min-height:0!important;
+    margin:0!important;
+    border:0!important;
+    border-radius:0!important;
+  }
+  /* Other list pages: a direct table region and pager in the same wrapper.
+     Do not style a page-level wrapper, form, modal or unrelated pagination. */
+  .pc-app[data-theme] .pc-content :is(div,section,article):has(> :is(.overflow-x-auto,.overflow-auto,.table-responsive,.pc-table-scroll,.track-orders-table-viewport) + :is([data-page-pagination],nav[aria-label="Table pagination"])) {
+    overflow:hidden;
+    border:1px solid var(--pc-table-shell-border);
+    border-radius:9px;
+    background:var(--pc-table-shell-bg);
+  }
+  .pc-app[data-theme] .pc-content :is(div,section,article):has(> :is(.overflow-x-auto,.overflow-auto,.table-responsive,.pc-table-scroll) + :is([data-page-pagination],nav[aria-label="Table pagination"])) > :is(.overflow-x-auto,.overflow-auto,.table-responsive,.pc-table-scroll) {
+    margin:0!important;
+    border:0!important;
+    border-radius:0!important;
+  }
+  .pc-app[data-theme] .pc-content :is(.track-orders-table-frame > .track-orders-pagination,
+    .track-orders-table-frame > [data-page-pagination],
+    .pc-integrated-pagination,
+    nav[aria-label="Table pagination"],
+    [data-page-pagination]) {
+    width:100%!important;
+    box-sizing:border-box!important;
+    flex:0 0 auto!important;
+    margin:0!important;
+    margin-top:auto!important;
+    border:0!important;
+    border-top:1px solid var(--pc-table-shell-border)!important;
+    border-radius:0!important;
+    box-shadow:none!important;
+    background:var(--pc-table-shell-bg)!important;
+    color:var(--pc-table-footer-ink)!important;
+  }
+  /* When the pager follows a table directly, the parent is the shared shell. */
+  .pc-app[data-theme] .pc-content :is(div,section,article):has(> table + :is([data-page-pagination],nav[aria-label="Table pagination"])) {
+    overflow:hidden;
+    border:1px solid var(--pc-table-shell-border);
+    border-radius:9px;
+    background:var(--pc-table-shell-bg);
+  }
+}
