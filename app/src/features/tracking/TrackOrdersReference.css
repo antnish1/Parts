@@ -1257,3 +1257,48 @@ html body #root .pc-app[data-theme="dark-pro"] .track-reference > div[aria-label
     box-shadow: none !important;
   }
 }
+
+/* Track Orders status tabs: one stable interactive surface per tab.
+   This page-specific rule wins over legacy global KPI hover/press effects.
+   Gaps and decorative separators never receive pointer events. */
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div {
+  isolation:isolate !important;
+  gap:0 !important;
+}
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card,
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card:is(:hover,:focus,:focus-visible,:active) {
+  -webkit-tap-highlight-color:transparent !important;
+  appearance:none !important;
+  background:#0b0b0c !important;
+  background-image:none !important;
+  box-shadow:none !important;
+  filter:none !important;
+  opacity:1 !important;
+  transform:none !important;
+  animation:none !important;
+  transition:none !important;
+  will-change:auto !important;
+  outline:none !important;
+}
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card[data-active="true"],
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card[data-active="true"]:is(:hover,:focus,:focus-visible,:active) {
+  background:#0b0b0c !important;
+  background-image:none !important;
+  box-shadow:none !important;
+  border-bottom:3px solid #eab308 !important;
+}
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card:not([data-active="true"]),
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card:not([data-active="true"]):is(:hover,:focus,:focus-visible,:active) {
+  border-bottom:3px solid transparent !important;
+}
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card::before,
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card::after,
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card * {
+  pointer-events:none !important;
+  animation:none !important;
+  transition:none !important;
+}
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card:focus-visible {
+  outline:2px solid #eab308 !important;
+  outline-offset:-2px !important;
+}
