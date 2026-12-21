@@ -52,6 +52,20 @@ serve(async (req) => {
       }
       return respond({ok:true,suggestions:rows.slice(0,12).map(mapPart)});
     }
+    if(action==='inventory') {
+      const parts=[...new Set((Array.isArray(body.partNos)?body.partNos:[])
+        .map(normalise).filter((p:string)=>p.length>0&&p.length<=50))].slice(0,100);
+      const quantities:Record<string,number|null>={};
+      for(let i=0;i<parts.length;i+=5) {
+        await Promise.all(parts.slice(i,i+5).map(async (p:string)=>{
+          const snapshot=await admin.rpc('portal_diary_stock_snapshot',{p_part:p});
+          if(snapshot.error) throw snapshot.error;
+          const rows=(snapshot.data||[]) as Array<{qty:number|string}>;
+          quantities[p]=rows.length ? rows.reduce((sum,row)=>sum+Number(row.qty||0),0) : null;
+        }));
+      }
+      return respond({ok:true,quantities});
+    }
     if(action!=='lookup') return respond({ok:false,error:'Unsupported action'},400);
     const partNo=normalise(body.partNo).slice(0,50);
     if(!partNo) return respond({ok:false,error:'Part number required'},400);
