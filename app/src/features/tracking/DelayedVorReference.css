@@ -100,3 +100,81 @@ html body #root .pc-app[data-theme] [data-page-title="Delayed VOR"] .dvor-table 
   box-shadow:none!important;
   margin-top:auto!important;
 }
+
+/* Full-bleed header texture, independent inset divider and compact filter row. */
+@media screen {
+  html body #root .pc-app[data-theme][data-theme][data-theme] .pc-content > .pc-page-card[data-page-title="Delayed VOR"] {
+    padding:0!important;
+    gap:0!important;
+  }
+  html body #root .pc-app[data-theme][data-theme][data-theme] .pc-content > .pc-page-card[data-page-title="Delayed VOR"] > .pc-page-heading {
+    position:relative;
+    width:100%!important;
+    min-height:54px!important;
+    margin:0!important;
+    padding:12px 14px!important;
+    border:0!important;
+    border-radius:0!important;
+    box-shadow:none!important;
+    background-image:var(--pc-summary-texture)!important;
+    background-size:cover!important;
+    background-position:center!important;
+    background-repeat:no-repeat!important;
+  }
+  html body #root .pc-app[data-theme][data-theme][data-theme] .pc-content > .pc-page-card[data-page-title="Delayed VOR"] > .pc-page-heading::before {content:none!important;}
+  html body #root .pc-app[data-theme][data-theme][data-theme] .pc-content > .pc-page-card[data-page-title="Delayed VOR"] > .pc-page-heading::after {
+    content:""!important;
+    position:absolute!important;
+    inset:auto 14px 0!important;
+    width:auto!important;
+    height:1px!important;
+    background:#eab308!important;
+    border:0!important;
+    transform:none!important;
+    pointer-events:none;
+  }
+  html body #root .pc-app[data-theme][data-theme][data-theme] .pc-content > .pc-page-card[data-page-title="Delayed VOR"] > .pc-page-heading .pc-page-title {
+    font-size:16px!important;
+    margin:0!important;
+  }
+  html body #root .pc-app[data-theme][data-theme][data-theme] .pc-content > .pc-page-card[data-page-title="Delayed VOR"] > .pc-page-body {
+    margin:0!important;
+    padding:12px 14px!important;
+    background:transparent!important;
+    background-image:none!important;
+  }
+  html body #root .pc-app[data-theme][data-theme][data-theme] .pc-content > .pc-page-card[data-page-title="Delayed VOR"] .dvor-filter-row {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin-bottom:10px;
+  }
+  html body #root .pc-app[data-theme][data-theme][data-theme] .pc-content > .pc-page-card[data-page-title="Delayed VOR"] .dvor-filter-row .dvor-search {
+    margin:0!important;
+    width:min(100%,320px)!important;
+    min-width:0;
+    border-color:#eab308!important;
+  }
+  html body #root .pc-app[data-theme][data-theme][data-theme] .pc-content > .pc-page-card[data-page-title="Delayed VOR"] .dvor-status-filter {
+    flex:0 1 250px;
+    min-width:0;
+    max-width:100%;
+    min-height:34px;
+    padding:4px 10px;
+    border:1px solid var(--dvor-border)!important;
+    border-radius:8px;
+    font-size:13px;
+    color:var(--dvor-count)!important;
+    background:var(--dvor-workspace-bg)!important;
+  }
+  html body #root .pc-app[data-theme][data-theme][data-theme] .pc-content > .pc-page-card[data-page-title="Delayed VOR"] .dvor-status-filter:focus-visible {
+    outline:2px solid #eab308;
+    outline-offset:2px;
+  }
+}
+@media screen and (max-width:600px) {
+  html body #root .pc-app[data-theme][data-theme][data-theme] .pc-content > .pc-page-card[data-page-title="Delayed VOR"] .dvor-filter-row {flex-wrap:wrap;gap:8px;}
+  html body #root .pc-app[data-theme][data-theme][data-theme] .pc-content > .pc-page-card[data-page-title="Delayed VOR"] .dvor-filter-row .dvor-search,
+  html body #root .pc-app[data-theme][data-theme][data-theme] .pc-content > .pc-page-card[data-page-title="Delayed VOR"] .dvor-status-filter {width:100%!important;flex:1 1 100%;}
+}
