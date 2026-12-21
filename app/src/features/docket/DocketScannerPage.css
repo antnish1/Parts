@@ -30,3 +30,122 @@
 
 .pc-app[data-theme] [data-page-title="Docket Scanner"] .ds-reference .ds-hero { background-size:contain!important; background-position:right center!important; background-repeat:no-repeat!important; background-color:#f5fafb!important; }
 .pc-app[data-theme] [data-page-title="Docket Scanner"] .ds-reference .ds-hero h1 { color:#103449!important; }
+
+
+/* Dark-pro: Docket Scanner uses the portal's black/yellow industrial palette.
+   Keep the existing scanner, lookup and receive behaviour unchanged. */
+.pc-app[data-theme='dark-pro'] [data-page-title='Docket Scanner'] .ds-reference {
+  --ds-ink:#f5f5f5;
+  color:#f5f5f5;
+}
+.pc-app[data-theme='dark-pro'] [data-page-title='Docket Scanner'] .ds-reference .ds-hero {
+  background-image:linear-gradient(90deg,#090909 0%,#101010 43%,rgba(10,10,10,.92) 62%,rgba(10,10,10,.22) 100%),url("/WhatsApp%20Image%202026-12-18%20at%2016.09.10.jpeg") !important;
+  background-color:#0b0b0b !important;
+  background-size:cover,contain !important;
+  background-position:center,right center !important;
+  border:1px solid #544614;
+  box-shadow:none;
+}
+.pc-app[data-theme='dark-pro'] [data-page-title='Docket Scanner'] .ds-reference .ds-hero h1 {
+  color:#ffd21a !important;
+}
+.pc-app[data-theme='dark-pro'] [data-page-title='Docket Scanner'] .ds-reference .ds-card {
+  background:#101010 !important;
+  color:#f5f5f5 !important;
+  border:1px solid #3d3518 !important;
+  box-shadow:none;
+}
+.pc-app[data-theme='dark-pro'] [data-page-title='Docket Scanner'] .ds-reference .ds-card h2 {
+  color:#ffd21a !important;
+}
+.pc-app[data-theme='dark-pro'] [data-page-title='Docket Scanner'] .ds-reference .ds-camera {
+  border:1px solid #544614;
+  background-color:#171717;
+}
+.pc-app[data-theme='dark-pro'] [data-page-title='Docket Scanner'] .ds-reference .ds-camera-caption {
+  color:#fff !important;
+  background:linear-gradient(transparent,rgba(0,0,0,.88));
+}
+.pc-app[data-theme='dark-pro'] [data-page-title='Docket Scanner'] .ds-reference .ds-primary,
+.pc-app[data-theme='dark-pro'] [data-page-title='Docket Scanner'] .ds-reference .ds-receive-all {
+  background:#ffd21a !important;
+  color:#121212 !important;
+  border-color:#ffd21a !important;
+  box-shadow:none;
+}
+.pc-app[data-theme='dark-pro'] [data-page-title='Docket Scanner'] .ds-reference .ds-primary svg,
+.pc-app[data-theme='dark-pro'] [data-page-title='Docket Scanner'] .ds-reference .ds-receive-all svg {
+  color:#121212 !important;
+}
+.pc-app[data-theme='dark-pro'] [data-page-title='Docket Scanner'] .ds-reference .ds-stop {
+  background:#242424 !important;
+  color:#f4f4f4 !important;
+  border-color:#66551b !important;
+}
+.pc-app[data-theme='dark-pro'] [data-page-title='Docket Scanner'] .ds-reference .ds-button:disabled {
+  opacity:.45;
+}
+.pc-app[data-theme='dark-pro'] [data-page-title='Docket Scanner'] .ds-reference .ds-input {
+  background:#090909 !important;
+  border-color:#63531c !important;
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+}
+.pc-app[data-theme='dark-pro'] [data-page-title='Docket Scanner'] .ds-reference .ds-input::placeholder {
+  color:#a9a9a9 !important;
+  -webkit-text-fill-color:#a9a9a9 !important;
+}
+.pc-app[data-theme='dark-pro'] [data-page-title='Docket Scanner'] .ds-reference .ds-button:focus-visible,
+.pc-app[data-theme='dark-pro'] [data-page-title='Docket Scanner'] .ds-reference .ds-input:focus-visible {
+  outline-color:#ffd21a;
+}
+.pc-app[data-theme='dark-pro'] [data-page-title='Docket Scanner'] .ds-reference .ds-status {
+  background:#1c1a11 !important;
+  border-color:#55471b !important;
+  color:#ffe27a !important;
+}
+.pc-app[data-theme='dark-pro'] [data-page-title='Docket Scanner'] .ds-reference .ds-empty {
+  background:#151515 !important;
+  border-color:#373018 !important;
+  color:#f5f5f5 !important;
+}
+.pc-app[data-theme='dark-pro'] [data-page-title='Docket Scanner'] .ds-reference .ds-empty svg {
+  color:#ffd21a !important;
+}
+.pc-app[data-theme='dark-pro'] [data-page-title='Docket Scanner'] .ds-reference .ds-empty strong {
+  color:#f5f5f5 !important;
+}
+.pc-app[data-theme='dark-pro'] [data-page-title='Docket Scanner'] .ds-reference .ds-empty span {
+  color:#b9b9b9 !important;
+}
+/* Results: mobile cards, detail chips and desktop rows must not revert to white. */
+.pc-app[data-theme='dark-pro'] [data-page-title='Docket Scanner'] .ds-reference .ds-receive :is(.bg-white,.bg-\\[\\#fbfdff\\],.bg-\\[\\#f8fbff\\]) {
+  background:#171717 !important;
+  border-color:#3d3518 !important;
+}
+.pc-app[data-theme='dark-pro'] [data-page-title='Docket Scanner'] .ds-reference .ds-receive :is(.text-\\[\\#0f172a\\],.text-\\[\\#0f4c81\\]) {
+  color:#f5f5f5 !important;
+}
+.pc-app[data-theme='dark-pro'] [data-page-title='Docket Scanner'] .ds-reference .ds-receive .text-\\[\\#667085\\] {
+  color:#b6b6b6 !important;
+}
+.pc-app[data-theme='dark-pro'] [data-page-title='Docket Scanner'] .ds-reference .ds-receive table {
+  background:#101010 !important;
+}
+.pc-app[data-theme='dark-pro'] [data-page-title='Docket Scanner'] .ds-reference .ds-receive thead {
+  background:#2b240b !important;
+  color:#ffe27a !important;
+}
+.pc-app[data-theme='dark-pro'] [data-page-title='Docket Scanner'] .ds-reference .ds-receive tbody {
+  background:#111 !important;
+}
+.pc-app[data-theme='dark-pro'] [data-page-title='Docket Scanner'] .ds-reference .ds-receive tbody tr:not([class*='bg-']) {
+  background:#171717 !important;
+}
+.pc-app[data-theme='dark-pro'] [data-page-title='Docket Scanner'] .ds-reference .ds-receive tbody td {
+  color:#eaeaea;
+  border-color:#393018;
+}
+.pc-app[data-theme='dark-pro'] [data-page-title='Docket Scanner'] .ds-reference .ds-receive tbody button:not(:disabled) {
+  color:#ffd21a !important;
+}
