@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Bell, ChevronRight, Expand, Home, LogOut, Minimize, UserRound, X, Monitor, Sun, Moon, PanelLeft, PanelTop } from 'lucide-react';
+import { Bell, ChevronRight, Expand, Home, LogOut, Minimize, X, Monitor, Sun, Moon, PanelLeft, PanelTop } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 type Crumb = { label: string; to?: string };
@@ -89,11 +89,10 @@ export function PortalHeader({ crumbs, name, role, branch, alerts, onSignOut, th
       </div>
       <div className="h-6 w-px bg-slate-200" />
       <div ref={profileMenuRef} className="relative">
-        <button type="button" aria-label="Open profile menu" aria-expanded={menu === 'profile'} onClick={() => { setShowDetails(false); setMenu((current) => current === 'profile' ? null : 'profile'); }} className="flex h-9 w-9 items-center justify-center rounded-full bg-[#6038e8] text-sm font-bold text-white shadow-sm ring-2 ring-white">{initial}</button>
+        <button type="button" aria-label="Open profile menu" aria-expanded={menu === 'profile'} onClick={() => { setShowDetails(false); setMenu((current) => current === 'profile' ? null : 'profile'); }} className="flex h-9 w-9 items-center justify-center rounded-full bg-[#facc15] text-sm font-bold text-[#111827] shadow-sm ring-2 ring-white">{initial}</button>
         {menu === 'profile' && <div className="absolute right-0 top-full z-50 mt-3 w-[min(350px,calc(100vw-24px))] overflow-hidden rounded-2xl border border-slate-200 bg-white text-slate-800 shadow-xl">
-          <div className="flex items-center gap-3 p-4"><div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#6038e8] font-bold text-white">{initial}</div><div className="min-w-0"><p className="truncate text-sm font-bold">{name}</p><p className="truncate text-xs text-slate-500">{role} · {branch}</p><button type="button" className="mt-1 text-xs text-blue-600 hover:underline" onClick={() => setShowDetails(!showDetails)}>{showDetails ? 'Hide user details' : 'View user details'}</button></div></div>
+          <div className="flex items-center gap-3 p-4"><div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#facc15] font-bold text-[#111827]">{initial}</div><div className="min-w-0"><p className="truncate text-sm font-bold">{name}</p><p className="truncate text-xs text-slate-500">{role} · {branch}</p><button type="button" className="mt-1 text-xs text-blue-600 hover:underline" onClick={() => setShowDetails(!showDetails)}>{showDetails ? 'Hide user details' : 'View user details'}</button></div></div>
           {showDetails && <div className="border-t border-slate-100 bg-slate-50 px-4 py-3 text-xs"><p><strong>Role:</strong> {role}</p><p className="mt-1"><strong>Office:</strong> {branch}</p></div>}
-          <button type="button" onClick={() => setShowDetails(!showDetails)} className="flex w-full items-center justify-between border-t border-slate-100 px-4 py-3 text-left text-sm hover:bg-slate-50"><span className="flex items-center gap-2"><UserRound className="h-4 w-4" />Profile & account</span><ChevronRight className="h-4 w-4" /></button>
           <div className="border-t border-slate-100 px-4 py-3">
             <div className="mb-2 flex items-center justify-between gap-2"><span className="text-xs font-semibold">Theme</span><div role="group" aria-label="Theme preference" className="flex rounded-lg bg-slate-100 p-1">
               {([{ value: 'system', Icon: Monitor }, { value: 'light', Icon: Sun }, { value: 'dark', Icon: Moon }] as const).map(({ value, Icon }) => <button key={value} type="button" title={value} aria-label={value + ' theme'} aria-pressed={theme === value} onClick={() => onThemeChange(value)} className={`rounded-md p-1.5 ${theme === value ? 'bg-white text-[#6038e8] shadow-sm' : 'text-slate-500 hover:text-slate-800'}`}><Icon className="h-4 w-4" /></button>)}
