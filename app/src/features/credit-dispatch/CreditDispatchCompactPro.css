@@ -487,3 +487,47 @@
   box-shadow:none !important;
   outline:0 !important;
 }
+
+/* Credit Dispatch search: icon and text belong to ONE outlined field.
+   Override earlier rules that moved the outline to the input only. */
+.pc-app[data-theme='dark-pro'] .cd-pro-toolbar > .cd-pro-search {
+  display:flex !important;
+  align-items:center !important;
+  gap:12px !important;
+  padding:0 16px !important;
+  height:54px !important;
+  min-height:54px !important;
+  border:1px solid #565656 !important;
+  border-radius:11px !important;
+  background:#171717 !important;
+  box-shadow:none !important;
+  box-sizing:border-box !important;
+}
+.pc-app[data-theme='dark-pro'] .cd-pro-toolbar > .cd-pro-search:focus-within {
+  border-color:#f5c542 !important;
+  box-shadow:none !important;
+}
+.pc-app[data-theme='dark-pro'] .cd-pro-toolbar > .cd-pro-search > svg {
+  flex:0 0 19px !important;
+  width:19px !important;
+  height:19px !important;
+  color:#f4f4f4 !important;
+}
+.pc-app[data-theme='dark-pro'] .cd-pro-toolbar .cd-pro-search input {
+  flex:1 1 auto !important;
+  min-width:0 !important;
+  width:100% !important;
+  height:100% !important;
+  min-height:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  outline:0 !important;
+}
+.pc-app[data-theme='dark-pro'] .cd-pro-toolbar .cd-pro-search input:focus {
+  border:0 !important;
+  box-shadow:none !important;
+  outline:0 !important;
+}
