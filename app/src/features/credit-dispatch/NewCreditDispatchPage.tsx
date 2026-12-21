@@ -112,7 +112,7 @@ export function NewCreditDispatchPage() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-none pb-24">
+    <div className="mx-auto w-full max-w-none pb-4">
       <div className="mb-2 flex items-center justify-between gap-3">
         <button type="button" onClick={() => navigate(-1)} className="inline-flex items-center gap-2 text-sm font-black text-slate-600 hover:text-blue-700">
           <ArrowLeft className="h-4 w-4" />
@@ -123,13 +123,13 @@ export function NewCreditDispatchPage() {
         </span>
       </div>
 
-      <section className="rounded-[1.5rem] border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
+      <section className="rounded-[1.5rem] border border-slate-200 bg-white p-2 shadow-sm sm:p-3">
         <div className="flex items-center justify-between gap-3">
           <div>
-            <p className="text-[11px] font-black uppercase tracking-[0.18em] text-blue-600">Credit Dispatch</p>
+            <p className="text-sm font-black uppercase tracking-[0.12em] text-slate-900 dark:text-slate-100">Credit Dispatch</p>
             
           </div>
-          <div className="rounded-3xl bg-slate-950 px-4 py-3 text-white">
+          <div className="rounded-2xl bg-slate-950 px-3 py-2 text-white">
             <p className="text-[10px] font-black uppercase tracking-[0.18em] text-blue-200">Amount</p>
             <p className="text-xl font-black">{formatMoney(creditAmountNumber)}</p>
           </div>
@@ -159,7 +159,7 @@ export function NewCreditDispatchPage() {
           </section>
         </div>
 
-          <section className="rounded-[2rem] border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+          <section className="rounded-[2rem] border border-slate-200 bg-white p-4 shadow-sm sm:p-6 credit-dispatch-document-plain">
             <div className="mb-2 flex items-center gap-2">
               <div className="grid h-11 w-11 place-items-center rounded-2xl bg-blue-50 text-blue-600"><IndianRupee className="h-5 w-5" /></div>
               <div>
@@ -203,10 +203,10 @@ export function NewCreditDispatchPage() {
           </section>
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 px-3 py-3 shadow-2xl backdrop-blur lg:left-48">
+      <div className="mt-3 w-full rounded-xl border border-slate-200/60 bg-transparent px-2 py-2 dark:border-slate-700/60">
         <div className="mx-auto flex w-full items-center justify-between gap-3">
-          <span className="text-xs font-semibold text-slate-500">Review all details before submitting</span>
-          <div className="hidden items-center gap-2 text-xs font-bold text-slate-500 sm:flex"><Save className="h-4 w-4" />Draft auto-saved on this device</div>
+          <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">Review all details before submitting</span>
+          <div className="hidden items-center gap-2 text-xs font-bold text-slate-600 dark:text-slate-300 sm:flex"><Save className="h-4 w-4" />Draft auto-saved on this device</div>
           <Button type="button" onClick={submit} disabled={createMutation.isPending}><Send className="h-4 w-4" />{createMutation.isPending ? 'Submitting...' : 'Submit'}</Button>
         </div>
       </div>
