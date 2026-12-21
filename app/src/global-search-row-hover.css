@@ -11,17 +11,56 @@
     --pc-row-hover-edge: #64748b;
     --pc-row-hover-shadow: #0005;
   }
-  /* Wrapped searches get one border, not a second border around the input. */
-  html body #root .pc-app[data-theme][data-theme][data-theme] :is(.new-order-search,.dvor-search,.cd-pro-search,[role="search"]):has(input),
-  html body #root .pc-app[data-theme][data-theme][data-theme] input:is([type="search"],.pc-has-sliding-placeholder,[placeholder^="search" i],[placeholder^="find" i],[placeholder^="filter" i],[placeholder^="lookup" i],[aria-label*="search" i]):not(:is(.new-order-search,.dvor-search,.cd-pro-search,[role="search"]) input) {
-    border-color: var(--pc-search-border) !important;
-    outline: 1px solid var(--pc-search-border);
-    outline-offset: -1px;
+  /* Single unified search surface: icon and input share one golden outline. */
+  html body #root .pc-app[data-theme][data-theme][data-theme] :is(
+    .pd-search,.new-order-search,.dvor-search,.cd-pro-search,[role="search"],
+    .pc-search,.search-input-wrapper,.search-wrapper,.search-field
+  ):has(input),
+  html body #root .pc-app[data-theme][data-theme][data-theme] :is(div,label):has(> svg):has(> input:is([type="search"],[placeholder*="search" i],[aria-label*="search" i])),
+  html body #root .pc-app[data-theme][data-theme][data-theme] :is(div,label):has(> svg):has(> div > input:is([type="search"],[placeholder*="search" i],[aria-label*="search" i])) {
+    border: 1px solid #d8ad30 !important;
+    border-radius: 7px !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background-color: #171717 !important;
+    color: #e5e7eb !important;
   }
-  html body #root .pc-app[data-theme][data-theme][data-theme] input:is([type="search"],.pc-has-sliding-placeholder,[placeholder^="search" i],[placeholder^="find" i],[placeholder^="filter" i],[placeholder^="lookup" i],[aria-label*="search" i]):not(:is(.new-order-search,.dvor-search,.cd-pro-search,[role="search"]) input):focus-visible {
-    outline: 2px solid var(--pc-search-border) !important;
-    outline-offset: 1px !important;
+  html body #root .pc-app[data-theme][data-theme][data-theme] :is(
+    .pd-search,.new-order-search,.dvor-search,.cd-pro-search,[role="search"],
+    .pc-search,.search-input-wrapper,.search-wrapper,.search-field
+  ):has(input):focus-within,
+  html body #root .pc-app[data-theme][data-theme][data-theme] :is(div,label):has(> svg):has(> input:is([type="search"],[placeholder*="search" i],[aria-label*="search" i])):focus-within {
+    border-color: #f0c34d !important;
+    box-shadow: 0 0 0 1px #f0c34d33 !important;
   }
+  /* Remove the nested input outline that produced two separate boxes. */
+  html body #root .pc-app[data-theme][data-theme][data-theme] :is(
+    .pd-search,.new-order-search,.dvor-search,.cd-pro-search,[role="search"],
+    .pc-search,.search-input-wrapper,.search-wrapper,.search-field
+  ) input,
+  html body #root .pc-app[data-theme][data-theme][data-theme] :is(div,label):has(> svg) > input:is([type="search"],[placeholder*="search" i],[aria-label*="search" i]),
+  html body #root .pc-app[data-theme][data-theme][data-theme] :is(div,label):has(> svg) > div > input:is([type="search"],[placeholder*="search" i],[aria-label*="search" i]) {
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    color: #e5e7eb !important;
+  }
+  html body #root .pc-app[data-theme][data-theme][data-theme] input:is(
+    [type="search"],[placeholder^="search" i],[placeholder^="find" i],
+    [placeholder^="lookup" i],[aria-label*="search" i]
+  ):not(:is(.pd-search,.new-order-search,.dvor-search,.cd-pro-search,[role="search"],.pc-search,.search-input-wrapper,.search-wrapper,.search-field) input):not(:is(div,label):has(> svg) > input) {
+    border: 1px solid #d8ad30 !important;
+    border-radius: 7px !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background-color: #171717 !important;
+    color: #e5e7eb !important;
+  }
+  html body #root .pc-app[data-theme][data-theme][data-theme] input::placeholder {
+    opacity: 1;
+  }
+
 }
 @media screen and (hover: hover) and (pointer: fine) {
   /* Move the painted cell surfaces, not the row's hover hit area.
