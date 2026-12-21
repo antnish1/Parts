@@ -1092,3 +1092,20 @@ html body #root .pc-app[data-theme] .track-reference.track-orders-full-height > 
 @media (max-width:767px) {
   html body #root .pc-app[data-theme] .track-reference.track-orders-full-height { min-height:calc(100dvh - 170px) !important; }
 }
+
+
+/* Track Orders status tabs must remain stationary during pointer movement.
+   Scope narrowly so other KPI cards retain their existing interactions. */
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card,
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card:is(:hover,:focus,:active) {
+  transform:none !important;
+  animation:none !important;
+  transition:none !important;
+  filter:none !important;
+}
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card::before,
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card::after {
+  animation:none !important;
+  transition:none !important;
+  transform:none !important;
+}
