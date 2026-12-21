@@ -33,6 +33,7 @@ import { installAdaptiveForeground } from './lib/adaptiveForeground';
 import './adaptive-foreground.css';
 import './complete-dark-theme.css';
 import './light-sidebar-texture.css';
+import './global-search-row-hover.css';
 
 installChunkLoadRecovery();
 installAdaptiveForeground();
