@@ -35,3 +35,68 @@ html body #root .pc-app[data-theme][data-theme] [data-page-title="Delayed VOR"] 
 @media(prefers-reduced-motion:reduce) {
 html body #root .pc-app[data-theme][data-theme] [data-page-title="Delayed VOR"] .dvor-cards button[data-bucket] {transition:none!important;transform:none!important;}
 }
+
+/* One outer page section: remove nested header, records and table frames.
+   The table and pager remain in the same uninterrupted workspace. */
+html body #root .pc-app[data-theme] .pc-content > [data-page-title="Delayed VOR"] {
+  border:1px solid var(--dvor-outer-border,#393326)!important;
+  border-radius:12px!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  background:var(--dvor-workspace-bg,#fff)!important;
+  padding:12px!important;
+}
+html body #root .pc-app[data-theme="dark-pro"] .pc-content > [data-page-title="Delayed VOR"] {
+  --dvor-workspace-bg:#000;
+  --dvor-outer-border:#3b3524;
+  --dvor-table-line:#292929;
+}
+html body #root .pc-app[data-theme]:not([data-theme="dark-pro"]) .pc-content > [data-page-title="Delayed VOR"] {
+  --dvor-workspace-bg:#fff;
+  --dvor-outer-border:#d5dce5;
+  --dvor-table-line:#e5e7eb;
+}
+html body #root .pc-app[data-theme] [data-page-title="Delayed VOR"] .pc-page-heading {
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  padding-inline:0!important;
+  margin-inline:0!important;
+}
+html body #root .pc-app[data-theme] [data-page-title="Delayed VOR"] .pc-page-body,
+html body #root .pc-app[data-theme] [data-page-title="Delayed VOR"] .dvor-records,
+html body #root .pc-app[data-theme] [data-page-title="Delayed VOR"] .dvor-table {
+  background:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+html body #root .pc-app[data-theme] [data-page-title="Delayed VOR"] .dvor-records {
+  padding:0!important;
+  display:flex!important;
+  flex-direction:column!important;
+  flex:1 1 auto!important;
+  min-height:0!important;
+}
+html body #root .pc-app[data-theme] [data-page-title="Delayed VOR"] .dvor-table {
+  display:flex!important;
+  flex-direction:column!important;
+  flex:1 1 auto!important;
+  min-height:220px!important;
+  overflow:hidden!important;
+}
+html body #root .pc-app[data-theme] [data-page-title="Delayed VOR"] .dvor-table > .overflow-x-auto {
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  flex:1 1 auto!important;
+  min-height:0!important;
+}
+html body #root .pc-app[data-theme] [data-page-title="Delayed VOR"] .dvor-table > nav[aria-label="Table pagination"] {
+  border:0!important;
+  border-top:1px solid var(--dvor-table-line)!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  margin-top:auto!important;
+}

@@ -97,3 +97,36 @@ html body #root .approval-unified-pagination button{color:#eee!important}
  html body #root .approval-unified-panel > .space-y-2 > div{background:#111!important;border-color:#444!important}
  html body #root .approval-unified-header{min-height:54px}
 }
+
+/* Approval Queue: remove the redundant outer PageCard frame.
+   Keep one full-height panel containing header, filters, table and pager. */
+html body #root .pc-app .pc-content [data-page-title="Approval Queue"]:has(.approval-unified-panel) {
+  padding:0!important;
+  margin:0!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+  overflow:visible!important;
+}
+html body #root .pc-app .pc-content [data-page-title="Approval Queue"]:has(.approval-unified-panel) > .pc-page-body {
+  margin:0!important;
+  padding:0!important;
+  background:transparent!important;
+  min-height:0!important;
+  display:flex!important;
+  flex-direction:column!important;
+  flex:1 1 auto!important;
+}
+html body #root .pc-app .pc-content [data-page-title="Approval Queue"] .approval-unified-panel {
+  flex:1 1 auto!important;
+  min-height:calc(100dvh - 130px)!important;
+  width:100%!important;
+  margin:0!important;
+  box-sizing:border-box!important;
+}
+@media(max-width:767px) {
+  html body #root .pc-app .pc-content [data-page-title="Approval Queue"] .approval-unified-panel {
+    min-height:calc(100dvh - 110px)!important;
+  }
+}
