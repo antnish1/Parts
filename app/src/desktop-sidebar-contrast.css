@@ -136,3 +136,22 @@
     -webkit-text-fill-color: #ffffff !important;
   }
 }
+
+/* Subtle comment-style attention animation for nonzero sidebar counters.
+   Counts remain readable and do not move the navigation item itself. */
+@keyframes pc-sidebar-badge-pulse {
+  0%,100% {box-shadow:0 0 0 0 rgba(239,68,68,.35);filter:brightness(1);transform:scale(1);}
+  45% {box-shadow:0 0 0 4px rgba(239,68,68,0);filter:brightness(1.13);transform:scale(1.06);}
+}
+.pc-app .pc-sidebar .pc-nav-badge {
+  transform-origin:center;
+  animation:pc-sidebar-badge-pulse 2.4s ease-in-out infinite;
+  will-change:auto;
+}
+.pc-app .pc-sidebar .pc-nav-link:hover .pc-nav-badge,
+.pc-app .pc-sidebar .pc-nav-link:focus-visible .pc-nav-badge {
+  animation-play-state:paused;
+}
+@media (prefers-reduced-motion:reduce) {
+  .pc-app .pc-sidebar .pc-nav-badge {animation:none!important;}
+}
