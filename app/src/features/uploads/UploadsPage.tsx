@@ -1,3 +1,4 @@
+import './UploadsDarkTheme.css';
 import { CloudUpload, Boxes, FileSpreadsheet, FileUp, Check, Download, Trash2, Clock, Upload } from 'lucide-react';
 import { TablePagination } from '../../components/tables/TablePagination';
 import { useState } from 'react';
