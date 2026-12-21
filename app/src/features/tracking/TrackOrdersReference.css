@@ -1160,3 +1160,73 @@ html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order sta
   filter:none !important;
   text-shadow:none !important;
 }
+
+/* Final Track Orders tab stability rules. Build scripts generate the KPI tabs;
+   target their generated DOM and neutralize inherited interactive styles. */
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card,
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card:is(:hover,:focus,:active,:focus-visible) {
+  box-sizing:border-box !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  flex-flow:row nowrap !important;
+  gap:5px !important;
+  height:44px !important;
+  min-height:44px !important;
+  padding:8px 13px 10px !important;
+  font-size:14px !important;
+  font-weight:400 !important;
+  line-height:20px !important;
+  letter-spacing:normal !important;
+  background:transparent !important;
+  background-image:none !important;
+  border-top:0 !important;
+  border-left:0 !important;
+  border-right:0 !important;
+  border-bottom:3px solid transparent !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  outline-offset:0;
+  opacity:1 !important;
+  transform:none !important;
+  animation:none !important;
+  transition:none !important;
+  filter:none !important;
+  text-shadow:none !important;
+}
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card[data-active="true"],
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card[data-active="true"]:is(:hover,:focus,:active,:focus-visible) {
+  border-bottom-color:#eab308 !important;
+}
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card :is(.pc-kpi-label,.pc-kpi-count),
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card:is(:hover,:focus,:active,:focus-visible) :is(.pc-kpi-label,.pc-kpi-count) {
+  display:inline !important;
+  position:static !important;
+  font-size:14px !important;
+  font-weight:400 !important;
+  line-height:20px !important;
+  letter-spacing:normal !important;
+  white-space:nowrap !important;
+  opacity:1 !important;
+  text-decoration:none !important;
+  transform:none !important;
+  animation:none !important;
+  transition:none !important;
+  filter:none !important;
+  text-shadow:none !important;
+  pointer-events:none !important;
+}
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card[data-active="true"] :is(.pc-kpi-label,.pc-kpi-count),
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card[data-active="true"]:is(:hover,:focus,:active,:focus-visible) :is(.pc-kpi-label,.pc-kpi-count) {
+  color:#c9274a !important;
+}
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card:not([data-active="true"]) :is(.pc-kpi-label,.pc-kpi-count),
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card:not([data-active="true"]):is(:hover,:focus,:active,:focus-visible) :is(.pc-kpi-label,.pc-kpi-count) {
+  color:var(--track-tab-inactive,#d6dce5) !important;
+}
+html body #root .pc-app[data-theme="light-pro"] .track-reference > div[aria-label="Order status cards"] {
+  --track-tab-inactive:#243743;
+}
+html body #root .pc-app[data-theme="dark-pro"] .track-reference > div[aria-label="Order status cards"] {
+  --track-tab-inactive:#d6dce5;
+}
