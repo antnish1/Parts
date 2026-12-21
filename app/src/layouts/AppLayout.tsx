@@ -111,14 +111,16 @@ export function AppLayout() {
     queryKey: ['admin-approved-orders-nav-counter'],
     queryFn: getOrderList,
     enabled: isAdmin || isManager,
-    refetchInterval: 15000,
+    refetchInterval: 60_000,
+    staleTime: 45_000,
   });
 
   const tadaCounterQuery = useQuery({
     queryKey: ['tada-dispatches', 'nav-counter'],
     queryFn: getTadaDispatches,
     enabled: isManager || isAccounts || isDeveloper,
-    refetchInterval: 20000,
+    refetchInterval: 60_000,
+    staleTime: 45_000,
   });
 
   const approvedOrdersCount = (adminCounterQuery.data ?? []).filter((order) => order.status === 'approved').length;
