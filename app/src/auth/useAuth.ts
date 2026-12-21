@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { createContext, createElement, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import { supabase } from '../lib/supabase';
 import type { UserProfile, UserRole } from './roleGuards';
@@ -60,7 +60,7 @@ async function loadProfile(session: Session | null): Promise<UserProfile | null>
   };
 }
 
-export function useAuth() {
+export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -68,18 +68,32 @@ export function useAuth() {
   useEffect(() => {
     let isMounted = true;
 
-    async function refresh(nextSession: Session | null) {
-      const nextProfile = await loadProfile(nextSession);
-      if (!isMounted) return;
-      setSession(nextSession);
-      setProfile(nextProfile);
-      setIsLoading(false);
-    }
-
-    supabase.auth.getSession().then(({ data }) => refresh(data.session ?? null));
-
+    let lastUserId: string | null | undefined;
+    let requestId = 0;
+    const applySession = (nextSession: Session | null) => {
+      const nextId = nextSession?.user?.id ?? null;
+      if (lastUserId === nextId) return;
+      lastUserId = nextId;
+      const currentRequest = ++requestId;
+      void loadProfile(nextSession).then((nextProfile) => {
+        if (!isMounted || currentRequest !== requestId) return;
+        setSession(nextSession);
+        setProfile(nextProfile);
+        setIsLoading(false);
+      }).catch((error) => {
+        console.error('Auth initialization failed', error);
+        if (!isMounted || currentRequest !== requestId) return;
+        setSession(nextSession);
+        setProfile(null);
+        setIsLoading(false);
+      });
+    };
     const { data: listener } = supabase.auth.onAuthStateChange((_event, nextSession) => {
-      refresh(nextSession);
+      applySession(nextSession);
+    });
+    void supabase.auth.getSession().then(({ data }) => applySession(data.session ?? null)).catch((error) => {
+      console.error('Session initialization failed', error);
+      if (isMounted && lastUserId === undefined) { setIsLoading(false); }
     });
 
     return () => {
@@ -90,11 +104,20 @@ export function useAuth() {
 
   const role = useMemo<UserRole | null>(() => profile?.role ?? null, [profile]);
 
-  return {
-    session,
-    profile,
-    role,
-    isAuthenticated: Boolean(session && profile?.isActive),
-    isLoading,
-  };
+  const value = useMemo(() => ({ session, profile, role, isAuthenticated: Boolean(session && profile?.isActive), isLoading }), [session, profile, role, isLoading]);
+  return createElement(AuthContext.Provider, { value }, children);
+}
+
+const AuthContext = createContext<{
+  session: Session | null;
+  profile: UserProfile | null;
+  role: UserRole | null;
+  isAuthenticated: boolean;
+  isLoading: boolean;
+} | null>(null);
+
+export function useAuth() {
+  const context = useContext(AuthContext);
+  if (!context) throw new Error('useAuth must be used inside AuthProvider');
+  return context;
 }
