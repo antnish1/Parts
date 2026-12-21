@@ -223,7 +223,8 @@ export function ApprovalsPage() {
     <PageCard eyebrow="Approvals" title="Approval Queue" description="Review, approve, reject, or send orders to final manager approval.">
       <BlockingActionOverlay show={isBlockingAction} label={blockingLabel} />
 
-      {!isReviewPage ? <div className="approval-reference">
+      {!isReviewPage ? <div className="approval-reference approval-unified-panel">
+        <header className="approval-unified-header"><span className="approval-unified-header-icon" aria-hidden="true">▣</span><h1>Approval Queue</h1></header>
         <div className="approval-group-tabs" aria-label="Order category">{(['customer', 'stock'] as const).map(group => <button key={group} type="button" aria-pressed={orderGroup === group} onClick={() => { setOrderGroup(group); setWarrantyFilter(''); setPage(1); }}>{group === 'customer' ? 'Customer' : 'Stock'} <span>({pendingOrders.filter(o => groupOf(o) === group).length})</span></button>)}</div>
         <div className="mb-2 flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between">
           <input
@@ -302,7 +303,7 @@ export function ApprovalsPage() {
           {visibleOrders.length === 0 ? <p className="rounded-xl border border-[#d9dee7] bg-white p-3 text-xs text-[#667085]">No pending orders found.</p> : null}
         </div>
 
-        <div className="hidden overflow-visible rounded-xl border border-[#dce5ef] bg-white md:block">
+        <div className="approval-unified-table hidden overflow-visible md:block">
           <table className="w-full min-w-[980px] border-collapse text-left text-[11px]">
             <thead className="bg-gradient-to-b from-[#06b5bd] via-[#078ca2] to-[#075477] text-[10px] uppercase tracking-[0.04em] text-white">
               <tr>
@@ -359,7 +360,7 @@ export function ApprovalsPage() {
           </table>
           {visibleOrders.length === 0 ? <p className="p-2.5 text-xs text-[#64748b]">No pending orders found.</p> : null}
         </div>
-        <nav aria-label="Approval queue pagination" className="flex flex-wrap items-center justify-between gap-3 border-t border-[#e2e8f0] bg-[#f8fbff] px-3 py-3 text-xs text-[#172554]">
+        <nav aria-label="Approval queue pagination" className="approval-unified-pagination flex flex-wrap items-center justify-between gap-3 px-3 py-3 text-xs">
           <span aria-live="polite">Showing {visibleOrders.length === 0 ? 0 : (currentPage - 1) * fullscreenPageSize + 1} – {Math.min(currentPage * fullscreenPageSize, visibleOrders.length)} of {visibleOrders.length} entries</span>
           <div className="flex items-center overflow-hidden rounded-xl border border-[#e2e8f0] bg-white shadow-sm">
             <button type="button" aria-label="Previous page" className="min-h-9 min-w-9 px-2 font-bold disabled:opacity-35" disabled={currentPage <= 1} onClick={() => setPage(currentPage - 1)}>‹</button>
