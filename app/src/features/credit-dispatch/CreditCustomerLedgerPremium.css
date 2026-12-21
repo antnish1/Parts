@@ -105,3 +105,77 @@
 }
 .pc-app[data-theme="dark-pro"] .clp-export:hover {background:#ffe17b}
 }
+
+/* Customer Ledger unified full-height layout — UI-only, scoped to this page. */
+.pc-app[data-theme="dark-pro"] .clp-shell {
+  display:flex;
+  flex-direction:column;
+  min-height:calc(100dvh - 116px);
+  padding:0;
+  border:1px solid #645322;
+  border-radius:13px;
+  overflow:hidden;
+  background:#0b0b0b;
+}
+.pc-app[data-theme="dark-pro"] .clp-hero {
+  flex:none;
+  border:0;
+  border-bottom:1px solid #66551e;
+  border-radius:0;
+}
+.pc-app[data-theme="dark-pro"] .clp-overview {
+  flex:none;
+  margin:0;
+  border:0 !important;
+  border-bottom:1px solid #292929 !important;
+  padding:11px 12px;
+  background:#0b0b0b !important;
+}
+.pc-app[data-theme="dark-pro"] .clp-overview-primary {
+  border:0;
+  box-shadow:inset 3px 0 #c9a42e;
+}
+.pc-app[data-theme="dark-pro"] .clp-stat {
+  border:0;
+  border-radius:7px;
+}
+.pc-app[data-theme="dark-pro"] .clp-panel {
+  display:flex;
+  flex:1 1 auto;
+  flex-direction:column;
+  min-height:0;
+  margin:0;
+  border:0 !important;
+  border-radius:0;
+  box-shadow:none;
+  background:#0b0b0b !important;
+}
+.pc-app[data-theme="dark-pro"] .clp-panel-head {
+  flex:none;
+  border-bottom:1px solid #272727;
+}
+.pc-app[data-theme="dark-pro"] .clp-toolbar {
+  flex:none;
+  border:0 !important;
+  border-bottom:1px solid #272727 !important;
+}
+.pc-app[data-theme="dark-pro"] .clp-table-wrap {
+  flex:0 1 auto;
+  border:0 !important;
+}
+.pc-app[data-theme="dark-pro"] .clp-transaction-note {
+  flex:none;
+  border-bottom:1px solid #272727;
+}
+.pc-app[data-theme="dark-pro"] .clp-office-section {
+  border-top:1px solid #292929;
+}
+.pc-app[data-theme="dark-pro"] .clp-panel > :last-child {
+  margin-top:auto;
+}
+.pc-app[data-theme="dark-pro"] .clp-table th {
+  border-top:0;
+}
+@media (max-width:640px) {
+  .pc-app[data-theme="dark-pro"] .clp-shell {min-height:calc(100dvh - 90px);}
+}
