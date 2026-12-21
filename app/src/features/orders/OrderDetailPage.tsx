@@ -1,3 +1,4 @@
+import './OrderDetailReference.css';
 import { lookupDiaryPart } from '../../services/partsDiary.service';
 import { ChangeEvent, Fragment, FormEvent, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
