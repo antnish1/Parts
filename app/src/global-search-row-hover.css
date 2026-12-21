@@ -1,0 +1,50 @@
+/* Shared search and record hover contract. Keep hit targets stationary. */
+@media screen {
+  html body #root .pc-app[data-theme][data-theme][data-theme] {
+    --pc-search-border: #eab308;
+    --pc-row-hover-bg: #fff;
+    --pc-row-hover-edge: #64748b;
+    --pc-row-hover-shadow: #0f172a20;
+  }
+  html body #root .pc-app[data-theme="dark-pro"][data-theme][data-theme] {
+    --pc-row-hover-bg: #202c39;
+    --pc-row-hover-edge: #64748b;
+    --pc-row-hover-shadow: #0005;
+  }
+  /* Wrapped searches get one border, not a second border around the input. */
+  html body #root .pc-app[data-theme][data-theme][data-theme] :is(.new-order-search,.dvor-search,.cd-pro-search,[role="search"]):has(input),
+  html body #root .pc-app[data-theme][data-theme][data-theme] input:is([type="search"],.pc-has-sliding-placeholder,[placeholder^="search" i],[placeholder^="find" i],[placeholder^="filter" i],[placeholder^="lookup" i],[aria-label*="search" i]):not(:is(.new-order-search,.dvor-search,.cd-pro-search,[role="search"]) input) {
+    border-color: var(--pc-search-border) !important;
+    outline: 1px solid var(--pc-search-border);
+    outline-offset: -1px;
+  }
+  html body #root .pc-app[data-theme][data-theme][data-theme] input:is([type="search"],.pc-has-sliding-placeholder,[placeholder^="search" i],[placeholder^="find" i],[placeholder^="filter" i],[placeholder^="lookup" i],[aria-label*="search" i]):not(:is(.new-order-search,.dvor-search,.cd-pro-search,[role="search"]) input):focus-visible {
+    outline: 2px solid var(--pc-search-border) !important;
+    outline-offset: 1px !important;
+  }
+}
+@media screen and (hover: hover) and (pointer: fine) {
+  /* Move the painted cell surfaces, not the row's hover hit area.
+     The stationary row also covers the 2px exposed edge. */
+  html body #root .pc-app[data-theme][data-theme][data-theme] table:not(.print-table) tbody > tr {
+    transform: none !important;
+  }
+  html body #root .pc-app[data-theme][data-theme][data-theme] table:not(.print-table) tbody > tr > td {
+    transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+  }
+  html body #root .pc-app[data-theme][data-theme][data-theme] table:not(.print-table) tbody > tr:hover:not([aria-selected="true"]) {
+    background-color: var(--pc-row-hover-bg) !important;
+    filter: none !important;
+  }
+  html body #root .pc-app[data-theme][data-theme][data-theme] table:not(.print-table) tbody > tr:hover:not([aria-selected="true"]) > td {
+    background: var(--pc-row-hover-bg) !important;
+    transform: translateY(-2px);
+    box-shadow: inset 0 1px var(--pc-row-hover-edge), inset 0 -1px var(--pc-row-hover-edge), 0 3px 2px -2px var(--pc-row-hover-shadow) !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html body #root .pc-app[data-theme][data-theme][data-theme] table:not(.print-table) tbody > tr > td {
+      transition: none !important;
+      transform: none !important;
+    }
+  }
+}
