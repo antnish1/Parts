@@ -138,7 +138,7 @@ export function NewCreditDispatchPage() {
 
       <div className="mt-3 grid gap-3 lg:grid-cols-2 lg:items-stretch">
         <div className="flex min-w-0 flex-col gap-3">
-          <section className="rounded-[1.5rem] border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
+          <section className="flex-1 rounded-[1.5rem] border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
             <div className="mb-3 flex items-center gap-2">
               <div className="grid h-11 w-11 place-items-center rounded-2xl bg-blue-50 text-blue-600"><ClipboardCheck className="h-5 w-5" /></div>
               <div>
@@ -193,7 +193,7 @@ export function NewCreditDispatchPage() {
                 
               </div>
             </div>
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
               {[
                 ['Customer', form.customerName], ['Mobile', form.mobileNo], ['Customer Type', form.customerType],
                 ['Document', `${form.documentType}${form.documentNo ? ` • ${form.documentNo}` : ''}`], ['Credit Amount', formatMoney(creditAmountNumber)], ['Due Date', dueDate],
