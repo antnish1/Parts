@@ -1109,3 +1109,54 @@ html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order sta
   transition:none !important;
   transform:none !important;
 }
+
+/* Track Orders status navigation: stable labels and separators between tabs.
+   Do not affect record badges, action buttons, or the selected underline. */
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div {
+  gap:0 !important;
+  justify-content:flex-start !important;
+}
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card {
+  position:relative !important;
+  padding-left:13px !important;
+  padding-right:13px !important;
+  flex-shrink:0 !important;
+  white-space:nowrap !important;
+  animation:none !important;
+  transition:none !important;
+  transform:none !important;
+  filter:none !important;
+}
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card:not(:last-child) {
+  /* Pseudo-elements are used rather than borders, so tab dimensions never shift. */
+  border-right:0 !important;
+}
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card:not(:last-child)::before {
+  content:"" !important;
+  display:block !important;
+  position:absolute !important;
+  width:1px !important;
+  height:18px !important;
+  top:50% !important;
+  right:0 !important;
+  left:auto !important;
+  bottom:auto !important;
+  background:#6b7280 !important;
+  opacity:.7 !important;
+  transform:translateY(-50%) !important;
+  animation:none !important;
+  transition:none !important;
+  pointer-events:none !important;
+}
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card:last-child::before {
+  content:none !important;
+  display:none !important;
+}
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card *,
+html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card *:is(:hover,:focus,:active) {
+  animation:none !important;
+  transition:none !important;
+  transform:none !important;
+  filter:none !important;
+  text-shadow:none !important;
+}
