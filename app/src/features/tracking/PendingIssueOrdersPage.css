@@ -61,3 +61,19 @@
 [data-testid="unified-issue-kpis"] > button:focus {
   filter: none !important;
 }
+
+/* Compact Pending Issue page: no outer gold frame; KPI values centered below labels. */
+.pc-app .pc-page-card[data-page-title="Pending Issue Orders"] {
+  border-color: transparent !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+.pc-app .pc-page-card[data-page-title="Pending Issue Orders"] > .pc-page-body {
+  margin-top: 0 !important;
+}
+[data-testid="unified-issue-kpis"] > button .pending-issue-kpi-heading {
+  justify-content: center !important;
+}
+[data-testid="unified-issue-kpis"] > button .pending-issue-kpi-amount {
+  text-align: center !important;
+}
