@@ -323,7 +323,7 @@ html body #root .pc-app[data-theme][data-theme][data-theme] .pc-content :is(butt
 /* Shared breadcrumb header: subtle black honeycomb, dark theme only. */
 html body #root .pc-app[data-theme="dark-pro"][data-theme="dark-pro"] :is(.pc-desktop-header,.pc-mobile-header) {
   background-color:#000!important;
-  background-image:linear-gradient(90deg,rgba(0,0,0,.75),rgba(0,0,0,.55),rgba(0,0,0,.75)),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2242%22%20height%3D%2248%22%20viewBox%3D%220%200%2042%2048%22%3E%3Cg%20fill%3D%22%23101010%22%20stroke%3D%22%23252525%22%20stroke-width%3D%221%22%3E%3Cpath%20d%3D%22M7%200H21L28%2012L21%2024H7L0%2012Z%20M7%2024H21L28%2036L21%2048H7L0%2036Z%20M28%20-12H42L49%200L42%2012H28L21%200Z%20M28%2012H42L49%2024L42%2036H28L21%2024Z%20M28%2036H42L49%2048L42%2060H28L21%2048Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")!important;
+  background-image:linear-gradient(90deg,rgba(0,0,0,.20),rgba(0,0,0,.08),rgba(0,0,0,.20)),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2242%22%20height%3D%2248%22%20viewBox%3D%220%200%2042%2048%22%3E%3Cg%20fill%3D%22%23191919%22%20stroke%3D%22%23464646%22%20stroke-width%3D%221%22%3E%3Cpath%20d%3D%22M7%200H21L28%2012L21%2024H7L0%2012Z%20M7%2024H21L28%2036L21%2048H7L0%2036Z%20M28%20-12H42L49%200L42%2012H28L21%200Z%20M28%2012H42L49%2024L42%2036H28L21%2024Z%20M28%2036H42L49%2048L42%2060H28L21%2048Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")!important;
   background-size:100% 100%,42px 48px!important;
   background-repeat:no-repeat,repeat!important;
   border-bottom-color:rgba(255,208,0,.35)!important;
