@@ -38,3 +38,62 @@ html body #root .approval-reference :is(.pc-kpi-card,.pc-status-badge,table td s
 .pc-app[data-theme="dark-pro"] .approval-group-tabs button {color:#eee!important;background:transparent!important;}
 .pc-app[data-theme="dark-pro"] .approval-group-tabs button span {color:#ffd000!important;}
 .pc-app[data-theme="dark-pro"] .approval-group-tabs button[aria-pressed="true"] {border-bottom-color:#ffd000!important;}
+
+
+/* Unified Credit Dispatch-style approval queue: one full-height black surface. */
+html body #root [data-page-title="Approval Queue"]:has(.approval-unified-panel) {
+  background:#080808!important;
+  min-height:calc(100dvh - 80px);
+  display:flex;
+  flex-direction:column;
+}
+html body #root [data-page-title="Approval Queue"]:has(.approval-unified-panel) .pc-page-heading {display:none!important}
+html body #root .approval-unified-panel {
+  display:flex;flex-direction:column;flex:1;min-height:calc(100dvh - 185px);
+  width:100%;background:#080808!important;color:#f5f5f5!important;
+  border:1px solid #665521;border-radius:12px;overflow:hidden;
+}
+html body #root .approval-unified-header {
+  display:flex;align-items:center;gap:10px;min-height:64px;padding:12px 18px;
+  background:linear-gradient(90deg,rgba(0,0,0,.25),rgba(0,0,0,.8)),
+    url('/WhatsApp Image 2026-12-18 at 13.10.31.jpeg') center/cover,
+    #111!important;
+  border-bottom:1px solid #4d411f;color:#fff;
+}
+.approval-unified-header h1{font-size:18px;font-weight:800;letter-spacing:.01em}
+.approval-unified-header-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:8px;background:#ffd229;color:#080808;font-size:22px;font-weight:900}
+html body #root .approval-unified-panel .approval-group-tabs{margin:0 14px 8px;padding-top:6px;border-color:#303030}
+html body #root .approval-unified-panel .approval-group-tabs button[aria-pressed="true"]{border-bottom-color:#ffd229!important;color:#ffd229!important}
+html body #root .approval-unified-panel > .mb-2{margin:0 14px 12px}
+html body #root .approval-unified-panel input,
+html body #root .approval-unified-panel .approval-filters select {
+  background:#101010!important;color:#fff!important;border:1px solid #444!important;
+}
+html body #root .approval-unified-panel input::placeholder{color:#9c9c9c!important}
+html body #root .approval-unified-panel .approval-value-filter label{color:#eee}
+html body #root .approval-unified-table{
+  flex:1;min-height:140px;background:#080808!important;border:0!important;
+  border-radius:0!important;overflow-x:auto!important;
+}
+html body #root .approval-unified-table table{background:#080808!important}
+html body #root .approval-unified-table table thead,
+html body #root .approval-unified-table table th{background:#17150e!important;color:#f5d36c!important}
+html body #root .approval-unified-table table tbody,
+html body #root .approval-unified-table table tbody tr,
+html body #root .approval-unified-table table tbody tr:nth-child(even),
+html body #root .approval-unified-table table tbody tr:nth-child(odd){background:#0c0c0c!important}
+html body #root .approval-unified-table table tbody tr:hover{background:#1b1a12!important}
+html body #root .approval-unified-table table td{color:#f3f3f3!important;border-color:#303030!important}
+html body #root .approval-unified-table table td div{color:inherit}
+html body #root .approval-unified-pagination{
+  margin-top:auto;background:#080808!important;color:#ddd!important;
+  border-top:1px solid #383838!important;
+}
+html body #root .approval-unified-pagination > div{background:#111!important;border-color:#555!important}
+html body #root .approval-unified-pagination button{color:#eee!important}
+@media(max-width:767px){
+ html body #root .approval-unified-panel{min-height:calc(100dvh - 155px)}
+ html body #root .approval-unified-panel > .space-y-2{flex:1;padding:0 12px}
+ html body #root .approval-unified-panel > .space-y-2 > div{background:#111!important;border-color:#444!important}
+ html body #root .approval-unified-header{min-height:54px}
+}
