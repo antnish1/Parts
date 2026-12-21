@@ -192,11 +192,11 @@ export function PendingIssueOrdersPage() {
     <PageCard eyebrow="Operations" title="Pending Issue Orders" description="">
       <div data-testid="unified-issue-kpis" className="grid grid-cols-2 gap-1 overflow-hidden rounded-md bg-[#080b10] md:grid-cols-4 2xl:grid-cols-7">
         {cards.map((card) => <button key={card.key} type="button" onClick={card.onClick} aria-pressed={card.active} className={`min-w-0 border-b-2 px-3 py-2 text-left transition-colors hover:bg-[#18212d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-400 ${card.active ? 'border-[#facc15] bg-[#131b26]' : 'border-transparent bg-[#080b10]'}`}>
-          <span className="flex min-w-0 items-baseline gap-2">
+          <span className="pending-issue-kpi-heading flex min-w-0 items-baseline gap-2">
             <span className="min-w-0 text-[11px] font-bold uppercase leading-tight text-[#9cb3bf]">{card.label}</span>
             <strong className="shrink-0 text-lg font-bold leading-none tabular-nums text-white">{card.data.count}</strong>
           </span>
-          <span className="mt-1 block text-xs font-medium tabular-nums text-[#9cb3bf]">{money(card.data.value)}</span>
+          <span className="pending-issue-kpi-amount mt-1 block w-full text-xs font-medium tabular-nums text-[#9cb3bf]">{money(card.data.value)}</span>
         </button>)}
       </div>
 
