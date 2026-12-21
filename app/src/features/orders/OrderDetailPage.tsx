@@ -1,5 +1,4 @@
 import './OrderDetailReference.css';
-import { lookupDiaryPart } from '../../services/partsDiary.service';
 import { ChangeEvent, Fragment, FormEvent, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ChevronDown, ChevronRight, Pencil, Paperclip, X } from 'lucide-react';
@@ -14,6 +13,7 @@ import { setTestOrderApproved, setTestOrderManagerApproved, setTestOrderManagerR
 import { setTestOrderProcessed } from '../../services/testAdmin.service';
 import { addTestOrderComment, getTestOrderView } from '../../services/testOrderView.service';
 import { formatInventoryReportDate, getCurrentInventoryByBranchParts } from '../../services/testInventoryLookup.service';
+import { supabase } from '../../lib/supabase';
 import { getInTransitQtyByBranchParts } from '../../services/inTransit.service';
 import { getInTransitDetails } from '../../services/inTransit.service';
 import { getCommentAttachmentSignedUrl, uploadCommentAttachment } from '../../services/commentAttachment.service';
@@ -89,17 +89,17 @@ export function OrderDetailPage() {
     refetchOnMount: 'always',
   });
   const fcvInventoryQuery = useQuery({
-    queryKey: ['order-detail-fcv-inventory', data?.items.map(item => item.part_no).join('|')],
+    queryKey: ['order-detail-fcv-inventory-v2', data?.items.map(item => item.part_no).join('|')],
     queryFn: async () => {
       const parts = [...new Set(data!.items.map(item => normalizePartNo(item.part_no)).filter(Boolean))];
-      const quantities: Record<string, number | null> = {};
-      for (let i = 0; i < parts.length; i += 5) {
-        await Promise.all(parts.slice(i, i + 5).map(async part => {
-          const result = await lookupDiaryPart(part);
-          quantities[part] = result.stock && result.stock.branchCount > 0 ? result.stock.totalQty : null;
-        }));
+      const { data: response, error } = await supabase.functions.invoke('diary-part-action', {
+        body: { action: 'inventory', partNos: parts },
+      });
+      if (error) throw error;
+      if (!response || response.ok === false || !response.quantities) {
+        throw new Error(response?.error || 'FCV inventory lookup failed');
       }
-      return quantities;
+      return response.quantities as Record<string, number | null>;
     },
     enabled: !!data?.items.length,
     staleTime: 0,
@@ -758,7 +758,7 @@ export function OrderDetailPage() {
                             {canEditQty ? <button type="button" aria-label={`Edit quantity for ${item.part_no}`} title="Edit quantity before approval" disabled={qtySaving || isBlockingAction} onClick={() => { setEditingQtyId(item.id); setEditingQtyValue(String(getEffectiveQty(item))); }} className="rounded p-1 text-[#0f5fa8] hover:bg-[#eef8ff]"><Pencil className="h-3.5 w-3.5" /></button> : null}
                           </div>
                         )}
-                      </td><td className="px-2 py-2 text-right text-[#0f172a]">{getBilledQty(item)}</td><td className="px-2 py-2 text-right font-black text-[#0f4c81]">{getPendingQty(item)}</td><td className="px-2 py-2 text-right font-semibold text-[#0f172a]">{inventoryQuery.isLoading ? '...' : inventoryQuery.isError || !inventoryReportDate ? '—' : inventoryQty}</td><td className="px-2 py-2 text-right font-semibold text-[#0f172a]">{fcvInventoryQuery.isLoading ? '...' : fcvInventoryQuery.data?.[normalizePartNo(item.part_no)] ?? '—'}</td><td className="px-2 py-2 text-right font-black text-[#0f172a]">{formatMoney(getEffectiveValue(item))}</td><td className="px-2 py-2"><StatusBadge status={rowDisplayStatus} /></td><td className="px-2 py-2 text-right">{inTransitQuery.isLoading ? <span className="text-[#8fa1b5]">...</span> : inTransitQuery.isError ? <span className="font-black text-[#b42318]">—</span> : (inTransitMap[normalizePartNo(item.part_no)] ?? 0) > 0 ? <button type="button" onClick={() => setSelectedInTransit({ partNo: item.part_no, qty: inTransitMap[normalizePartNo(item.part_no)] ?? 0 })} className="inline-flex min-w-[2.25rem] items-center justify-center rounded-full border border-[#e7b94d] bg-[#fff7d6] px-2 py-0.5 font-black text-[#7a5200] transition hover:bg-[#ffefb5] focus:outline-none focus:ring-2 focus:ring-[#e7b94d]/40" title="View orders contributing to this In Transit quantity">⚠ {inTransitMap[normalizePartNo(item.part_no)] ?? 0}</button> : <span className="text-[#0f172a]">0</span>}</td><td className="px-2 py-2 text-[#344054]">{order.processed_date || '-'}</td><td className="px-2 py-2 text-[#344054]">{item.order_reg_date || orderRegDateLabel}</td><td className="px-2 py-2 text-[#344054]">{item.dbms_invoice_no || (chunkCount > 1 ? 'Multiple' : '-')}</td><td className="px-2 py-2 text-[#344054]">{item.dbms_invoice_date || (chunkCount > 1 ? 'Multiple' : '-')}</td><td className="px-2 py-2 text-[#344054]">{item.transport_name || (chunkCount > 1 ? 'Multiple' : '-')}</td><td className="px-2 py-2 text-[#344054]">{item.docket_no || (chunkCount > 1 ? 'Multiple' : '-')}</td></tr>
+                      </td><td className="px-2 py-2 text-right text-[#0f172a]">{getBilledQty(item)}</td><td className="px-2 py-2 text-right font-black text-[#0f4c81]">{getPendingQty(item)}</td><td className="px-2 py-2 text-right font-semibold text-[#0f172a]">{inventoryQuery.isLoading ? '...' : inventoryQuery.isError || !inventoryReportDate ? '—' : inventoryQty}</td><td className="px-2 py-2 text-right font-semibold text-[#f5f5f5] dark:text-[#f5f5f5]">{fcvInventoryQuery.isLoading ? '...' : fcvInventoryQuery.isError ? <span title="FCV inventory lookup failed. Retry by refreshing the page." className="text-amber-400">Error</span> : fcvInventoryQuery.data?.[normalizePartNo(item.part_no)] ?? '—'}</td><td className="px-2 py-2 text-right font-black text-[#0f172a]">{formatMoney(getEffectiveValue(item))}</td><td className="px-2 py-2"><StatusBadge status={rowDisplayStatus} /></td><td className="px-2 py-2 text-right">{inTransitQuery.isLoading ? <span className="text-[#8fa1b5]">...</span> : inTransitQuery.isError ? <span className="font-black text-[#b42318]">—</span> : (inTransitMap[normalizePartNo(item.part_no)] ?? 0) > 0 ? <button type="button" onClick={() => setSelectedInTransit({ partNo: item.part_no, qty: inTransitMap[normalizePartNo(item.part_no)] ?? 0 })} className="inline-flex min-w-[2.25rem] items-center justify-center rounded-full border border-[#e7b94d] bg-[#fff7d6] px-2 py-0.5 font-black text-[#7a5200] transition hover:bg-[#ffefb5] focus:outline-none focus:ring-2 focus:ring-[#e7b94d]/40" title="View orders contributing to this In Transit quantity">⚠ {inTransitMap[normalizePartNo(item.part_no)] ?? 0}</button> : <span className="text-[#0f172a]">0</span>}</td><td className="px-2 py-2 text-[#344054]">{order.processed_date || '-'}</td><td className="px-2 py-2 text-[#344054]">{item.order_reg_date || orderRegDateLabel}</td><td className="px-2 py-2 text-[#344054]">{item.dbms_invoice_no || (chunkCount > 1 ? 'Multiple' : '-')}</td><td className="px-2 py-2 text-[#344054]">{item.dbms_invoice_date || (chunkCount > 1 ? 'Multiple' : '-')}</td><td className="px-2 py-2 text-[#344054]">{item.transport_name || (chunkCount > 1 ? 'Multiple' : '-')}</td><td className="px-2 py-2 text-[#344054]">{item.docket_no || (chunkCount > 1 ? 'Multiple' : '-')}</td></tr>
                     {isExpanded ? (
                       <tr>
                         <td colSpan={17} className="bg-[#f8fbff] px-4 py-3">
