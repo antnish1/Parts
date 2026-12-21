@@ -15,3 +15,80 @@
 .pc-app [data-page-title="TA/DA Bill Tracking"] .tada-reference-table tbody td { padding:6px 12px; font-size:12px; border-left:0; border-right:0; }
 @media(max-width:1100px) { .tada-reference-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
 @media(max-width:639px) { .tada-reference-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; } .pc-app [data-page-title="TA/DA Bill Tracking"] .tada-reference-kpi { height:64px; min-height:64px; padding:0 9px; } .pc-app [data-page-title="TA/DA Bill Tracking"]:has(.tada-reference-kpis) .pc-page-title { font-size:20px !important; } }
+
+/* TA/DA tracking: one continuous black workspace, flat full-width status tabs.
+   Scoped to this page and dark theme only; preserve actions and status semantics. */
+.pc-app[data-theme="dark-pro"] [data-page-title="TA/DA Bill Tracking"] {
+  background:#000!important;background-image:none!important;
+  border:1px solid #3b3420!important;box-shadow:none!important;
+  display:flex!important;flex-direction:column!important;
+  min-height:calc(100dvh - 108px)!important;
+}
+.pc-app[data-theme="dark-pro"] [data-page-title="TA/DA Bill Tracking"] > .pc-page-body {
+  background:#000!important;display:flex!important;flex:1 1 auto!important;
+  flex-direction:column!important;min-height:0!important;
+}
+.pc-app[data-theme="dark-pro"] [data-page-title="TA/DA Bill Tracking"] .pc-page-heading {
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+}
+.pc-app[data-theme="dark-pro"] [data-page-title="TA/DA Bill Tracking"] .pc-page-eyebrow {display:none!important;}
+.pc-app[data-theme="dark-pro"] [data-page-title="TA/DA Bill Tracking"] :is(.tada-reference-toolbar,.tada-reference-kpis,.tada-reference-grid,.tada-reference-table) {
+  background:#000!important;background-image:none!important;box-shadow:none!important;
+  border-radius:0!important;
+}
+.pc-app[data-theme="dark-pro"] [data-page-title="TA/DA Bill Tracking"] .tada-reference-toolbar {border:0!important;}
+.pc-app[data-theme="dark-pro"] [data-page-title="TA/DA Bill Tracking"] .tada-reference-grid {
+  display:flex!important;align-items:stretch!important;gap:8px!important;
+  flex-wrap:nowrap!important;width:100%!important;overflow-x:auto!important;
+}
+.pc-app[data-theme="dark-pro"] [data-page-title="TA/DA Bill Tracking"] .tada-reference-kpi {
+  flex:1 0 auto!important;min-width:max-content!important;width:auto!important;
+  height:43px!important;min-height:43px!important;padding:8px 10px!important;
+  flex-direction:row!important;align-items:center!important;justify-content:center!important;
+  gap:6px!important;border:0!important;border-bottom:2px solid transparent!important;
+  border-radius:0!important;background:#000!important;color:#fff!important;
+  box-shadow:none!important;transform:none!important;
+}
+.pc-app[data-theme="dark-pro"] [data-page-title="TA/DA Bill Tracking"] .tada-reference-kpi[aria-pressed="true"] {
+  border:0!important;border-bottom:2px solid #ffd000!important;background:#000!important;box-shadow:none!important;
+}
+.pc-app[data-theme="dark-pro"] [data-page-title="TA/DA Bill Tracking"] .tada-reference-kpi-label {
+  color:#f4f4f4!important;-webkit-text-fill-color:#f4f4f4!important;
+  font-size:12px!important;font-weight:500!important;white-space:nowrap!important;
+}
+.pc-app[data-theme="dark-pro"] [data-page-title="TA/DA Bill Tracking"] .tada-reference-kpi-count {
+  color:#ffd000!important;-webkit-text-fill-color:#ffd000!important;
+  font-size:12px!important;font-weight:600!important;
+}
+.pc-app[data-theme="dark-pro"] [data-page-title="TA/DA Bill Tracking"] .tada-reference-art {display:none!important;}
+.pc-app[data-theme="dark-pro"] [data-page-title="TA/DA Bill Tracking"] .tada-reference-table {
+  border:0!important;flex:1 1 auto!important;min-height:220px!important;overflow-x:auto!important;
+}
+.pc-app[data-theme="dark-pro"] [data-page-title="TA/DA Bill Tracking"] .tada-reference-table table {
+  background:#000!important;color:#eee!important;
+}
+.pc-app[data-theme="dark-pro"] [data-page-title="TA/DA Bill Tracking"] .tada-reference-table thead th {
+  background:#17140d!important;color:#ffd000!important;border:0!important;
+  border-bottom:1px solid #3a3321!important;
+}
+.pc-app[data-theme="dark-pro"] [data-page-title="TA/DA Bill Tracking"] .tada-reference-table tbody tr,
+.pc-app[data-theme="dark-pro"] [data-page-title="TA/DA Bill Tracking"] .tada-reference-table tbody tr:nth-child(even) {
+  background:#000!important;color:#eee!important;
+}
+.pc-app[data-theme="dark-pro"] [data-page-title="TA/DA Bill Tracking"] .tada-reference-table tbody tr:hover,
+.pc-app[data-theme="dark-pro"] [data-page-title="TA/DA Bill Tracking"] .tada-reference-table tbody tr:focus-visible {
+  background:#171717!important;
+}
+.pc-app[data-theme="dark-pro"] [data-page-title="TA/DA Bill Tracking"] .tada-reference-table tbody td {
+  background:transparent!important;color:#eee!important;border-bottom:1px solid #292929!important;
+}
+.pc-app[data-theme="dark-pro"] [data-page-title="TA/DA Bill Tracking"] .tada-reference-table tbody td:first-child {
+  color:#ffd000!important;-webkit-text-fill-color:#ffd000!important;
+}
+.pc-app[data-theme="dark-pro"] [data-page-title="TA/DA Bill Tracking"] .tada-reference-table tbody td :is(button,a) {
+  color:inherit;
+}
+.pc-app[data-theme="dark-pro"] [data-page-title="TA/DA Bill Tracking"] .tada-reference-toolbar input {
+  background:#080808!important;color:#fff!important;border-color:#3b3b3b!important;
+}
+.pc-app[data-theme="dark-pro"] [data-page-title="TA/DA Bill Tracking"] .tada-reference-toolbar input::placeholder {color:#888!important;}
