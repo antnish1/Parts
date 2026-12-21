@@ -46,9 +46,12 @@ export class ChunkLoadRecovery extends Component<{ children: ReactNode }, State>
   render() {
     if (!this.state.error) return this.props.children;
     if (this.state.recovering) return <PageSkeleton />;
-    // Keep the same non-disruptive skeleton for both transient and terminal route failures.
-    // Preserve console diagnostics; never expose the raw recovery message in the UI.
-    return <PageSkeleton />;
+    // Terminal failures must not leave users staring at a permanent skeleton.
+    return <main role="alert" className="mx-auto mt-6 max-w-lg rounded-xl border border-slate-600 bg-slate-900 p-6 text-center text-white">
+      <h2 className="text-base font-bold">This page could not finish loading</h2>
+      <p className="mt-2 text-sm text-slate-300">Please retry. Your unsaved form entries may be lost if you reload.</p>
+      <button type="button" className="mt-4 rounded-lg bg-cyan-600 px-4 py-2 text-sm font-semibold text-white hover:bg-cyan-500" onClick={() => this.setState({ error: null, attempts: 0, recovering: false })}>Retry page</button>
+    </main>;
   }
 }
 
