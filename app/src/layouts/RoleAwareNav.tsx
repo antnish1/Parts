@@ -1,4 +1,5 @@
 import { PageIcon } from './PageIcon';
+import { preloadPortalRoute } from '../routes/preloadPortalRoute';
 import { Fragment, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ChevronDown, ChevronRight } from 'lucide-react';
@@ -62,6 +63,8 @@ function SubmenuItem({ item, role, collapsed, activeTo }: { item: NavItem; role?
     const destination = children[0]?.to ?? item.to;
     return <Link
       to={destination}
+      onMouseEnter={() => preloadPortalRoute(destination)}
+      onFocus={() => preloadPortalRoute(destination)}
       title={undefined}
       data-sidebar-tooltip={label}
       aria-current={childActive ? 'page' : undefined}
@@ -90,6 +93,8 @@ function SubmenuItem({ item, role, collapsed, activeTo }: { item: NavItem; role?
         return <Link
           key={child.to}
           to={child.to}
+          onMouseEnter={() => preloadPortalRoute(child.to)}
+          onFocus={() => preloadPortalRoute(child.to)}
           aria-current={active ? 'page' : undefined}
           className={`pc-nav-submenu-link block rounded-md px-2 py-1.5 text-[11px] font-bold transition ${active ? 'bg-white' : 'hover:bg-[#263244]'}`}
         >{child.label}</Link>;
@@ -127,6 +132,8 @@ export function RoleAwareNav({ items, role, collapsed = false }: RoleAwareNavPro
           <Fragment key={item.to}>
             {item.children?.length ? <SubmenuItem item={item} role={role} collapsed={collapsed} activeTo={activeTo} /> : <Link
               to={item.to}
+              onMouseEnter={() => preloadPortalRoute(item.to)}
+              onFocus={() => preloadPortalRoute(item.to)}
               title={undefined}
               data-sidebar-tooltip={collapsed ? label : undefined}
               aria-current={item.to === activeTo ? 'page' : undefined}
