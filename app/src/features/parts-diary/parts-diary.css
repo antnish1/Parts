@@ -286,3 +286,85 @@ html body #root .pc-app[data-theme="dark-pro"] .pd-root .pd-page-heading h1 {
   .pd-root .pd-page-heading {padding:9px 11px;}
   .pd-root .pd-page-heading h1 {font-size:16px;}
 }
+
+/* Black/gold Parts Diary: dark-pro only; leave light theme and dialogs unchanged. */
+.pc-app[data-theme="dark-pro"] .pd-root {
+  background: #08090b !important;
+  border: 1px solid #4a4025;
+  gap: 0;
+  overflow: hidden;
+}
+.pc-app[data-theme="dark-pro"] .pd-root .pd-page-heading {
+  background: #0b0c0f !important;
+  border: 0 !important;
+  border-bottom: 1px solid #69541c !important;
+  border-radius: 0 !important;
+}
+.pc-app[data-theme="dark-pro"] .pd-root :is(.pd-kpi,.pd-records,.pd-toolbar) {
+  background: #0b0c0e !important;
+  border-color: #3b3525 !important;
+  box-shadow: none !important;
+}
+.pc-app[data-theme="dark-pro"] .pd-root .pd-kpi-grid {
+  gap: 0;
+  background: #090909;
+}
+.pc-app[data-theme="dark-pro"] .pd-root .pd-kpi {
+  border: 0 !important;
+  border-right: 1px solid #3a321e !important;
+  border-radius: 0 !important;
+}
+.pc-app[data-theme="dark-pro"] .pd-root .pd-kpi:last-child {border-right:0 !important;}
+.pc-app[data-theme="dark-pro"] .pd-root .pd-kpi-label {color:#d1d5db !important;}
+.pc-app[data-theme="dark-pro"] .pd-root .pd-kpi-value {color:#facc15 !important;}
+.pc-app[data-theme="dark-pro"] .pd-root .pd-records {
+  flex: 1 1 auto;
+  min-height: 0;
+  border: 0 !important;
+  border-top: 1px solid #3b3525 !important;
+  border-radius: 0 !important;
+  display: flex;
+  flex-direction: column;
+}
+.pc-app[data-theme="dark-pro"] .pd-root .pd-toolbar {
+  border-bottom: 1px solid #4a3c1c !important;
+  border-radius: 0 !important;
+}
+.pc-app[data-theme="dark-pro"] .pd-root .pd-tabs {background:#1a1a1a !important;}
+.pc-app[data-theme="dark-pro"] .pd-root button.pd-tab-active {
+  background:#facc15 !important;
+  color:#101010 !important;
+}
+.pc-app[data-theme="dark-pro"] .pd-root button.pd-tab:not(.pd-tab-active) {color:#d1d5db !important;}
+.pc-app[data-theme="dark-pro"] .pd-root button.pd-tab:not(.pd-tab-active):hover {
+  background:#2b2518 !important;color:#facc15 !important;
+}
+.pc-app[data-theme="dark-pro"] .pd-root .pd-filter {
+  background:#111111 !important;color:#f4f4f5 !important;border-color:#625124 !important;
+}
+.pc-app[data-theme="dark-pro"] .pd-root .pd-table-wrap {
+  flex:1 1 auto;
+  background:#090a0c !important;
+}
+.pc-app[data-theme="dark-pro"] .pd-root .pd-table-wrap thead {
+  background:#292416 !important;color:#f8df83 !important;
+}
+.pc-app[data-theme="dark-pro"] .pd-root .pd-table-wrap tbody tr:nth-child(odd) {background:#101114 !important;}
+.pc-app[data-theme="dark-pro"] .pd-root .pd-table-wrap tbody tr:nth-child(even) {background:#151515 !important;}
+.pc-app[data-theme="dark-pro"] .pd-root .pd-table-wrap tbody tr:hover {background:#262217 !important;}
+.pc-app[data-theme="dark-pro"] .pd-root .pd-table-wrap tbody td {border-color:#302b20 !important;}
+.pc-app[data-theme="dark-pro"] .pd-root .pd-empty-state {
+  background:#090a0c !important;
+  color:#e5e7eb !important;
+}
+.pc-app[data-theme="dark-pro"] .pd-root .pd-empty-state :is(h2,h3,strong) {color:#fafafa !important;}
+.pc-app[data-theme="dark-pro"] .pd-root .pd-empty-state p {color:#a1a1aa !important;}
+.pc-app[data-theme="dark-pro"] .pd-root nav[aria-label="Table pagination"] {
+  border-top:1px solid #3b3525 !important;
+  background:#0b0c0e !important;
+  color:#e5e7eb !important;
+  border-radius:0 !important;
+}
+@media(max-width:640px) {
+  .pc-app[data-theme="dark-pro"] .pd-root .pd-kpi {border-right:0 !important;border-bottom:1px solid #3a321e !important;}
+}
