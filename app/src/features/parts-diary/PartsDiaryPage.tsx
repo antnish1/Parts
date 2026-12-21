@@ -12,7 +12,7 @@ import {
 import type { TestPart } from '../../services/testPart.service';
 import './parts-diary.css';
 
-type Tab = 'today'|'pending'|'history';
+type Tab = 'today'|'pending'|'ordered'|'history';
 const fmt = (value:number) => value.toLocaleString('en-IN',{maximumFractionDigits:2});
 const formatDate = (value:string|null|undefined) => value ? value.split('-').reverse().join('/') : 'No upload';
 function StockSummary({stock,loading=false}:{stock:DiaryStock|null|undefined;loading?:boolean}) {
@@ -140,7 +140,7 @@ export function PartsDiaryPage() {
  const pending=entries.filter(r=>!r.cancelled_at&&r.unresolved_qty>0);
  const [requirementFilter,setRequirementFilter]=useState("");
  const filtered=useMemo(()=>{
-  const src=tab==='today'?entries.filter(r=>r.entry_date===today&&!r.cancelled_at):tab==='pending'?pending:entries;
+  const src=tab==='today'?entries.filter(r=>r.entry_date===today&&!r.cancelled_at):tab==='pending'?pending:tab==='ordered'?entries.filter(r=>!r.cancelled_at&&r.converted_qty>0):entries;
   const q=search.trim().toLowerCase();
   return src.filter(r=>(!requirementFilter||r.requirement_for===requirementFilter)&&(!q||[r.part_no,r.description,r.customer_name,r.machine_no,r.remarks,r.entered_by_name].some(v=>String(v||'').toLowerCase().includes(q))));
  },[entries,pending,tab,search,today,requirementFilter]);
@@ -185,21 +185,15 @@ export function PartsDiaryPage() {
     .then(()=>{setMessage('Entry removed from active diary; audit history preserved.');void invalidate();})
     .catch(e=>setMessage(e instanceof Error?e.message:'Unable to delete entry.'));
  }
- const tabs:Array<{id:Tab;label:string;count:number}>=[{id:'today',label:"Today's Diary",count:countToday},{id:'pending',label:'Pending Review',count:pending.length},{id:'history',label:'History',count:entries.length}];
+ const tabs:Array<{id:Tab;label:string;count:number}>=[{id:'today',label:"Today's Diary",count:countToday},{id:'pending',label:'Pending Review',count:pending.length},{id:'ordered',label:'Ordered',count:countConverted},{id:'history',label:'History',count:entries.length}];
  return <div className="pd-root flex w-full min-w-0 flex-1 flex-col gap-2 pb-4 text-[#152c46]">
   <header className="pd-page-heading"><h1>Parts Diary</h1></header>
-  <div className="pd-kpi-grid">
-   <div className="pd-kpi"><HeaderMetric value={countToday} label="Today" icon="parts-diary"/></div>
-   <div className="pd-kpi"><HeaderMetric value={pending.length} label="Pending" icon="pending"/></div>
-   <div className="pd-kpi pd-kpi-ordered"><HeaderMetric value={countConverted} label="Ordered" icon="inventory"/>
-    {canEdit&&<button type="button" className="pd-primary pd-reference-action" onClick={()=>{setMessage('');setEntryError('');setShowAdd(true);}}><Plus className="h-4 w-4"/> Record Part Shortage</button>}
-   </div>
-  </div>
   <div className="pd-shell pd-records overflow-hidden rounded-2xl border border-[#d7e4f0] bg-white shadow-sm">
    <div className="pd-toolbar flex flex-wrap items-center gap-2 px-3 py-2.5 sm:px-4 ">
     <div className="pd-tabs flex shrink-0 gap-1 rounded-xl p-1" role="tablist" aria-label="Diary views">
-      {tabs.map(x=><button key={x.id} type="button" role="tab" aria-selected={tab===x.id} onClick={()=>setTab(x.id)} className={'pd-tab '+(tab===x.id?'pd-tab-active':'')+' rounded-lg px-3 py-2 text-[11px] font-extrabold transition-all'}>{x.id==='today'?'Today':x.id==='pending'?'Pending':'History'}<span className="ml-1.5 opacity-70">{x.count}</span></button>)}
+      {tabs.map(x=><button key={x.id} type="button" role="tab" aria-selected={tab===x.id} onClick={()=>setTab(x.id)} className={'pd-tab '+(tab===x.id?'pd-tab-active':'')+' rounded-lg px-3 py-2 text-[11px] font-extrabold transition-all'}>{x.id==='today'?'Today':x.id==='pending'?'Pending':x.id==='ordered'?'Ordered':'History'}<span className="ml-1.5 opacity-70">{x.count}</span></button>)}
     </div>
+    {canEdit&&<button type="button" className="pd-primary pd-reference-action" onClick={()=>{setMessage('');setEntryError('');setShowAdd(true);}}><Plus className="h-4 w-4"/> Record Part Shortage</button>}
     {canViewAll&&<label className="pd-branch-wrap flex min-w-[155px] max-w-[205px] flex-1 items-center gap-2 lg:flex-none"><span className="sr-only">Branch view</span><select aria-label="Branch view" className="pd-field pd-branch-select h-9 min-h-0 w-full text-xs font-bold" value={viewBranch} onChange={e=>setViewBranch(e.target.value)}><option value="">All branches</option>{[...new Set(entries.map(x=>diaryGroup(x.branch)))].sort().map(x=><option key={x} value={x}>{diaryLabel(x)}</option>)}</select></label>}
     <div className="pd-search flex h-9 min-w-[175px] flex-1 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 focus-within:border-[#3488d6] focus-within:ring-2 focus-within:ring-sky-100"><Search className="h-4 w-4 shrink-0 text-[#3578a9]"/><input className="w-full bg-transparent text-xs font-medium text-[#172f4c] outline-none" placeholder="Search part..." value={search} onChange={e=>setSearch(e.target.value)} aria-label="Search diary entries"/>{search&&<button type="button" onClick={()=>setSearch('')} aria-label="Clear search" className="pd-quiet"><X className="h-4 w-4"/></button>}</div>
     <select className="pd-filter" aria-label="Filter requirement type" value={requirementFilter} onChange={e=>setRequirementFilter(e.target.value)}><option value="">Filters: All</option><option value="Stock">Stock</option><option value="Customer">Customer</option></select>
