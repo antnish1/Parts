@@ -59,3 +59,57 @@
     background:#1b1b1b !important;border-color:#555 !important;color:#fff !important;
   }
 }
+
+/* Unified Credit Dispatch detail: one full-height outer section and five info columns.
+   Screen-only; printed slip keeps its original A4-friendly two-column layout. */
+@media screen {
+  .pc-app[data-theme="dark-pro"] .cdd-shell {
+    display:flex;
+    flex-direction:column;
+    gap:0;
+    min-height:calc(100dvh - 116px);
+    padding:10px 12px 12px;
+    border:1px solid #685623;
+    border-radius:12px;
+    background:#090909;
+  }
+  .pc-app[data-theme="dark-pro"] .cdd-shell > .cdd-toolbar {
+    flex:none;
+    margin-bottom:10px;
+    padding:0 2px 9px;
+    border-bottom:1px solid #303030;
+  }
+  .pc-app[data-theme="dark-pro"] .cdd-shell > .cdd-document,
+  .pc-app[data-theme="dark-pro"] .cdd-shell > .cdd-panel,
+  .pc-app[data-theme="dark-pro"] .cdd-shell > section.bg-white {
+    flex:none;
+    margin:0;
+    padding:10px 0;
+    border:0 !important;
+    border-bottom:1px solid #303030 !important;
+    border-radius:0;
+    background:#090909 !important;
+    box-shadow:none !important;
+  }
+  .pc-app[data-theme="dark-pro"] .cdd-shell > section:last-of-type {
+    flex:1 1 auto;
+    border-bottom:0 !important;
+  }
+  .pc-app[data-theme="dark-pro"] .cdd-info-grid {
+    display:grid;
+    grid-template-columns:repeat(5,minmax(0,1fr));
+    gap:8px;
+  }
+  .pc-app[data-theme="dark-pro"] .cdd-info-grid .cdd-info {
+    min-width:0;
+  }
+}
+@media screen and (max-width:1100px) {
+  .pc-app[data-theme="dark-pro"] .cdd-info-grid {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+}
+@media screen and (max-width:650px) {
+  .pc-app[data-theme="dark-pro"] .cdd-shell {min-height:calc(100dvh - 85px);padding:8px;}
+  .pc-app[data-theme="dark-pro"] .cdd-info-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
+}
