@@ -69,8 +69,8 @@ export function NewOrderPage() {
   const [activeDiaryDraft, setActiveDiaryDraft] = useState<DiaryOrderDraft | null>(() => (location.state as { diaryDraft?: DiaryOrderDraft } | null)?.diaryDraft ?? null);
   const [diaryLoaded, setDiaryLoaded] = useState(false);
   const { profile, role } = useAuth();
-  const { data: branches = [] } = useQuery({ queryKey: ['test-branches'], queryFn: getTestBranches });
-  const { data: approvers = [] } = useQuery({ queryKey: ['test-approvers'], queryFn: getTestApprovers });
+  const { data: branches = [] } = useQuery({ queryKey: ['test-branches'], queryFn: getTestBranches, staleTime: 10 * 60_000 });
+  const { data: approvers = [] } = useQuery({ queryKey: ['test-approvers'], queryFn: getTestApprovers, staleTime: 10 * 60_000 });
   const [message, setMessage] = useState('');
   const [machineStatus, setMachineStatus] = useState('');
   const [machineLookupLoading, setMachineLookupLoading] = useState(false);
