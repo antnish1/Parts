@@ -118,6 +118,8 @@ export function PartsDiaryPage() {
  const [orderQty,setOrderQty]=useState<Record<string,string>>({});
  const [editing,setEditing]=useState<DiaryItem|null>(null);
  const [inspection,setInspection]=useState<DiaryItem|null>(null);
+ const [deleteCandidate,setDeleteCandidate]=useState<DiaryItem|null>(null);
+ const [deleting,setDeleting]=useState(false);
  const [editQty,setEditQty]=useState('');
  const [editRemarks,setEditRemarks]=useState('');
  const [message,setMessage]=useState('');
@@ -180,11 +182,21 @@ export function PartsDiaryPage() {
  function deleteRow(row:DiaryItem){
    if(!canMaintain(row))return;
    if(row.converted_qty>0||row.resolved_qty>0){setMessage('Order-linked or resolved entries cannot be deleted.');return;}
-   if(!window.confirm(`Delete diary shortage ${row.part_no}? This remains in the audit history.`))return;
-   updateDiaryShortage(row.id,row.shortage_qty,row.remarks,true)
-    .then(()=>{setMessage('Entry removed from active diary; audit history preserved.');void invalidate();})
-    .catch(e=>setMessage(e instanceof Error?e.message:'Unable to delete entry.'));
+   setDeleteCandidate(row);
  }
+ async function confirmDelete(){
+   if(!deleteCandidate||deleting)return;
+   setDeleting(true);
+   try{
+     await updateDiaryShortage(deleteCandidate.id,deleteCandidate.shortage_qty,deleteCandidate.remarks,true);
+     setDeleteCandidate(null);
+     setMessage('Entry removed from active diary; audit history preserved.');
+     await invalidate();
+   }catch(error){
+     setMessage(error instanceof Error?error.message:'Unable to delete entry.');
+   }finally{setDeleting(false);}
+ }
+
  const tabs:Array<{id:Tab;label:string;count:number}>=[{id:'today',label:"Today's Diary",count:countToday},{id:'pending',label:'Pending Review',count:pending.length},{id:'ordered',label:'Ordered',count:countConverted},{id:'history',label:'History',count:entries.length}];
  return <div className="pd-root flex w-full min-w-0 flex-1 flex-col gap-2 pb-4 text-[#152c46]">
   <header className="pd-page-heading"><h1>Parts Diary</h1></header>
@@ -274,6 +286,23 @@ export function PartsDiaryPage() {
     </div>
     <div className="px-4 py-3">{inspectQuery.isError?<p className="text-xs text-rose-600">Unable to retrieve stock details.</p>:<StockSummary stock={inspectQuery.data?.stock} loading={inspectQuery.isFetching}/>}</div>
    </div></div>}
+  {deleteCandidate&&<div className="pd-modal" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget&&!deleting)setDeleteCandidate(null);}}>
+   <div role="alertdialog" aria-modal="true" aria-labelledby="pd-delete-title" aria-describedby="pd-delete-description" className="pd-dialog w-[min(92vw,440px)] max-w-none overflow-hidden rounded-2xl border border-[#e2e8f0] bg-white shadow-2xl">
+    <div className="flex items-start justify-between gap-3 border-b border-[#e8edf3] bg-[#fff8f6] px-5 py-4">
+     <div><p className="text-[10px] font-extrabold uppercase tracking-widest text-[#b45342]">Parts Diary</p><h2 id="pd-delete-title" className="mt-1 text-lg font-black text-[#23374c]">Delete shortage?</h2></div>
+     <button type="button" disabled={deleting} aria-label="Close" onClick={()=>setDeleteCandidate(null)} className="rounded-lg p-1.5 text-[#587085] hover:bg-white disabled:opacity-50"><X className="h-4 w-4"/></button>
+    </div>
+    <div className="space-y-3 px-5 py-4">
+     <p id="pd-delete-description" className="text-sm text-[#334b60]">Remove <strong>{deleteCandidate.part_no}</strong> from the active diary?</p>
+     <p className="text-xs text-[#637b8d]">{deleteCandidate.description}</p>
+     <p className="rounded-lg bg-[#eff6fa] px-3 py-2 text-xs text-[#42647b]">This entry will remain in the audit history.</p>
+    </div>
+    <div className="flex justify-end gap-2 border-t border-[#e8edf3] bg-[#f8fafc] px-5 py-3">
+     <button type="button" disabled={deleting} onClick={()=>setDeleteCandidate(null)} className="min-h-9 rounded-lg border border-[#ccdbe7] bg-white px-4 text-xs font-bold text-[#34536c] disabled:opacity-50">Keep entry</button>
+     <button type="button" disabled={deleting} onClick={()=>void confirmDelete()} className="min-h-9 rounded-lg bg-[#b83e38] px-4 text-xs font-extrabold text-white hover:bg-[#9d322d] disabled:opacity-50">{deleting?'Deleting...':'Delete shortage'}</button>
+    </div>
+   </div>
+  </div>}
   {editing&&<div className="pd-modal" onMouseDown={e=>{if(e.target===e.currentTarget)setEditing(null);}}>
    <form onSubmit={e=>{e.preventDefault();edit.mutate(false);}} className="pd-dialog w-[min(94vw,480px)] max-w-none overflow-hidden rounded-2xl border border-[#dbe6ef] bg-white shadow-2xl">
     <div className="flex items-start justify-between gap-3 border-b border-[#e8edf3] bg-[#f5f9fc] px-5 py-4">
