@@ -60,7 +60,7 @@ export function installAdaptiveForeground(): void {
       }
       const changes: Array<[HTMLElement,RGB]>=[];
       for(const el of app.querySelectorAll<HTMLElement>('h1,h2,h3,h4,h5,h6,p,span,div,label,a,button,th,td,li,small,strong,b,em,output,input,select,textarea,option,legend,summary')){
-        if(el.closest('[data-adaptive-ignore], [contenteditable=true], [aria-disabled=true], :disabled, .print-table, svg') || el.hidden)continue;
+        if(el.closest('[data-adaptive-ignore], [contenteditable=true], [aria-disabled=true], :disabled, .print-table, svg, .track-reference [aria-label="Order status cards"]') || el.hidden)continue;
         const direct=Array.from(el.childNodes).some(n=>n.nodeType===Node.TEXT_NODE&&n.textContent?.trim());
         if(!direct&&!el.matches('input,select,textarea,button,a'))continue;
         const s=style(el);if(s.display==='none'||s.visibility==='hidden')continue;
