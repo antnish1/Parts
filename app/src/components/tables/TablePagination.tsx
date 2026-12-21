@@ -4,7 +4,7 @@ export function TablePagination({ page, onPageChange, total, pageSize = 15 }: Pr
   const current = Math.min(Math.max(page, 1), pages);
   const start = total === 0 ? 0 : (current - 1) * pageSize + 1;
   const end = Math.min(current * pageSize, total);
-  return <nav aria-label="Table pagination" className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 bg-white px-3 py-1.5 text-[11px] text-slate-600">
+  return <nav aria-label="Table pagination" data-page-pagination="true" className="pc-integrated-pagination flex flex-wrap items-center justify-between gap-2 px-3 py-1.5 text-[11px]">
     <span aria-live="polite">Showing {start}–{end} of {total}</span>
     <div className="flex items-center gap-1.5">
       <button type="button" className="min-h-7 rounded-md border border-slate-300 px-2 py-1 leading-none disabled:cursor-not-allowed disabled:opacity-40" disabled={current <= 1} onClick={() => onPageChange(current - 1)}>Previous</button>
