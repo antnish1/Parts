@@ -6,6 +6,7 @@ import { Button } from '../../components/ui/Button';
 import { useAuth } from '../../auth/useAuth';
 import { calculateDueDate, createCreditDispatch, formatMoney, type CreditDispatchFormInput } from '../../services/creditDispatch.service';
 import { SignaturePad } from './SignaturePad';
+import { SalesEmployeeAutocomplete } from './SalesEmployeeAutocomplete';
 
 const customerTypes = ['Major Account', 'Retailer', 'Customer'] as const;
 const documentTypes = ['DC', 'Tax Invoice', 'PI'] as const;
@@ -112,7 +113,7 @@ export function NewCreditDispatchPage() {
 
   return (
     <div className="mx-auto w-full max-w-none pb-24">
-      <div className="mb-4 flex items-center justify-between gap-3">
+      <div className="mb-2 flex items-center justify-between gap-3">
         <button type="button" onClick={() => navigate(-1)} className="inline-flex items-center gap-2 text-sm font-black text-slate-600 hover:text-blue-700">
           <ArrowLeft className="h-4 w-4" />
           Back
@@ -123,11 +124,10 @@ export function NewCreditDispatchPage() {
       </div>
 
       <section className="rounded-[1.5rem] border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div className="flex items-center justify-between gap-3">
           <div>
             <p className="text-[11px] font-black uppercase tracking-[0.18em] text-blue-600">Credit Dispatch</p>
-            <h1 className="mt-1 text-2xl font-black text-slate-950">New signed credit request</h1>
-            <p className="mt-1 text-sm font-semibold text-slate-500">Digital replacement for manual credit dispatch slip.</p>
+            
           </div>
           <div className="rounded-3xl bg-slate-950 px-4 py-3 text-white">
             <p className="text-[10px] font-black uppercase tracking-[0.18em] text-blue-200">Amount</p>
@@ -137,31 +137,37 @@ export function NewCreditDispatchPage() {
       </section>
 
       <div className="mt-3 grid gap-3 lg:grid-cols-2 lg:items-stretch">
-          <section className="rounded-[2rem] border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+        <div className="flex min-w-0 flex-col gap-3">
+          <section className="flex-1 rounded-[1.5rem] border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
             <div className="mb-3 flex items-center gap-2">
               <div className="grid h-11 w-11 place-items-center rounded-2xl bg-blue-50 text-blue-600"><ClipboardCheck className="h-5 w-5" /></div>
               <div>
                 <h2 className="text-lg font-black text-slate-950">Customer details</h2>
-                <p className="text-sm font-semibold text-slate-500">Who received the goods/document on credit?</p>
+                
               </div>
             </div>
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid grid-cols-2 gap-3">
               <Field label="Customer Name"><input className={inputClass} value={form.customerName} onChange={(event) => update('customerName', event.target.value.toUpperCase())} placeholder="Enter customer name" /></Field>
               <Field label="Mobile No."><input className={inputClass} inputMode="numeric" maxLength={10} value={form.mobileNo} onChange={(event) => update('mobileNo', event.target.value.replace(/\D/g, '').slice(0, 10))} placeholder="10 digit mobile no." /></Field>
               <Field label="Customer Type"><select className={inputClass} value={form.customerType} onChange={(event) => update('customerType', event.target.value as FormState['customerType'])}>{customerTypes.map((item) => <option key={item} value={item}>{item}</option>)}</select></Field>
               <Field label="Branch"><input className={`${inputClass} bg-slate-50`} value={form.branch} readOnly /></Field>
             </div>
           </section>
+          <section className="rounded-[1.5rem] border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
+            <h2 className="mb-2 text-sm font-black text-slate-950">Sales Employee Name</h2>
+            <SalesEmployeeAutocomplete inputClassName={inputClass} value={form.salesEmployeeName ?? ''} onChange={(value) => update('salesEmployeeName', value)} />
+          </section>
+        </div>
 
           <section className="rounded-[2rem] border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
-            <div className="mb-4 flex items-center gap-3">
+            <div className="mb-2 flex items-center gap-2">
               <div className="grid h-11 w-11 place-items-center rounded-2xl bg-blue-50 text-blue-600"><IndianRupee className="h-5 w-5" /></div>
               <div>
                 <h2 className="text-lg font-black text-slate-950">Document & amount</h2>
-                <p className="text-sm font-semibold text-slate-500">This workflow tracks only amount and recovery. No part details.</p>
+                
               </div>
             </div>
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-2 gap-3">
               <Field label="Document Type"><select className={inputClass} value={form.documentType} onChange={(event) => update('documentType', event.target.value as FormState['documentType'])}>{documentTypes.map((item) => <option key={item} value={item}>{item}</option>)}</select></Field>
               <Field label="Document No."><input className={inputClass} value={form.documentNo} onChange={(event) => update('documentNo', event.target.value.toUpperCase())} placeholder="DC / Invoice / PI number" /></Field>
               <Field label="Document Date"><input className={inputClass} type="date" value={form.documentDate} onChange={(event) => update('documentDate', event.target.value)} /></Field>
@@ -178,20 +184,20 @@ export function NewCreditDispatchPage() {
             <SignaturePad title="Issuer Signature" subtitle="Issuing official confirmation" agreement="I confirm that this credit dispatch entry is correct and submitted for Accounts approval first." value={form.issuerSignatureDataUrl} onChange={(value) => update('issuerSignatureDataUrl', value)} />
       </div>
 
-      <div className="mt-3">
+      <div className="mt-2">
           <section className="rounded-[2rem] border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
             <div className="mb-4 flex items-center gap-3">
               <div className="grid h-11 w-11 place-items-center rounded-2xl bg-emerald-50 text-emerald-600"><FileSignature className="h-5 w-5" /></div>
               <div>
                 <h2 className="text-lg font-black text-slate-950">Review & submit</h2>
-                <p className="text-sm font-semibold text-slate-500">This will be sent to Accounts first. Manager approval becomes available only after Accounts approval.</p>
+                
               </div>
             </div>
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
               {[
                 ['Customer', form.customerName], ['Mobile', form.mobileNo], ['Customer Type', form.customerType],
                 ['Document', `${form.documentType}${form.documentNo ? ` • ${form.documentNo}` : ''}`], ['Credit Amount', formatMoney(creditAmountNumber)], ['Due Date', dueDate],
-              ].map(([label, value]) => <div key={label} className="rounded-2xl bg-slate-50 p-3"><p className="text-[10px] font-black uppercase tracking-[0.16em] text-slate-400">{label}</p><p className="mt-1 break-words text-sm font-black text-slate-900">{value}</p></div>)}
+              ].map(([label, value]) => <div key={label} className="rounded-lg bg-slate-50 p-2"><p className="text-[10px] font-black uppercase tracking-[0.16em] text-slate-400">{label}</p><p className="mt-1 break-words text-sm font-black text-slate-900">{value}</p></div>)}
             </div>
             {createMutation.error ? <div className="mt-4 rounded-2xl border border-red-200 bg-red-50 p-3 text-sm font-bold text-red-700">{(createMutation.error as Error).message || 'Could not submit credit dispatch request.'}</div> : null}
           </section>
