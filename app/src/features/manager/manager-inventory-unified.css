@@ -1,0 +1,52 @@
+/* Inventory: one continuous outer panel, matching the Reports black/yellow visual language. */
+html body #root .pc-page-card[data-page-title="Inventory"] {
+  display:flex!important;flex-direction:column!important;
+  min-height:calc(100dvh - 105px)!important;
+  background:#090909!important;border:1px solid #625325!important;
+  box-shadow:none!important;padding:10px 12px!important;color:#f5f5f5!important;
+}
+html body #root .pc-page-card[data-page-title="Inventory"]>.pc-page-heading {
+  margin:0!important;min-height:39px!important;
+  padding:8px 4px!important;border:1px solid #594c29!important;
+  border-radius:9px!important;
+  background:linear-gradient(90deg,rgba(0,0,0,.15),rgba(0,0,0,.65)),
+    url('/WhatsApp Image 2026-12-18 at 13.10.31.jpeg') center/cover,#111!important;
+}
+html body #root .pc-page-card[data-page-title="Inventory"] .pc-page-title {
+  color:#fff!important;font-size:15px!important;letter-spacing:0!important;
+}
+html body #root .pc-page-card[data-page-title="Inventory"]>.pc-page-body {
+  display:flex!important;flex:1!important;flex-direction:column!important;
+  margin-top:0!important;background:#090909!important;
+}
+html body #root .pc-page-card[data-page-title="Inventory"] .inventory-unified-content {
+  flex:1!important;min-height:0!important;padding:14px 4px!important;
+  background:#090909!important;border:0!important;border-radius:0!important;
+}
+html body #root .pc-page-card[data-page-title="Inventory"] .inventory-unified-content input,
+html body #root .pc-page-card[data-page-title="Inventory"] .inventory-unified-content select {
+  background:#151515!important;color:#fff!important;border:1px solid #49412d!important;
+  min-height:38px!important;
+}
+html body #root .pc-page-card[data-page-title="Inventory"] .inventory-unified-content input:focus,
+html body #root .pc-page-card[data-page-title="Inventory"] .inventory-unified-content select:focus {
+  outline:none!important;border-color:#ffd229!important;
+}
+html body #root .pc-page-card[data-page-title="Inventory"] .inventory-unified-content button {
+  color:#ffd229!important;
+}
+html body #root .pc-page-card[data-page-title="Inventory"] .inventory-unified-content table {
+  background:#0d0d0d!important;color:#eee!important;
+}
+html body #root .pc-page-card[data-page-title="Inventory"] .inventory-unified-content :is(thead,tr) {
+  background:#111!important;
+}
+html body #root .pc-page-card[data-page-title="Inventory"] .inventory-unified-content th {
+  color:#f4d35c!important;
+}
+html body #root .pc-page-card[data-page-title="Inventory"] .inventory-unified-content td {
+  border-color:#302b20!important;
+}
+@media(max-width:640px){
+ html body #root .pc-page-card[data-page-title="Inventory"]{min-height:calc(100dvh - 85px)!important}
+}
