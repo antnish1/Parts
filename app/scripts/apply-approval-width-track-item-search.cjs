@@ -20,7 +20,8 @@ const approvalsPath = path.resolve(__dirname, '../src/features/approvals/Approva
   const trackStyleLayout = '<div className="hidden overflow-visible rounded-lg border border-[#263244] md:block">\n          <table className="w-full min-w-[980px] border-collapse text-left text-xs">';
 
   const redesignedLayout = '<div className="hidden overflow-visible rounded-xl border border-[#dce5ef] bg-white md:block">\n          <table className="w-full min-w-[980px] border-collapse text-left text-[11px]">';
-  if (!source.includes(redesignedLayout) && !source.includes(fixed) && !source.includes(compactMenu) && !source.includes(trackStyleLayout)) {
+  const currentResponsiveLayout = '<table className="w-full min-w-[980px] border-collapse text-left text-[11px]">';
+  if (!source.includes(currentResponsiveLayout) && !source.includes(redesignedLayout) && !source.includes(fixed) && !source.includes(compactMenu) && !source.includes(trackStyleLayout)) {
     if (!source.includes(legacy)) throw new Error('approval queue fixed table marker not found');
     source = source.replace(legacy, fixed);
     fs.writeFileSync(approvalsPath, source);
