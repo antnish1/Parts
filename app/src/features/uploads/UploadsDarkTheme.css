@@ -124,3 +124,39 @@ html body #root .pc-app[data-theme='dark-pro'] .pc-content .uploads-reference .f
 html body #root .pc-app[data-theme='dark-pro'] .pc-content .uploads-reference .fixed .max-w-lg p {
   color:#f5f5f5 !important;
 }
+
+/* PR #530: Uploads uses the same single, full-height surface as Inventory.
+   Only visual containers change; upload forms, previews and actions are untouched. */
+html body #root .pc-app[data-theme='dark-pro'] .pc-content :is(.pc-page-card,article):has(> .pc-contrast-dark + .uploads-reference) {
+  background:#090909 !important;
+  min-height:calc(100dvh - 112px);
+  border-color:#5b4b20 !important;
+}
+html body #root .pc-app[data-theme='dark-pro'] .pc-content .pc-contrast-dark:has(+ .uploads-reference) {
+  background:transparent !important;
+  border:0 !important;
+  border-radius:0 !important;
+  margin-bottom:0 !important;
+  padding:10px 12px !important;
+}
+html body #root .pc-app[data-theme='dark-pro'] .pc-content .uploads-reference {
+  min-height:calc(100dvh - 230px);
+  align-content:start;
+  gap:0 !important;
+  background:#090909 !important;
+}
+html body #root .pc-app[data-theme='dark-pro'] .pc-content .uploads-reference > section {
+  background:transparent !important;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  padding:12px !important;
+}
+html body #root .pc-app[data-theme='dark-pro'] .pc-content .uploads-reference > section:nth-child(3) {
+  grid-column:1 / -1;
+}
+@media (max-width: 1023px) {
+  html body #root .pc-app[data-theme='dark-pro'] .pc-content .uploads-reference {
+    min-height:calc(100dvh - 200px);
+  }
+}

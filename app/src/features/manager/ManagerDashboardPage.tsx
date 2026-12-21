@@ -1,3 +1,4 @@
+import './manager-inventory-unified.css';
 import { TablePagination } from '../../components/tables/TablePagination';
 import { useEffect, useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
@@ -88,9 +89,9 @@ export function ManagerDashboardPage() {
 
   return (
     <PageCard eyebrow="Manager" title="Inventory" description="Search inventory position by part number.">
-      <div className="rounded-lg border border-[#263244] bg-[#0b1020] p-3">
-        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-          <p className="text-xs font-black uppercase tracking-[0.12em] text-[#82C8E5]">Inventory Position • {effectiveInventoryDate || 'Latest date not found'}</p>
+      <div className="inventory-unified-content min-h-[calc(100dvh-190px)] bg-black px-0 py-3 text-white">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <p className="text-xs font-black uppercase tracking-[0.12em] text-[#ffd229]">Inventory Position • {effectiveInventoryDate || 'Latest date not found'}</p>
           <div className="flex gap-3">
             <button className="text-xs font-black text-[#82C8E5] hover:underline disabled:opacity-40" disabled={!inventoryRows.length} onClick={exportInventory}>Export Inventory</button>
             <button className="text-xs font-black text-[#82C8E5] hover:underline disabled:opacity-40" disabled={!txnRows.length} onClick={exportTransactions}>Export Transactions</button>
@@ -98,9 +99,9 @@ export function ManagerDashboardPage() {
         </div>
 
         <div className="mb-2 grid gap-2 lg:grid-cols-[1fr_150px_180px]">
-          <input className="rounded-md border border-[#263244] bg-[#111827] px-2.5 py-1.5 text-xs text-white outline-none focus:border-[#82C8E5]" placeholder="Enter part no to view inventory position" value={inventorySearch} onChange={(event) => setInventorySearch(event.target.value)} />
-          <input type="date" className="rounded-md border border-[#263244] bg-[#111827] px-2.5 py-1.5 text-xs text-white outline-none focus:border-[#82C8E5]" value={inventoryDate} onChange={(event) => setInventoryDate(event.target.value)} />
-          <select className="rounded-md border border-[#263244] bg-[#111827] px-2.5 py-1.5 text-xs text-white outline-none focus:border-[#82C8E5]" value={inventoryBranch} onChange={(event) => setInventoryBranch(event.target.value)}>
+          <input className="rounded-md border border-[#504527] bg-[#111111] px-3 py-2 text-xs text-white outline-none focus:border-[#ffd229]" placeholder="Enter part no to view inventory position" value={inventorySearch} onChange={(event) => setInventorySearch(event.target.value)} />
+          <input type="date" className="rounded-md border border-[#4a422e] bg-[#111111] px-2.5 py-1.5 text-xs text-white outline-none focus:border-[#ffd229]" value={inventoryDate} onChange={(event) => setInventoryDate(event.target.value)} />
+          <select className="rounded-md border border-[#4a422e] bg-[#111111] px-2.5 py-1.5 text-xs text-white outline-none focus:border-[#ffd229]" value={inventoryBranch} onChange={(event) => setInventoryBranch(event.target.value)}>
             <option value="all">All Branches</option>
             {inventoryBranches.map(([branchKey, label]) => <option key={branchKey} value={branchKey}>{label}</option>)}
           </select>
