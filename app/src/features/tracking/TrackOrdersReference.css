@@ -1230,3 +1230,30 @@ html body #root .pc-app[data-theme="light-pro"] .track-reference > div[aria-labe
 html body #root .pc-app[data-theme="dark-pro"] .track-reference > div[aria-label="Order status cards"] {
   --track-tab-inactive:#d6dce5;
 }
+
+/* Track Orders: table and pagination form one uninterrupted bordered surface. */
+@media (min-width: 768px) {
+  html body #root .pc-app[data-theme] .track-reference .track-orders-table-frame {
+    border: 1px solid #526070 !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
+    background: #101925 !important;
+    gap: 0 !important;
+  }
+  html body #root .pc-app[data-theme] .track-reference .track-orders-table-viewport {
+    border: 0 !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+  }
+  html body #root .pc-app[data-theme] .track-reference .track-orders-table-frame > .track-orders-pagination {
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-top: 1px solid #526070 !important;
+    border-radius: 0 !important;
+    padding: 8px 12px !important;
+    background: #101925 !important;
+    box-shadow: none !important;
+  }
+}
