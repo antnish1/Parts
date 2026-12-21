@@ -137,7 +137,6 @@ export function NewCreditDispatchPage() {
       </section>
 
       <div className="mt-3 grid gap-3 lg:grid-cols-2 lg:items-stretch">
-        (
           <section className="rounded-[2rem] border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
             <div className="mb-3 flex items-center gap-2">
               <div className="grid h-11 w-11 place-items-center rounded-2xl bg-blue-50 text-blue-600"><ClipboardCheck className="h-5 w-5" /></div>
@@ -153,9 +152,7 @@ export function NewCreditDispatchPage() {
               <Field label="Branch"><input className={`${inputClass} bg-slate-50`} value={form.branch} readOnly /></Field>
             </div>
           </section>
-        )
 
-        (
           <section className="rounded-[2rem] border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
             <div className="mb-4 flex items-center gap-3">
               <div className="grid h-11 w-11 place-items-center rounded-2xl bg-blue-50 text-blue-600"><IndianRupee className="h-5 w-5" /></div>
@@ -174,16 +171,14 @@ export function NewCreditDispatchPage() {
               <div className="sm:col-span-2"><Field label="Remarks"><textarea className={`${inputClass} min-h-16 resize-y`} value={form.remarks} onChange={(event) => update('remarks', event.target.value.toUpperCase())} placeholder="Optional remarks" /></Field></div>
             </div>
           </section>
-        )
       </div>
 
-      <div className="mt-3 grid gap-3 lg:grid-cols-2">
+      <div className="mt-3 grid gap-3 lg:grid-cols-2 [&_canvas]:!h-32">
             <SignaturePad title="Customer Signature" subtitle="Customer acceptance" agreement="I confirm receipt of goods/document on credit and agree to clear the pending amount within the selected closure period." value={form.customerSignatureDataUrl} onChange={(value) => update('customerSignatureDataUrl', value)} />
             <SignaturePad title="Issuer Signature" subtitle="Issuing official confirmation" agreement="I confirm that this credit dispatch entry is correct and submitted for Accounts approval first." value={form.issuerSignatureDataUrl} onChange={(value) => update('issuerSignatureDataUrl', value)} />
       </div>
 
       <div className="mt-3">
-        (
           <section className="rounded-[2rem] border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
             <div className="mb-4 flex items-center gap-3">
               <div className="grid h-11 w-11 place-items-center rounded-2xl bg-emerald-50 text-emerald-600"><FileSignature className="h-5 w-5" /></div>
@@ -200,7 +195,6 @@ export function NewCreditDispatchPage() {
             </div>
             {createMutation.error ? <div className="mt-4 rounded-2xl border border-red-200 bg-red-50 p-3 text-sm font-bold text-red-700">{(createMutation.error as Error).message || 'Could not submit credit dispatch request.'}</div> : null}
           </section>
-        )
       </div>
 
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 px-3 py-3 shadow-2xl backdrop-blur lg:left-48">
