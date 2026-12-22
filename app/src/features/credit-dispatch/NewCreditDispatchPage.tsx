@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, ClipboardCheck, IndianRupee, Save, Send, X } from 'lucide-react';
+import { ClipboardCheck, IndianRupee, Save, Send, X } from 'lucide-react';
 import { Button } from '../../components/ui/Button';
 import { useAuth } from '../../auth/useAuth';
 import { calculateDueDate, createCreditDispatch, formatMoney, type CreditDispatchFormInput } from '../../services/creditDispatch.service';
@@ -125,14 +125,6 @@ export function NewCreditDispatchPage() {
 
   return (
     <div className="mx-auto w-full max-w-none pb-4">
-      <div className="mb-2 flex items-center justify-between gap-3">
-        <button type="button" onClick={() => navigate(-1)} className="inline-flex items-center gap-2 text-sm font-black text-slate-600 hover:text-blue-700">
-          <ArrowLeft className="h-4 w-4" />
-          Back
-        </button>
-
-      </div>
-
       <section className="rounded-[1.5rem] border border-slate-200 bg-white px-3 py-2 shadow-sm">
         <div className="flex items-center justify-between gap-3">
           <div className="flex min-w-0 flex-wrap items-center gap-2 sm:gap-3">
@@ -156,7 +148,7 @@ export function NewCreditDispatchPage() {
                 
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-2 md:grid-cols-4 md:gap-3 [&>label]:min-w-0 [&>label>input]:min-w-0 [&>label>select]:min-w-0">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4 md:gap-3 [&>label]:min-w-0 [&>label>input]:min-w-0 [&>label>select]:min-w-0">
               <Field label="Customer Name"><input className={inputClass} value={form.customerName} onChange={(event) => update('customerName', event.target.value.toUpperCase())} placeholder="Enter customer name" /></Field>
               <Field label="Mobile No."><input className={inputClass} inputMode="numeric" maxLength={10} value={form.mobileNo} onChange={(event) => update('mobileNo', event.target.value.replace(/\D/g, '').slice(0, 10))} placeholder="10 digit mobile no." /></Field>
               <Field label="Customer Type"><select className={inputClass} value={form.customerType} onChange={(event) => update('customerType', event.target.value as FormState['customerType'])}>{customerTypes.map((item) => <option key={item} value={item}>{item}</option>)}</select></Field>
@@ -197,7 +189,10 @@ export function NewCreditDispatchPage() {
         <div className="mx-auto flex w-full items-center justify-between gap-3">
           <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">Submit to review your completed entry</span>
           <div className="hidden items-center gap-2 text-xs font-bold text-slate-600 dark:text-slate-300 sm:flex"><Save className="h-4 w-4" />Draft auto-saved on this device</div>
+          <div className="flex shrink-0 items-center gap-2">
+            <Button type="button" onClick={() => navigate('/credit-dispatch')} disabled={createMutation.isPending} className="border border-slate-400 bg-transparent text-slate-900 dark:text-slate-100">Cancel</Button>
           <Button type="button" onClick={submit} disabled={createMutation.isPending}><Send className="h-4 w-4" />{createMutation.isPending ? 'Submitting...' : 'Submit'}</Button>
+          </div>
         </div>
       </div>
       {reviewOpen ? (
