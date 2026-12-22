@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
-import { ClipboardCheck, IndianRupee, Save, Send, X, FilePenLine, UserRound, PenLine, Calculator } from 'lucide-react';
+import { Save, Send, X, FilePenLine, PenLine, Calculator } from 'lucide-react';
 import { Button } from '../../components/ui/Button';
 import { useAuth } from '../../auth/useAuth';
 import { calculateDueDate, createCreditDispatch, formatMoney, type CreditDispatchFormInput } from '../../services/creditDispatch.service';
@@ -129,7 +129,7 @@ export function NewCreditDispatchPage() {
       <section className="cd-hero rounded-[1.5rem] border border-slate-200 bg-white px-3 py-2 shadow-sm">
         <div className="flex items-center justify-between gap-3">
           <div className="flex min-w-0 flex-wrap items-center gap-2 sm:gap-3">
-            <FilePenLine className="h-8 w-8 text-amber-400" /><p className="cd-hero-title text-sm font-black text-slate-900 dark:text-slate-100">Credit Dispatch</p>
+            <FilePenLine className="h-5 w-5 text-amber-400" /><p className="cd-hero-title text-sm font-black text-slate-900 dark:text-slate-100">Credit Dispatch</p>
             <span className="rounded-full border border-blue-100 bg-blue-50 px-3 py-1 text-[11px] font-black uppercase tracking-wide text-blue-700 dark:border-slate-600 dark:bg-slate-800 dark:text-yellow-300">{profile?.branch ?? 'Unassigned'}</span>
           </div>
           <div className="cd-hero-amount flex shrink-0 items-center gap-2 rounded-xl bg-slate-950 px-3 py-2 text-white">
@@ -139,12 +139,11 @@ export function NewCreditDispatchPage() {
         </div>
       </section>
 
-      <div className="cd-steps mt-3"><span>Step 1: Customer Info</span><span>Step 2: Sales &amp; Document</span><span>Step 3: Signatures &amp; Authorizations</span></div>
-      <div className="mt-3 flex flex-col gap-3">
+      <section className="cd-panel cd-unified mt-3">
 
-          <section className="cd-panel rounded-[1.5rem] border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
+          <div className="cd-subsection">
             <div className="cd-panel-heading mb-3 flex items-center gap-2">
-              <div className="grid h-11 w-11 place-items-center rounded-2xl bg-blue-50 text-blue-600"><UserRound className="h-5 w-5" /></div>
+              
               <div>
                 <h2 className="text-lg font-black text-slate-950">Customer &amp; Employee Details</h2>
                 
@@ -157,10 +156,10 @@ export function NewCreditDispatchPage() {
               <Field label="Branch"><input className={`${inputClass} bg-slate-50`} value={form.branch} readOnly /></Field>
               <Field label="Sales Employee Name"><SalesEmployeeAutocomplete inputClassName={inputClass} value={form.salesEmployeeName ?? ''} onChange={(value) => update('salesEmployeeName', value)} /></Field>
             </div>
-          </section>
-          <section className="cd-panel rounded-[2rem] border border-slate-200 bg-white p-4 shadow-sm sm:p-6 credit-dispatch-document-plain">
+          </div>
+          <div className="cd-subsection">
             <div className="cd-panel-heading mb-2 flex items-center gap-2">
-              <div className="grid h-11 w-11 place-items-center rounded-2xl bg-blue-50 text-blue-600"><IndianRupee className="h-5 w-5" /></div>
+              
               <div>
                 <h2 className="text-lg font-black text-slate-950">Document &amp; Amount Details</h2>
                 
@@ -175,13 +174,13 @@ export function NewCreditDispatchPage() {
               <Field label="Due Date"><input className={`${inputClass} bg-slate-50`} value={dueDate} readOnly /></Field>
               <div className="sm:col-span-3 xl:col-span-6"><Field label="Remarks"><textarea className={`${inputClass} min-h-16 resize-y`} value={form.remarks} onChange={(event) => update('remarks', event.target.value.toUpperCase())} placeholder="Optional remarks" /></Field></div>
             </div>
-          </section>
-      </div>
+          </div>
 
-      <section className="cd-panel cd-signatures mt-3"><div className="cd-panel-heading"><PenLine className="h-5 w-5" /><h2>Signatures &amp; Consent</h2></div><div className="grid gap-3 lg:grid-cols-2 [&_canvas]:!h-32">
+      <div className="cd-subsection cd-signatures"><div className="cd-panel-heading"><PenLine className="h-5 w-5" /><h2>Signatures &amp; Consent</h2></div><div className="grid gap-3 lg:grid-cols-2 [&_canvas]:!h-32">
             <SignaturePad title="Customer Signature" subtitle="Customer acceptance" agreement="I confirm receipt of goods/document on credit and agree to clear the pending amount within the selected closure period." value={form.customerSignatureDataUrl} onChange={(value) => update('customerSignatureDataUrl', value)} />
             <SignaturePad title="Issuer Signature" subtitle="Issuing official confirmation" agreement="I confirm that this credit dispatch entry is correct and submitted for Accounts approval first." value={form.issuerSignatureDataUrl} onChange={(value) => update('issuerSignatureDataUrl', value)} />
-      </div></section>
+      </div></div>
+      </section>
 
       <div className="cd-footer mt-3 w-full rounded-xl border border-slate-200/60 bg-transparent px-2 py-2 dark:border-slate-700/60">
         <div className="mx-auto flex w-full items-center justify-between gap-3">
