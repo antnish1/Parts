@@ -150,7 +150,7 @@ export function NewCreditDispatchPage() {
                 
               </div>
             </div>
-            <div className="credit-dispatch-customer-grid grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-5 md:gap-3 [&>label]:min-w-0 [&>label>input]:min-w-0 [&>label>select]:min-w-0">
+            <div className="credit-dispatch-customer-grid">
               <Field label="Customer Name"><input className={inputClass} value={form.customerName} onChange={(event) => update('customerName', event.target.value.toUpperCase())} placeholder="Enter customer name" /></Field>
               <Field label="Mobile No."><input className={inputClass} inputMode="numeric" maxLength={10} value={form.mobileNo} onChange={(event) => update('mobileNo', event.target.value.replace(/\D/g, '').slice(0, 10))} placeholder="10 digit mobile no." /></Field>
               <Field label="Customer Type"><select className={inputClass} value={form.customerType} onChange={(event) => update('customerType', event.target.value as FormState['customerType'])}>{customerTypes.map((item) => <option key={item} value={item}>{item}</option>)}</select></Field>
