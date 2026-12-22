@@ -1222,3 +1222,11 @@ html body #root .pc-app[data-theme="dark-pro"][data-theme] .pc-content section.p
     right: 12px !important;
   }
 }
+
+
+/* New Order card headings: normal bold (700), in both light and dark themes.
+   Scoped to section titles and Optional Instructions; other typography unchanged. */
+html body #root .pc-app[data-theme][data-theme] .pc-content section.pc-page-card[data-page-title="New Order"] form.new-order-form .new-order-section-title,
+html body #root .pc-app[data-theme][data-theme] .pc-content section.pc-page-card[data-page-title="New Order"] form.new-order-form .new-order-comment-label {
+  font-weight:700 !important;
+}
