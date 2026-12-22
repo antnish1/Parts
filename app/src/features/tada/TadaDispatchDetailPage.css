@@ -44,3 +44,8 @@
 .tada-movement-section .mb-2{margin-bottom:5px!important}
 .tada-movement-section th,.tada-movement-section td{padding-top:5px!important;padding-bottom:5px!important}
 @media(max-width:640px){.tada-receipt-actions{justify-content:flex-start}.tada-receipt-confirm{white-space:normal}.tada-dossier-meta>div{align-items:flex-start}}
+
+/* Match HQ Receipt panel to the black SVR Movement surface. */
+.tada-dossier-main>.tada-receipt-section{background:#151515!important;border-color:#354357!important}
+.tada-receipt-section .rounded-lg.border.bg-white{background:#171717!important;border-color:#354357!important}
+.tada-receipt-section .rounded-lg.border.bg-white p{color:#e8edf4!important}
