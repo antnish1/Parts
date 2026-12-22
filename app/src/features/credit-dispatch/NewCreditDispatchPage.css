@@ -16,8 +16,8 @@
 .credit-dispatch-redesign .cd-panel input,.credit-dispatch-redesign .cd-panel select,.credit-dispatch-redesign .cd-panel textarea{min-width:0;width:100%;border-radius:7px;background:#252525!important;border:1px solid #535353!important;color:#f5f5f5!important;font-weight:500;font-size:13px;min-height:36px}
 .credit-dispatch-redesign .cd-panel input::placeholder,.credit-dispatch-redesign .cd-panel textarea::placeholder{color:#aaa}
 .credit-dispatch-redesign .cd-panel select option{background:#252525;color:white}
-@media(min-width:1280px){.pc-content .credit-dispatch-redesign .credit-dispatch-customer-grid{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:12px!important}}
-@media(min-width:1024px) and (max-width:1279px){.pc-content .credit-dispatch-redesign .credit-dispatch-customer-grid{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:10px!important}}
+/* Five equal-width fields on desktop; no dependency on parent .pc-content selector. */
+@media(min-width:1024px){.credit-dispatch-redesign .credit-dispatch-customer-grid{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:12px!important}}
 .credit-dispatch-redesign .credit-dispatch-customer-grid>label{min-width:0!important;grid-column:auto!important}
 .credit-dispatch-redesign .cd-signatures{padding:14px!important}
 .credit-dispatch-redesign .cd-signatures>div:nth-child(2)>section{background:#282219!important;border:1px solid #715c2f!important;border-radius:9px!important;padding:12px!important}
@@ -31,3 +31,12 @@
 [data-theme='light-pro'] .credit-dispatch-redesign .cd-panel{background:#fff!important;color:#171717!important}
 [data-theme='light-pro'] .credit-dispatch-redesign .cd-panel label>span{color:#343434}
 [data-theme='light-pro'] .credit-dispatch-redesign .cd-panel input,[data-theme='light-pro'] .credit-dispatch-redesign .cd-panel select,[data-theme='light-pro'] .credit-dispatch-redesign .cd-panel textarea{background:#fafafa!important;color:#161616!important}
+
+/* Match the mobile field's visible height, including search/autocomplete wrappers. */
+.credit-dispatch-redesign .credit-dispatch-customer-grid{align-items:start}
+.credit-dispatch-redesign .credit-dispatch-customer-grid>label{display:block;width:100%;min-width:0}
+.credit-dispatch-redesign .credit-dispatch-customer-grid>label>span{display:block;min-height:17px;margin-bottom:6px}
+.credit-dispatch-redesign .credit-dispatch-customer-grid>label input,
+.credit-dispatch-redesign .credit-dispatch-customer-grid>label select{box-sizing:border-box!important;width:100%!important;min-width:0!important;height:40px!important;min-height:40px!important;max-height:40px!important;padding-top:0!important;padding-bottom:0!important}
+.credit-dispatch-redesign .credit-dispatch-customer-grid>label>div{min-width:0;max-width:100%}
+.credit-dispatch-redesign .credit-dispatch-customer-grid>label>div input{height:40px!important;min-height:40px!important;max-height:40px!important}
