@@ -20,3 +20,8 @@
 @media(min-width:1280px){.developer-kpis{display:grid!important;grid-template-columns:repeat(8,minmax(0,1fr))!important}.developer-kpi-card{gap:5px!important;padding:9px 8px!important}.developer-kpi-card p{font-size:11px!important}.developer-kpi-card p:last-child{font-size:19px!important}}
 .developer-edit-dialog label{display:flex;flex-direction:column;gap:6px;color:#e8dcc3}
 .developer-edit-dialog .developer-dialog-header h2{color:#f4bc36}
+
+.developer-kpi-card{cursor:pointer}
+.developer-kpi-card .developer-kpi-count{font-weight:500!important}
+@media(min-width:1280px){.developer-kpi-card .developer-kpi-count{font-size:19px!important;font-weight:500!important}}
+.developer-kpi-details{background:#181818;color:#f3e7cc;border-color:#69562f}
