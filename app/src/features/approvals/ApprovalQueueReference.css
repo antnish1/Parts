@@ -130,3 +130,46 @@ html body #root .pc-app .pc-content [data-page-title="Approval Queue"] .approval
     min-height:calc(100dvh - 110px)!important;
   }
 }
+
+/* Header-aligned category tabs; retain selected yellow underline and stable tab sizes. */
+html body #root .approval-unified-panel > .approval-unified-header {
+  flex-wrap:wrap;
+  border-bottom-color:#b8bec6!important;
+}
+html body #root .approval-unified-panel > .approval-unified-header .approval-group-tabs {
+  margin:0 0 0 auto!important;
+  padding:0!important;
+  border:0!important;
+  display:flex;
+  align-items:center;
+  gap:20px;
+  flex-shrink:0;
+}
+html body #root .approval-unified-panel > .approval-unified-header .approval-group-tabs button {
+  margin:0!important;
+  padding:9px 3px!important;
+  white-space:nowrap;
+  border-bottom:2px solid transparent!important;
+  font-size:13px!important;
+  line-height:18px!important;
+}
+html body #root .approval-unified-panel > .approval-unified-header .approval-group-tabs button[aria-pressed="true"] {
+  border-bottom-color:#ffd229!important;
+  color:#ffd229!important;
+}
+html body #root .approval-unified-panel > .mb-2 > input[type="text"],
+html body #root .approval-unified-panel > .mb-2 > input:not([type]) {
+  border:1px solid #facc15!important;
+}
+html body #root .approval-unified-panel > .mb-2 > input[type="text"]:focus-visible,
+html body #root .approval-unified-panel > .mb-2 > input:not([type]):focus-visible {
+  outline:2px solid #facc15!important;
+  outline-offset:1px;
+}
+@media(max-width:520px){
+  html body #root .approval-unified-panel > .approval-unified-header .approval-group-tabs {
+    margin-left:0!important;
+    width:100%;
+    justify-content:flex-end;
+  }
+}
