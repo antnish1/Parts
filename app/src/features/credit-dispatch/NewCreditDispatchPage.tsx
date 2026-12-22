@@ -127,8 +127,8 @@ export function NewCreditDispatchPage() {
   return (
     <div className="credit-dispatch-redesign mx-auto w-full max-w-none pb-4">
       <section className="cd-hero rounded-[1.5rem] border border-slate-200 bg-white px-3 py-2 shadow-sm">
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex min-w-0 flex-wrap items-center gap-2 sm:gap-3">
+        <div className="cd-hero-row flex w-full items-center justify-between gap-3">
+          <div className="cd-hero-identity flex min-w-0 flex-wrap items-center gap-2 sm:gap-3">
             <FilePenLine className="h-5 w-5 text-amber-400" /><p className="cd-hero-title text-sm font-black text-slate-900 dark:text-slate-100">Credit Dispatch</p>
             <span className="rounded-full border border-blue-100 bg-blue-50 px-3 py-1 text-[11px] font-black uppercase tracking-wide text-blue-700 dark:border-slate-600 dark:bg-slate-800 dark:text-yellow-300">{profile?.branch ?? 'Unassigned'}</span>
           </div>
@@ -149,8 +149,8 @@ export function NewCreditDispatchPage() {
                 
               </div>
             </div>
-            <div className="credit-dispatch-customer-grid">
-              <Field label="Customer Name"><input className={inputClass} value={form.customerName} onChange={(event) => update('customerName', event.target.value.toUpperCase())} placeholder="Enter customer name" /></Field>
+            <div className="credit-dispatch-customer-grid" >
+              <Field label="Customer Name"><input className={`${inputClass} cd-customer-name-input`} value={form.customerName} onChange={(event) => update('customerName', event.target.value.toUpperCase())} placeholder="Enter customer name" /></Field>
               <Field label="Mobile No."><input className={inputClass} inputMode="numeric" maxLength={10} value={form.mobileNo} onChange={(event) => update('mobileNo', event.target.value.replace(/\D/g, '').slice(0, 10))} placeholder="10 digit mobile no." /></Field>
               <Field label="Customer Type"><select className={inputClass} value={form.customerType} onChange={(event) => update('customerType', event.target.value as FormState['customerType'])}>{customerTypes.map((item) => <option key={item} value={item}>{item}</option>)}</select></Field>
               <Field label="Branch"><input className={`${inputClass} bg-slate-50`} value={form.branch} readOnly /></Field>
