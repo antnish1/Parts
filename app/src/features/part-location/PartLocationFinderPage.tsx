@@ -1,6 +1,6 @@
 import './part-location-premium.css';
 import { FormEvent, useEffect, useMemo, useRef, useState } from 'react';
-import { Barcode, Camera, Cog, MapPin, PackageCheck, Plus, RefreshCw, Search, Warehouse, X } from 'lucide-react';
+import { Camera, MapPin, PackageCheck, Plus, RefreshCw, Search, Warehouse, X } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../auth/useAuth';
 import { Button } from '../../components/ui/Button';
