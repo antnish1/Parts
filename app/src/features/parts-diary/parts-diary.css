@@ -368,3 +368,11 @@ html body #root .pc-app[data-theme="dark-pro"] .pd-root .pd-page-heading h1 {
 @media(max-width:640px) {
   .pc-app[data-theme="dark-pro"] .pd-root .pd-kpi {border-right:0 !important;border-bottom:1px solid #3a321e !important;}
 }
+
+/* Readable FOR labels and icon-only row actions in both themes. */
+.pd-root .pd-for-badge{display:inline-flex;align-items:center;border:1px solid #a88930;border-radius:6px;background:#302710;color:#facc15;padding:4px 8px;font-size:10px;font-weight:700;white-space:nowrap}
+.pd-root .pd-for-customer{border-color:#6951a4;background:#29213e;color:#d8b4fe}
+.pd-root .pd-icon-action{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;flex-shrink:0;border:1px solid #48566a;border-radius:6px;background:#202a38;color:#c7d7ed;cursor:pointer;transition:background .15s,transform .15s}
+.pd-root .pd-icon-action:hover{background:#35445b;transform:translateY(-1px)}
+.pd-root .pd-icon-action:focus-visible{outline:2px solid #facc15;outline-offset:2px}
+.pd-root .pd-icon-delete{color:#fca5a5;border-color:#754047}
