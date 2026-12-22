@@ -1,3 +1,4 @@
+import './TadaDispatchDetailPage.css';
 import { useEffect, useMemo, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -130,27 +131,26 @@ export function TadaDispatchDetailPage() {
   const statusMeta = getTadaStatusMeta(dispatch.status);
 
   return (
-    <PageCard eyebrow="TA/DA Bills" title={dispatch.dispatch_no} description={`${dispatch.branch_name_snapshot} • ${statusMeta.label}`}>
-      <div className={`-mx-1 rounded-xl border p-2.5 sm:p-3 ${statusMeta.surfaceClass}`}>
-        <div className="flex items-center justify-between gap-2">
-          <button type="button" className="inline-flex items-center gap-1 text-xs font-black text-[#1d4ed8]" onClick={() => navigate(-1)}><ArrowLeft className="h-3.5 w-3.5" />Back</button>
-          <TadaStatusBadge status={dispatch.status} />
-        </div>
-        <div className="mt-2 grid grid-cols-3 gap-1.5 sm:gap-2">
-          <div className="rounded-lg border border-white/80 bg-white/80 px-2 py-1.5 text-center"><p className="text-[9px] font-black uppercase text-[#64748b]">Sent</p><p className="text-base font-black leading-tight text-[#172033]">{allItems.length}</p></div>
-          <div className="rounded-lg border border-white/80 bg-white/80 px-2 py-1.5 text-center"><p className="text-[9px] font-black uppercase text-[#64748b]">HQ</p><p className="text-base font-black leading-tight text-[#172033]">{hqReceivedCount}/{allItems.length}</p></div>
-          <div className="rounded-lg border border-white/80 bg-white/80 px-2 py-1.5 text-center"><p className="text-[9px] font-black uppercase text-[#64748b]">Accounts</p><p className="text-base font-black leading-tight text-[#172033]">{accountsReceivedCount}/{hqReceivedCount}</p></div>
-        </div>
-        <div className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 rounded-lg bg-white/65 px-2.5 py-2 text-[10px] sm:grid-cols-3 lg:grid-cols-6">
-          <p><span className="font-black text-[#64748b]">Date</span><br/><span className="font-bold text-[#172033]">{dispatch.dispatch_date}</span></p>
-          <p><span className="font-black text-[#64748b]">Mode</span><br/><span className="font-bold text-[#172033]">{dispatch.dispatch_mode}</span></p>
-          <p><span className="font-black text-[#64748b]">Ref.</span><br/><span className="font-bold text-[#172033]">{dispatch.reference_no ?? '-'}</span></p>
-          <p><span className="font-black text-[#64748b]">Dispatched By</span><br/><span className="font-bold text-[#172033]">{dispatch.dispatched_by}</span></p>
-          <p><span className="font-black text-[#64748b]">Office</span><br/><span className="font-bold text-[#172033]">{dispatch.branch_name_snapshot}</span></p>
-          <p><span className="font-black text-[#64748b]">Exceptions</span><br/><span className={`font-black ${missingCount ? 'text-red-700' : 'text-emerald-700'}`}>{missingCount}</span></p>
-        </div>
-      </div>
-
+    <div className="tada-dossier">
+      <button type="button" className="tada-dossier-back" onClick={() => navigate('/ta-da')}><ArrowLeft className="h-4 w-4" />Back to TA/DA Bills</button>
+      <div className="tada-dossier-columns">
+        <aside className="tada-dossier-aside">
+          <div className="tada-dossier-title"><span>DISPATCH DOSSIER</span><div className="tada-dossier-title-row"><h1>{dispatch.dispatch_no}</h1><TadaStatusBadge status={dispatch.status} /></div></div>
+          <img className="tada-dossier-photo" src="/newta.jpeg" alt="JCB machine and service engineer at worksite" />
+          <div className="tada-dossier-stats">
+            <div><span>SENT</span><strong>{allItems.length}</strong><small>claims</small></div>
+            <div><span>HQ VERIFIED</span><strong>{hqReceivedCount} / {allItems.length}</strong></div>
+            <div><span>ACCOUNTS</span><strong>{accountsReceivedCount} / {hqReceivedCount}</strong></div>
+            <div><span>EXCEPTIONS</span><strong>{missingCount}</strong></div>
+          </div>
+          <div className="tada-dossier-meta">
+            <div><span>Date</span><strong>{dispatch.dispatch_date}</strong></div>
+            <div><span>Mode</span><strong>{dispatch.dispatch_mode} (ref: {dispatch.reference_no ?? '-'})</strong></div>
+            <div><span>Dispatched By</span><strong>{dispatch.dispatched_by}</strong></div>
+            <div><span>Office</span><strong>{dispatch.branch_name_snapshot}</strong></div>
+          </div>
+        </aside>
+        <main className="tada-dossier-main">
       {['developer', 'director'].includes(profile?.role ?? '') ? <TadaDeveloperControls dispatch={dispatch} items={allItems} onChanged={async () => { await Promise.all([refetch(), queryClient.invalidateQueries({ queryKey: ['tada-dispatches'] })]); }} onDispatchDeleted={() => navigate('/ta-da', { replace: true })} /> : null}
 
       {receiptStage ? <section className={`mt-2 rounded-xl border p-2.5 sm:p-3 ${receiptStage === 'ACCOUNTS' ? 'border-blue-200 bg-blue-50/70' : 'border-amber-200 bg-amber-50/70'}`}>
@@ -250,6 +250,8 @@ export function TadaDispatchDetailPage() {
         <summary className="flex cursor-pointer list-none items-center justify-between gap-2"><div className="flex items-center gap-1.5"><ReceiptText className="h-4 w-4 text-[#475569]"/><p className="text-xs font-black text-[#172033]">Traceability Timeline</p></div><div className="flex items-center gap-1 text-[10px] font-bold text-[#64748b]">{data?.events.length ?? 0} events <ChevronDown className="h-3.5 w-3.5 transition group-open:rotate-180"/></div></summary>
         <div className="mt-2 space-y-1.5">{(data?.events ?? []).map((event) => <div key={event.id} className="grid grid-cols-[5px_1fr] gap-2"><span className="mt-1 h-full min-h-7 rounded-full bg-[#bfdbfe]"/><div><p className="text-[11px] font-black text-[#172033]">{event.event_type.replace(/_/g, ' ')}</p><p className="text-[10px] text-[#64748b]">{new Date(event.created_at).toLocaleString()} • {event.actor_name_snapshot ?? 'System'}{event.actor_role_snapshot ? ` (${event.actor_role_snapshot})` : ''}</p></div></div>)}{!data?.events.length ? <p className="text-xs text-[#64748b]">No timeline events yet.</p> : null}</div>
       </details>
-    </PageCard>
+        </main>
+      </div>
+    </div>
   );
 }
