@@ -877,21 +877,4 @@ html body #root .pc-app section.pc-page-card[data-page-title="Pending Issue Orde
   background-color: #111827 !important;
 }
 
-/* New Credit Dispatch: keep all four customer fields in one desktop row.
-   Explicit selector prevents shared form/grid rules from resizing the first field. */
-@media screen and (min-width: 1024px) {
-  .pc-content .credit-dispatch-customer-grid {
-    display: grid !important;
-    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-    gap: 12px !important;
-  }
-  .pc-content .credit-dispatch-customer-grid > label {
-    grid-column: auto !important;
-    min-width: 0 !important;
-    width: 100%;
-  }
-  .pc-content .credit-dispatch-customer-grid > label > :is(input,select) {
-    min-width: 0 !important;
-    width: 100% !important;
-  }
-}
+
