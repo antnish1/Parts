@@ -190,7 +190,7 @@ export function NewCreditDispatchPage() {
           <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">Submit to review your completed entry</span>
           <div className="hidden items-center gap-2 text-xs font-bold text-slate-600 dark:text-slate-300 sm:flex"><Save className="h-4 w-4" />Draft auto-saved on this device</div>
           <div className="flex shrink-0 items-center gap-2">
-            <Button type="button" onClick={() => navigate('/credit-dispatch')} disabled={createMutation.isPending} className="border border-slate-400 bg-transparent text-slate-900 dark:text-slate-100">Cancel</Button>
+            <Button type="button" variant="secondary" onClick={() => navigate('/credit-dispatch')} disabled={createMutation.isPending}>Cancel</Button>
           <Button type="button" onClick={submit} disabled={createMutation.isPending}><Send className="h-4 w-4" />{createMutation.isPending ? 'Submitting...' : 'Submit'}</Button>
           </div>
         </div>
