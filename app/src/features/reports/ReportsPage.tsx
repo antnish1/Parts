@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { PageIcon } from '../../layouts/PageIcon';
 import './ReportsPage.css';
 import { useQuery } from '@tanstack/react-query';
-import { Building2, ChevronDown, Download, FileSpreadsheet, FileText, Filter, Layers3, Package, RotateCcw } from 'lucide-react';
+import { Building2, ChevronDown, Download, FileSpreadsheet, FileText, Filter, Layers3, Package } from 'lucide-react';
 import { PageCard } from '../../components/ui/PageCard';
 import { PageSkeleton } from '../../components/ui/PageSkeleton';
 import { getOrderList } from '../../services/orderList.service';
@@ -59,7 +59,6 @@ export function ReportsPage() {
     { onClick: () => { setOrderDetail(null); document.querySelector<HTMLSelectElement>('select[aria-label="All Statuses"]')?.focus(); }, label: 'Statuses', value: statusRows.length, Icon: Layers3, color: '#6d28d9', background: '#f5f3ff' },
   ];
   return <PageCard eyebrow="Analytics" title="Reports" description="Filtered operational reports." headerAction={<div className="flex items-center gap-2">
-          {activeFilters && <button type="button" onClick={() => { setBranchFilter('all'); setStatusFilter('all'); }} className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-2 text-[11px] font-semibold text-slate-600 hover:bg-slate-50"><RotateCcw className="h-3.5 w-3.5" /> Reset</button>}
           <div className="relative">
             <button type="button" aria-expanded={exportOpen} onClick={() => setExportOpen(!exportOpen)} disabled={!filteredOrders.length} className="inline-flex items-center gap-1.5 rounded-lg bg-[#1765c1] px-3 py-2 text-[11px] font-semibold !text-white hover:bg-[#24558e] disabled:opacity-40"><Download className="h-3.5 w-3.5" style={{ color: "#fff" }} /> <span style={{ color: "#fff" }}>Export</span> <ChevronDown className="h-3 w-3" style={{ color: "#fff" }} /></button>
             {exportOpen && <div className="absolute right-0 top-full z-20 mt-1 w-36 rounded-lg border border-slate-200 bg-white p-1 shadow-lg">
