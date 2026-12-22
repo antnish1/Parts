@@ -178,3 +178,45 @@ html body #root .pc-app[data-theme] [data-page-title="Delayed VOR"] .dvor-table 
   html body #root .pc-app[data-theme][data-theme][data-theme] .pc-content > .pc-page-card[data-page-title="Delayed VOR"] .dvor-filter-row .dvor-search,
   html body #root .pc-app[data-theme][data-theme][data-theme] .pc-content > .pc-page-card[data-page-title="Delayed VOR"] .dvor-status-filter {width:100%!important;flex:1 1 100%;}
 }
+
+/* Search and age filter live inside the textured page heading. */
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Delayed VOR"] > .pc-page-heading {
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  flex-wrap:wrap!important;
+  gap:12px!important;
+}
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Delayed VOR"] > .pc-page-heading .pc-page-header-leading {
+  flex:0 1 320px;
+  min-width:180px;
+  max-width:320px;
+}
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Delayed VOR"] > .pc-page-heading .dvor-search {
+  margin:0!important;
+  width:100%!important;
+  min-height:34px;
+  border-color:#eab308!important;
+}
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Delayed VOR"] > .pc-page-heading > div:last-child {
+  margin-left:auto;
+}
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Delayed VOR"] > .pc-page-heading .dvor-status-filter {
+  width:clamp(160px,18vw,250px);
+  min-height:34px;
+  padding:4px 10px;
+  border:1px solid var(--dvor-border,#b8bec6)!important;
+  border-radius:8px;
+  font-size:13px;
+  color:var(--dvor-count,#fff)!important;
+  background:var(--dvor-workspace-bg,#111)!important;
+}
+@media(max-width:650px) {
+  html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Delayed VOR"] > .pc-page-heading .pc-page-header-leading {
+    flex:1 1 100%;max-width:none;min-width:0;
+  }
+  html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Delayed VOR"] > .pc-page-heading > div:last-child {
+    margin-left:0;width:100%;
+  }
+  html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Delayed VOR"] > .pc-page-heading .dvor-status-filter {width:100%;}
+}

@@ -80,14 +80,14 @@ export function DelayedVorPage() {
   const pageRows = visibleOrders.slice((currentPage - 1) * fullscreenPageSize, currentPage * fullscreenPageSize);
   useEffect(() => { setPage(1); }, [search, bucket]);
   return (
-    <PageCard eyebrow="VOR Monitoring" title="Delayed VOR" description="VOR orders where at least one item row is Processed or Partially Dispatched, grouped by processing age.">
-      <div className="dvor-records">
-        <div className="dvor-filter-row">
-          <div className="dvor-search mb-3 flex items-center gap-2 rounded-xl border border-[#d9dee7] px-3 py-2"><Search className="h-4 w-4 text-[#0f4c81]" /><SearchAutocomplete className="min-w-0 flex-1 bg-transparent text-sm font-semibold text-[#0f172a] outline-none" value={search} onValueChange={setSearch} placeholder="Search order, branch, customer or machine" suggestions={delayedOrders.flatMap(({ order }) => [order.order_no, order.final_order_no, order.branch, order.customer_name, order.machine_no].map(value => String(value ?? '')).filter(Boolean))} /></div>
-          <select className="dvor-status-filter" aria-label="Filter VOR by processing age" value={bucket} onChange={(event) => setBucket(event.target.value as Bucket)}>
+    <PageCard eyebrow="VOR Monitoring" title="Delayed VOR" description="VOR orders where at least one item row is Processed or Partially Dispatched, grouped by processing age."
+      headerLeadingAction={<div className="dvor-search mb-3 flex items-center gap-2 rounded-xl border border-[#d9dee7] px-3 py-2"><Search className="h-4 w-4 text-[#0f4c81]" /><SearchAutocomplete className="min-w-0 flex-1 bg-transparent text-sm font-semibold text-[#0f172a] outline-none" value={search} onValueChange={setSearch} placeholder="Search order, branch, customer or machine" suggestions={delayedOrders.flatMap(({ order }) => [order.order_no, order.final_order_no, order.branch, order.customer_name, order.machine_no].map(value => String(value ?? '')).filter(Boolean))} /></div>}
+      headerAction={<select className="dvor-status-filter" aria-label="Filter VOR by processing age" value={bucket} onChange={(event) => setBucket(event.target.value as Bucket)}>
             {cards.map((card) => <option key={card.key} value={card.key}>{card.label} ({card.count})</option>)}
-          </select>
-        </div>
+          </select>}
+    >
+      <div className="dvor-records">
+
       {isLoading ? <p className="text-xs text-[#667085]">Loading delayed VOR orders...</p> : null}
       {error ? <p className="rounded-xl border border-red-200 bg-red-50 p-3 text-xs font-semibold text-red-700">Could not load delayed VOR orders.</p> : null}
       <div className="dvor-table flex min-h-0 flex-col overflow-hidden rounded-lg border border-[#d9dee7]">
