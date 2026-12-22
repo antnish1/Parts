@@ -224,8 +224,9 @@ export function ApprovalsPage() {
       <BlockingActionOverlay show={isBlockingAction} label={blockingLabel} />
 
       {!isReviewPage ? <div className="approval-reference approval-unified-panel">
-        <header className="approval-unified-header"><span className="approval-unified-header-icon" aria-hidden="true">▣</span><h1>Approval Queue</h1></header>
-        <div className="approval-group-tabs" aria-label="Order category">{(['customer', 'stock'] as const).map(group => <button key={group} type="button" aria-pressed={orderGroup === group} onClick={() => { setOrderGroup(group); setWarrantyFilter(''); setPage(1); }}>{group === 'customer' ? 'Customer' : 'Stock'} <span>({pendingOrders.filter(o => groupOf(o) === group).length})</span></button>)}</div>
+        <header className="approval-unified-header"><span className="approval-unified-header-icon" aria-hidden="true">▣</span><h1>Approval Queue</h1>
+          <div className="approval-group-tabs" aria-label="Order category">{(['customer', 'stock'] as const).map(group => <button key={group} type="button" aria-pressed={orderGroup === group} onClick={() => { setOrderGroup(group); setWarrantyFilter(''); setPage(1); }}>{group === 'customer' ? 'Customer' : 'Stock'} <span>({pendingOrders.filter(o => groupOf(o) === group).length})</span></button>)}</div>
+        </header>
         <div className="mb-2 flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between">
           <input
             className="min-h-[44px] rounded-md border border-[#263244] bg-[#0b1020] px-2.5 py-2 text-sm text-white outline-none focus:border-[#82C8E5] md:min-h-0 md:py-1.5 md:text-xs lg:w-96"
