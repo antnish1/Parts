@@ -87,138 +87,79 @@
 }
 
 
-/* Integrated upper-left heading treatment: keep both the unbroken outer
-   card outline and the separate header divider visible. Visual-only. */
+/* One authoritative, reference-matched section frame. No clipped card layers,
+   negative heading margins or absolutely positioned pseudo borders. */
 @media screen {
-  .pc-app[data-theme="dark-pro"] :is(.order-detail-summary,.order-detail-comments,.order-detail-parts) {
-    overflow:visible;
-    border-color:#b28b2c!important;
-    box-shadow:0 0 0 1px #59461b,0 -3px 13px #ffc52c55,inset 0 1px 0 #e5b73565!important;
+  html body #root .pc-app[data-theme="dark-pro"] :is(.order-detail-summary,.order-detail-comments,.order-detail-parts) {
+    position:relative !important;
+    isolation:auto !important;
+    overflow:visible !important;
+    border:1px solid #8e702d !important;
+    border-radius:14px !important;
+    background:linear-gradient(180deg,#191916,#101113) !important;
+    box-shadow:0 -3px 12px #f9bd2848,inset 0 1px #e9ba4666 !important;
+    padding:13px 14px !important;
+    margin-top:16px !important;
   }
-  .pc-app[data-theme="dark-pro"] :is(.order-detail-summary,.order-detail-comments) > div:first-child {
-    position:relative;
-    isolation:isolate;
-    border-bottom:1px solid #6f5827!important;
-    padding-bottom:12px!important;
-    margin-bottom:13px!important;
+  html body #root .pc-app[data-theme="dark-pro"] :is(.order-detail-summary,.order-detail-comments,.order-detail-parts)::before,
+  html body #root .pc-app[data-theme="dark-pro"] :is(.order-detail-summary,.order-detail-comments,.order-detail-parts)::after {
+    content:none !important;display:none !important;
   }
-  .pc-app[data-theme="dark-pro"] .order-detail-parts > p:first-child {
-    position:relative;
-    isolation:isolate;
-    display:flex;
-    align-items:center;
-    min-height:40px;
-    padding-bottom:12px;
-    margin-bottom:13px!important;
-    border-bottom:1px solid #6f5827;
+  html body #root .pc-app[data-theme="dark-pro"] :is(.order-detail-summary,.order-detail-comments) > div:first-child,
+  html body #root .pc-app[data-theme="dark-pro"] .order-detail-parts > p:first-child {
+    position:relative !important;
+    isolation:auto !important;
+    display:flex !important;
+    align-items:center !important;
+    flex-wrap:wrap !important;
+    gap:8px !important;
+    min-height:37px !important;
+    margin:-13px -14px 14px !important;
+    padding:7px 14px 9px !important;
+    border:0 !important;
+    border-bottom:1px solid #504626 !important;
+    background:linear-gradient(90deg,#282318,#171717 36%,transparent 78%) !important;
+    color:#f5f5f5 !important;
+    font-size:15px !important;
+    font-weight:650 !important;
+    letter-spacing:0 !important;
+    text-transform:none !important;
+    border-radius:13px 13px 0 0 !important;
   }
-  .pc-app[data-theme="dark-pro"] :is(.order-detail-summary,.order-detail-comments) > div:first-child::before,
-  .pc-app[data-theme="dark-pro"] .order-detail-parts > p:first-child::before {
-    content:"";
-    position:absolute;
-    z-index:-1;
-    left:-15px;
-    top:-15px;
-    height:49px;
-    width:var(--order-heading-width,245px);
-    border-top:2px solid #e7b63b;
-    border-top-left-radius:14px;
-    background:linear-gradient(105deg,#302919 0%,#24221c 74%,#171713 100%);
-    box-shadow:0 -3px 10px #f9c33740;
+  html body #root .pc-app[data-theme="dark-pro"] :is(.order-detail-summary,.order-detail-comments) > div:first-child::before,
+  html body #root .pc-app[data-theme="dark-pro"] .order-detail-parts > p:first-child::before {
+    content:none !important;display:none !important;
+  }
+  html body #root .pc-app[data-theme="dark-pro"] :is(.order-detail-summary,.order-detail-comments) > div:first-child::after,
+  html body #root .pc-app[data-theme="dark-pro"] .order-detail-parts > p:first-child::after {
+    content:"" !important;
+    display:block !important;
+    position:absolute !important;
+    top:0 !important;
+    left:var(--detail-accent-left) !important;
+    width:42px !important;
+    height:27px !important;
+    margin:0 !important;
+    border:0 !important;
+    transform:none !important;
+    background:linear-gradient(55deg,transparent 0 18%,#f6b91d 19% 35%,transparent 36% 48%,#9b721f 49% 65%,transparent 66%) !important;
     pointer-events:none;
   }
-  .pc-app[data-theme="dark-pro"] .order-detail-summary {--order-heading-width:205px;--order-stripe-left:194px;}
-  .pc-app[data-theme="dark-pro"] .order-detail-comments {--order-heading-width:245px;--order-stripe-left:234px;}
-  .pc-app[data-theme="dark-pro"] .order-detail-parts {--order-heading-width:162px;--order-stripe-left:151px;}
-  .pc-app[data-theme="dark-pro"] :is(.order-detail-summary,.order-detail-comments) > div:first-child::after,
-  .pc-app[data-theme="dark-pro"] .order-detail-parts > p:first-child::after {
-    content:"";
-    position:absolute;
-    left:var(--order-stripe-left);
-    top:-14px;
-    width:41px;
-    height:33px;
-    background:linear-gradient(55deg,transparent 0 20%,#ffc52d 21% 39%,transparent 40% 52%,#956b1d 53% 70%,transparent 71%);
-    filter:drop-shadow(0 0 3px #e8ad2440);
-    pointer-events:none;
+  html body #root .pc-app[data-theme="dark-pro"] .order-detail-summary {--detail-accent-left:175px;}
+  html body #root .pc-app[data-theme="dark-pro"] .order-detail-comments {--detail-accent-left:204px;}
+  html body #root .pc-app[data-theme="dark-pro"] .order-detail-parts {--detail-accent-left:142px;}
+  html body #root .pc-app[data-theme="dark-pro"] .order-detail-summary > div:first-child > p:first-child,
+  html body #root .pc-app[data-theme="dark-pro"] .order-detail-comments > div:first-child > p:first-child,
+  html body #root .pc-app[data-theme="dark-pro"] .order-detail-parts > p:first-child {
+    color:#f4f4f4 !important;
   }
-  .pc-app[data-theme="dark-pro"] .order-detail-summary > div:first-child {
-    padding-right:0;
-  }
+  html body #root .pc-app[data-theme="dark-pro"] .order-detail-summary > div:first-child > p:first-child::before {content:"▤";margin-right:9px;color:#ffc329;}
+  html body #root .pc-app[data-theme="dark-pro"] .order-detail-comments > div:first-child > p:first-child::before {content:"▣";margin-right:9px;color:#ffc329;}
+  html body #root .pc-app[data-theme="dark-pro"] .order-detail-parts > p:first-child::before {content:"🔧";margin-right:9px;}
   @media(max-width:640px) {
-    .pc-app[data-theme="dark-pro"] .order-detail-summary {--order-heading-width:160px;--order-stripe-left:149px;}
-    .pc-app[data-theme="dark-pro"] .order-detail-comments {--order-heading-width:218px;--order-stripe-left:207px;}
-    .pc-app[data-theme="dark-pro"] .order-detail-parts {--order-heading-width:150px;--order-stripe-left:139px;}
-    .pc-app[data-theme="dark-pro"] :is(.order-detail-summary,.order-detail-comments) > div:first-child::after,
-    .pc-app[data-theme="dark-pro"] .order-detail-parts > p:first-child::after {width:34px;}
+    html body #root .pc-app[data-theme="dark-pro"] .order-detail-summary {--detail-accent-left:150px;}
+    html body #root .pc-app[data-theme="dark-pro"] .order-detail-comments {--detail-accent-left:180px;}
+    html body #root .pc-app[data-theme="dark-pro"] .order-detail-parts {--detail-accent-left:125px;}
   }
 }
-
-/* FCV inventory values: preserve contrast in the black/yellow portal theme. */
 html body #root .pc-app[data-theme="dark-pro"] .fcv-inv-qty { color:#f5f5f5!important; }
-
-/* Continuous stepped card outline: the heading is part of the outer silhouette.
-   The inset layer follows the same path, leaving one uninterrupted gold edge. */
-@media screen {
-  .pc-app[data-theme="dark-pro"] :is(.order-detail-summary,.order-detail-comments,.order-detail-parts) {
-    --shape-head: 225px;
-    --shape-drop: 35px;
-    position: relative;
-    isolation: isolate;
-    border: 0 !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    padding: 15px !important;
-    padding-top: 46px !important;
-  }
-  .pc-app[data-theme="dark-pro"] .order-detail-summary { --shape-head: 220px; }
-  .pc-app[data-theme="dark-pro"] .order-detail-comments { --shape-head: 255px; }
-  .pc-app[data-theme="dark-pro"] .order-detail-parts { --shape-head: 175px; }
-  .pc-app[data-theme="dark-pro"] :is(.order-detail-summary,.order-detail-comments,.order-detail-parts)::before,
-  .pc-app[data-theme="dark-pro"] :is(.order-detail-summary,.order-detail-comments,.order-detail-parts)::after {
-    content: "";
-    position: absolute;
-    pointer-events: none;
-    clip-path: polygon(0 12px,12px 0,var(--shape-head) 0,calc(var(--shape-head) + 34px) var(--shape-drop),calc(100% - 12px) var(--shape-drop),100% calc(var(--shape-drop) + 12px),100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px));
-  }
-  .pc-app[data-theme="dark-pro"] :is(.order-detail-summary,.order-detail-comments,.order-detail-parts)::before {
-    z-index: -2;
-    inset: 0;
-    background: #c49a37;
-    filter: drop-shadow(0 0 7px #ffc10745);
-  }
-  .pc-app[data-theme="dark-pro"] :is(.order-detail-summary,.order-detail-comments,.order-detail-parts)::after {
-    z-index: -1;
-    inset: 1.5px;
-    background: linear-gradient(180deg,#242017 0%,#141619 45%,#11151b 100%);
-  }
-  .pc-app[data-theme="dark-pro"] :is(.order-detail-summary,.order-detail-comments) > div:first-child,
-  .pc-app[data-theme="dark-pro"] .order-detail-parts > p:first-child {
-    margin-top: -43px !important;
-    min-height: 39px !important;
-    padding-bottom: 0 !important;
-    margin-bottom: 18px !important;
-    border-bottom: 0 !important;
-    isolation: auto;
-  }
-  .pc-app[data-theme="dark-pro"] :is(.order-detail-summary,.order-detail-comments) > div:first-child::before,
-  .pc-app[data-theme="dark-pro"] .order-detail-parts > p:first-child::before {
-    display: none !important;
-  }
-  .pc-app[data-theme="dark-pro"] :is(.order-detail-summary,.order-detail-comments) > div:first-child::after,
-  .pc-app[data-theme="dark-pro"] .order-detail-parts > p:first-child::after {
-    top: 0 !important;
-    left: calc(var(--shape-head) - 17px) !important;
-    height: 31px !important;
-    width: 43px !important;
-  }
-  .pc-app[data-theme="dark-pro"] .order-detail-summary > div:first-child {
-    padding-right: 0 !important;
-  }
-  @media (max-width: 640px) {
-    .pc-app[data-theme="dark-pro"] .order-detail-summary { --shape-head: 170px; }
-    .pc-app[data-theme="dark-pro"] .order-detail-comments { --shape-head: 215px; }
-    .pc-app[data-theme="dark-pro"] .order-detail-parts { --shape-head: 155px; }
-  }
-}
