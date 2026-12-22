@@ -10,7 +10,7 @@ function isChunkError(value: unknown) {
 type State = { error: Error | null; attempts: number; recovering: boolean };
 const recoveryKey = 'pc-route-recovery';
 const errorReportKey = 'pc-last-route-error';
-const safeReadOnlyRoute = /^(\/credit-dispatch|\/approvals\/[^/]+|\/orders\/(track|delayed-vor|pending-issue)|\/inventory|\/reports|\/ta-da|\/developer\/workspace)$/;
+const safeReadOnlyRoute = /^(\/credit-dispatch|\/approvals\/[^/]+|\/orders\/(track|delayed-vor|pending-issue)|\/inventory|\/reports|\/ta-da|\/developer\/workspace|\/parts\/diary)$/;
 
 export class ChunkLoadRecovery extends Component<{ children: ReactNode }, State> {
   state: State = { error: null, attempts: 0, recovering: false };
