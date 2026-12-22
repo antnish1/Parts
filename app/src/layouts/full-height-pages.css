@@ -381,3 +381,43 @@ html body #root .pc-app[data-theme] .pc-content > .pc-page-card > .pc-page-body 
 html body #root .pc-app[data-theme] .pc-content > .pc-page-card > .pc-page-heading :is(.pc-page-title,.pc-page-eyebrow) {
   color:#f7f7f7 !important;
 }
+
+
+/* Desktop record cards: keep the pager outside the scrolling record viewport.
+   Match existing paginated table shells, not arbitrary forms or detail tables. */
+@media screen and (min-width:1024px) {
+  html body #root .pc-app[data-theme] .pc-content > .pc-page-card:has(:is([data-page-pagination],nav[aria-label$="pagination"])) {
+    flex:1 1 0% !important;
+    min-height:0 !important;
+    display:flex;
+    flex-direction:column;
+  }
+  html body #root .pc-app[data-theme] .pc-content > .pc-page-card:has(:is([data-page-pagination],nav[aria-label$="pagination"])) > .pc-page-body,
+  html body #root .pc-app[data-theme] .pc-content > .pc-page-card .pc-page-body :is(div,section,article):has(> :is(div,section,article):has(> :is([data-page-pagination],nav[aria-label$="pagination"]))) {
+    display:flex;
+    flex-direction:column;
+    flex:1 1 0% !important;
+    min-height:0 !important;
+  }
+  html body #root .pc-app[data-theme] .pc-content :is(div,section,article):has(> :is(.overflow-x-auto,.overflow-auto,.table-responsive,.pc-table-scroll,.track-orders-table-viewport,.table-container,.table-wrapper,.table-scroll):has(table) ~ :is([data-page-pagination],nav[aria-label$="pagination"])) {
+    display:flex;
+    flex-direction:column;
+    flex:1 1 0% !important;
+    min-height:0 !important;
+    overflow:hidden;
+  }
+  html body #root .pc-app[data-theme] .pc-content :is(.overflow-x-auto,.overflow-auto,.table-responsive,.pc-table-scroll,.track-orders-table-viewport,.table-container,.table-wrapper,.table-scroll):has(table):has(~ :is([data-page-pagination],nav[aria-label$="pagination"])) {
+    flex:1 1 0% !important;
+    min-height:0 !important;
+    overflow:auto !important;
+  }
+  html body #root .pc-app[data-theme] .pc-content :is([data-page-pagination],nav[aria-label$="pagination"]) {
+    flex:0 0 auto !important;
+    margin-top:auto !important;
+  }
+  html body #root .pc-app[data-theme] .pc-content [data-testid="unified-issue-table"] > .overflow-x-auto thead {
+    position:sticky;
+    top:0;
+    z-index:2;
+  }
+}
