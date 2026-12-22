@@ -156,3 +156,69 @@
 
 /* FCV inventory values: preserve contrast in the black/yellow portal theme. */
 html body #root .pc-app[data-theme="dark-pro"] .fcv-inv-qty { color:#f5f5f5!important; }
+
+/* Continuous stepped card outline: the heading is part of the outer silhouette.
+   The inset layer follows the same path, leaving one uninterrupted gold edge. */
+@media screen {
+  .pc-app[data-theme="dark-pro"] :is(.order-detail-summary,.order-detail-comments,.order-detail-parts) {
+    --shape-head: 225px;
+    --shape-drop: 35px;
+    position: relative;
+    isolation: isolate;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 15px !important;
+    padding-top: 46px !important;
+  }
+  .pc-app[data-theme="dark-pro"] .order-detail-summary { --shape-head: 220px; }
+  .pc-app[data-theme="dark-pro"] .order-detail-comments { --shape-head: 255px; }
+  .pc-app[data-theme="dark-pro"] .order-detail-parts { --shape-head: 175px; }
+  .pc-app[data-theme="dark-pro"] :is(.order-detail-summary,.order-detail-comments,.order-detail-parts)::before,
+  .pc-app[data-theme="dark-pro"] :is(.order-detail-summary,.order-detail-comments,.order-detail-parts)::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    clip-path: polygon(0 12px,12px 0,var(--shape-head) 0,calc(var(--shape-head) + 34px) var(--shape-drop),calc(100% - 12px) var(--shape-drop),100% calc(var(--shape-drop) + 12px),100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px));
+  }
+  .pc-app[data-theme="dark-pro"] :is(.order-detail-summary,.order-detail-comments,.order-detail-parts)::before {
+    z-index: -2;
+    inset: 0;
+    background: #c49a37;
+    filter: drop-shadow(0 0 7px #ffc10745);
+  }
+  .pc-app[data-theme="dark-pro"] :is(.order-detail-summary,.order-detail-comments,.order-detail-parts)::after {
+    z-index: -1;
+    inset: 1.5px;
+    background: linear-gradient(180deg,#242017 0%,#141619 45%,#11151b 100%);
+  }
+  .pc-app[data-theme="dark-pro"] :is(.order-detail-summary,.order-detail-comments) > div:first-child,
+  .pc-app[data-theme="dark-pro"] .order-detail-parts > p:first-child {
+    margin-top: -43px !important;
+    min-height: 39px !important;
+    padding-bottom: 0 !important;
+    margin-bottom: 18px !important;
+    border-bottom: 0 !important;
+    isolation: auto;
+  }
+  .pc-app[data-theme="dark-pro"] :is(.order-detail-summary,.order-detail-comments) > div:first-child::before,
+  .pc-app[data-theme="dark-pro"] .order-detail-parts > p:first-child::before {
+    display: none !important;
+  }
+  .pc-app[data-theme="dark-pro"] :is(.order-detail-summary,.order-detail-comments) > div:first-child::after,
+  .pc-app[data-theme="dark-pro"] .order-detail-parts > p:first-child::after {
+    top: 0 !important;
+    left: calc(var(--shape-head) - 17px) !important;
+    height: 31px !important;
+    width: 43px !important;
+  }
+  .pc-app[data-theme="dark-pro"] .order-detail-summary > div:first-child {
+    padding-right: 0 !important;
+  }
+  @media (max-width: 640px) {
+    .pc-app[data-theme="dark-pro"] .order-detail-summary { --shape-head: 170px; }
+    .pc-app[data-theme="dark-pro"] .order-detail-comments { --shape-head: 215px; }
+    .pc-app[data-theme="dark-pro"] .order-detail-parts { --shape-head: 155px; }
+  }
+}
