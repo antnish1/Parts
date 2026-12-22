@@ -1,6 +1,6 @@
 import './part-location-premium.css';
 import { FormEvent, useEffect, useMemo, useRef, useState } from 'react';
-import { Camera, MapPin, PackageCheck, Plus, RefreshCw, Search, Warehouse, X } from 'lucide-react';
+import { Barcode, Camera, Cog, MapPin, PackageCheck, Plus, RefreshCw, Search, Warehouse, X } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../auth/useAuth';
 import { Button } from '../../components/ui/Button';
@@ -53,7 +53,7 @@ export function PartLocationFinderPage() {
   const [part, setPart] = useState<TestPart | null>(null);
   const [locations, setLocations] = useState<PartLocation[]>([]);
   const [inventory, setInventory] = useState<PartLocationInventory | null>(null);
-  const [recent, setRecent] = useState<string[]>(() => loadRecentSearches());
+
   const [isSearching, setIsSearching] = useState(false);
   const [lookupWarning, setLookupWarning] = useState('');
   const [error, setError] = useState('');
@@ -209,7 +209,7 @@ export function PartLocationFinderPage() {
       setLookupWarning('Part details are temporarily unavailable. Location results are shown independently.');
     }
 
-    setRecent(rememberPart(normalized));
+    rememberPart(normalized);
     setIsSearching(false);
   }
 
@@ -222,9 +222,8 @@ export function PartLocationFinderPage() {
 
   return (
     <PageCard eyebrow="Inventory" title="Part Location Finder" description="Find the physical storage location of a part.">
-      <div className="pc-locator-premium pc-locator-unified w-full space-y-3"><div className="pc-locator-unified-header pc-contrast-dark flex items-center justify-between rounded-xl bg-gradient-to-r from-[#082b57] via-[#0b4c96] to-[#1479cb] px-4 py-3 text-white"><div className="flex items-center gap-3"><Warehouse className="h-6 w-6" /><div><h2 className="text-sm font-black text-white">Part Location Finder</h2><p className="text-[11px] text-blue-100">Find parts and check Jabalpur stock availability</p></div></div><span className="pc-contrast-light rounded-full bg-white px-3 py-1 text-[10px] font-bold text-[#0b3765]">INVENTORY</span></div>
-        <form onSubmit={handleSubmit} className="pc-locator-search grid gap-3 rounded-xl border border-[#d9e2ec] bg-white p-3 shadow-sm md:grid-cols-[180px_minmax(0,1fr)]">
-          <div className="pc-locator-intro row-span-2 flex min-h-[110px] flex-col items-center justify-center gap-2 rounded-xl border border-[#dbe8f5] bg-[#eff7ff] p-3 text-center"><span className="rounded-xl bg-[#dbeafe] p-3 text-[#0b3765]"><Warehouse className="h-5 w-5" /></span><div><p className="text-sm font-black text-[#0b2a52]">Find a Part</p><p className="text-xs text-[#64748b]">Search Jabalpur stock and storage locations</p></div></div>
+      <div className="pc-locator-premium pc-locator-unified pc-locator-reference w-full"><header className="pc-locator-unified-header"><div className="pc-locator-header-title"><span className="pc-locator-header-icon"><Warehouse size={27} /></span><h2>Part Location Finder</h2></div><span className="pc-locator-inventory-badge">INVENTORY</span></header>
+        <form onSubmit={handleSubmit} className="pc-locator-search">
           <label htmlFor="part-location-search" className="mb-1 block text-[11px] font-black uppercase tracking-[0.08em] text-[#475569]">Part Number</label>
           <div className="pc-locator-input-row flex flex-wrap gap-2 sm:flex-nowrap">
             <div className="relative min-w-0 flex-1">
@@ -284,15 +283,21 @@ export function PartLocationFinderPage() {
             <Button type="submit" disabled={isSearching} className="pc-locator-submit h-10 w-full shrink-0 rounded-xl px-4 sm:w-auto">{isSearching ? 'Searching…' : 'Search'}</Button>
           </div>
 
-          {!searchedPartNo && recent.length > 0 ? (
-            <div className="mt-3">
-              <p className="mb-1.5 text-[10px] font-black uppercase tracking-[0.12em] text-[#94a3b8]">Recent</p>
-              <div className="flex flex-wrap gap-1.5">
-                {recent.map((item) => <button key={item} type="button" onClick={() => void searchForPart(item)} className="rounded-lg border border-[#dbe4ee] bg-[#f8fafc] px-2.5 py-1.5 text-xs font-extrabold text-[#334155] hover:border-[#82C8E5] hover:bg-[#eef8ff]">{item}</button>)}
-              </div>
-            </div>
-          ) : null}
         </form>
+
+        {!searchedPartNo && !isSearching ? (
+          <section className="pc-locator-feature-grid" aria-label="Warehouse finder features">
+            <article className="pc-locator-feature pc-locator-feature-racks">
+              <div className="pc-locator-feature-caption"><span className="pc-locator-feature-icon"><Warehouse /></span><div><h3>Warehouse Shelving Racks</h3><p>Browse storage aisles &amp; bins</p></div></div>
+            </article>
+            <article className="pc-locator-feature pc-locator-feature-scanner">
+              <div className="pc-locator-feature-caption"><span className="pc-locator-feature-icon"><Barcode /></span><div><h3>Barcode Scanner</h3><p>Scan spare part box for instant location</p></div></div>
+            </article>
+            <article className="pc-locator-feature pc-locator-feature-engine">
+              <div className="pc-locator-feature-caption"><span className="pc-locator-feature-icon"><Cog /></span><div><h3>Engine Components</h3><p>Locate assembly &amp; engine parts</p></div></div>
+            </article>
+          </section>
+        ) : null}
 
         {scannerOpen ? (
           <div className="fixed inset-0 z-[100] flex items-center justify-center bg-[#07182d]/80 p-3" role="dialog" aria-modal="true" aria-label="Scan part number">
