@@ -10,7 +10,7 @@ import { downloadOrdersCsv, downloadOrdersExcel, summarizeByBranch, summarizeByS
 
 const readable = (value: string) => value.replace(/_/g, ' ').replace(/\b\w/g, (char) => char.toUpperCase());
 const compactNumber = (value: number) => value.toLocaleString('en-IN');
-const palette = ['linear-gradient(90deg,#17647c,#42b9cf)', 'linear-gradient(90deg,#087f87,#49c5c8)', 'linear-gradient(90deg,#6940b5,#a879e9)', 'linear-gradient(90deg,#c66c14,#ffb052)', 'linear-gradient(90deg,#087f87,#36b7be)'];
+const palette = ['linear-gradient(90deg,#b78924,#ffd04e)'];
 type SummaryRow = { label: string; count: number };
 
 function SummaryPanel({ title, options, allLabel, rows, total, active, onSelect, accent }: {
@@ -23,7 +23,7 @@ function SummaryPanel({ title, options, allLabel, rows, total, active, onSelect,
   const max = Math.max(1, ...sorted.map((row) => row.count));
   return <section className="reports-panel min-w-0">
     <div className="mb-3 flex items-center justify-between gap-2">
-      <h2 className="text-[13px] font-bold text-slate-800">{title} ({sorted.length})</h2>
+      <h2 className="text-[13px] font-bold text-slate-800">{title} · {sorted.length} {allLabel === "All Branches" ? "Branches" : "Statuses"}</h2>
       <select aria-label={allLabel} value={active} onChange={(event) => onSelect(event.target.value)} className="max-w-[55%] rounded-md border border-slate-200 bg-white px-2 py-1 text-xs text-slate-700"><option value="all">{allLabel}</option>{options.map((option) => <option key={option} value={option}>{readable(option)}</option>)}</select>
     </div>
     <div className="reports-rows">
@@ -32,7 +32,7 @@ function SummaryPanel({ title, options, allLabel, rows, total, active, onSelect,
           <span className="min-w-0 truncate text-[11px] font-medium text-slate-700" title={row.label}>{readable(row.label)}</span>
           <span className="shrink-0 text-[11px] font-bold tabular-nums text-slate-800">{compactNumber(row.count)} <span className="font-normal text-slate-400">({total ? Math.round(row.count / total * 100) : 0}%)</span></span>
         </div>
-        <div className="reports-track"><div className="h-full rounded-full transition-all duration-300" style={{ width: `${row.count / max * 100}%`, background: active === row.label ? 'linear-gradient(90deg,#005570,#22b8cf)' : palette[index % palette.length] ?? accent }} /></div>
+        <div className="reports-track"><div className="h-full rounded-full transition-all duration-300" style={{ width: `${row.count / max * 100}%`, background: active === row.label ? 'linear-gradient(90deg,#f4b92e,#ffdb60)' : palette[index % palette.length] ?? accent }} /></div>
       </button>)}
       {!sorted.length && <p className="rounded-lg bg-slate-50 px-3 py-7 text-center text-xs text-slate-500">No matching data</p>}
     </div>
@@ -58,21 +58,21 @@ export function ReportsPage() {
     { onClick: () => { setOrderDetail(null); document.querySelector<HTMLSelectElement>('select[aria-label="All Branches"]')?.focus(); }, label: 'Branches', value: branchRows.length, Icon: Building2, color: '#0f766e', background: '#f0fdfa' },
     { onClick: () => { setOrderDetail(null); document.querySelector<HTMLSelectElement>('select[aria-label="All Statuses"]')?.focus(); }, label: 'Statuses', value: statusRows.length, Icon: Layers3, color: '#6d28d9', background: '#f5f3ff' },
   ];
-  return <PageCard eyebrow="Analytics" title="Reports" description="Filtered operational reports." headerAction={<div className="flex items-center gap-2">
+  return <PageCard eyebrow="" title="Reports & Analytics" description="Order volume and branch performance tracking" headerAction={<div className="flex items-center gap-2">
           <div className="relative">
-            <button type="button" aria-expanded={exportOpen} onClick={() => setExportOpen(!exportOpen)} disabled={!filteredOrders.length} className="inline-flex items-center gap-1.5 rounded-lg bg-[#1765c1] px-3 py-2 text-[11px] font-semibold !text-white hover:bg-[#24558e] disabled:opacity-40"><Download className="h-3.5 w-3.5" style={{ color: "#fff" }} /> <span style={{ color: "#fff" }}>Export</span> <ChevronDown className="h-3 w-3" style={{ color: "#fff" }} /></button>
+            <button type="button" aria-expanded={exportOpen} onClick={() => setExportOpen(!exportOpen)} disabled={!filteredOrders.length} className="inline-flex items-center gap-1.5 rounded-lg bg-[#1765c1] px-3 py-2 text-[11px] font-semibold !text-white hover:bg-[#24558e] disabled:opacity-40"><Download className="h-3.5 w-3.5" style={{ color: "#fff" }} /> <span style={{ color: "#fff" }}>Export Report</span> <ChevronDown className="h-3 w-3" style={{ color: "#fff" }} /></button>
             {exportOpen && <div className="absolute right-0 top-full z-20 mt-1 w-36 rounded-lg border border-slate-200 bg-white p-1 shadow-lg">
               <button type="button" onClick={() => { downloadOrdersCsv(filteredOrders); setExportOpen(false); }} className="flex w-full items-center gap-2 rounded-md px-2 py-2 text-left text-xs hover:bg-slate-50"><FileText className="h-4 w-4 text-slate-500" /> CSV</button>
               <button type="button" onClick={() => { downloadOrdersExcel(filteredOrders, 'filtered-orders'); setExportOpen(false); }} className="flex w-full items-center gap-2 rounded-md px-2 py-2 text-left text-xs hover:bg-slate-50"><FileSpreadsheet className="h-4 w-4 text-emerald-600" /> Excel</button>
             </div>}
           </div>
         </div>}>
-    <div className="reports-dashboard">
+    <div className="reports-dashboard reports-reference-layout">
       <div className="reports-kpis">{kpis.map(({ label, value, Icon, onClick }, index) => <button type="button" onClick={onClick} key={label} className="reports-kpi"><span className="reports-kpi-copy"><span className="reports-kpi-label">{label}</span><span className="reports-kpi-number">{compactNumber(value)}</span></span><PageIcon route={['/inventory','/parts/location-finder','/manager/dashboard','/orders/track'][index]} fallback={Icon} className="reports-artwork" /></button>)}</div>
       {orderDetail && <div className="flex items-center justify-between rounded-lg border border-blue-200 bg-blue-50 p-2 text-xs text-slate-800"><span>{orderDetail === "all" ? "Total orders" : "Filtered orders"}: {compactNumber(orderDetail === "all" ? orders.length : filteredOrders.length)} · Use Export to download these records.</span><button type="button" onClick={() => setOrderDetail(null)} className="rounded-md px-2 py-1 text-blue-700">Close</button></div>}
       {isLoading ? <PageSkeleton variant="dashboard" /> : isError ? <p role="alert" className="rounded-lg border border-rose-200 bg-rose-50 p-3 text-xs text-rose-700">Unable to load reports. Please retry.</p> : <div className="reports-panels">
-        <SummaryPanel title="Branch performance" options={branches} allLabel="All Branches" rows={branchRows} total={filteredOrders.length} active={branchFilter} onSelect={setBranchFilter} accent="#2563eb" />
-        <SummaryPanel title="Order status" options={statuses} allLabel="All Statuses" rows={statusRows} total={filteredOrders.length} active={statusFilter} onSelect={setStatusFilter} accent="#0d9488" />
+        <SummaryPanel title="Branch Performance" options={branches} allLabel="All Branches" rows={branchRows} total={filteredOrders.length} active={branchFilter} onSelect={setBranchFilter} accent="#2563eb" />
+        <SummaryPanel title="Order Status" options={statuses} allLabel="All Statuses" rows={statusRows} total={filteredOrders.length} active={statusFilter} onSelect={setStatusFilter} accent="#0d9488" />
       </div>}
     </div>
   </PageCard>;
