@@ -219,3 +219,33 @@ html body #root .pc-locator-reference .pc-locator-submit{width:100px!important;h
 .pc-locator-reference .pc-locator-feature-caption p{font-size:11px;color:#c5c5c5;line-height:1.5}
 @media(max-width:900px){.pc-locator-reference .pc-locator-feature-grid{gap:12px}.pc-locator-reference .pc-locator-feature{min-height:190px}.pc-locator-reference .pc-locator-feature-caption{left:8px;right:8px;bottom:8px;padding:9px;gap:8px}.pc-locator-reference .pc-locator-feature-caption h3{font-size:12px}.pc-locator-reference .pc-locator-feature-caption p{font-size:10px}}
 @media(max-width:650px){html body #root .pc-locator-reference{gap:14px!important;padding:0 0 18px!important}html body #root .pc-locator-reference .pc-locator-unified-header{min-height:88px!important;padding:14px!important}.pc-locator-reference .pc-locator-header-title{gap:10px}.pc-locator-reference .pc-locator-header-icon{width:42px;height:42px}html body #root .pc-locator-reference .pc-locator-unified-header h2{font-size:17px!important}.pc-locator-reference .pc-locator-inventory-badge{font-size:9px;padding:6px 9px}html body #root .pc-locator-reference .pc-locator-search{padding:14px!important}html body #root .pc-locator-reference .pc-locator-input-row{display:grid!important;grid-template-columns:minmax(0,1fr) 55px!important;gap:8px!important}html body #root .pc-locator-reference .pc-locator-submit{grid-column:1/-1;width:100%!important}.pc-locator-reference .pc-locator-feature-grid{grid-template-columns:1fr;gap:14px}.pc-locator-reference .pc-locator-feature{aspect-ratio:1.6;min-height:210px}.pc-locator-reference .pc-locator-feature-caption h3{font-size:15px}}
+
+
+/* Local repository artwork and compact neutral outlines. */
+html body #root .pc-locator-reference {gap:14px!important;padding:0!important}
+html body #root .pc-locator-reference .pc-locator-unified-header{
+  border:1px solid #b8bec6!important;box-shadow:none!important;
+  background: url('../../../pa3.jpeg') center center/100% 100% no-repeat,#171717!important;
+}
+html body #root .pc-locator-reference .pc-locator-search{
+  gap:10px!important;padding:16px!important;border:1px solid #b8bec6!important;box-shadow:none!important;
+}
+html body #root .pc-locator-reference .pc-locator-input{
+  border:1px solid #b8bec6!important;box-shadow:none!important;
+}
+html body #root .pc-locator-reference .pc-locator-input:focus{
+  border-color:#b8bec6!important;box-shadow:0 0 0 2px #b8bec633!important;
+}
+html body #root .pc-locator-reference .pc-locator-scan{border-color:#b8bec6!important}
+html body #root .pc-locator-reference .pc-locator-feature-grid{gap:14px!important}
+html body #root .pc-locator-reference .pc-locator-feature{border:1px solid #b8bec6!important;box-shadow:none!important}
+html body #root .pc-locator-reference .pc-locator-feature-racks{
+  background-image:linear-gradient(0deg,#0005,transparent 55%),url('../../../pa.jpeg')!important;
+}
+html body #root .pc-locator-reference .pc-locator-feature-scanner{
+  background-image:linear-gradient(0deg,#0005,transparent 55%),url('../../../pa1.jpeg')!important;
+}
+html body #root .pc-locator-reference .pc-locator-feature-engine{
+  background-image:linear-gradient(0deg,#0005,transparent 55%),url('../../../pa2.jpeg')!important;
+}
+@media(max-width:650px){html body #root .pc-locator-reference .pc-locator-search{padding:12px!important}}
