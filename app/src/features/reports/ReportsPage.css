@@ -192,3 +192,44 @@ html body #root .pc-app[data-theme="dark-pro"] .pc-page-card[data-page-title="Re
 @media(max-width:360px){
   html body #root .pc-app[data-theme="dark-pro"] .pc-page-card[data-page-title="Reports"] .reports-kpis {grid-template-columns:1fr !important;}
 }
+
+/* Warehouse reference redesign: scoped to Reports only; preserves data and export logic. */
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Reports & Analytics"]{
+  background:#111318!important;border:1px solid #4c4635!important;overflow:hidden!important;padding:0!important;
+}
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Reports & Analytics"]>.pc-page-heading{
+  position:relative;isolation:isolate;min-height:280px;margin:0!important;padding:30px 28px!important;
+  display:flex;align-items:flex-start!important;justify-content:space-between!important;
+  background-image:linear-gradient(180deg,rgba(8,10,14,.82) 0%,rgba(8,10,14,.52) 36%,rgba(8,10,14,.1) 100%),url('/PART.jpeg')!important;
+  background-size:cover!important;background-position:center 45%!important;
+  border:0!important;border-radius:0!important;color:#fff!important;
+}
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Reports & Analytics"]>.pc-page-heading :is(h1,h2,p,span){color:#fff!important}
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Reports & Analytics"]>.pc-page-heading h1{font-size:27px!important;font-weight:800!important;text-transform:uppercase}
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Reports & Analytics"]>.pc-page-heading p{color:#c5c5c5!important}
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Reports & Analytics"]>.pc-page-body{
+  padding:0 26px 28px!important;margin-top:-55px!important;position:relative;z-index:2;min-width:0;
+  background:linear-gradient(180deg,transparent 0,transparent 55px,#111318 55px)!important;
+}
+html body #root .pc-app[data-theme] .reports-reference-layout{--report-card:#202124;--report-edge:#6c6245;--report-ink:#f8f8f8;--report-muted:#aeb0b5;--report-track:#42434a;--report-accent:#f6c443;gap:18px!important;color:#f8f8f8!important}
+html body #root .pc-app[data-theme] .reports-reference-layout .reports-kpis{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px!important}
+html body #root .pc-app[data-theme] .reports-reference-layout .reports-panels{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}
+html body #root .pc-app[data-theme] .reports-reference-layout :is(.reports-kpi,.reports-panel){background:linear-gradient(125deg,#242528,#1c1d22)!important;border:1px solid #706746!important;border-radius:12px!important;color:#f7f7f7!important;box-shadow:none!important}
+html body #root .pc-app[data-theme] .reports-reference-layout .reports-kpi{min-height:104px!important;padding:15px!important}
+html body #root .pc-app[data-theme] .reports-reference-layout .reports-kpi-label{font-size:14px!important;font-weight:500!important;color:#eee!important}
+html body #root .pc-app[data-theme] .reports-reference-layout .reports-kpi-number{font-size:29px!important;font-weight:700!important;color:#fff!important}
+html body #root .pc-app[data-theme] .reports-reference-layout .reports-artwork{width:58px!important;height:58px!important}
+html body #root .pc-app[data-theme] .reports-reference-layout .reports-panel{padding:16px!important}
+html body #root .pc-app[data-theme] .reports-reference-layout .reports-panel h2{font-size:14px!important;color:#fff!important}
+html body #root .pc-app[data-theme] .reports-reference-layout .reports-row span{color:#f4f4f4!important}
+html body #root .pc-app[data-theme] .reports-reference-layout .reports-row span span{color:#b8b8b8!important}
+html body #root .pc-app[data-theme] .reports-reference-layout .reports-track{background:#42434a!important}
+html body #root .pc-app[data-theme] .reports-reference-layout .reports-track>div{background:linear-gradient(90deg,#b78b27,#ffd04e)!important}
+html body #root .pc-app[data-theme] .reports-reference-layout .reports-panel select{background:#23252b!important;color:#fff!important;border-color:#52535b!important;color-scheme:dark}
+html body #root .pc-app[data-theme] .reports-reference-layout .reports-panel select option{background:#23252b;color:#fff}
+html body #root .pc-app[data-theme] .reports-reference-layout .reports-show-all{color:#f3c44b!important}
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Reports & Analytics"]>.pc-page-heading button[aria-expanded]{background:#24262a!important;color:#fff!important;border:1px solid #555!important}
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Reports & Analytics"]>.pc-page-heading button[aria-expanded] :is(span,svg){color:#fff!important}
+@media(max-width:1100px){html body #root .pc-app[data-theme] .reports-reference-layout .reports-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:720px){html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Reports & Analytics"]>.pc-page-heading{min-height:225px;padding:20px!important}html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Reports & Analytics"]>.pc-page-body{padding:0 12px 20px!important;margin-top:-35px!important}html body #root .pc-app[data-theme] .reports-reference-layout .reports-panels{grid-template-columns:1fr!important}}
+@media(max-width:400px){html body #root .pc-app[data-theme] .reports-reference-layout .reports-kpis{grid-template-columns:1fr!important}}
