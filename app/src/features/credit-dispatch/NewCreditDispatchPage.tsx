@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
-import { ClipboardCheck, IndianRupee, Save, Send, X } from 'lucide-react';
+import { ClipboardCheck, IndianRupee, Save, Send, X, FilePenLine, UserRound, PenLine, Calculator } from 'lucide-react';
 import { Button } from '../../components/ui/Button';
 import { useAuth } from '../../auth/useAuth';
 import { calculateDueDate, createCreditDispatch, formatMoney, type CreditDispatchFormInput } from '../../services/creditDispatch.service';
 import { SignaturePad } from './SignaturePad';
 import { SalesEmployeeAutocomplete } from './SalesEmployeeAutocomplete';
+import './NewCreditDispatchPage.css';
 
 const customerTypes = ['Major Account', 'Retailer', 'Customer'] as const;
 const documentTypes = ['DC', 'Tax Invoice', 'PI'] as const;
@@ -124,47 +125,44 @@ export function NewCreditDispatchPage() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-none pb-4">
-      <section className="rounded-[1.5rem] border border-slate-200 bg-white px-3 py-2 shadow-sm">
+    <div className="credit-dispatch-redesign mx-auto w-full max-w-none pb-4">
+      <section className="cd-hero rounded-[1.5rem] border border-slate-200 bg-white px-3 py-2 shadow-sm">
         <div className="flex items-center justify-between gap-3">
           <div className="flex min-w-0 flex-wrap items-center gap-2 sm:gap-3">
-            <p className="text-sm font-black uppercase tracking-[0.12em] text-slate-900 dark:text-slate-100">Credit Dispatch</p>
+            <FilePenLine className="h-8 w-8 text-amber-400" /><p className="cd-hero-title text-sm font-black text-slate-900 dark:text-slate-100">Credit Dispatch</p>
             <span className="rounded-full border border-blue-100 bg-blue-50 px-3 py-1 text-[11px] font-black uppercase tracking-wide text-blue-700 dark:border-slate-600 dark:bg-slate-800 dark:text-yellow-300">{profile?.branch ?? 'Unassigned'}</span>
           </div>
-          <div className="flex shrink-0 items-center gap-2 rounded-xl bg-slate-950 px-3 py-2 text-white">
+          <div className="cd-hero-amount flex shrink-0 items-center gap-2 rounded-xl bg-slate-950 px-3 py-2 text-white">
             <p className="text-[10px] font-black uppercase tracking-[0.18em] text-blue-200">Amount</p>
             <p className="text-lg font-black">{formatMoney(creditAmountNumber)}</p>
           </div>
         </div>
       </section>
 
+      <div className="cd-steps mt-3"><span>Step 1: Customer Info</span><span>Step 2: Sales &amp; Document</span><span>Step 3: Signatures &amp; Authorizations</span></div>
       <div className="mt-3 flex flex-col gap-3">
 
-          <section className="rounded-[1.5rem] border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
-            <div className="mb-3 flex items-center gap-2">
-              <div className="grid h-11 w-11 place-items-center rounded-2xl bg-blue-50 text-blue-600"><ClipboardCheck className="h-5 w-5" /></div>
+          <section className="cd-panel rounded-[1.5rem] border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
+            <div className="cd-panel-heading mb-3 flex items-center gap-2">
+              <div className="grid h-11 w-11 place-items-center rounded-2xl bg-blue-50 text-blue-600"><UserRound className="h-5 w-5" /></div>
               <div>
-                <h2 className="text-lg font-black text-slate-950">Customer details</h2>
+                <h2 className="text-lg font-black text-slate-950">Customer &amp; Employee Details</h2>
                 
               </div>
             </div>
-            <div className="credit-dispatch-customer-grid grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-4 md:gap-3 [&>label]:min-w-0 [&>label>input]:min-w-0 [&>label>select]:min-w-0">
+            <div className="credit-dispatch-customer-grid grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5 md:gap-3 [&>label]:min-w-0 [&>label>input]:min-w-0 [&>label>select]:min-w-0">
               <Field label="Customer Name"><input className={inputClass} value={form.customerName} onChange={(event) => update('customerName', event.target.value.toUpperCase())} placeholder="Enter customer name" /></Field>
               <Field label="Mobile No."><input className={inputClass} inputMode="numeric" maxLength={10} value={form.mobileNo} onChange={(event) => update('mobileNo', event.target.value.replace(/\D/g, '').slice(0, 10))} placeholder="10 digit mobile no." /></Field>
               <Field label="Customer Type"><select className={inputClass} value={form.customerType} onChange={(event) => update('customerType', event.target.value as FormState['customerType'])}>{customerTypes.map((item) => <option key={item} value={item}>{item}</option>)}</select></Field>
               <Field label="Branch"><input className={`${inputClass} bg-slate-50`} value={form.branch} readOnly /></Field>
+              <Field label="Sales Employee Name"><SalesEmployeeAutocomplete inputClassName={inputClass} value={form.salesEmployeeName ?? ''} onChange={(value) => update('salesEmployeeName', value)} /></Field>
             </div>
           </section>
-          <section className="rounded-[1.5rem] border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
-            <h2 className="mb-2 text-sm font-black text-slate-950">Sales Employee Name</h2>
-            <SalesEmployeeAutocomplete inputClassName={inputClass} value={form.salesEmployeeName ?? ''} onChange={(value) => update('salesEmployeeName', value)} />
-          </section>
-
-          <section className="rounded-[2rem] border border-slate-200 bg-white p-4 shadow-sm sm:p-6 credit-dispatch-document-plain">
-            <div className="mb-2 flex items-center gap-2">
+          <section className="cd-panel rounded-[2rem] border border-slate-200 bg-white p-4 shadow-sm sm:p-6 credit-dispatch-document-plain">
+            <div className="cd-panel-heading mb-2 flex items-center gap-2">
               <div className="grid h-11 w-11 place-items-center rounded-2xl bg-blue-50 text-blue-600"><IndianRupee className="h-5 w-5" /></div>
               <div>
-                <h2 className="text-lg font-black text-slate-950">Document & amount</h2>
+                <h2 className="text-lg font-black text-slate-950">Document &amp; Amount Details</h2>
                 
               </div>
             </div>
@@ -180,18 +178,18 @@ export function NewCreditDispatchPage() {
           </section>
       </div>
 
-      <div className="mt-3 grid gap-3 lg:grid-cols-2 [&_canvas]:!h-32">
+      <section className="cd-panel cd-signatures mt-3"><div className="cd-panel-heading"><PenLine className="h-5 w-5" /><h2>Signatures &amp; Consent</h2></div><div className="grid gap-3 lg:grid-cols-2 [&_canvas]:!h-32">
             <SignaturePad title="Customer Signature" subtitle="Customer acceptance" agreement="I confirm receipt of goods/document on credit and agree to clear the pending amount within the selected closure period." value={form.customerSignatureDataUrl} onChange={(value) => update('customerSignatureDataUrl', value)} />
             <SignaturePad title="Issuer Signature" subtitle="Issuing official confirmation" agreement="I confirm that this credit dispatch entry is correct and submitted for Accounts approval first." value={form.issuerSignatureDataUrl} onChange={(value) => update('issuerSignatureDataUrl', value)} />
-      </div>
+      </div></section>
 
-      <div className="mt-3 w-full rounded-xl border border-slate-200/60 bg-transparent px-2 py-2 dark:border-slate-700/60">
+      <div className="cd-footer mt-3 w-full rounded-xl border border-slate-200/60 bg-transparent px-2 py-2 dark:border-slate-700/60">
         <div className="mx-auto flex w-full items-center justify-between gap-3">
-          <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">Submit to review your completed entry</span>
+          <span className="cd-total"><Calculator className="h-6 w-6" /> Total: {formatMoney(creditAmountNumber)}</span>
           <div className="hidden items-center gap-2 text-xs font-bold text-slate-600 dark:text-slate-300 sm:flex"><Save className="h-4 w-4" />Draft auto-saved on this device</div>
           <div className="flex shrink-0 items-center gap-2">
             <Button type="button" variant="secondary" onClick={() => navigate('/credit-dispatch')} disabled={createMutation.isPending}>Cancel</Button>
-          <Button type="button" onClick={submit} disabled={createMutation.isPending}><Send className="h-4 w-4" />{createMutation.isPending ? 'Submitting...' : 'Submit'}</Button>
+          <Button type="button" onClick={submit} disabled={createMutation.isPending}><Send className="h-4 w-4" />{createMutation.isPending ? 'Submitting...' : 'Submit Dispatch'}</Button>
           </div>
         </div>
       </div>
