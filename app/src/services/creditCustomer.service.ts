@@ -154,12 +154,13 @@ export async function updateCreditCustomer(customer: Pick<CreditCustomer, 'id' |
   if (error) throw error;
 }
 
-export async function mergeCreditCustomers(sourceCustomerId: string, targetCustomerId: string) {
+export async function mergeCreditCustomers(sourceCustomerId: string, targetCustomerId: string, verificationReason: string) {
   if (!sourceCustomerId || !targetCustomerId) throw new Error('Select both customers.');
   if (sourceCustomerId === targetCustomerId) throw new Error('Source and target customer cannot be same.');
-  const { error } = await supabase.rpc('portal_merge_credit_customers', {
+  const { error } = await supabase.rpc('portal_merge_credit_customers_verified', {
     p_source_customer_id: sourceCustomerId,
     p_target_customer_id: targetCustomerId,
+    p_verification_reason: verificationReason.trim(),
   });
   if (error) throw error;
 }
