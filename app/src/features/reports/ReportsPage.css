@@ -95,3 +95,33 @@ html body #root .pc-app[data-theme="dark-pro"] :has(> .reports-dashboard) .absol
 html body #root .pc-app[data-theme="dark-pro"] :has(> .reports-dashboard) .absolute.right-0.top-full button:hover {
   background:#29220d !important;
 }
+
+/* Reports: header texture is flush with the single page frame, like Parts Diary.
+   Remove the secondary header outline without affecting other PageCard screens. */
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Reports"] {
+  padding:0 !important;
+  overflow:hidden !important;
+}
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Reports"] > .pc-page-heading {
+  margin:0 !important;
+  width:100% !important;
+  box-sizing:border-box !important;
+  border:0 !important;
+  border-bottom:1px solid #3c4350 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  outline:none !important;
+  padding:10px 14px !important;
+  background-color:transparent;
+  background-clip:padding-box;
+}
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Reports"] > .pc-page-body {
+  margin-top:0 !important;
+  padding:12px !important;
+  min-width:0;
+}
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Reports"] > .pc-page-heading::before,
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Reports"] > .pc-page-heading::after {
+  border:0 !important;
+  box-shadow:none !important;
+}
