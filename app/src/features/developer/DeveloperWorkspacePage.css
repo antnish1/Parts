@@ -1,0 +1,17 @@
+/* Developer Workspace: preserve light theme, use black and gold in dark theme. */
+[data-theme='dark'] .developer-kpi-card,
+.dark .developer-kpi-card,
+[data-theme='dark-pro'] .developer-kpi-card{background:#171717!important;border-color:#51452c!important;color:#f5f5f5!important}
+[data-theme='dark'] .developer-kpi-card p,
+.dark .developer-kpi-card p,
+[data-theme='dark-pro'] .developer-kpi-card p{color:#f4f1e8!important}
+[data-theme='dark'] .developer-kpi-card .developer-kpi-icon,
+.dark .developer-kpi-card .developer-kpi-icon,
+[data-theme='dark-pro'] .developer-kpi-card .developer-kpi-icon{background:#2b2518!important;color:#f5c64b!important}
+.developer-create-dialog{color-scheme:dark;background:#141414!important;color:#f6f2e9!important;border:1px solid #8a6a2a!important;box-shadow:0 24px 75px #0009!important}
+.developer-create-dialog .developer-dialog-header{background:#211b10!important;border-bottom:1px solid #8a6a2a!important;color:#f5c64b!important}
+.developer-create-dialog input,.developer-create-dialog select{background:#202020!important;border:1px solid #5b5140!important;color:#f6f2e9!important}
+.developer-create-dialog input::placeholder{color:#a9a39a!important}
+.developer-create-dialog .developer-dialog-submit{background:#f4bc36!important;border:1px solid #f4bc36!important;color:#18130b!important}
+.developer-create-dialog button[type='button']{color:#f5e9cb!important}
+.developer-create-dialog [role='status']{color:#f4bc36!important}
