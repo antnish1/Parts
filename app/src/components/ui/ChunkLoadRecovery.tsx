@@ -9,6 +9,7 @@ function isChunkError(value: unknown) {
 
 type State = { error: Error | null; attempts: number; recovering: boolean };
 const recoveryKey = 'pc-route-recovery';
+const errorReportKey = 'pc-last-route-error';
 const safeReadOnlyRoute = /^(\/credit-dispatch|\/approvals\/[^/]+|\/orders\/(track|delayed-vor|pending-issue)|\/inventory|\/reports|\/ta-da|\/developer\/workspace)$/;
 
 export class ChunkLoadRecovery extends Component<{ children: ReactNode }, State> {
@@ -18,6 +19,7 @@ export class ChunkLoadRecovery extends Component<{ children: ReactNode }, State>
   componentDidCatch(error: Error, info: ErrorInfo) {
     const chunk = isChunkError(error);
     console.error('Parts Connect route failure', { kind: chunk ? 'asset-loading' : 'runtime', path: location.pathname, error, componentStack: info.componentStack });
+    try { sessionStorage.setItem(errorReportKey, JSON.stringify({ path: location.pathname, kind: chunk ? 'asset-loading' : 'runtime', message: error.message, stack: error.stack?.slice(0, 2000), at: new Date().toISOString() })); } catch { /* storage may be unavailable */ }
     // A stale deployment chunk cannot be retried without a document reload.
     // Do that at most once, only for read-only routes, and never show a confirm dialog.
     if (chunk && safeReadOnlyRoute.test(location.pathname) && !location.pathname.includes('/review/')) {
@@ -33,7 +35,7 @@ export class ChunkLoadRecovery extends Component<{ children: ReactNode }, State>
         } catch { /* session storage may be blocked */ }
       }
     }
-    // Runtime errors need a visible fallback after bounded retries; never silently mask a persistent crash.\n    // Silently retry transient route failures; bounded to avoid infinite reload loops.
+    // Retry transient render failures briefly, without reloading the document or losing forms.
     if (!chunk && this.state.attempts < 3) {
       const next = this.state.attempts + 1;
       this.setState({ recovering: true, attempts: next });
@@ -46,12 +48,21 @@ export class ChunkLoadRecovery extends Component<{ children: ReactNode }, State>
   render() {
     if (!this.state.error) return this.props.children;
     if (this.state.recovering) return <PageSkeleton />;
-    // Terminal failures must not leave users staring at a permanent skeleton.
-    return <main role="alert" className="mx-auto mt-6 max-w-lg rounded-xl border border-slate-600 bg-slate-900 p-6 text-center text-white">
-      <h2 className="text-base font-bold">This page could not finish loading</h2>
-      <p className="mt-2 text-sm text-slate-300">Please retry. Your unsaved form entries may be lost if you reload.</p>
-      <button type="button" className="mt-4 rounded-lg bg-cyan-600 px-4 py-2 text-sm font-semibold text-white hover:bg-cyan-500" onClick={() => this.setState({ error: null, attempts: 0, recovering: false })}>Retry page</button>
-    </main>;
+    // Keep the surrounding portal functional after a persistent route failure.
+    // Avoid automatic full-page reloads for runtime exceptions, which can erase form input.
+    return <section role="alert" className="mx-auto my-6 max-w-2xl rounded-xl border border-amber-500/40 bg-[#171717] p-5 text-[#f3ede0]">
+      <div className="flex items-start gap-3">
+        <span aria-hidden="true" className="mt-0.5 text-xl text-amber-400">!</span>
+        <div className="min-w-0 flex-1">
+          <h2 className="text-sm font-semibold text-amber-300">This section is temporarily unavailable</h2>
+          <p className="mt-1 text-xs text-slate-300">The rest of Parts Connect is still available. You can reopen this section without refreshing the entire website.</p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <button type="button" className="rounded-md bg-amber-400 px-3 py-2 text-xs font-semibold text-black hover:bg-amber-300" onClick={() => this.setState({ error: null, attempts: 0, recovering: false })}>Reopen section</button>
+            <button type="button" className="rounded-md border border-amber-500/50 px-3 py-2 text-xs font-semibold text-amber-200" onClick={() => { try { navigator.clipboard?.writeText(sessionStorage.getItem(errorReportKey) || this.state.error?.message || 'Unknown route error'); } catch { /* clipboard may be unavailable */ } }}>Copy error details</button>
+          </div>
+        </div>
+      </div>
+    </section>;
   }
 }
 
