@@ -1,58 +1,30 @@
-/* Shared neutral header border contract. Scope to page headers, never table cards or inputs. */
-.pc-app[data-theme] .pc-content .pc-page-heading {
-  border-color: #b8bec6 !important;
-  box-shadow: none !important;
+/* Portal-wide neutral header lines.
+   Do not depend on .pc-content: some routes render outside that wrapper.
+   Keep header geometry, backgrounds and non-header yellow accents unchanged. */
+:root { --pc-header-line-grey: #b8bec6; }
+
+html body #root .pc-app .pc-page-card > header.pc-page-heading,
+html body #root .pc-app [data-page-title] > header.pc-page-heading,
+html body #root .pc-app header.pc-page-heading {
+  border-color: var(--pc-header-line-grey) !important;
+  border-bottom-color: var(--pc-header-line-grey) !important;
 }
-.pc-app[data-theme] .pc-content .pc-page-heading::before,
-.pc-app[data-theme] .pc-content .pc-page-heading::after {
-  border-color: #b8bec6 !important;
+html body #root .pc-app header.pc-page-heading::before,
+html body #root .pc-app header.pc-page-heading::after {
+  border-color: var(--pc-header-line-grey) !important;
+  background-color: var(--pc-header-line-grey) !important;
 }
-.pc-app[data-theme] .pc-content .pc-locator-reference .pc-locator-unified-header {
-  min-height: 76px !important;
-  padding: 12px 18px !important;
+
+/* The finder uses a custom header rather than PageCard's heading. */
+html body #root .pc-app .pc-locator-reference header.pc-locator-unified-header {
+  min-height: 64px !important;
+  padding: 10px 14px !important;
   border: 0 !important;
-  border-bottom: 1px solid #b8bec6 !important;
+  border-bottom: 1px solid var(--pc-header-line-grey) !important;
   border-radius: 0 !important;
   box-shadow: none !important;
 }
-.pc-app[data-theme] .pc-content .pc-locator-reference .pc-locator-header-icon {
-  width: 43px !important;
-  height: 43px !important;
-  border-color: #b8bec6 !important;
+html body #root .pc-app .pc-locator-reference .pc-locator-header-icon {
+  border-color: var(--pc-header-line-grey) !important;
   box-shadow: none !important;
-}
-.pc-app[data-theme] .pc-content .pc-locator-reference .pc-locator-feature-caption {
-  left: 8px !important;
-  right: 8px !important;
-  bottom: 8px !important;
-  gap: 8px !important;
-  padding: 8px !important;
-}
-.pc-app[data-theme] .pc-content .pc-locator-reference .pc-locator-feature-icon {
-  width: 34px !important;
-  height: 34px !important;
-}
-.pc-app[data-theme] .pc-content .pc-locator-reference .pc-locator-feature-caption h3 {
-  line-height: 1.2 !important;
-}
-.pc-app[data-theme] .pc-content .pc-locator-reference .pc-locator-feature-caption p {
-  line-height: 1.25 !important;
-}
-@media (max-width: 650px) {
- .pc-app[data-theme] .pc-content .pc-locator-reference .pc-locator-unified-header {
-  min-height: 66px !important;
-  padding: 10px 12px !important;
- }
-}
-
-/* Match custom PageCard headers across routes, including gold legacy dividers. */
-html body #root .pc-app[data-theme] .pc-content .pc-page-card > .pc-page-heading,
-html body #root .pc-app[data-theme] .pc-content [data-page-title] > .pc-page-heading {
- border-color:#b8bec6!important;
- border-bottom-color:#b8bec6!important;
- box-shadow:none!important;
-}
-html body #root .pc-app[data-theme] .pc-content .pc-page-card > .pc-page-heading::before,
-html body #root .pc-app[data-theme] .pc-content .pc-page-card > .pc-page-heading::after {
- border-color:#b8bec6!important;background-color:#b8bec6!important;
 }
