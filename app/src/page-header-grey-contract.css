@@ -44,3 +44,15 @@
   padding: 10px 12px !important;
  }
 }
+
+/* Match custom PageCard headers across routes, including gold legacy dividers. */
+html body #root .pc-app[data-theme] .pc-content .pc-page-card > .pc-page-heading,
+html body #root .pc-app[data-theme] .pc-content [data-page-title] > .pc-page-heading {
+ border-color:#b8bec6!important;
+ border-bottom-color:#b8bec6!important;
+ box-shadow:none!important;
+}
+html body #root .pc-app[data-theme] .pc-content .pc-page-card > .pc-page-heading::before,
+html body #root .pc-app[data-theme] .pc-content .pc-page-card > .pc-page-heading::after {
+ border-color:#b8bec6!important;background-color:#b8bec6!important;
+}

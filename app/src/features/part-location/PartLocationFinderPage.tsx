@@ -1,6 +1,6 @@
 import './part-location-premium.css';
 import { FormEvent, useEffect, useMemo, useRef, useState } from 'react';
-import { Barcode, Camera, Cog, MapPin, PackageCheck, Plus, RefreshCw, Search, Warehouse, X } from 'lucide-react';
+import { Camera, MapPin, PackageCheck, Plus, RefreshCw, Search, Warehouse, X } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../auth/useAuth';
 import { Button } from '../../components/ui/Button';
@@ -288,13 +288,13 @@ export function PartLocationFinderPage() {
         {!searchedPartNo && !isSearching ? (
           <section className="pc-locator-feature-grid" aria-label="Warehouse finder features">
             <article className="pc-locator-feature pc-locator-feature-racks">
-              <div className="pc-locator-feature-caption"><span className="pc-locator-feature-icon"><Warehouse /></span><div><h3>Warehouse Shelving Racks</h3><p>Browse storage aisles &amp; bins</p></div></div>
+              
             </article>
             <article className="pc-locator-feature pc-locator-feature-scanner">
-              <div className="pc-locator-feature-caption"><span className="pc-locator-feature-icon"><Barcode /></span><div><h3>Barcode Scanner</h3><p>Scan spare part box for instant location</p></div></div>
+              
             </article>
             <article className="pc-locator-feature pc-locator-feature-engine">
-              <div className="pc-locator-feature-caption"><span className="pc-locator-feature-icon"><Cog /></span><div><h3>Engine Components</h3><p>Locate assembly &amp; engine parts</p></div></div>
+              
             </article>
           </section>
         ) : null}
