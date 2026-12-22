@@ -39,7 +39,8 @@ export function TadaDispatchDetailPage() {
 
   const { data, isLoading, error, refetch } = useQuery({ queryKey: ['tada-dispatch', dispatchId], queryFn: () => getTadaDispatch(dispatchId), enabled: Boolean(dispatchId) });
   const dispatch = data?.dispatch;
-  const allItems = data?.items ?? [];
+  const allItems = Array.isArray(data?.items) ? data.items : [];
+  const dispatchEvents = Array.isArray(data?.events) ? data.events : [];
 
   const receiptStage = useMemo<'HQ' | 'ACCOUNTS' | null>(() => {
     if (!dispatch || !profile) return null;
@@ -247,8 +248,8 @@ export function TadaDispatchDetailPage() {
       </div> : null}
 
       <details className="group mt-2 rounded-xl border border-[#dbe3ec] bg-white p-2.5 sm:p-3">
-        <summary className="flex cursor-pointer list-none items-center justify-between gap-2"><div className="flex items-center gap-1.5"><ReceiptText className="h-4 w-4 text-[#475569]"/><p className="text-xs font-black text-[#172033]">Traceability Timeline</p></div><div className="flex items-center gap-1 text-[10px] font-bold text-[#64748b]">{data?.events.length ?? 0} events <ChevronDown className="h-3.5 w-3.5 transition group-open:rotate-180"/></div></summary>
-        <div className="mt-2 space-y-1.5">{(data?.events ?? []).map((event) => <div key={event.id} className="grid grid-cols-[5px_1fr] gap-2"><span className="mt-1 h-full min-h-7 rounded-full bg-[#bfdbfe]"/><div><p className="text-[11px] font-black text-[#172033]">{event.event_type.replace(/_/g, ' ')}</p><p className="text-[10px] text-[#64748b]">{new Date(event.created_at).toLocaleString()} • {event.actor_name_snapshot ?? 'System'}{event.actor_role_snapshot ? ` (${event.actor_role_snapshot})` : ''}</p></div></div>)}{!data?.events.length ? <p className="text-xs text-[#64748b]">No timeline events yet.</p> : null}</div>
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-2"><div className="flex items-center gap-1.5"><ReceiptText className="h-4 w-4 text-[#475569]"/><p className="text-xs font-black text-[#172033]">Traceability Timeline</p></div><div className="flex items-center gap-1 text-[10px] font-bold text-[#64748b]">{dispatchEvents.length} events <ChevronDown className="h-3.5 w-3.5 transition group-open:rotate-180"/></div></summary>
+        <div className="mt-2 space-y-1.5">{dispatchEvents.map((event) => <div key={event.id} className="grid grid-cols-[5px_1fr] gap-2"><span className="mt-1 h-full min-h-7 rounded-full bg-[#bfdbfe]"/><div><p className="text-[11px] font-black text-[#172033]">{event.event_type.replace(/_/g, ' ')}</p><p className="text-[10px] text-[#64748b]">{new Date(event.created_at).toLocaleString()} • {event.actor_name_snapshot ?? 'System'}{event.actor_role_snapshot ? ` (${event.actor_role_snapshot})` : ''}</p></div></div>)}{!dispatchEvents.length ? <p className="text-xs text-[#64748b]">No timeline events yet.</p> : null}</div>
       </details>
         </main>
       </div>
