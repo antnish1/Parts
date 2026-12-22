@@ -2,7 +2,7 @@ import './TadaDispatchDetailPage.css';
 import { useEffect, useMemo, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, CheckCheck, ChevronDown, MapPin, PackageCheck, ReceiptText, Pencil } from 'lucide-react';
+import { CheckCheck, ChevronDown, MapPin, PackageCheck, ReceiptText, Pencil } from 'lucide-react';
 import { useAuth } from '../../auth/useAuth';
 import { Button } from '../../components/ui/Button';
 import { PageCard } from '../../components/ui/PageCard';
@@ -133,13 +133,12 @@ export function TadaDispatchDetailPage() {
 
   return (
     <div className="tada-dossier">
-      <button type="button" className="tada-dossier-back" onClick={() => navigate('/ta-da')}><ArrowLeft className="h-4 w-4" />Back to TA/DA Bills</button>
       <div className="tada-dossier-columns">
         <aside className="tada-dossier-aside">
           <div className="tada-dossier-title"><span>DISPATCH DOSSIER</span><div className="tada-dossier-title-row"><h1>{dispatch.dispatch_no}</h1><TadaStatusBadge status={dispatch.status} /></div></div>
           <img className="tada-dossier-photo" src="/newta.jpeg" alt="JCB machine and service engineer at worksite" />
           <div className="tada-dossier-stats">
-            <div><span>SENT</span><strong>{allItems.length}</strong><small>claims</small></div>
+            <div><span>SENT</span><strong>{allItems.length} <small>claims</small></strong></div>
             <div><span>HQ VERIFIED</span><strong>{hqReceivedCount} / {allItems.length}</strong></div>
             <div><span>ACCOUNTS</span><strong>{accountsReceivedCount} / {hqReceivedCount}</strong></div>
             <div><span>EXCEPTIONS</span><strong>{missingCount}</strong></div>
@@ -150,14 +149,18 @@ export function TadaDispatchDetailPage() {
             <div><span>Dispatched By</span><strong>{dispatch.dispatched_by}</strong></div>
             <div><span>Office</span><strong>{dispatch.branch_name_snapshot}</strong></div>
           </div>
+          <details className="tada-dossier-timeline group mt-2 rounded-xl border border-[#dbe3ec] bg-white p-2.5 sm:p-3">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-2"><div className="flex items-center gap-1.5"><ReceiptText className="h-4 w-4 text-[#475569]"/><p className="text-xs font-black text-[#172033]">Traceability Timeline</p></div><div className="flex items-center gap-1 text-[10px] font-bold text-[#64748b]">{dispatchEvents.length} events <ChevronDown className="h-3.5 w-3.5 transition group-open:rotate-180"/></div></summary>
+        <div className="mt-2 space-y-1.5">{dispatchEvents.map((event) => <div key={event.id} className="grid grid-cols-[5px_1fr] gap-2"><span className="mt-1 h-full min-h-7 rounded-full bg-[#bfdbfe]"/><div><p className="text-[11px] font-black text-[#172033]">{event.event_type.replace(/_/g, ' ')}</p><p className="text-[10px] text-[#64748b]">{new Date(event.created_at).toLocaleString()} • {event.actor_name_snapshot ?? 'System'}{event.actor_role_snapshot ? ` (${event.actor_role_snapshot})` : ''}</p></div></div>)}{!dispatchEvents.length ? <p className="text-xs text-[#64748b]">No timeline events yet.</p> : null}</div>
+      </details>
         </aside>
         <main className="tada-dossier-main">
       {['developer', 'director'].includes(profile?.role ?? '') ? <TadaDeveloperControls dispatch={dispatch} items={allItems} onChanged={async () => { await Promise.all([refetch(), queryClient.invalidateQueries({ queryKey: ['tada-dispatches'] })]); }} onDispatchDeleted={() => navigate('/ta-da', { replace: true })} /> : null}
 
-      {receiptStage ? <section className={`mt-2 rounded-xl border p-2.5 sm:p-3 ${receiptStage === 'ACCOUNTS' ? 'border-blue-200 bg-blue-50/70' : 'border-amber-200 bg-amber-50/70'}`}>
+      {receiptStage ? <section className={`tada-receipt-section mt-2 rounded-xl border p-2.5 sm:p-3 ${receiptStage === 'ACCOUNTS' ? 'border-blue-200 bg-blue-50/70' : 'border-amber-200 bg-amber-50/70'}`}>
         <div className="flex items-start justify-between gap-2">
-          <div className="min-w-0"><div className="flex items-center gap-1.5"><PackageCheck className="h-4 w-4 shrink-0 text-[#1d4ed8]"/><p className="text-xs font-black text-[#172033]">{receiptStage === 'HQ' ? 'HQ Receipt' : 'Accounts Receipt'}</p></div><p className="mt-0.5 text-[10px] leading-4 text-[#475569]">Checked = physically received. Uncheck only missing documents.</p></div>
-          <span className="shrink-0 rounded-full bg-white px-2 py-1 text-[10px] font-black text-[#172033]">{receiptItems.length} SVRs</span>
+          <div className="min-w-0"><div className="flex items-center gap-1.5"><PackageCheck className="h-4 w-4 shrink-0 text-[#1d4ed8]"/><p className="text-xs font-black text-[#172033]">{receiptStage === 'HQ' ? 'HQ Receipt' : 'Accounts Receipt'}</p></div></div>
+          <div className="tada-receipt-actions"><span className="shrink-0 rounded-full bg-white px-2 py-1 text-[10px] font-black text-[#172033]">{receiptItems.length} SVRs</span><Button className="tada-receipt-confirm" disabled={receiveMutation.isPending} onClick={submitReceipt}><CheckCheck className="h-4 w-4" />{receiveMutation.isPending ? 'Saving…' : `Confirm ${receiptStage === 'HQ' ? 'HQ' : 'Accounts'} Receipt`}</Button></div>
         </div>
         <div className="mt-2 flex gap-3 border-y border-black/5 py-1.5 text-[10px] font-black"><button className="text-[#1d4ed8]" onClick={() => setAll(true)}>All Received</button><button className="text-[#475569]" onClick={() => setAll(false)}>Clear All</button></div>
         <div className="mt-2 space-y-1.5">{receiptItems.map((item) => {
@@ -174,12 +177,12 @@ export function TadaDispatchDetailPage() {
           </div>;
         })}</div>
         {message ? <p className="mt-2 rounded-md bg-white/80 px-2 py-1.5 text-[11px] font-bold text-[#1e3a8a]">{message}</p> : null}
-        <div className="sticky bottom-1 z-10 mt-2 rounded-lg border border-white/70 bg-white/95 p-1.5 shadow-lg backdrop-blur sm:static sm:border-0 sm:bg-transparent sm:p-0 sm:shadow-none"><Button className="w-full sm:w-auto sm:float-right" disabled={receiveMutation.isPending} onClick={submitReceipt}><CheckCheck className="h-4 w-4" />{receiveMutation.isPending ? 'Saving…' : `Confirm ${receiptStage === 'HQ' ? 'HQ' : 'Accounts'} Receipt`}</Button><div className="clear-both" /></div>
+
       </section> : null}
 
       {!receiptStage && message ? <p className="mt-2 rounded-md bg-[#ecfdf5] px-3 py-2 text-xs font-bold text-[#166534]">{message}</p> : null}
 
-      <section className="mt-2 rounded-xl border border-[#dbe3ec] bg-white p-2.5 sm:p-3">
+      <section className="tada-movement-section mt-2 rounded-xl border border-[#dbe3ec] bg-white p-2.5 sm:p-3">
         <div className="mb-2 flex items-center justify-between"><div className="flex items-center gap-1.5"><MapPin className="h-4 w-4 text-[#475569]"/><p className="text-xs font-black text-[#172033]">SVR Movement</p></div><span className="text-[10px] font-bold text-[#64748b]">{allItems.length} records</span></div>
         <div className="space-y-1.5 md:hidden">{allItems.map((item) => {
           const location = tadaLocationMeta[item.current_location] ?? { label: item.current_location, badgeClass: 'border-slate-200 bg-slate-50 text-slate-700' };
@@ -247,10 +250,7 @@ export function TadaDispatchDetailPage() {
         </div>
       </div> : null}
 
-      <details className="group mt-2 rounded-xl border border-[#dbe3ec] bg-white p-2.5 sm:p-3">
-        <summary className="flex cursor-pointer list-none items-center justify-between gap-2"><div className="flex items-center gap-1.5"><ReceiptText className="h-4 w-4 text-[#475569]"/><p className="text-xs font-black text-[#172033]">Traceability Timeline</p></div><div className="flex items-center gap-1 text-[10px] font-bold text-[#64748b]">{dispatchEvents.length} events <ChevronDown className="h-3.5 w-3.5 transition group-open:rotate-180"/></div></summary>
-        <div className="mt-2 space-y-1.5">{dispatchEvents.map((event) => <div key={event.id} className="grid grid-cols-[5px_1fr] gap-2"><span className="mt-1 h-full min-h-7 rounded-full bg-[#bfdbfe]"/><div><p className="text-[11px] font-black text-[#172033]">{event.event_type.replace(/_/g, ' ')}</p><p className="text-[10px] text-[#64748b]">{new Date(event.created_at).toLocaleString()} • {event.actor_name_snapshot ?? 'System'}{event.actor_role_snapshot ? ` (${event.actor_role_snapshot})` : ''}</p></div></div>)}{!dispatchEvents.length ? <p className="text-xs text-[#64748b]">No timeline events yet.</p> : null}</div>
-      </details>
+
         </main>
       </div>
     </div>
