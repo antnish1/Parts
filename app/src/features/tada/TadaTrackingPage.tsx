@@ -88,7 +88,7 @@ export function TadaTrackingPage() {
   const pageRows = visible.slice((currentPage - 1) * fullscreenPageSize, currentPage * fullscreenPageSize);
   useEffect(() => { setPage(1); }, [search, statusFilter]);
   return (
-    <PageCard eyebrow="Operations" title="TA/DA Bill Tracking" description="Track SVR movement from branch dispatch through HQ and Accounts receipt.">
+    <PageCard eyebrow="Operations" title="TA/DA Bill Tracking" description="Track SVR movement from branch dispatch through HQ and Accounts receipt." headerAction={<div className="tada-tracking-header-count flex flex-wrap items-center justify-end gap-3"><span>{statusFilter === 'ALL' ? 'All dispatches' : getTadaStatusMeta(statusFilter).label} • {visible.length}</span>{statusFilter !== 'ALL' ? <button type="button" className="tada-tracking-clear-filter" onClick={() => setStatusFilter('ALL')}>Clear filter</button> : null}</div>}>
       <div className="tada-reference-toolbar sticky top-0 z-10 -mx-1 rounded-lg bg-white/95 px-1 pb-2 backdrop-blur md:static md:bg-transparent md:p-0">
         <div className="flex items-center gap-2">
           <div className="relative min-w-0 flex-1"><Search className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-[#64748b]" /><input className="w-full rounded-md border border-[#d7dee8] bg-white py-2 pl-8 pr-2.5 text-xs font-semibold text-[#172033] outline-none focus:border-[#2563eb]" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search dispatch, office, ref. or person" /></div>
@@ -121,11 +121,6 @@ export function TadaTrackingPage() {
             </button>;
           })}
         </div>
-      </div>
-
-      <div className="mt-2 flex items-center justify-between gap-2 text-[11px] font-bold text-[#64748b]">
-        <span>{statusFilter === 'ALL' ? 'All dispatches' : getTadaStatusMeta(statusFilter).label} • {visible.length}</span>
-        {statusFilter !== 'ALL' ? <button type="button" className="font-black text-[#1d4ed8]" onClick={() => setStatusFilter('ALL')}>Clear filter</button> : null}
       </div>
 
       {error ? <p className="mt-2 rounded-md bg-[#fef2f2] p-2.5 text-xs font-bold text-[#b91c1c]">{error instanceof Error ? error.message : 'Failed to load TA/DA dispatches.'}</p> : null}
