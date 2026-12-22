@@ -451,6 +451,8 @@ export function CreditDispatchListPage() {
           {currentRole==='branch'&&<Link to="/credit-dispatch/new" className="cd-pro-top-new"><Plus size={16}/><span>New Credit</span></Link>}
         </div>
       </header>
+      <section className="cd-pro-workspace" aria-label="Credit dispatch records">
+       <div className="cd-pro-toolbar cd-pro-single-row">
       <nav className="cd-pro-kpi-scroll" aria-label="Filter credit dispatches by status">
         <div className="cd-pro-kpi-track">
           <KpiCard label="Pending Accounts Approval" count={kpiData['Pending Accounts Approval'].count} amount={kpiData['Pending Accounts Approval'].amount} icon={Clock} selected={kpiFilter==='Pending Accounts Approval'} onClick={()=>{setKpiFilter('Pending Accounts Approval');}}/>
@@ -463,9 +465,7 @@ export function CreditDispatchListPage() {
           <KpiCard label="All" count={kpiData.All.count} amount={kpiData.All.amount} icon={CreditCard} selected={kpiFilter==='All'} onClick={()=>{setKpiFilter('All');}}/>
         </div>
       </nav>
-      <section className="cd-pro-workspace" aria-label="Credit dispatch records">
-       <div className="cd-pro-toolbar">
-        <label className="cd-pro-search"><Search size={16} aria-hidden="true"/><input aria-label="Search credit dispatches" value={searchText} onChange={event=>setSearchText(event.target.value)} placeholder="Find dispatch, customer, mobile, document…"/>{searchText&&<button type="button" aria-label="Clear search" onClick={()=>setSearchText('')}><X size={14}/></button>}</label>
+        <label className="cd-pro-search"><Search size={16} aria-hidden="true"/><input aria-label="Search credit dispatches" value={searchText} onChange={event=>setSearchText(event.target.value)} placeholder="Find customer"/>{searchText&&<button type="button" aria-label="Clear search" onClick={()=>setSearchText('')}><X size={14}/></button>}</label>
         <label className="cd-pro-filter-select cd-pro-branch"><span className="sr-only">Branch</span><select aria-label="Filter by branch" value={branchFilter} onChange={event=>setBranchFilter(event.target.value)}><option value="">All branches</option>{branchOptions.map(branch=><option key={branch} value={branch}>{branch.replace(/_/g,' ')}</option>)}</select></label>
         <label className="cd-pro-filter-select cd-pro-sort"><ArrowDownUp size={15}/><span className="sr-only">Sort credits</span><select aria-label="Sort credits" value={sortBy} onChange={event=>setSortBy(event.target.value as SortKey)}><option value="newest">Newest</option><option value="due">Due first</option><option value="balance">Highest balance</option></select></label>
         <DateRangeFilter from={dateFrom} to={dateTo} onChange={(from,to)=>{setDateFrom(from);setDateTo(to)}}/>
