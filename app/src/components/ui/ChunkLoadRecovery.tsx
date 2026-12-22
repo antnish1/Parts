@@ -9,7 +9,7 @@ function isChunkError(value: unknown) {
 
 type State = { error: Error | null; attempts: number; recovering: boolean };
 const recoveryKey = 'pc-route-recovery';
-const safeReadOnlyRoute = /^(\/credit-dispatch|\/approvals\/[^/]+|\/orders\/(track|delayed-vor|pending-issue)|\/inventory|\/reports)$/;
+const safeReadOnlyRoute = /^(\/credit-dispatch|\/approvals\/[^/]+|\/orders\/(track|delayed-vor|pending-issue)|\/inventory|\/reports|\/ta-da|\/developer\/workspace)$/;
 
 export class ChunkLoadRecovery extends Component<{ children: ReactNode }, State> {
   state: State = { error: null, attempts: 0, recovering: false };
@@ -33,7 +33,7 @@ export class ChunkLoadRecovery extends Component<{ children: ReactNode }, State>
         } catch { /* session storage may be blocked */ }
       }
     }
-    // Silently retry transient route failures; bounded to avoid infinite reload loops.
+    // Runtime errors need a visible fallback after bounded retries; never silently mask a persistent crash.\n    // Silently retry transient route failures; bounded to avoid infinite reload loops.
     if (!chunk && this.state.attempts < 3) {
       const next = this.state.attempts + 1;
       this.setState({ recovering: true, attempts: next });
