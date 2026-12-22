@@ -85,8 +85,10 @@ export function SignaturePad({ title, subtitle, agreement, value, onChange }: Si
           <p className="text-[11px] font-black uppercase tracking-[0.18em] text-blue-600">{title}</p>
 
         </div>
-        <div className={`rounded-full px-3 py-1 text-[11px] font-black ${hasInk ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}`}>
+        <div className="flex shrink-0 items-center gap-2"><div className={`rounded-full px-3 py-1 text-[11px] font-black ${hasInk ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}`}>
           {hasInk ? 'Signed' : 'Required'}
+        </div>
+        <Button type="button" variant="secondary" className="shrink-0 px-3 py-2 text-xs" onClick={clearSignature}><RotateCcw className="h-3.5 w-3.5" />Clear</Button>
         </div>
       </div>
 
@@ -106,13 +108,7 @@ export function SignaturePad({ title, subtitle, agreement, value, onChange }: Si
         />
       </div>
 
-      <div className="mt-3 flex items-center justify-between gap-3">
-        <p className="text-[11px] font-semibold text-slate-500">Sign slowly inside the box. Use Clear if signature is not proper.</p>
-        <Button type="button" variant="secondary" className="shrink-0 px-3 py-2 text-xs" onClick={clearSignature}>
-          <RotateCcw className="h-3.5 w-3.5" />
-          Clear
-        </Button>
-      </div>
+
     </section>
   );
 }
