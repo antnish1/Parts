@@ -1,7 +1,7 @@
 import './DeveloperWorkspacePage.css';
 import { useFullscreenPageSize } from '../../layouts/useFullscreenPageSize';
 import { FormEvent, useMemo, useState, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Activity, Building2, CheckCircle2, ClipboardList, Code2, FileText, MessageSquare, Package, Plus, RefreshCw, Search, ShieldCheck, Users, UserRoundPlus, Pencil, ChevronLeft, ChevronRight, Clock, Zap, X, UserRoundX, UserRoundCheck } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { PageCard } from '../../components/ui/PageCard';
@@ -16,6 +16,8 @@ const roles = ['branch', 'admin', 'super', 'manager', 'director', 'viewer', 'dev
 const inputClass = 'min-w-0 w-full rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-[11px] text-slate-700 outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-100';
 
 export function DeveloperWorkspacePage() {
+  const navigate = useNavigate();
+  const [selectedKpi, setSelectedKpi] = useState('');
   const createDialog = useRef<HTMLDialogElement>(null);
   const editDialog = useRef<HTMLDialogElement>(null);
   const [savingEdit, setSavingEdit] = useState(false);
@@ -131,7 +133,15 @@ export function DeveloperWorkspacePage() {
 
   return (
     <PageCard description="" eyebrow="" title="Developer Workspace" headerAction={<button type="button" onClick={() => { setCreateMessage(""); createDialog.current?.showModal(); }} className="developer-create-user-button inline-flex items-center gap-2 rounded-lg bg-[#0866c6] px-3 py-2 text-xs font-semibold !text-white"><UserRoundPlus className="h-4 w-4 !text-white" /> Create Portal User</button>}>
-      <div className="developer-kpis grid grid-cols-2 gap-2 sm:grid-cols-4 xl:grid-cols-8">{checks.map(({ label, value, Icon, color, bg }) => <div key={label} className="developer-kpi-card relative flex min-w-0 items-center justify-between gap-2 overflow-hidden rounded-xl border border-slate-200 px-3 py-2 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md" ><span className="developer-kpi-icon shrink-0 rounded-full p-2" style={{ color, background: bg, "--pc-kpi-icon-bg": bg } as import("react").CSSProperties}><Icon className="h-4 w-4" /></span><p className="min-w-0 flex-1 text-xs font-medium text-[#102b4c]">{label}</p><p className="shrink-0 text-right text-2xl font-extrabold tabular-nums text-[#102b4c]">{value}</p></div>)}</div>
+      <div className="developer-kpis grid grid-cols-2 gap-2 sm:grid-cols-4 xl:grid-cols-8">{checks.map(({ label, value, Icon, color, bg }) => <button type="button" key={label} title={`View ${label.toLowerCase()}`} aria-label={`View ${label.toLowerCase()}: ${value}`} onClick={() => {
+        if (label === 'Orders' || label === 'Pending orders' || label === 'Processed orders') { navigate('/orders/track'); return; }
+        if (label === 'Loaded parts') { navigate('/inventory/upload'); return; }
+        if (label === 'Approvers') { navigate('/approvals/pending'); return; }
+        if (label === 'User profiles') { setShowComments(false); document.getElementById('developer-profiles-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+        if (label === 'Comments') { setShowComments(true); document.getElementById('developer-profiles-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+        setSelectedKpi((current) => current === label ? '' : label);
+      }} className="developer-kpi-card relative flex min-w-0 items-center justify-between gap-2 overflow-hidden rounded-xl border border-slate-200 px-3 py-2 text-left shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-400"><span className="developer-kpi-icon shrink-0 rounded-full p-2" style={{ color, background: bg, "--pc-kpi-icon-bg": bg } as import("react").CSSProperties}><Icon className="h-4 w-4" /></span><p className="min-w-0 flex-1 text-xs font-medium text-[#102b4c]">{label}</p><p className="developer-kpi-count shrink-0 text-right text-2xl font-medium tabular-nums text-[#102b4c]">{value}</p></button>)}</div>
+      {selectedKpi === 'Active branches' ? <div role="region" aria-label="Active branches" className="developer-kpi-details mt-2 rounded-lg border p-3 text-xs"><div className="mb-2 flex items-center justify-between"><strong>Active branches ({branches.length})</strong><button type="button" onClick={() => setSelectedKpi('')} aria-label="Close active branches"><X className="h-4 w-4" /></button></div><div className="flex flex-wrap gap-2">{branches.map((item) => <span key={item.id} className="rounded-md border border-yellow-700/40 px-2 py-1">{item.display_name ?? item.branch_name}</span>)}</div></div> : null}
       <div className="mt-2 rounded-xl border border-slate-200 bg-white p-3 shadow-sm"><p className="mb-2 text-xs font-bold text-slate-800">Quick navigation</p><div className="grid gap-2 text-xs sm:grid-cols-3 xl:grid-cols-7"><Link className="font-semibold text-blue-700 hover:underline" to="/orders/new">New Order</Link><Link className="font-semibold text-blue-700 hover:underline" to="/orders/track">Track Orders</Link><Link className="font-semibold text-blue-700 hover:underline" to="/approvals/pending">Approvals</Link><Link className="font-semibold text-blue-700 hover:underline" to="/admin/approved">Admin</Link><Link className="font-semibold text-blue-700 hover:underline" to="/inventory/upload">Inventory</Link><Link className="font-semibold text-blue-700 hover:underline" to="/docket-scanner">Docket</Link><Link className="font-semibold text-blue-700 hover:underline" to="/ta-da">TA/DA Bills</Link></div></div>
       <dialog ref={createDialog} onCancel={(event) => { event.preventDefault(); closeCreate(); }} className="developer-create-dialog m-auto w-[calc(100%-2rem)] max-w-lg rounded-xl border border-slate-200 bg-white p-0 text-slate-800 shadow-xl backdrop:bg-slate-950/50"><div className="developer-dialog-header flex items-center justify-between rounded-t-xl px-4 py-3 !text-white"><h2 className="flex items-center gap-2 text-sm font-bold !text-white"><UserRoundPlus className="h-5 w-5" /> Create Portal User</h2><button type="button" disabled={creating} onClick={closeCreate} aria-label="Close" className="!text-white"><X className="h-5 w-5" /></button></div><form onSubmit={addUser} className="grid gap-3 p-4 sm:grid-cols-2">
           <input className={inputClass} placeholder="User ID e.g. DAMOH01" value={loginId} onChange={(event) => setLoginId(event.target.value.toUpperCase())} />
@@ -153,7 +163,7 @@ export function DeveloperWorkspacePage() {
         </form>
       </dialog>
       {message ? <p role="status" className="mb-2 text-xs text-slate-700">{message}</p> : null}
-      <div role="group" aria-label="Developer workspace view" className="mt-2 flex flex-wrap gap-1 rounded-lg border border-slate-200 bg-slate-50 p-1">
+      <div id="developer-profiles-section" role="group" aria-label="Developer workspace view" className="mt-2 flex flex-wrap gap-1 rounded-lg border border-slate-200 bg-slate-50 p-1">
         <button type="button" aria-pressed={!showComments} style={{ color: !showComments ? "#ffffff" : "#334155" }} onClick={() => setShowComments(false)} className={`inline-flex items-center gap-2 rounded-md px-3 py-2 text-xs font-semibold ${!showComments ? "bg-[#123a68] !text-white" : "!text-slate-700 hover:bg-slate-100"}`}><Users className="h-4 w-4" style={{ color: !showComments ? "#ffffff" : "#334155" }} /> <span style={{ color: !showComments ? "#ffffff" : "#334155" }}>All User Profiles</span></button>
         <button type="button" aria-pressed={showComments} style={{ color: showComments ? "#ffffff" : "#334155" }} onClick={() => setShowComments(true)} className={`inline-flex items-center gap-2 rounded-md px-3 py-2 text-xs font-semibold ${showComments ? "bg-[#123a68] !text-white" : "!text-slate-700 hover:bg-slate-100"}`}><MessageSquare className="h-4 w-4" style={{ color: showComments ? "#ffffff" : "#334155" }} /> <span style={{ color: showComments ? "#ffffff" : "#334155" }}>Comments Inbox <span className="tabular-nums" style={{ color: "inherit" }}>({comments.length})</span></span></button>
       </div>
