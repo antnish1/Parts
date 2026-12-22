@@ -1,4 +1,4 @@
-.tada-dossier{background:#101827;color:#e8edf4;border:1px solid #354052;border-top:3px solid #f2b82e;min-height:calc(100vh - 145px);font-size:12px}
+.tada-dossier{background:#111111;color:#e8edf4;border:1px solid #354052;border-top:1px solid #354052;min-height:calc(100vh - 145px);font-size:12px}
 .tada-dossier-back{display:flex;align-items:center;gap:8px;width:100%;padding:14px 18px;color:#a6c5ed;border-bottom:1px solid #2b3545;text-align:left}
 .tada-dossier-columns{display:grid;grid-template-columns:minmax(300px,34%) minmax(0,1fr)}
 .tada-dossier-aside{border-right:1px solid #354052;min-width:0}
@@ -49,3 +49,10 @@
 .tada-dossier-main>.tada-receipt-section{background:#151515!important;border-color:#354357!important}
 .tada-receipt-section .rounded-lg.border.bg-white{background:#171717!important;border-color:#354357!important}
 .tada-receipt-section .rounded-lg.border.bg-white p{color:#e8edf4!important}
+
+/* TA/DA Dispatch Detail: neutral top edge and black dossier / receipt rows. */
+.tada-dossier .tada-dossier-aside{background:#111111}
+.tada-dossier .tada-dossier-title,.tada-dossier .tada-dossier-stats{background:#111111}
+.tada-dossier .tada-receipt-section .rounded-lg.border.bg-white{background:#111111!important;border-color:#354357!important}
+.tada-dossier .tada-receipt-section .rounded-lg.border.bg-white p{color:#e8edf4!important}
+.tada-dossier .tada-receipt-section .rounded-lg.border.bg-white:hover{background:#191919!important}
