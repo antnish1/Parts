@@ -70,15 +70,6 @@ export function TadaTrackingPage() {
     return statusOrder;
   }, [profile?.role]);
 
-  const kpiArtwork: Record<StatusFilter, string> = {
-    AWAITING_HQ_RECEIPT: 'queue',
-    PARTIALLY_RECEIVED_HQ: 'delayed-vor',
-    AWAITING_ACCOUNTS_RECEIPT: 'payments',
-    PARTIALLY_RECEIVED_ACCOUNTS: 'pending',
-    COMPLETED: 'approvals',
-    ALL: 'ta-da',
-  };
-
   function openManage(item: TadaDispatch) {
     navigate(`/ta-da/${item.id}`);
   }
@@ -88,40 +79,35 @@ export function TadaTrackingPage() {
   const pageRows = visible.slice((currentPage - 1) * fullscreenPageSize, currentPage * fullscreenPageSize);
   useEffect(() => { setPage(1); }, [search, statusFilter]);
   return (
-    <PageCard eyebrow="Operations" title="TA/DA Bill Tracking" description="Track SVR movement from branch dispatch through HQ and Accounts receipt." headerAction={<div className="tada-tracking-header-count flex flex-wrap items-center justify-end gap-3"><span>{statusFilter === 'ALL' ? 'All dispatches' : getTadaStatusMeta(statusFilter).label} • {visible.length}</span>{statusFilter !== 'ALL' ? <button type="button" className="tada-tracking-clear-filter" onClick={() => setStatusFilter('ALL')}>Clear filter</button> : null}</div>}>
-      <div className="tada-reference-toolbar sticky top-0 z-10 -mx-1 rounded-lg bg-white/95 px-1 pb-2 backdrop-blur md:static md:bg-transparent md:p-0">
-        <div className="flex items-center gap-2">
-          <div className="relative min-w-0 flex-1"><Search className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-[#64748b]" /><input className="w-full rounded-md border border-[#d7dee8] bg-white py-2 pl-8 pr-2.5 text-xs font-semibold text-[#172033] outline-none focus:border-[#2563eb]" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search dispatch, office, ref. or person" /></div>
-          {canCreate ? <Link to="/ta-da/new" className="shrink-0"><Button className="px-3"><FilePlus2 className="h-4 w-4" /><span className="hidden sm:inline">New Dispatch</span><span className="sm:hidden">New</span></Button></Link> : null}
+    <PageCard eyebrow="Operations" title="TA/DA Bill Tracking" description="Track SVR movement from branch dispatch through HQ and Accounts receipt."
+      headerLeadingAction={
+        <div className="tada-header-search relative">
+          <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#64748b]" />
+          <input aria-label="Search TA/DA dispatches" className="w-full rounded-md border border-[#d7dee8] bg-white py-2 pl-8 pr-2.5 text-xs font-semibold text-[#172033] outline-none focus:border-[#2563eb]" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search ref." />
         </div>
-      </div>
-
+      }
+      headerAction={
+        <div className="tada-header-controls">
+          <div className="tada-reference-kpis" role="group" aria-label="Filter TA/DA dispatches by status">
+            <div className="tada-reference-grid">
+              {prioritizedStatuses.flatMap((status) => status === 'COMPLETED' ? [status, 'ALL' as const] : [status]).map((status) => {
+                const isAll = status === 'ALL';
+                const meta = isAll ? null : getTadaStatusMeta(status);
+                const active = statusFilter === status;
+                const label = isAll ? 'All' : meta!.shortLabel;
+                const count = isAll ? dispatches.length : counts[status];
+                return <button key={status} type="button" aria-label={`Filter TA/DA bills: ${label}`} aria-pressed={active} onClick={() => setStatusFilter((current) => current === status ? 'ALL' : status)} className="tada-reference-kpi">
+                  <span className="tada-reference-kpi-label">{label}</span>
+                  <span className="tada-reference-kpi-count">{count}</span>
+                </button>;
+              })}
+            </div>
+          </div>
+          {canCreate ? <Link to="/ta-da/new" className="tada-header-new-dispatch"><Button className="px-3"><FilePlus2 className="h-4 w-4" /><span>New Dispatch</span></Button></Link> : null}
+        </div>
+      }>
       {isDeveloper ? <div className="mt-2 flex items-center gap-2 rounded-lg border border-red-200 bg-red-50/60 px-3 py-2 text-[10px] text-[#64748b]"><ShieldAlert className="h-4 w-4 shrink-0 text-red-700" /><p><b className="text-red-800">Developer controls active.</b> Use Manage to edit the list or individual SVRs at any stage, or Delete to remove the complete TA/DA list with a mandatory audit reason.</p></div> : null}
       {developerMessage ? <p className="mt-2 rounded-md border border-[#dbe3ec] bg-white px-3 py-2 text-[11px] font-bold text-[#334155]">{developerMessage}</p> : null}
-
-      <div className="tada-reference-kpis mt-3">
-        <div className="tada-reference-grid">
-          {prioritizedStatuses.flatMap((status) => status === 'COMPLETED' ? [status, 'ALL' as const] : [status]).map((status) => {
-            const isAll = status === 'ALL';
-            const meta = isAll ? null : getTadaStatusMeta(status);
-            const active = statusFilter === status;
-            const label = isAll ? 'All' : meta!.shortLabel;
-            const count = isAll ? dispatches.length : counts[status];
-            return <button
-              key={status}
-              type="button"
-              aria-label={`Filter TA/DA bills: ${label}`}
-              aria-pressed={active}
-              onClick={() => setStatusFilter((current) => current === status ? 'ALL' : status)}
-              className="tada-reference-kpi"
-            >
-              <span className="tada-reference-kpi-label">{label}</span>
-              <span className="tada-reference-kpi-count">{count}</span>
-              <img className="tada-reference-art" src={`${import.meta.env.BASE_URL}icons/3d/${kpiArtwork[status]}.png`} alt="" aria-hidden="true" />
-            </button>;
-          })}
-        </div>
-      </div>
 
       {error ? <p className="mt-2 rounded-md bg-[#fef2f2] p-2.5 text-xs font-bold text-[#b91c1c]">{error instanceof Error ? error.message : 'Failed to load TA/DA dispatches.'}</p> : null}
       {isLoading ? <p className="mt-2 text-xs font-bold text-[#64748b]">Loading TA/DA dispatches…</p> : null}
