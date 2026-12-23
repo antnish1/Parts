@@ -576,3 +576,47 @@ html body #root .pc-app .cd-pro[data-cd-theme="tracker"] .cd-pro-single-row [rol
  position:fixed!important;top:50%!important;left:50%!important;right:auto!important;
  transform:translate(-50%,-50%);margin:0!important;max-height:90dvh;overflow-y:auto;
 }
+
+
+/* Credit Dispatch: move only search into header; preserve existing status-tab styling. */
+html body #root .pc-app .cd-pro[data-cd-theme="tracker"] .cd-pro-hero {
+  justify-content:flex-start!important;
+}
+html body #root .pc-app .cd-pro[data-cd-theme="tracker"] .cd-pro-hero > .cd-pro-search {
+  display:flex!important;
+  flex:0 1 290px!important;
+  width:290px!important;
+  max-width:290px!important;
+  min-width:160px!important;
+  height:36px!important;
+  min-height:36px!important;
+  padding:0 10px!important;
+  margin:0!important;
+  border:1px solid #f5c542!important;
+  border-radius:7px!important;
+  background:#171717!important;
+  box-shadow:none!important;
+}
+html body #root .pc-app .cd-pro[data-cd-theme="tracker"] .cd-pro-hero > .cd-pro-search input {
+  min-width:0!important;
+  width:100%!important;
+  color:#fff!important;
+  background:transparent!important;
+}
+html body #root .pc-app .cd-pro[data-cd-theme="tracker"] .cd-pro-hero .cd-pro-top-actions {
+  margin-left:auto!important;
+}
+html body #root .pc-app .cd-pro[data-cd-theme="tracker"] .cd-pro-single-row .cd-pro-kpi {
+  padding-left:12px!important;
+  padding-right:12px!important;
+}
+@media(max-width:780px) {
+  html body #root .pc-app .cd-pro[data-cd-theme="tracker"] .cd-pro-hero > .cd-pro-search {
+    flex:1 1 180px!important;
+    width:auto!important;
+    max-width:none!important;
+  }
+  html body #root .pc-app .cd-pro[data-cd-theme="tracker"] .cd-pro-hero .cd-pro-top-actions {
+    margin-left:0!important;
+  }
+}
