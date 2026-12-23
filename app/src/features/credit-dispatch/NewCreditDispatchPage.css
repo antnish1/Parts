@@ -164,3 +164,34 @@
   background:transparent!important;
   box-shadow:none!important;
 }
+
+/* Customer Name: one visual field, not an outer blue shell around a second input.
+   Keep the picker wrapper for its search icon, dropdown and focus handling. */
+.credit-dispatch-redesign .cd-unified .credit-dispatch-customer-grid > :first-child > label > div {
+  height:40px!important;
+  min-height:40px!important;
+  padding:0 10px!important;
+  background:#151515!important;
+  background-image:none!important;
+  border:1px solid #454545!important;
+  border-radius:7px!important;
+  box-shadow:none!important;
+  outline:0!important;
+  gap:8px!important;
+}
+.credit-dispatch-redesign .cd-unified .credit-dispatch-customer-grid > :first-child > label > div:focus-within {
+  border-color:#d6a329!important;
+  box-shadow:none!important;
+}
+.credit-dispatch-redesign .cd-unified .credit-dispatch-customer-grid > :first-child > label > div > input {
+  flex:1 1 auto!important;
+  width:100%!important;
+  height:38px!important;
+  min-height:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  outline:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
