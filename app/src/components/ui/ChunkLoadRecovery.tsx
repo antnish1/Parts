@@ -19,7 +19,7 @@ const errorReportKey = 'pc-last-route-error';
 // present the explicit reload action instead.
 const unsafeAutoReloadRoute = new RegExp('(?:/(?:new|edit|correct|create|manage|review)(?:/|$)|/inventory/upload$|/developer/workspace$)');
 function canAutoReloadRoute(pathname: string) {
-  return !unsafeAutoReloadRoute.test(pathname);
+  // The new-order route cannot mount its form when its lazy module fails to load.\n  // One guarded refresh is safe here and fetches the current deployment manifest.\n  if (pathname === '/orders/new') return true;\n  return !unsafeAutoReloadRoute.test(pathname);
 }
 
 export class ChunkLoadRecovery extends Component<{ children: ReactNode }, State> {
