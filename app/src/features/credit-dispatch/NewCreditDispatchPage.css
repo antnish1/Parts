@@ -130,18 +130,33 @@
 .credit-dispatch-redesign .cd-unified .cd-signatures :is(h2,h3,strong) {font-weight:650!important;}
 .credit-dispatch-redesign [role='dialog'] .font-black {font-weight:650!important;}
 
-/* New Credit Dispatch: four balanced customer fields on desktop.
-   Customer Name occupies one column (half its previous two-column span);
-   Sales Employee Name remains on the following row. */
+/* Five aligned desktop fields with proportional widths; preserve tablet/mobile wrapping. */
 @media (min-width:1024px) {
   .credit-dispatch-redesign .cd-unified .credit-dispatch-customer-grid {
-    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    grid-template-columns:minmax(0,3fr) repeat(3,minmax(0,2fr)) minmax(0,3fr)!important;
   }
-  .credit-dispatch-redesign .cd-unified .credit-dispatch-customer-grid > label:first-child {
-    grid-column:1 / span 1!important;
+  .credit-dispatch-redesign .cd-unified .credit-dispatch-customer-grid > label,
+  .credit-dispatch-redesign .cd-unified .credit-dispatch-customer-grid > label:first-child,
+  .credit-dispatch-redesign .cd-unified .credit-dispatch-customer-grid > label:nth-child(5) {
+    grid-column:auto!important;
     grid-row:auto!important;
   }
-  .credit-dispatch-redesign .cd-unified .credit-dispatch-customer-grid > label:nth-child(5) {
-    grid-column:1 / span 1!important;
-  }
+}
+/* The customer autocomplete has an inner search wrapper with its own padding.
+   Match the other controls' 40px height without affecting the dropdown. */
+.credit-dispatch-redesign .cd-unified .credit-dispatch-customer-grid > :first-child > label > div {
+  box-sizing:border-box!important;
+  height:40px!important;
+  min-height:40px!important;
+  padding:0 10px!important;
+  border-radius:7px!important;
+  gap:8px!important;
+}
+.credit-dispatch-redesign .cd-unified .credit-dispatch-customer-grid > :first-child > label > div > input {
+  height:38px!important;
+  min-height:0!important;
+  padding:0!important;
+  border:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
 }
