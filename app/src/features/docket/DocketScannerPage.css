@@ -224,3 +224,26 @@
 @media(max-width:600px) {
   .pc-app[data-theme='dark-pro'] [data-page-title='Docket Scanner'] .ds-reference .ds-grid { padding:10px 0 0; }
 }
+
+/* Single bordered workspace: PageCard is removed from the Docket Scanner JSX. */
+.pc-app .ds-page {
+  min-width:0;
+  min-height:100%;
+  padding:0;
+  margin:0;
+  background:transparent;
+}
+.pc-app[data-theme='dark-pro'] .ds-page .ds-reference {
+  box-sizing:border-box;
+  min-height:100%;
+  border:1px solid #4a4025;
+  border-radius:12px;
+  background:#000;
+  overflow:hidden;
+}
+.pc-app[data-theme='dark-pro'] .ds-page .ds-reference .ds-grid {
+  padding:14px;
+}
+@media(max-width:600px) {
+  .pc-app[data-theme='dark-pro'] .ds-page .ds-reference .ds-grid { padding:10px; }
+}

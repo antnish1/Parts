@@ -4,7 +4,6 @@ import { Fragment, useEffect, useRef, useState } from 'react';
 import { useAuth } from '../../auth/useAuth';
 import { ChevronDown, ChevronRight, Search, Plus, Square, ScanBarcode } from 'lucide-react';
 import './DocketScannerPage.css';
-import { PageCard } from '../../components/ui/PageCard';
 import { lookupTestDocketRows, normalizeDocketNo, receiveTestDocketRow, type TestDocketRow } from '../../services/testDocket.service';
 import { StatusBadge } from '../../components/tables/StatusBadge';
 import { OrderTypeBadge } from '../../components/tables/OrderTypeBadge';
@@ -189,7 +188,7 @@ export function DocketScannerPage() {
   const currentPage = Math.min(page, Math.max(1, Math.ceil(rows.length / fullscreenPageSize)));
   const pageRows = rows.slice((currentPage - 1) * fullscreenPageSize, currentPage * fullscreenPageSize);
   return (
-    <PageCard eyebrow="Docket" title="Docket Scanner" description="" hideHeading>
+    <section data-page-title="Docket Scanner" className="ds-page" aria-label="Docket Scanner">
       <div className="ds-reference">
         <header className="ds-hero"><h1>DOCKET SCANNER</h1></header>
         <div className="ds-grid">
@@ -266,6 +265,6 @@ export function DocketScannerPage() {
         </section>
         </div>
       </div>
-    </PageCard>
+    </section>
   );
 }
