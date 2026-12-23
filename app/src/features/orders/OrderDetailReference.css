@@ -487,3 +487,85 @@ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-
     justify-content:flex-end!important;
   }
 }
+
+/* Unified Order Summary details with internal dividers and compact header clearance. */
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign {
+  padding-top:4px!important;
+}
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary {
+  padding-top:65px!important;
+}
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary > .order-detail-card-outline {
+  top:24px!important;
+  height:calc(100% - 24px)!important;
+}
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary > .order-detail-stepped-heading {
+  top:27px!important;
+}
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-totals {
+  top:0!important;
+}
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-grid {
+  display:grid!important;
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  gap:0!important;
+  background:#242424!important;
+  border:1px solid #494949!important;
+  border-radius:7px!important;
+  overflow:hidden!important;
+}
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-grid > .order-detail-summary-field {
+  min-width:0!important;
+  min-height:64px!important;
+  padding:11px!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-grid > .order-detail-summary-field:not(:nth-child(5n)) {
+  border-right:1px solid #494949!important;
+}
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-grid > .order-detail-summary-field:nth-child(-n+5) {
+  border-bottom:1px solid #494949!important;
+}
+@media(max-width:1050px) {
+  html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-grid {
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  }
+  html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-grid > .order-detail-summary-field {
+    border-right:0!important;
+    border-bottom:1px solid #494949!important;
+  }
+  html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-grid > .order-detail-summary-field:not(:nth-child(3n)) {
+    border-right:1px solid #494949!important;
+  }
+  html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-grid > .order-detail-summary-field:nth-last-child(-n+1) {
+    border-bottom:0!important;
+  }
+}
+@media(max-width:650px) {
+  html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-grid > .order-detail-summary-field {
+    border-right:0!important;
+    border-bottom:1px solid #494949!important;
+  }
+  html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-grid > .order-detail-summary-field:nth-child(odd) {
+    border-right:1px solid #494949!important;
+  }
+  html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-grid > .order-detail-summary-field:nth-last-child(-n+2) {
+    border-bottom:0!important;
+  }
+  html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary {
+    padding-top:94px!important;
+  }
+  html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary > .order-detail-card-outline {
+    top:53px!important;
+    height:calc(100% - 53px)!important;
+  }
+  html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary > .order-detail-stepped-heading {
+    top:56px!important;
+  }
+}
