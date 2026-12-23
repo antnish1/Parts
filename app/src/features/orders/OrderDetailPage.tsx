@@ -545,10 +545,7 @@ export function OrderDetailPage() {
   }
 
   return (
-    <PageCard eyebrow="Orders" title="Order Detail" description="Shared order review workspace." headerAction={<div className="order-detail-hero-meta"><span className="order-detail-hero-number">{order.final_order_no || order.order_no}</span><span className="order-detail-hero-date">{formatDate(order.created_at)}</span><span className="order-detail-hero-tag">ORDERS</span></div>}>
-      <BlockingActionOverlay show={isBlockingAction} label={blockingLabel} />
-
-      <div className="order-detail-actions no-print mb-2 flex flex-wrap items-center gap-2 rounded-lg border border-[#d9dee7] bg-white px-2.5 py-2">
+    <PageCard eyebrow="" title="Order Detail" description="Shared order review workspace." headerLeadingAction={<div className="order-detail-hero-meta"><span className="order-detail-hero-number">{order.final_order_no || order.order_no}</span><span className="order-detail-hero-date">{formatDate(order.created_at)}</span></div>} headerAction={<div className="order-detail-actions no-print flex flex-wrap items-center justify-end gap-1.5">
         {canProcess ? <input className="h-8 w-48 rounded-md border border-[#cfd8e3] bg-white px-2.5 text-xs font-medium uppercase text-[#0f172a] outline-none focus:border-[#0f4c81]" placeholder="DBMS Order No." value={processReference} onChange={(event) => setProcessReference(event.target.value)} disabled={isBlockingAction} /> : null}
         {canProcess ? <button type="button" className="h-8 rounded-md border border-[#cfd8e3] bg-white px-3 text-xs font-medium text-[#0f172a] hover:bg-[#f3f8ff] disabled:opacity-50" disabled={isBlockingAction} onClick={() => void runProcessAction()}>{busyAction === 'process' ? 'Processing' : 'Process'}</button> : null}
         {canApprove ? <button type="button" className="order-detail-approve h-8 rounded-md border border-[#b7d7c3] bg-white px-3 text-xs font-medium text-[#14532d] hover:bg-[#f0fdf4] disabled:opacity-50" disabled={isBlockingAction} onClick={() => void runApprovalAction('approve')}>Approve</button> : null}
@@ -557,7 +554,9 @@ export function OrderDetailPage() {
         <button type="button" className="h-8 rounded-md border border-[#cfd8e3] bg-white px-3 text-xs font-medium text-[#0f172a] hover:bg-[#f3f8ff]" disabled={isBlockingAction} onClick={() => window.print()}>Print</button>
         <button type="button" className="h-8 rounded-md border border-[#cfd8e3] bg-white px-3 text-xs font-medium text-[#0f172a] hover:bg-[#f3f8ff]" disabled={isBlockingAction} onClick={() => document.getElementById('order-comments')?.scrollIntoView({ behavior: 'smooth' })}>Comment</button>
         <button type="button" className="h-8 rounded-md border border-[#cfd8e3] bg-white px-3 text-xs font-medium text-[#0f172a] hover:bg-[#f3f8ff]" disabled={isBlockingAction} onClick={() => navigate(-1)}>Back</button>
-      </div>
+      </div>}>
+      <BlockingActionOverlay show={isBlockingAction} label={blockingLabel} />
+
 
       {actionMessage ? <p className="no-print mb-2 rounded-md border border-[#d9dee7] bg-[#f8fbff] px-3 py-2 text-xs font-medium text-[#344054]">{actionMessage}</p> : null}
 
@@ -645,15 +644,18 @@ export function OrderDetailPage() {
         </div>
       </article>
 
+      <div className="order-detail-reference-layout">
+        <div className="order-detail-reference-left">
       <section className="order-detail-summary rounded-lg border border-[#d9dee7] bg-white px-4 py-3">
-        <div className="mb-3 flex flex-wrap items-center gap-2 border-b border-[#eef2f6] pb-2">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#0f4c81]">Order Summary</p>
-          <p className="break-all text-sm font-semibold tracking-tight text-[#0f172a]">{order.final_order_no || order.order_no}</p>
-          <span className="text-xs font-normal text-[#667085]">{formatDate(order.created_at)}</span>
-          <div className="order-detail-total-badges"><span>TOTAL ORDERED QTY: <strong>{totalQty}</strong></span><span>TOTAL VALUE: <strong>{formatMoney(totalValue)}</strong></span></div>
+        <img className="order-detail-machine-image" src="/AA.jpeg" alt="JCB backhoe loader in workshop" />
+        <div className="order-detail-facts">
+          <div><span>Total Ordered Qty</span><strong>{totalQty}</strong></div>
+          <div><span>Total Value</span><strong>{formatMoney(totalValue)}</strong></div>
+          <div><span>Date</span><strong>{formatDate(order.created_at)}</strong></div>
         </div>
+        <h2 className="order-detail-info-title">Order Details</h2>
 
-        <div className="grid gap-x-8 gap-y-2 text-xs sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+        <div className="order-detail-info-grid grid grid-cols-2 gap-2 text-xs">
           {summaryRows.map((row) => (
             <div key={row.label} className="min-w-0 border-b border-[#f1f5f9] pb-1.5">
               <p className="text-[10px] font-medium uppercase tracking-[0.11em] text-[#64748b]">{row.label}</p>
@@ -667,58 +669,10 @@ export function OrderDetailPage() {
         </div>
       </section>
 
-      <section id="order-comments" className="order-detail-comments mt-3 rounded-xl border border-[#d9dee7] bg-white p-3">
-        <div className="mb-2 flex flex-wrap items-center gap-2">
-          <p className="text-xs font-black uppercase tracking-[0.16em] text-[#0f4c81]">Comments ({comments.length})</p>
-          <button type="button" disabled={isBlockingAction} className="rounded-md border border-[#d9dee7] px-2 py-1 text-[10px] font-black text-[#0f172a]" onClick={() => setShowLogs((current) => !current)}>{showLogs ? 'Hide Logs' : 'Show Logs'}</button>
-          {attachmentMessage ? <p className="text-xs text-[#667085]">{attachmentMessage}</p> : null}
         </div>
-
-        <form onSubmit={handleCommentSubmit} className="no-print mb-2 flex flex-col gap-2 md:flex-row md:items-center">
-          <input className="h-9 flex-1 rounded-md border border-[#d9dee7] bg-white px-3 text-xs text-[#0f172a] outline-none focus:border-[#82C8E5]" placeholder="Add comment for this order" value={commentText} onChange={(event) => setCommentText(event.target.value)} disabled={isBlockingAction} />
-          <label className="inline-flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-md border border-[#d9dee7] bg-white px-3 text-xs font-black text-[#0f4c81] hover:bg-[#f8fbff]">
-            <Paperclip className="h-3.5 w-3.5" />
-            Attach
-            <input key={commentFileInputKey} type="file" className="hidden" disabled={isBlockingAction} onChange={handleCommentFileChange} />
-          </label>
-          {commentFile ? (
-            <button type="button" className="inline-flex h-9 items-center gap-1 rounded-md border border-[#d9dee7] bg-[#f8fbff] px-2 text-[11px] font-semibold text-[#344054]" onClick={() => { setCommentFile(null); setCommentFileInputKey((current) => current + 1); setAttachmentMessage(''); }} disabled={isBlockingAction}>
-              <span className="max-w-[180px] truncate">{commentFile.name}</span><X className="h-3.5 w-3.5" />
-            </button>
-          ) : null}
-          <button type="submit" disabled={isBlockingAction} className="h-9 rounded-md border border-[#d9dee7] px-4 text-xs font-black text-[#0f172a] disabled:opacity-50">{commentMutation.isPending ? 'Posting' : 'Post'}</button>
-        </form>
-
-        {commentMessage ? <p className="mb-2 text-xs text-[#667085]">{commentMessage}</p> : null}
-
-        <div className="space-y-2">
-          {comments.map((comment) => {
-            const authorName = comment.author?.full_name || 'Unknown User';
-            return (
-              <div key={comment.id} className="rounded-md border border-[#e4e7ec] bg-[#f8fbff] px-3 py-2 text-xs">
-                <p className="font-semibold text-[#0f172a]">{comment.body || '-'}</p>
-                <p className="mt-1 text-[10px] uppercase tracking-[0.12em] text-[#667085]">Comment by {authorName} • {formatDate(comment.created_at)}</p>
-                {comment.attachments.length ? (
-                  <div className="no-print mt-2 flex flex-wrap items-center gap-3">
-                    {comment.attachments.map((attachment) => (
-                      <button key={attachment.id} type="button" className="inline-flex items-center gap-1.5 rounded-md border border-[#d9dee7] bg-white px-2 py-1 text-[11px] font-black text-[#0f4c81] hover:bg-[#eef8ff] disabled:opacity-50" disabled={isBlockingAction} onClick={() => void handleAttachmentDownload(attachment.id)}>
-                        <Paperclip className="h-3.5 w-3.5" />
-                        {attachmentBusy === attachment.id ? 'Opening...' : `${attachment.original_file_name} (${formatBytes(attachment.file_size_bytes)})`}
-                      </button>
-                    ))}
-                  </div>
-                ) : null}
-              </div>
-            );
-          })}
-          {comments.length === 0 ? <p className="text-xs text-[#667085]">No user comments yet.</p> : null}
-        </div>
-
-        {showLogs ? <div className="mt-3"><OrderActivityPanel events={events} /></div> : null}
-      </section>
-
+        <div className="order-detail-reference-right">
       <section className="order-detail-parts mt-3 rounded-xl border border-[#d9dee7] bg-white p-3">
-        <p className="mb-2 text-xs font-black uppercase tracking-[0.16em] text-[#0f4c81]">Part Details</p>
+        <p className="mb-2 text-xs font-black uppercase tracking-[0.16em] text-[#0f4c81]">Part Details · {displayItems.length} {displayItems.length === 1 ? "item" : "items"}</p>
         {inTransitQuery.isError ? <p className="mb-2 rounded-md border border-[#f2c8c8] bg-[#fff7f7] px-2.5 py-1.5 text-[11px] font-semibold text-[#b42318]">In Transit quantity could not be loaded. Refresh the page or contact Developer support.</p> : null}
         {inventoryQuery.isError ? <p className="mb-2 text-[11px] font-semibold text-[#b42318]">Current inventory could not be loaded. Refresh to retry.</p> : null}
         <div className="overflow-hidden rounded-lg border border-[#d9dee7]">
@@ -802,6 +756,59 @@ export function OrderDetailPage() {
           </div>
         </div>
       </section>
+
+      <section id="order-comments" className="order-detail-comments mt-3 rounded-xl border border-[#d9dee7] bg-white p-3">
+        <div className="mb-2 flex flex-wrap items-center gap-2">
+          <p className="text-xs font-black uppercase tracking-[0.16em] text-[#0f4c81]">Comments ({comments.length})</p>
+          <button type="button" disabled={isBlockingAction} className="rounded-md border border-[#d9dee7] px-2 py-1 text-[10px] font-black text-[#0f172a]" onClick={() => setShowLogs((current) => !current)}>{showLogs ? 'Hide Logs' : 'Show Logs'}</button>
+          {attachmentMessage ? <p className="text-xs text-[#667085]">{attachmentMessage}</p> : null}
+        </div>
+
+        <form onSubmit={handleCommentSubmit} className="no-print mb-2 flex flex-col gap-2 md:flex-row md:items-center">
+          <input className="h-9 flex-1 rounded-md border border-[#d9dee7] bg-white px-3 text-xs text-[#0f172a] outline-none focus:border-[#82C8E5]" placeholder="Add comment for this order" value={commentText} onChange={(event) => setCommentText(event.target.value)} disabled={isBlockingAction} />
+          <label className="inline-flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-md border border-[#d9dee7] bg-white px-3 text-xs font-black text-[#0f4c81] hover:bg-[#f8fbff]">
+            <Paperclip className="h-3.5 w-3.5" />
+            Attach
+            <input key={commentFileInputKey} type="file" className="hidden" disabled={isBlockingAction} onChange={handleCommentFileChange} />
+          </label>
+          {commentFile ? (
+            <button type="button" className="inline-flex h-9 items-center gap-1 rounded-md border border-[#d9dee7] bg-[#f8fbff] px-2 text-[11px] font-semibold text-[#344054]" onClick={() => { setCommentFile(null); setCommentFileInputKey((current) => current + 1); setAttachmentMessage(''); }} disabled={isBlockingAction}>
+              <span className="max-w-[180px] truncate">{commentFile.name}</span><X className="h-3.5 w-3.5" />
+            </button>
+          ) : null}
+          <button type="submit" disabled={isBlockingAction} className="h-9 rounded-md border border-[#d9dee7] px-4 text-xs font-black text-[#0f172a] disabled:opacity-50">{commentMutation.isPending ? 'Posting' : 'Post'}</button>
+        </form>
+
+        {commentMessage ? <p className="mb-2 text-xs text-[#667085]">{commentMessage}</p> : null}
+
+        <div className="space-y-2">
+          {comments.map((comment) => {
+            const authorName = comment.author?.full_name || 'Unknown User';
+            return (
+              <div key={comment.id} className="rounded-md border border-[#e4e7ec] bg-[#f8fbff] px-3 py-2 text-xs">
+                <p className="font-semibold text-[#0f172a]">{comment.body || '-'}</p>
+                <p className="mt-1 text-[10px] uppercase tracking-[0.12em] text-[#667085]">Comment by {authorName} • {formatDate(comment.created_at)}</p>
+                {comment.attachments.length ? (
+                  <div className="no-print mt-2 flex flex-wrap items-center gap-3">
+                    {comment.attachments.map((attachment) => (
+                      <button key={attachment.id} type="button" className="inline-flex items-center gap-1.5 rounded-md border border-[#d9dee7] bg-white px-2 py-1 text-[11px] font-black text-[#0f4c81] hover:bg-[#eef8ff] disabled:opacity-50" disabled={isBlockingAction} onClick={() => void handleAttachmentDownload(attachment.id)}>
+                        <Paperclip className="h-3.5 w-3.5" />
+                        {attachmentBusy === attachment.id ? 'Opening...' : `${attachment.original_file_name} (${formatBytes(attachment.file_size_bytes)})`}
+                      </button>
+                    ))}
+                  </div>
+                ) : null}
+              </div>
+            );
+          })}
+          {comments.length === 0 ? <p className="text-xs text-[#667085]">No user comments yet.</p> : null}
+        </div>
+
+        {showLogs ? <div className="mt-3"><OrderActivityPanel events={events} /></div> : null}
+      </section>
+
+        </div>
+      </div>
 
       {selectedInTransit ? (
         <div className="fixed inset-0 z-[80] flex items-center justify-center bg-[#0f172a]/45 p-4 backdrop-blur-[1px]" role="dialog" aria-modal="true" aria-label="In Transit details" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelectedInTransit(null); }}>
