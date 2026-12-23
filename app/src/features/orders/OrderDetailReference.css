@@ -681,3 +681,34 @@ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-
   html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-comments .order-detail-comment-composer > input:not([type=file]) {flex-basis:100%!important;}
  }
 }
+
+/* Stable Comments frame: the SVG viewBox must not stretch its diagonal when logs expand. */
+@media screen {
+ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-comments {
+   border:1px solid #947942!important;
+   border-radius:10px!important;
+   padding-top:52px!important;
+   background:#171717!important;
+   overflow:visible!important;
+ }
+ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-comments > .order-detail-card-outline {
+   display:none!important;
+ }
+ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-comments > .order-detail-stepped-heading {
+   top:7px!important;
+   left:13px!important;
+   max-width:calc(100% - 26px)!important;
+ }
+ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-comments .order-detail-comment-composer {
+   margin-top:6px!important;
+ }
+ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-bottom-actions .order-detail-actions .order-detail-correct-data,
+ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-bottom-actions .order-detail-actions .order-detail-correct-data:focus-visible {
+   background:#ffd32a!important;border-color:#ffd32a!important;color:#151515!important;
+   -webkit-text-fill-color:#151515!important;font-weight:700!important;opacity:1!important;
+ }
+ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-bottom-actions .order-detail-actions .order-detail-correct-data:hover {
+   background:#d4a900!important;border-color:#d4a900!important;color:#151515!important;
+   -webkit-text-fill-color:#151515!important;
+ }
+}
