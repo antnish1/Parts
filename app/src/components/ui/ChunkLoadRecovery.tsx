@@ -17,7 +17,7 @@ function recoveryStorageKey(pathname: string) {
 const errorReportKey = 'pc-last-route-error';
 // Only automatically reload read-only views. Entry/edit forms keep their data and
 // present the explicit reload action instead.
-const unsafeAutoReloadRoute = /(?:\\/(?:new|edit|correct|create|manage|review)(?:\\/|$)|\\/inventory\\/upload$|\\/developer\\/workspace$)/;
+const unsafeAutoReloadRoute = new RegExp('(?:/(?:new|edit|correct|create|manage|review)(?:/|$)|/inventory/upload$|/developer/workspace$)');
 function canAutoReloadRoute(pathname: string) {
   return !unsafeAutoReloadRoute.test(pathname);
 }
