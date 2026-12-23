@@ -545,16 +545,7 @@ export function OrderDetailPage() {
   }
 
   return (
-    <PageCard eyebrow="" title="Order Detail" description="Shared order review workspace." headerLeadingAction={<div className="order-detail-hero-meta"><span className="order-detail-hero-number">{order.final_order_no || order.order_no}</span><span className="order-detail-hero-date">{formatDate(order.created_at)}</span></div>} headerAction={<div className="order-detail-actions no-print flex flex-wrap items-center justify-end gap-1.5">
-        {canProcess ? <input className="h-8 w-48 rounded-md border border-[#cfd8e3] bg-white px-2.5 text-xs font-medium uppercase text-[#0f172a] outline-none focus:border-[#0f4c81]" placeholder="DBMS Order No." value={processReference} onChange={(event) => setProcessReference(event.target.value)} disabled={isBlockingAction} /> : null}
-        {canProcess ? <button type="button" className="h-8 rounded-md border border-[#cfd8e3] bg-white px-3 text-xs font-medium text-[#0f172a] hover:bg-[#f3f8ff] disabled:opacity-50" disabled={isBlockingAction} onClick={() => void runProcessAction()}>{busyAction === 'process' ? 'Processing' : 'Process'}</button> : null}
-        {canApprove ? <button type="button" className="order-detail-approve h-8 rounded-md border border-[#b7d7c3] bg-white px-3 text-xs font-medium text-[#14532d] hover:bg-[#f0fdf4] disabled:opacity-50" disabled={isBlockingAction} onClick={() => void runApprovalAction('approve')}>Approve</button> : null}
-        {canApprove ? <button type="button" className="order-detail-reject h-8 rounded-md border border-[#f2c8c8] bg-white px-3 text-xs font-medium text-[#b42318] hover:bg-[#fff1f3] disabled:opacity-50" disabled={isBlockingAction} onClick={() => void runApprovalAction('reject')}>Reject</button> : null}
-        <button type="button" className="h-8 rounded-md border border-[#cfd8e3] bg-white px-3 text-xs font-medium text-[#0f172a] hover:bg-[#f3f8ff]" disabled={isBlockingAction} onClick={downloadOrderWorkbook}>Download</button>
-        <button type="button" className="h-8 rounded-md border border-[#cfd8e3] bg-white px-3 text-xs font-medium text-[#0f172a] hover:bg-[#f3f8ff]" disabled={isBlockingAction} onClick={() => window.print()}>Print</button>
-        <button type="button" className="h-8 rounded-md border border-[#cfd8e3] bg-white px-3 text-xs font-medium text-[#0f172a] hover:bg-[#f3f8ff]" disabled={isBlockingAction} onClick={() => document.getElementById('order-comments')?.scrollIntoView({ behavior: 'smooth' })}>Comment</button>
-        <button type="button" className="h-8 rounded-md border border-[#cfd8e3] bg-white px-3 text-xs font-medium text-[#0f172a] hover:bg-[#f3f8ff]" disabled={isBlockingAction} onClick={() => navigate(-1)}>Back</button>
-      </div>}>
+    <PageCard eyebrow="" title="Order Detail" description="Shared order review workspace." headerLeadingAction={<div className="order-detail-hero-meta"><span className="order-detail-hero-number">{order.final_order_no || order.order_no}</span><span className="order-detail-hero-date">{formatDate(order.created_at)}</span></div>} headerAction={null}>
       <BlockingActionOverlay show={isBlockingAction} label={blockingLabel} />
 
 
@@ -647,7 +638,7 @@ export function OrderDetailPage() {
       <div className="order-detail-reference-layout order-detail-ref-redesign">
         <section className="order-detail-summary order-detail-information order-detail-stepped-card">
           <svg className="order-detail-card-outline" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1000 200"><path d="M 10 1 H 178 L 199 20 H 990 Q 999 20 999 30 V 190 Q 999 199 990 199 H 10 Q 1 199 1 190 V 10 Q 1 1 10 1 Z" /></svg>
-          <div className="order-detail-stepped-heading"><span className="order-detail-heading-icon" aria-hidden="true">▣</span><h2 className="order-detail-info-title">Order Summary</h2><span className="order-detail-heading-stripes" aria-hidden="true" /></div>
+          <div className="order-detail-stepped-heading"><span className="order-detail-heading-icon" aria-hidden="true">▣</span><h2 className="order-detail-info-title">Order Summary</h2></div>
           <div className="order-detail-summary-totals"><span>Total Ordered Qty: <strong>{totalQty}</strong></span><span>Total Value: <strong>{formatMoney(totalValue)}</strong></span></div>
           <div className="order-detail-info-grid order-detail-summary-grid">
             {summaryRows.map((row) => (
@@ -663,7 +654,7 @@ export function OrderDetailPage() {
         <div className="order-detail-stepped-heading mb-2 flex flex-wrap items-center gap-2"><span className="order-detail-heading-icon" aria-hidden="true">▤</span>
           <p className="text-xs font-black uppercase tracking-[0.16em] text-[#0f4c81]">Comments ({comments.length})</p>
           <button type="button" disabled={isBlockingAction} className="rounded-md border border-[#d9dee7] px-2 py-1 text-[10px] font-black text-[#0f172a]" onClick={() => setShowLogs((current) => !current)}>{showLogs ? 'Hide Logs' : 'Show Logs'}</button>
-          <span className="order-detail-heading-stripes" aria-hidden="true" />
+          
           {attachmentMessage ? <p className="text-xs text-[#667085]">{attachmentMessage}</p> : null}
         </div>
 
@@ -710,7 +701,7 @@ export function OrderDetailPage() {
       </section>
       <section className="order-detail-parts order-detail-stepped-card">
           <svg className="order-detail-card-outline" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1000 200"><path d="M 10 1 H 178 L 199 20 H 990 Q 999 20 999 30 V 190 Q 999 199 990 199 H 10 Q 1 199 1 190 V 10 Q 1 1 10 1 Z" /></svg>
-        <p className="order-detail-stepped-heading mb-2 text-xs font-black uppercase tracking-[0.16em] text-[#0f4c81]"><span className="order-detail-heading-icon" aria-hidden="true">🔧</span>Part Details · {displayItems.length} {displayItems.length === 1 ? "item" : "items"}<span className="order-detail-heading-stripes" aria-hidden="true" /></p>
+        <p className="order-detail-stepped-heading mb-2 text-xs font-black uppercase tracking-[0.16em] text-[#0f4c81]"><span className="order-detail-heading-icon" aria-hidden="true">🔧</span>Part Details · {displayItems.length} {displayItems.length === 1 ? "item" : "items"}</p>
         {inTransitQuery.isError ? <p className="mb-2 rounded-md border border-[#f2c8c8] bg-[#fff7f7] px-2.5 py-1.5 text-[11px] font-semibold text-[#b42318]">In Transit quantity could not be loaded. Refresh the page or contact Developer support.</p> : null}
         {inventoryQuery.isError ? <p className="mb-2 text-[11px] font-semibold text-[#b42318]">Current inventory could not be loaded. Refresh to retry.</p> : null}
         <div className="overflow-hidden rounded-lg border border-[#d9dee7]">
@@ -795,6 +786,17 @@ export function OrderDetailPage() {
         </div>
       </section>
       </div>
+
+      <div className="order-detail-bottom-actions no-print" aria-label="Order actions"><div className="order-detail-actions no-print flex flex-wrap items-center justify-end gap-1.5">
+        {canProcess ? <input className="h-8 w-48 rounded-md border border-[#cfd8e3] bg-white px-2.5 text-xs font-medium uppercase text-[#0f172a] outline-none focus:border-[#0f4c81]" placeholder="DBMS Order No." value={processReference} onChange={(event) => setProcessReference(event.target.value)} disabled={isBlockingAction} /> : null}
+        {canProcess ? <button type="button" className="h-8 rounded-md border border-[#cfd8e3] bg-white px-3 text-xs font-medium text-[#0f172a] hover:bg-[#f3f8ff] disabled:opacity-50" disabled={isBlockingAction} onClick={() => void runProcessAction()}>{busyAction === 'process' ? 'Processing' : 'Process'}</button> : null}
+        {canApprove ? <button type="button" className="order-detail-approve h-8 rounded-md border border-[#b7d7c3] bg-white px-3 text-xs font-medium text-[#14532d] hover:bg-[#f0fdf4] disabled:opacity-50" disabled={isBlockingAction} onClick={() => void runApprovalAction('approve')}>Approve</button> : null}
+        {canApprove ? <button type="button" className="order-detail-reject h-8 rounded-md border border-[#f2c8c8] bg-white px-3 text-xs font-medium text-[#b42318] hover:bg-[#fff1f3] disabled:opacity-50" disabled={isBlockingAction} onClick={() => void runApprovalAction('reject')}>Reject</button> : null}
+        <button type="button" className="h-8 rounded-md border border-[#cfd8e3] bg-white px-3 text-xs font-medium text-[#0f172a] hover:bg-[#f3f8ff]" disabled={isBlockingAction} onClick={downloadOrderWorkbook}>Download</button>
+        <button type="button" className="h-8 rounded-md border border-[#cfd8e3] bg-white px-3 text-xs font-medium text-[#0f172a] hover:bg-[#f3f8ff]" disabled={isBlockingAction} onClick={() => window.print()}>Print</button>
+        <button type="button" className="h-8 rounded-md border border-[#cfd8e3] bg-white px-3 text-xs font-medium text-[#0f172a] hover:bg-[#f3f8ff]" disabled={isBlockingAction} onClick={() => document.getElementById('order-comments')?.scrollIntoView({ behavior: 'smooth' })}>Comment</button>
+        <button type="button" className="h-8 rounded-md border border-[#cfd8e3] bg-white px-3 text-xs font-medium text-[#0f172a] hover:bg-[#f3f8ff]" disabled={isBlockingAction} onClick={() => navigate(-1)}>Back</button>
+      </div></div>
 
       {selectedInTransit ? (
         <div className="fixed inset-0 z-[80] flex items-center justify-center bg-[#0f172a]/45 p-4 backdrop-blur-[1px]" role="dialog" aria-modal="true" aria-label="In Transit details" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelectedInTransit(null); }}>
