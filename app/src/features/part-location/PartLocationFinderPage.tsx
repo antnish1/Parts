@@ -346,16 +346,12 @@ export function PartLocationFinderPage() {
                 <p className="pc-locator-qty mt-1 text-2xl font-black tabular-nums text-[#0b2a52]">{inventory?.available && inventory.quantity != null ? inventory.quantity.toLocaleString('en-IN', { maximumFractionDigits: 2 }) : '—'}</p>
                 <p className="mt-1 text-[10px] font-semibold text-[#64748b]">{inventory?.available ? `DBMS inventory · ${inventoryDate}` : inventory?.warning || 'Not in latest Jabalpur report'}</p>
               </div>
-              <div className="min-w-0 rounded-xl border border-[#dce6f1] bg-[#f8fbff] p-3">
-                <p className="text-[10px] font-black uppercase tracking-wide text-[#58708d]">Mapped Locations</p>
-                <p className="pc-locator-location-count mt-1 text-2xl font-black tabular-nums text-[#0b2a52]">{locations.length}</p>
-                <p className="mt-1 text-[10px] font-semibold text-[#64748b]">Active location master</p>
-              </div>
+
             </div>
             {inventory?.warning ? <p role="status" className="mx-3 mb-2 rounded-lg bg-[#fffbeb] px-3 py-2 text-xs font-semibold text-[#92400e]">{inventory.warning}</p> : null}
             <div className="pc-locator-storage px-3 pb-3 sm:px-4 sm:pb-4">
               <div className="mb-2 flex items-center justify-between">
-                <p className="text-xs font-black uppercase tracking-wide text-[#334155]">Storage Locations</p>
+                <div className="pc-locator-storage-heading"><p className="text-xs font-black uppercase tracking-wide text-[#334155]">Storage Locations</p><span className="pc-locator-mapped-count">Mapped ({locations.length})</span></div>
                 <span className="text-xs font-semibold text-[#64748b]">{locations.length} found</span>
               </div>
               {locations.length ? (
