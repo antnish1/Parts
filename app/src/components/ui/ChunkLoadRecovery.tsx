@@ -15,6 +15,14 @@ function recoveryStorageKey(pathname: string) {
   return `${recoveryKey}:${pathname}`;
 }
 const errorReportKey = 'pc-last-route-error';
+// Request a fresh HTML entrypoint when a hashed module from an old deployment disappears.
+// A query parameter changes the navigation URL without changing the React route.
+function reloadFreshEntrypoint() {
+  const url = new URL(window.location.href);
+  url.searchParams.set('_pc_asset_refresh', String(Date.now()));
+  window.location.replace(url.toString());
+}
+
 // Route chunks are shared across the portal; do not treat this as an order-only issue.
 // Only automatically reload read-only views. Entry/edit forms keep their data and
 // present the explicit reload action instead.
@@ -41,7 +49,7 @@ export class ChunkLoadRecovery extends Component<{ children: ReactNode }, State>
           if (Date.now() - last > recoveryWindowMs) {
             sessionStorage.setItem(key, String(Date.now()));
             this.setState({ recovering: true });
-            this.timer = window.setTimeout(() => location.reload(), 900);
+            this.timer = window.setTimeout(reloadFreshEntrypoint, 900);
             return;
           }
         } catch { /* session storage may be blocked */ }
@@ -71,7 +79,7 @@ export class ChunkLoadRecovery extends Component<{ children: ReactNode }, State>
           <p className="mt-1 text-xs text-slate-300">{isChunkError(this.state.error) ? 'A page file could not be loaded, often after a website update. Reload to fetch the current version. Save any unsent form details first.' : 'The rest of Parts Connect is still available. You can reopen this section without refreshing the entire website.'}</p>
           <div className="mt-3 flex flex-wrap gap-2">
             <button type="button" className="rounded-md bg-amber-400 px-3 py-2 text-xs font-semibold text-black hover:bg-amber-300" onClick={() => this.setState({ error: null, attempts: 0, recovering: false })} disabled={isChunkError(this.state.error)}>Reopen section</button>
-            {isChunkError(this.state.error) ? <button type="button" className="rounded-md border border-amber-500/50 px-3 py-2 text-xs font-semibold text-amber-200" onClick={() => location.reload()}>Reload latest website</button> : null}
+            {isChunkError(this.state.error) ? <button type="button" className="rounded-md border border-amber-500/50 px-3 py-2 text-xs font-semibold text-amber-200" onClick={reloadFreshEntrypoint}>Reload latest website</button> : null}
             <button type="button" className="rounded-md border border-amber-500/50 px-3 py-2 text-xs font-semibold text-amber-200" onClick={() => { try { navigator.clipboard?.writeText(sessionStorage.getItem(errorReportKey) || this.state.error?.message || 'Unknown route error'); } catch { /* clipboard may be unavailable */ } }}>Copy error details</button>
           </div>
         </div>
