@@ -569,3 +569,69 @@ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-
     top:56px!important;
   }
 }
+
+
+/* 2026-12-23: compact order header and accessible comment composer. */
+@media screen {
+  html body #root .pc-page-card[data-page-title="Order Detail"] > .pc-page-heading {
+    min-height:44px!important;
+    padding:6px 14px!important;
+    gap:6px 12px!important;
+  }
+  html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-hero-number {
+    font-weight:700!important;
+    color:#fff!important;
+  }
+  html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-comments {
+    padding-top:56px!important;
+  }
+  html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-comments form {
+    position:relative;
+    z-index:2;
+    margin-top:8px!important;
+  }
+  html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-comments form input:not([type=file]) {
+    background:#303030!important;
+    border:1px solid #666!important;
+    color:#fff!important;
+    min-height:40px!important;
+  }
+  html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-comments form input:not([type=file])::placeholder {
+    color:#c8c8c8!important;
+    opacity:1;
+  }
+  html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-comments form input:not([type=file]):focus {
+    border-color:#ffd32a!important;
+    box-shadow:0 0 0 1px #ffd32a!important;
+  }
+  html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-comments form label {
+    background:#303030!important;
+    border-color:#666!important;
+    color:#fff!important;
+    min-height:40px!important;
+  }
+  html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-comments form button[type=submit] {
+    background:#ffd32a!important;
+    border-color:#ffd32a!important;
+    color:#151515!important;
+    min-height:40px!important;
+  }
+  html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-comments form button[type=submit]:hover {
+    background:#d4a900!important;
+    border-color:#d4a900!important;
+  }
+  html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-bottom-actions .order-detail-actions .order-detail-correct-data {
+    background:#ffd32a!important;
+    border-color:#ffd32a!important;
+    color:#151515!important;
+    -webkit-text-fill-color:#151515!important;
+    font-weight:700!important;
+    transition:background-color 180ms ease,border-color 180ms ease!important;
+  }
+  html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-bottom-actions .order-detail-actions .order-detail-correct-data:hover {
+    background:#d4a900!important;
+    border-color:#d4a900!important;
+    color:#151515!important;
+    -webkit-text-fill-color:#151515!important;
+  }
+}
