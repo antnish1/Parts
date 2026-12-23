@@ -637,7 +637,7 @@ export function OrderDetailPage() {
 
       <div className="order-detail-reference-layout order-detail-ref-redesign">
         <section className="order-detail-summary order-detail-information order-detail-stepped-card">
-          <svg className="order-detail-card-outline" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1000 200"><path d="M 10 1 H 205 L 245 29 H 990 Q 999 23 999 32 V 190 Q 999 199 990 199 H 10 Q 1 199 1 190 V 10 Q 1 1 10 1 Z" /></svg>
+          <svg className="order-detail-card-outline" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1000 200"><path d="M 10 1 H 205 L 229 23 H 990 Q 999 23 999 32 V 190 Q 999 199 990 199 H 10 Q 1 199 1 190 V 10 Q 1 1 10 1 Z" /></svg>
           <div className="order-detail-stepped-heading"><span className="order-detail-heading-icon" aria-hidden="true">▣</span><h2 className="order-detail-info-title">Order Summary</h2></div>
           <div className="order-detail-summary-totals"><span>Total Ordered Qty: <strong>{totalQty}</strong></span><span>Total Value: <strong>{formatMoney(totalValue)}</strong></span></div>
           <div className="order-detail-info-grid order-detail-summary-grid">
@@ -650,7 +650,7 @@ export function OrderDetailPage() {
           </div>
         </section>
       <section id="order-comments" className="order-detail-comments order-detail-stepped-card">
-          <svg className="order-detail-card-outline" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1000 200"><path d="M 10 1 H 205 L 245 29 H 990 Q 999 23 999 32 V 190 Q 999 199 990 199 H 10 Q 1 199 1 190 V 10 Q 1 1 10 1 Z" /></svg>
+          <svg className="order-detail-card-outline" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1000 200"><path d="M 10 1 H 205 L 229 23 H 990 Q 999 23 999 32 V 190 Q 999 199 990 199 H 10 Q 1 199 1 190 V 10 Q 1 1 10 1 Z" /></svg>
         <div className="order-detail-stepped-heading mb-2 flex flex-wrap items-center gap-2"><span className="order-detail-heading-icon" aria-hidden="true">▤</span>
           <p className="text-xs font-black uppercase tracking-[0.16em] text-[#0f4c81]">Comments ({comments.length})</p>
           <button type="button" disabled={isBlockingAction} className="rounded-md border border-[#d9dee7] px-2 py-1 text-[10px] font-black text-[#0f172a]" onClick={() => setShowLogs((current) => !current)}>{showLogs ? 'Hide Logs' : 'Show Logs'}</button>
@@ -700,7 +700,7 @@ export function OrderDetailPage() {
         {showLogs ? <div className="mt-3"><OrderActivityPanel events={events} /></div> : null}
       </section>
       <section className="order-detail-parts order-detail-stepped-card">
-          <svg className="order-detail-card-outline" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1000 200"><path d="M 10 1 H 178 L 218 29 H 990 Q 999 20 999 30 V 190 Q 999 199 990 199 H 10 Q 1 199 1 190 V 10 Q 1 1 10 1 Z" /></svg>
+          <svg className="order-detail-card-outline" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1000 200"><path d="M 10 1 H 178 L 199 20 H 990 Q 999 20 999 30 V 190 Q 999 199 990 199 H 10 Q 1 199 1 190 V 10 Q 1 1 10 1 Z" /></svg>
         <p className="order-detail-stepped-heading mb-2 text-xs font-black uppercase tracking-[0.16em] text-[#0f4c81]"><span className="order-detail-heading-icon" aria-hidden="true">🔧</span>Part Details · {displayItems.length} {displayItems.length === 1 ? "item" : "items"}</p>
         {inTransitQuery.isError ? <p className="mb-2 rounded-md border border-[#f2c8c8] bg-[#fff7f7] px-2.5 py-1.5 text-[11px] font-semibold text-[#b42318]">In Transit quantity could not be loaded. Refresh the page or contact Developer support.</p> : null}
         {inventoryQuery.isError ? <p className="mb-2 text-[11px] font-semibold text-[#b42318]">Current inventory could not be loaded. Refresh to retry.</p> : null}
