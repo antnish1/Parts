@@ -77,3 +77,55 @@
 [data-testid="unified-issue-kpis"] > button .pending-issue-kpi-amount {
   text-align: center !important;
 }
+
+
+/* Standalone, full-bleed Pending Issue header — same shared texture as Parts Diary.
+   No rounded card or inset background; records and KPI rows remain independent. */
+.pc-app [data-page-title="Pending Issue Orders"] .pending-issue-page-header {
+  position:relative;
+  box-sizing:border-box;
+  width:calc(100% + 24px);
+  max-width:none;
+  margin:0 -12px 12px;
+  padding:12px 14px;
+  min-height:64px;
+  border:0;
+  border-bottom:1px solid #7b8794;
+  border-radius:0;
+  box-shadow:none;
+  background-color:transparent;
+  background-image:var(--pc-summary-texture);
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  gap:8px;
+}
+.pc-app [data-page-title="Pending Issue Orders"] .pending-issue-page-header h2 {
+  font-family:Inter,"Segoe UI",system-ui,sans-serif;
+  font-size:17px;
+  font-weight:750;
+  letter-spacing:-.03em;
+  color:#20384c;
+}
+.pc-app[data-theme="dark-pro"] [data-page-title="Pending Issue Orders"] .pending-issue-page-header {
+  border-bottom-color:#475569;
+}
+.pc-app[data-theme="dark-pro"] [data-page-title="Pending Issue Orders"] .pending-issue-page-header h2 {
+  color:#f5f5f5!important;
+  -webkit-text-fill-color:#f5f5f5!important;
+}
+.pc-app [data-page-title="Pending Issue Orders"] .pending-issue-page-header label {
+  margin-left:auto;
+}
+@media(max-width:640px) {
+  .pc-app [data-page-title="Pending Issue Orders"] .pending-issue-page-header {
+    padding:10px 12px;
+    gap:8px;
+  }
+  .pc-app [data-page-title="Pending Issue Orders"] .pending-issue-page-header h2 {
+    font-size:16px;
+  }
+  .pc-app [data-page-title="Pending Issue Orders"] .pending-issue-page-header label {
+    margin-left:0;
+  }
+}
