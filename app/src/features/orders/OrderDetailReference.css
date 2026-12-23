@@ -320,3 +320,28 @@ html body #root .pc-app[data-theme="dark-pro"] .fcv-inv-qty { color:#f5f5f5!impo
     }
   }
 }
+
+/* Order Detail: clean header, image left, three-column details and comments right,
+   and full-width parts table below the upper row. */
+@media screen {
+ html body #root .pc-page-card[data-page-title="Order Detail"] > .pc-page-heading,
+ html body #root .pc-page-card[data-page-title="Order Detail"] .pc-page-heading {
+   background-image:none!important;background-color:transparent!important;
+ }
+ html body #root .pc-page-card[data-page-title="Order Detail"] .pc-page-header-icon,
+ html body #root .pc-page-card[data-page-title="Order Detail"] .pc-page-title-icon {display:none!important;}
+ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-reference-layout {
+   display:grid!important;grid-template-columns:minmax(0, 40fr) minmax(0, 60fr)!important;gap:14px!important;align-items:start!important;
+ }
+ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-reference-bottom {grid-column:1/-1;min-width:0;width:100%;}
+ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-info-grid {display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;}
+ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-information .order-detail-info-title {margin:0 0 12px!important;}
+ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-reference-bottom .order-detail-parts {width:100%!important;margin:0!important;}
+ @media(max-width:900px) {
+  html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-reference-layout {grid-template-columns:minmax(0,1fr)!important;}
+  html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-reference-bottom {grid-column:1;}
+ }
+ @media(max-width:550px) {
+  html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-info-grid {grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+ }
+}
