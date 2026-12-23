@@ -527,3 +527,17 @@ html body #root .pc-locator-reference .pc-locator-storage > p:last-child {
     min-height:310px!important;
   }
 }
+
+html body #root .pc-app[data-theme] .pc-content .pc-locator-reference.pc-locator-idle {
+  grid-template-areas:"header header" "search search" "features features"!important;
+  grid-template-rows:auto auto auto!important;
+}
+html body #root .pc-app[data-theme] .pc-content .pc-locator-reference.pc-locator-idle .pc-locator-feature-grid {
+  grid-area:features!important;
+}
+@media(max-width:760px) {
+  html body #root .pc-app[data-theme] .pc-content .pc-locator-reference.pc-locator-idle {
+    grid-template-areas:"header" "search" "features"!important;
+    grid-template-rows:auto!important;
+  }
+}
