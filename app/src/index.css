@@ -942,3 +942,76 @@ html body #root .pc-page-card[data-page-title="Engine Installation Management"] 
     flex:1 1 100%;
   }
 }
+
+
+/* Installation records: separate header/table cards, right-aligned tabs, fixed footer. */
+html body #root .pc-page-card[data-page-title="Engine Installation Management"] {
+  display:flex!important;
+  flex-direction:column!important;
+  min-height:calc(100dvh - 190px)!important;
+}
+html body #root .pc-page-card[data-page-title="Engine Installation Management"] > .pc-page-body {
+  display:flex!important;
+  flex:1 1 auto!important;
+  flex-direction:column!important;
+  min-height:0!important;
+  margin-top:0!important;
+}
+html body #root .pc-page-card[data-page-title="Engine Installation Management"] > .pc-page-heading {
+  flex:0 0 auto!important;
+  margin-bottom:12px!important;
+}
+html body #root .pc-page-card[data-page-title="Engine Installation Management"] .pc-page-header-leading {
+  display:flex!important;
+  justify-content:stretch!important;
+}
+html body #root .pc-page-card[data-page-title="Engine Installation Management"] .installation-header-tabs {
+  flex:0 1 auto!important;
+  margin-left:auto!important;
+  justify-content:flex-end!important;
+}
+html body #root .pc-page-card[data-page-title="Engine Installation Management"] .installation-header-search {
+  flex:0 1 270px!important;
+}
+html body #root .pc-page-card[data-page-title="Engine Installation Management"] .installation-records-card {
+  flex:1 1 auto!important;
+  min-height:380px!important;
+  max-height:calc(100dvh - 285px);
+  margin-top:0!important;
+}
+html body #root .pc-page-card[data-page-title="Engine Installation Management"] .installation-records-scroll {
+  overflow:auto!important;
+  min-height:0!important;
+}
+html body #root .pc-page-card[data-page-title="Engine Installation Management"] .installation-records-table thead {
+  position:sticky;
+  top:0;
+  z-index:2;
+}
+html body #root .pc-page-card[data-page-title="Engine Installation Management"] .installation-records-empty {
+  display:flex!important;
+  min-height:180px;
+  align-items:center;
+  justify-content:center;
+}
+html body #root .pc-page-card[data-page-title="Engine Installation Management"] .installation-records-pagination {
+  margin-top:auto!important;
+}
+@media(max-width:1100px) {
+  html body #root .pc-page-card[data-page-title="Engine Installation Management"] .installation-header-tabs {
+    margin-left:auto!important;
+  }
+  html body #root .pc-page-card[data-page-title="Engine Installation Management"] .installation-records-card {
+    max-height:none;
+  }
+}
+@media(max-width:600px) {
+  html body #root .pc-page-card[data-page-title="Engine Installation Management"] .installation-header-tabs {
+    margin-left:0!important;
+    justify-content:flex-start!important;
+  }
+  html body #root .pc-page-card[data-page-title="Engine Installation Management"] .installation-records-pagination {
+    gap:8px;
+    flex-wrap:wrap;
+  }
+}
