@@ -563,3 +563,16 @@ html body #root .pc-app[data-theme] .pc-content .pc-locator-reference.pc-locator
     grid-template-rows:auto auto!important;
   }
 }
+
+
+/* Single-line compact finder header; preserve textured artwork and actions. */
+html body #root .pc-app[data-theme] .pc-content .pc-locator-reference .pc-locator-unified-header {
+  min-height:0!important;
+  padding:10px 16px!important;
+}
+html body #root .pc-app[data-theme] .pc-content .pc-locator-reference {
+  row-gap:8px!important;
+}
+html body #root .pc-app[data-theme] .pc-content .pc-locator-reference.pc-locator-idle {
+  gap:8px!important;
+}

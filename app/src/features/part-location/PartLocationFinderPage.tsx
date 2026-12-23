@@ -225,7 +225,7 @@ export function PartLocationFinderPage() {
       <div className={`pc-locator-premium pc-locator-unified pc-locator-reference w-full ${searchedPartNo && !isSearching ? "pc-locator-has-results" : "pc-locator-idle"}`}>
         <header className="pc-locator-unified-header">
           <div className="pc-locator-header-title">
-            <div><h2>PART LOCATION FINDER</h2><p className="pc-locator-header-subtitle">Find parts and check Jabalpur stock availability</p></div>
+            <div><h2>PART LOCATION FINDER</h2></div>
           </div>
           {searchedPartNo && !isSearching ? (
             <div className="pc-locator-header-actions">
