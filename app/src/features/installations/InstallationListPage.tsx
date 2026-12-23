@@ -22,12 +22,12 @@ export function InstallationListPage() {
   const [deleteReason, setDeleteReason] = useState('');
   const [deleteMessage, setDeleteMessage] = useState('');
   const query = useQuery({ queryKey: ['installation-entries'], queryFn: listInstallationEntries, staleTime: 20000, refetchOnWindowFocus: true });
-  const entries = Array.isArray(query.data) ? query.data.filter((entry): entry is InstallationEntry => Boolean(entry && typeof entry === 'object')) : [];
+  const entries = useMemo(() => (Array.isArray(query.data) ? query.data.filter((entry): entry is InstallationEntry => Boolean(entry && typeof entry === 'object' && entry.id)) : []), [query.data]);
   const status = (params.get('status') ?? 'all') as InstallationStatus | 'all';
   const search = params.get('q') ?? '';
   const page = Math.max(1, Number(params.get('page') ?? '1') || 1);
   const canCreate = ['admin','manager','director','developer','hq'].includes(profile?.role ?? '') || normalizeBranch(profile?.branch) === 'JABALPUR_PARTS';
-  const isDeveloper = ['developer', 'director'].includes(profile?.role ?? '');
+  const isDeveloper = profile?.role === 'developer';
   const isServiceCrm = profile?.id === INSTALLATION_VIEWER_PROFILE_ID || session?.user?.id === INSTALLATION_VIEWER_PROFILE_ID;
   const filtered = useMemo(() => entries.filter((entry) => {
     const needle = search.trim().toLowerCase();
