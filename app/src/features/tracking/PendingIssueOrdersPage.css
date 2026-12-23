@@ -129,3 +129,12 @@
     margin-left:0;
   }
 }
+
+
+/* Remove PageCard's inherited top inset so the texture starts at the top edge. */
+.pc-app .pc-page-card[data-page-title="Pending Issue Orders"] {
+  padding-top:0 !important;
+}
+.pc-app .pc-page-card[data-page-title="Pending Issue Orders"] > .pc-page-body {
+  padding-top:0 !important;
+}

@@ -222,7 +222,7 @@ export function PendingIssueOrdersPage() {
           <table className="pending-issue-records w-full min-w-[1100px] text-left text-xs">
             <thead className="bg-[#ccecef] text-[10px] font-bold uppercase tracking-wide text-[#183b46]">
               <tr>
-                <th className="px-2 py-1.5">Age</th><th className="px-2 py-1.5">Received</th>
+                <th className="px-2 py-1.5">Pending Days</th><th className="px-2 py-1.5">Received</th>
                 <th className="px-2 py-1.5">Order</th><th className="px-2 py-1.5">Branch</th>
                 <th className="px-2 py-1.5">Type</th><th className="px-2 py-1.5">Customer</th>
                 <th className="px-2 py-1.5">Machine / Call</th><th className="px-2 py-1.5 text-right">Issued Qty</th>
