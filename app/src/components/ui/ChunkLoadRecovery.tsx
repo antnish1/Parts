@@ -9,6 +9,11 @@ function isChunkError(value: unknown) {
 
 type State = { error: Error | null; attempts: number; recovering: boolean };
 const recoveryKey = 'pc-route-recovery';
+const recoveryWindowMs = 120000;
+function recoveryStorageKey(pathname: string) {
+  // A failure on one route must not suppress recovery on another route.
+  return `${recoveryKey}:${pathname}`;
+}
 const errorReportKey = 'pc-last-route-error';
 const safeReadOnlyRoute = /^(\/credit-dispatch|\/approvals\/[^/]+|\/orders\/(track|delayed-vor|pending-issue)|\/inventory|\/reports|\/ta-da|\/developer\/workspace|\/parts\/diary)$/;
 
@@ -25,9 +30,10 @@ export class ChunkLoadRecovery extends Component<{ children: ReactNode }, State>
     if (chunk && safeReadOnlyRoute.test(location.pathname) && !location.pathname.includes('/review/')) {
       if (navigator.onLine) {
         try {
-          const last = Number(sessionStorage.getItem(recoveryKey) || 0);
-          if (Date.now() - last > 120000) {
-            sessionStorage.setItem(recoveryKey, String(Date.now()));
+          const key = recoveryStorageKey(location.pathname);
+          const last = Number(sessionStorage.getItem(key) || 0);
+          if (Date.now() - last > recoveryWindowMs) {
+            sessionStorage.setItem(key, String(Date.now()));
             this.setState({ recovering: true });
             this.timer = window.setTimeout(() => location.reload(), 900);
             return;
@@ -76,5 +82,7 @@ export function RouteLoadRecovery({ children }: { children: ReactNode }) {
 export function installChunkLoadRecovery() {
   window.addEventListener('vite:preloadError', (event) => {
     console.error('Parts Connect asset preload failed', (event as Event & { payload?: unknown }).payload);
+    // Let the route error boundary handle recovery; do not reload here too,
+    // because a second independent reload handler could create a loop.
   });
 }
