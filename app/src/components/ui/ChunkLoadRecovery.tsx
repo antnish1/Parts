@@ -59,6 +59,7 @@ export class ChunkLoadRecovery extends Component<{ children: ReactNode }, State>
           <p className="mt-1 text-xs text-slate-300">The rest of Parts Connect is still available. You can reopen this section without refreshing the entire website.</p>
           <div className="mt-3 flex flex-wrap gap-2">
             <button type="button" className="rounded-md bg-amber-400 px-3 py-2 text-xs font-semibold text-black hover:bg-amber-300" onClick={() => this.setState({ error: null, attempts: 0, recovering: false })}>Reopen section</button>
+            {isChunkError(this.state.error) ? <button type="button" className="rounded-md border border-amber-500/50 px-3 py-2 text-xs font-semibold text-amber-200" onClick={() => location.reload()}>Reload updated page</button> : null}
             <button type="button" className="rounded-md border border-amber-500/50 px-3 py-2 text-xs font-semibold text-amber-200" onClick={() => { try { navigator.clipboard?.writeText(sessionStorage.getItem(errorReportKey) || this.state.error?.message || 'Unknown route error'); } catch { /* clipboard may be unavailable */ } }}>Copy error details</button>
           </div>
         </div>
