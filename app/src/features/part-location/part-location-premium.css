@@ -541,3 +541,25 @@ html body #root .pc-app[data-theme] .pc-content .pc-locator-reference.pc-locator
     grid-template-rows:auto!important;
   }
 }
+
+
+/* Image-free finder: compact textured heading and no empty feature-grid track. */
+html body #root .pc-app[data-theme] .pc-content .pc-locator-reference .pc-locator-unified-header {
+  min-height:0!important;
+  padding:12px 18px!important;
+}
+html body #root .pc-app[data-theme] .pc-content .pc-locator-reference .pc-locator-header-subtitle {
+  margin-top:4px!important;
+}
+html body #root .pc-app[data-theme] .pc-content .pc-locator-reference.pc-locator-idle {
+  grid-template-areas:"header header" "search search"!important;
+  grid-template-rows:auto auto!important;
+  gap:12px!important;
+  padding-bottom:12px!important;
+}
+@media(max-width:760px) {
+  html body #root .pc-app[data-theme] .pc-content .pc-locator-reference.pc-locator-idle {
+    grid-template-areas:"header" "search"!important;
+    grid-template-rows:auto auto!important;
+  }
+}

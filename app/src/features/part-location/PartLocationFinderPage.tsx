@@ -296,19 +296,6 @@ export function PartLocationFinderPage() {
           <p className="pc-locator-search-hint">Search Jabalpur stock and storage locations</p>
         </form>
 
-        {!searchedPartNo && !isSearching ? (
-          <section className="pc-locator-feature-grid" aria-label="Warehouse finder features">
-            <article className="pc-locator-feature pc-locator-feature-racks">
-              
-            </article>
-            <article className="pc-locator-feature pc-locator-feature-scanner">
-              
-            </article>
-            <article className="pc-locator-feature pc-locator-feature-engine">
-              
-            </article>
-          </section>
-        ) : null}
 
         {scannerOpen ? (
           <div className="fixed inset-0 z-[100] flex items-center justify-center bg-[#07182d]/80 p-3" role="dialog" aria-modal="true" aria-label="Scan part number">
@@ -334,7 +321,6 @@ export function PartLocationFinderPage() {
             <div className="pc-locator-part-head flex flex-wrap items-start justify-between gap-3 border-b border-[#e2e8f0] p-3 sm:p-4">
               <div className="min-w-0 flex-1">
                 <p className="text-[10px] font-black uppercase tracking-[0.14em] text-[#64748b]">Verified lookup</p>
-                <img src="/abd.jpeg" alt="Warehouse part reference" className="pc-locator-verified-image" />
                 <h2 className="break-all text-lg font-black text-[#0b2a52]">{searchedPartNo}</h2>
                 <p className="mt-1 text-sm text-[#475569]">{part?.description || 'Description unavailable'}</p>
                 {part?.dnp != null ? <p className="mt-1 text-xs font-bold text-[#0f4c81]">DNP ₹{part.dnp.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</p> : null}
