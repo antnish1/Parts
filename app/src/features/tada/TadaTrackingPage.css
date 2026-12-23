@@ -202,3 +202,14 @@
   background-image:none!important;
   box-shadow:none!important;
 }
+
+/* TA/DA header: remove the black status-strip backing so textured hero shows through. */
+.pc-app [data-page-title="TA/DA Bill Tracking"] > .pc-page-heading .tada-header-controls,
+.pc-app [data-page-title="TA/DA Bill Tracking"] > .pc-page-heading .tada-header-controls .tada-reference-grid,
+.pc-app[data-theme="dark-pro"] [data-page-title="TA/DA Bill Tracking"] > .pc-page-heading .tada-header-controls .tada-reference-grid {
+  background:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
