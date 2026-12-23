@@ -199,3 +199,28 @@
   .pc-app[data-theme='dark-pro'] [data-page-title='Docket Scanner'] .ds-reference .ds-hero h1 {font-size:16px;}
   .pc-app[data-theme='dark-pro'] [data-page-title='Docket Scanner'] .ds-reference .ds-grid {padding:10px;}
 }
+
+/* Remove the two redundant outer card frames without changing scanner controls. */
+.pc-app [data-page-title='Docket Scanner'].pc-page-card {
+  border:0 !important;
+  border-radius:0 !important;
+  padding:0 !important;
+  margin:0 !important;
+  box-shadow:none !important;
+  background:transparent !important;
+  min-height:100%;
+}
+.pc-app [data-page-title='Docket Scanner'] > .pc-page-body {
+  margin-top:0 !important;
+}
+.pc-app[data-theme='dark-pro'] [data-page-title='Docket Scanner'] .ds-reference {
+  border:0;
+  border-radius:0;
+  min-height:100%;
+}
+.pc-app[data-theme='dark-pro'] [data-page-title='Docket Scanner'] .ds-reference .ds-grid {
+  padding:14px 0 0;
+}
+@media(max-width:600px) {
+  .pc-app[data-theme='dark-pro'] [data-page-title='Docket Scanner'] .ds-reference .ds-grid { padding:10px 0 0; }
+}
