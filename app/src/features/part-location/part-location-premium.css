@@ -469,3 +469,75 @@ html body #root .pc-locator-reference > [role="status"] {grid-column:1/-1}
   }
   html body #root .pc-locator-reference .pc-locator-verified-image {aspect-ratio:1.8}
 }
+
+
+/* Full-width search, visible header artwork and a single tall location panel. */
+html body #root .pc-app[data-theme] .pc-content .pc-locator-reference {
+  grid-template-columns:minmax(0,38fr) minmax(0,62fr)!important;
+  grid-template-areas:"header header" "search search" "verified qty" "verified storage"!important;
+  grid-template-rows:auto auto auto minmax(260px,1fr)!important;
+}
+html body #root .pc-app[data-theme] .pc-content .pc-locator-reference .pc-locator-search {
+  grid-area:search!important;width:100%!important;min-width:0!important;
+  justify-self:stretch!important;
+}
+html body #root .pc-app[data-theme] .pc-content .pc-locator-reference .pc-locator-unified-header {
+  background:linear-gradient(90deg,rgba(8,9,12,.55),rgba(8,9,12,.72)),
+    url('/WhatsApp%20Image%202026-12-18%20at%2013.10.31.jpeg') center/cover no-repeat,#171717!important;
+}
+html body #root .pc-app[data-theme] .pc-content .pc-locator-reference .pc-locator-part-head {
+  grid-area:verified!important;
+  align-self:stretch!important;
+}
+html body #root .pc-app[data-theme] .pc-content .pc-locator-reference .pc-locator-metrics>div:first-child {
+  grid-area:qty!important;
+}
+html body #root .pc-app[data-theme] .pc-content .pc-locator-reference .pc-locator-storage {
+  grid-area:storage!important;
+  display:flex!important;flex-direction:column!important;
+  min-height:340px!important;
+  align-self:stretch!important;
+}
+html body #root .pc-locator-reference .pc-locator-storage-heading {
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+}
+html body #root .pc-locator-reference .pc-locator-mapped-count {
+  display:inline-flex;align-items:center;
+  border-radius:999px;padding:3px 9px;
+  background:#333;color:#f2f2f2;font-size:11px;font-weight:600;
+}
+html body #root .pc-locator-reference .pc-locator-storage > div:nth-child(2) {
+  flex:1;min-height:190px;
+}
+html body #root .pc-locator-reference .pc-locator-storage > div:nth-child(2):not(.pc-locator-location-list) {
+  display:flex!important;flex-direction:column!important;
+  justify-content:center!important;align-items:center!important;
+}
+html body #root .pc-locator-reference .pc-locator-storage > p:last-child {
+  border-top:1px solid #555;
+  margin-top:12px!important;padding-top:12px!important;
+}
+@media(max-width:760px) {
+  html body #root .pc-app[data-theme] .pc-content .pc-locator-reference {
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-areas:"header" "search" "verified" "qty" "storage"!important;
+    grid-template-rows:auto!important;
+  }
+  html body #root .pc-app[data-theme] .pc-content .pc-locator-reference .pc-locator-storage {
+    min-height:310px!important;
+  }
+}
+
+html body #root .pc-app[data-theme] .pc-content .pc-locator-reference.pc-locator-idle {
+  grid-template-areas:"header header" "search search" "features features"!important;
+  grid-template-rows:auto auto auto!important;
+}
+html body #root .pc-app[data-theme] .pc-content .pc-locator-reference.pc-locator-idle .pc-locator-feature-grid {
+  grid-area:features!important;
+}
+@media(max-width:760px) {
+  html body #root .pc-app[data-theme] .pc-content .pc-locator-reference.pc-locator-idle {
+    grid-template-areas:"header" "search" "features"!important;
+    grid-template-rows:auto!important;
+  }
+}
