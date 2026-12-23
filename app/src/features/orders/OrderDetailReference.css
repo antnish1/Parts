@@ -712,3 +712,10 @@ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-
    -webkit-text-fill-color:#151515!important;
  }
 }
+
+/* Align the Comments heading and log toggle lower without moving the composer. */
+@media screen {
+ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-comments > .order-detail-stepped-heading {
+   top:18px!important;
+ }
+}
