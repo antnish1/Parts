@@ -685,14 +685,14 @@ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-
 /* Stable Comments frame: the SVG viewBox must not stretch its diagonal when logs expand. */
 @media screen {
  html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-comments {
-   border:1px solid #947942!important;
-   border-radius:10px!important;
+   border:0!important;
+   border-radius:9px!important;
    padding-top:52px!important;
    background:#171717!important;
    overflow:visible!important;
  }
  html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-comments > .order-detail-card-outline {
-   display:none!important;
+   display:block!important;
  }
  html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-comments > .order-detail-stepped-heading {
    top:7px!important;
