@@ -265,3 +265,53 @@ html body #root .pc-app[data-theme] .pc-content .pc-locator-reference .pc-locato
 html body #root .pc-app[data-theme] .pc-content .pc-locator-reference .pc-locator-feature-icon {
  width:34px!important;height:34px!important;
 }
+
+
+/* Floating part suggestions: match the input width and overlay warehouse imagery. */
+html body #root .pc-locator-reference .pc-locator-search {
+  position:relative;
+  z-index:20;
+  overflow:visible!important;
+}
+html body #root .pc-locator-reference .pc-locator-input-row > .relative {
+  position:relative;
+  isolation:isolate;
+}
+html body #root .pc-locator-reference #part-location-suggestions {
+  position:absolute;
+  top:calc(100% + 5px);
+  left:0;
+  right:0;
+  width:100%;
+  z-index:50;
+  box-sizing:border-box;
+  background:rgba(20,22,27,.72)!important;
+  border:1px solid rgba(200,200,200,.35)!important;
+  color:#f8fafc;
+  box-shadow:0 12px 28px rgba(0,0,0,.3);
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
+  animation:pc-locator-suggestions-fade .2s ease-out both;
+}
+html body #root .pc-locator-reference #part-location-suggestions button {
+  background:transparent;
+  color:#f8fafc;
+}
+html body #root .pc-locator-reference #part-location-suggestions button:hover,
+html body #root .pc-locator-reference #part-location-suggestions button:focus-visible {
+  background:rgba(255,255,255,.13)!important;
+}
+html body #root .pc-locator-reference #part-location-suggestions button span:first-child {
+  color:#fff!important;
+}
+html body #root .pc-locator-reference #part-location-suggestions button span:last-child,
+html body #root .pc-locator-reference #part-location-suggestions > div {
+  color:#cbd5e1!important;
+}
+@keyframes pc-locator-suggestions-fade {
+  from {opacity:0;transform:translateY(-4px)}
+  to {opacity:1;transform:translateY(0)}
+}
+@media(prefers-reduced-motion:reduce) {
+  html body #root .pc-locator-reference #part-location-suggestions {animation:none!important}
+}
