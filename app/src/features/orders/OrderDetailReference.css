@@ -569,26 +569,3 @@ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-
     top:56px!important;
   }
 }
-
-/* Order Details: stronger headings and a clear descending diagonal (\\) on each section outline. */
-html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-stepped-heading,
-html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-stepped-heading .order-detail-info-title,
-html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-comments .order-detail-stepped-heading > p,
-html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts .order-detail-stepped-heading {
-  font-size:16px!important;
-  font-weight:700!important;
-  letter-spacing:0!important;
-  line-height:1.3!important;
-}
-html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-stepped-heading {
-  height:28px!important;
-  min-height:28px!important;
-}
-html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-heading-icon {
-  font-size:17px!important;
-}
-html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-card-outline {
-  stroke:#d6a329!important;
-  stroke-width:2!important;
-  filter:none!important;
-}
