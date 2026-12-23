@@ -436,3 +436,54 @@ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-bott
 html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-bottom-actions .order-detail-actions button:disabled {opacity:.5!important;}
 html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-comments .order-detail-stepped-heading {max-width:280px!important;}
 html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-comments .order-detail-stepped-heading button {position:relative!important;margin-left:6px!important;top:0!important;}
+
+/* Order Detail: compact header spacing, consistent card gutters, and totals above the outline. */
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign {
+  padding-top:10px!important;
+  padding-bottom:12px!important;
+  gap:16px!important;
+  row-gap:16px!important;
+}
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-stepped-card {
+  margin:0!important;
+}
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary {
+  padding-top:75px!important;
+}
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary > .order-detail-card-outline {
+  top:30px!important;
+  height:calc(100% - 30px)!important;
+}
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary > .order-detail-stepped-heading {
+  top:33px!important;
+}
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-totals {
+  position:absolute!important;
+  top:0!important;
+  right:13px!important;
+  left:auto!important;
+  display:flex!important;
+  flex-wrap:wrap!important;
+  gap:8px!important;
+  margin:0!important;
+  padding:0!important;
+  z-index:3!important;
+}
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-totals span {
+  white-space:nowrap!important;
+}
+@media(max-width:650px) {
+  html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary {
+    padding-top:100px!important;
+  }
+  html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary > .order-detail-card-outline {
+    top:55px!important;
+    height:calc(100% - 55px)!important;
+  }
+  html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary > .order-detail-stepped-heading {
+    top:58px!important;
+  }
+  html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-totals {
+    justify-content:flex-end!important;
+  }
+}
