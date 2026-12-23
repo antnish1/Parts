@@ -315,3 +315,157 @@ html body #root .pc-locator-reference #part-location-suggestions > div {
 @media(prefers-reduced-motion:reduce) {
   html body #root .pc-locator-reference #part-location-suggestions {animation:none!important}
 }
+
+
+/* Reference layout: compact header, left search/verified card, right stacked metrics. */
+html body #root .pc-app[data-theme] .pc-content .pc-locator-reference {
+  display:grid!important;
+  grid-template-columns:minmax(0,38fr) minmax(0,62fr);
+  grid-template-areas:"header header" "search qty" "verified mapped" "verified storage";
+  grid-template-rows:auto auto auto minmax(0,1fr);
+  gap:12px 18px!important;
+  align-items:stretch;
+  background:#0c0c0d!important;
+  padding:0 0 18px!important;
+}
+html body #root .pc-app[data-theme] .pc-content .pc-locator-reference .pc-locator-unified-header {
+  grid-area:header;
+  display:flex!important;justify-content:space-between;align-items:center;
+  min-height:74px!important;padding:15px 18px!important;
+  border:0!important;border-bottom:1px solid #454545!important;
+  border-radius:0!important;box-shadow:none!important;
+  background-image:repeating-linear-gradient(135deg,transparent 0 3px,rgba(255,255,255,.012) 3px 4px),
+    linear-gradient(115deg,#171717,#101010)!important;
+}
+html body #root .pc-locator-reference .pc-locator-header-title {gap:0}
+html body #root .pc-locator-reference .pc-locator-unified-header h2 {
+  font-size:clamp(18px,1.5vw,23px)!important;font-weight:700!important;letter-spacing:.02em!important;
+}
+html body #root .pc-locator-reference .pc-locator-header-subtitle {
+  color:#a7a7a7!important;font-size:12px!important;margin-top:5px!important;
+}
+html body #root .pc-locator-reference .pc-locator-header-actions {
+  display:flex;gap:8px;align-items:center;flex-shrink:0;
+}
+html body #root .pc-locator-reference .pc-locator-header-refresh,
+html body #root .pc-locator-reference .pc-locator-header-add {
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  height:35px!important;min-height:35px!important;padding:0 12px!important;
+  border:1px solid #545454!important;border-radius:8px!important;
+  background:#222833!important;color:#f4f4f4!important;
+  font-size:12px!important;font-weight:600!important;box-shadow:none!important;
+}
+html body #root .pc-locator-reference .pc-locator-header-add {
+  background:#f7c52a!important;border-color:#f7c52a!important;color:#171717!important;
+}
+html body #root .pc-locator-reference .pc-locator-search {
+  grid-area:search;align-self:start;
+  z-index:30!important;
+  gap:9px!important;padding:15px!important;
+  border:1px solid #505050!important;border-radius:10px!important;
+  background:#191919!important;
+}
+html body #root .pc-locator-reference label[for="part-location-search"] {
+  color:#e5e5e5!important;font-size:11px!important;letter-spacing:.08em!important;
+}
+html body #root .pc-locator-reference .pc-locator-search-hint {
+  color:#a5a5a5!important;font-size:11px!important;margin:0!important;
+}
+html body #root .pc-locator-reference .pc-locator-input-row {gap:8px!important}
+html body #root .pc-locator-reference .pc-locator-input-row>.relative {height:40px!important;min-height:40px!important}
+html body #root .pc-locator-reference .pc-locator-input-row .pc-locator-input {
+  height:40px!important;min-height:40px!important;max-height:40px!important;
+  border:1px solid #b99b35!important;border-radius:8px!important;
+  background:#141414!important;box-shadow:none!important;font-size:13px!important;
+}
+html body #root .pc-locator-reference .pc-locator-input-row .pc-locator-scan,
+html body #root .pc-locator-reference .pc-locator-input-row .pc-locator-submit {
+  height:40px!important;min-height:40px!important;max-height:40px!important;
+  border-radius:8px!important;
+}
+html body #root .pc-locator-reference .pc-locator-input-row .pc-locator-scan {width:40px!important}
+html body #root .pc-locator-reference .pc-locator-input-row .pc-locator-submit {width:76px!important;padding:0 8px!important}
+html body #root .pc-locator-reference .pc-locator-results {
+  display:contents!important;
+}
+html body #root .pc-locator-reference .pc-locator-part-head {
+  grid-area:verified;display:block!important;min-width:0;
+  align-self:stretch;padding:15px!important;
+  border:1px solid #b79437!important;border-radius:10px!important;
+  background:#191919!important;box-shadow:none!important;
+}
+html body #root .pc-locator-reference .pc-locator-part-head>div:first-child {width:100%}
+html body #root .pc-locator-reference .pc-locator-part-head p:first-child {
+  color:#e5e5e5!important;font-size:11px!important;letter-spacing:.08em!important;
+}
+html body #root .pc-locator-reference .pc-locator-verified-image {
+  display:block;width:100%;aspect-ratio:1.55;object-fit:cover;
+  margin:10px 0 13px;border-radius:7px;
+}
+html body #root .pc-locator-reference .pc-locator-part-head h2 {
+  font-size:clamp(20px,2vw,27px)!important;font-weight:500!important;
+  color:#f6f6f6!important;line-height:1.2!important;
+}
+html body #root .pc-locator-reference .pc-locator-part-head p {color:#bcbcbc!important}
+html body #root .pc-locator-reference .pc-locator-metrics {display:contents!important}
+html body #root .pc-locator-reference .pc-locator-metrics>div:first-child {
+  grid-area:qty;min-width:0;min-height:135px!important;
+  display:flex!important;flex-direction:column!important;justify-content:space-between!important;
+  padding:18px!important;border:1px solid #655725!important;border-radius:10px!important;
+  background:#191919!important;box-shadow:none!important;isolation:auto!important;
+}
+html body #root .pc-locator-reference .pc-locator-metrics>div:first-child:before {
+  display:block!important;right:-35px;top:-100px;border:22px solid #ffffff0b!important;
+}
+html body #root .pc-locator-reference .pc-locator-metrics>div:first-child:after {
+  display:block!important;background:#e1b31a14!important;filter:blur(26px)!important;
+}
+html body #root .pc-locator-reference .pc-locator-metrics>div:nth-child(2) {
+  grid-area:mapped;min-width:0;min-height:95px!important;
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+  justify-content:space-between!important;gap:4px!important;
+  padding:16px 18px!important;border:1px solid #655725!important;
+  border-radius:10px!important;background:#191919!important;
+}
+html body #root .pc-locator-reference .pc-locator-metrics>div:nth-child(2)>p:nth-child(2) {
+  grid-column:auto;grid-row:auto;font-size:26px!important;line-height:1.1!important;
+  color:#f4f4f4!important;
+}
+html body #root .pc-locator-reference .pc-locator-metrics>div:nth-child(2)>p:last-child {grid-column:auto;grid-row:auto}
+html body #root .pc-locator-reference .pc-locator-metrics>div .pc-locator-qty {
+  font-size:clamp(32px,3.2vw,46px)!important;line-height:1.1!important;font-weight:400!important;
+  letter-spacing:0!important;color:#fff!important;
+}
+html body #root .pc-locator-reference .pc-locator-storage {
+  grid-area:storage;min-width:0;align-self:stretch;margin:0!important;
+  padding:16px!important;border:1px solid #655725!important;
+  border-radius:10px!important;background:#191919!important;
+}
+html body #root .pc-locator-reference .pc-locator-storage>div:first-child {margin-bottom:10px!important}
+html body #root .pc-locator-reference .pc-locator-storage .pc-locator-location-list {
+  display:flex!important;flex-direction:column!important;
+}
+html body #root .pc-locator-reference .pc-locator-storage>p:last-child {
+  margin-top:14px!important;padding-top:12px!important;
+}
+html body #root .pc-locator-reference .pc-locator-feature-grid {
+  grid-column:1/-1;
+}
+html body #root .pc-locator-reference > [role="alert"],
+html body #root .pc-locator-reference > [role="status"] {grid-column:1/-1}
+@media(max-width:760px) {
+  html body #root .pc-app[data-theme] .pc-content .pc-locator-reference {
+    grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"header" "search" "verified" "qty" "mapped" "storage";
+    grid-template-rows:auto;gap:12px!important;
+  }
+  html body #root .pc-locator-reference .pc-locator-unified-header {flex-wrap:wrap;gap:10px}
+  html body #root .pc-locator-reference .pc-locator-input-row {
+    display:flex!important;flex-wrap:nowrap!important;
+  }
+  html body #root .pc-locator-reference .pc-locator-input-row>.relative {grid-column:auto!important}
+  html body #root .pc-locator-reference .pc-locator-input-row .pc-locator-submit {
+    grid-column:auto!important;width:76px!important;
+  }
+  html body #root .pc-locator-reference .pc-locator-verified-image {aspect-ratio:1.8}
+}
