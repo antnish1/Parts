@@ -376,3 +376,12 @@ html body #root .pc-app[data-theme="dark-pro"] .pd-root .pd-page-heading h1 {
 .pd-root .pd-icon-action:hover{background:#35445b;transform:translateY(-1px)}
 .pd-root .pd-icon-action:focus-visible{outline:2px solid #facc15;outline-offset:2px}
 .pd-root .pd-icon-delete{color:#fca5a5;border-color:#754047}
+
+/* Dark theme: keep the entire diary workspace and empty table area pure black. */
+.pc-app[data-theme="dark-pro"] .pd-root,
+.pc-app[data-theme="dark-pro"] .pd-root .pd-records,
+.pc-app[data-theme="dark-pro"] .pd-root .pd-table-wrap,
+.pc-app[data-theme="dark-pro"] .pd-root .pd-empty-state {
+  background: #000000 !important;
+  background-image: none !important;
+}
