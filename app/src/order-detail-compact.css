@@ -575,3 +575,13 @@ html body #root .pc-app[data-theme="dark-pro"] .order-detail-actions button.orde
 html body #root .pc-app[data-theme="dark-pro"] .order-detail-actions button.order-detail-approve:hover,
 html body #root .pc-app[data-theme="dark-pro"] .order-detail-actions button.order-detail-reject:hover {filter:brightness(1.16)}
 }
+
+/* Order Detail hero: use the portal's subtle mechanical texture, not the JCB photo. */
+html body #root .pc-app[data-theme="dark-pro"] .pc-page-card[data-page-title="Order Detail"] > .pc-page-heading {
+  background: #080808 !important;
+  background-image: none !important;
+}
+html body #root .pc-app[data-theme="dark-pro"] .pc-page-card[data-page-title="Order Detail"] > .pc-page-heading::before {
+  background: url('/WhatsApp Image 2026-12-18 at 13.10.31.jpeg') center / cover repeat !important;
+  opacity: .24 !important;
+}
