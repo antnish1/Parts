@@ -195,3 +195,50 @@
   background:transparent!important;
   box-shadow:none!important;
 }
+
+/* Customer picker: one 40px input; icon lives inside the input frame.
+   Override legacy wrapper and generic nested input styles at the source hooks. */
+.credit-dispatch-redesign .cd-unified .credit-dispatch-customer-grid > :first-child {
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  padding:0!important;
+}
+.credit-dispatch-redesign .cd-unified .credit-dispatch-customer-grid .cd-customer-search-field {
+  display:flex!important;
+  align-items:center!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  height:40px!important;
+  min-height:40px!important;
+  padding:0 11px!important;
+  gap:9px!important;
+  background:#151515!important;
+  border:1px solid #454545!important;
+  border-radius:7px!important;
+  box-shadow:none!important;
+  outline:0!important;
+}
+.credit-dispatch-redesign .cd-unified .credit-dispatch-customer-grid .cd-customer-search-field:focus-within {
+  border-color:#d6a329!important;
+}
+.credit-dispatch-redesign .cd-unified .credit-dispatch-customer-grid .cd-customer-search-icon {
+  flex:0 0 16px!important;
+  position:static!important;
+  margin:0!important;
+}
+.credit-dispatch-redesign .cd-unified .credit-dispatch-customer-grid .cd-customer-search-input {
+  display:block!important;
+  flex:1 1 0%!important;
+  width:100%!important;
+  height:38px!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  outline:0!important;
+}

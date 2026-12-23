@@ -38,10 +38,10 @@ export function CreditCustomerPicker({ value, onChange, onSelect }: { value: str
     <div ref={rootRef} className="relative">
       <label className="block">
         <span className="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.13em] text-slate-500">Customer Name <span className="text-red-500">*</span></span>
-        <div className="flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-3 focus-within:border-blue-400 focus-within:ring-4 focus-within:ring-blue-100">
-          <Search className="h-4 w-4 text-slate-400" />
+        <div className="cd-customer-search-field">
+          <Search className="cd-customer-search-icon h-4 w-4 text-slate-400" />
           <input
-            className="min-w-0 flex-1 bg-transparent text-base font-medium text-slate-900 outline-none placeholder:text-slate-300"
+            className="cd-customer-search-input min-w-0 flex-1 bg-transparent text-sm font-medium text-slate-900 outline-none placeholder:text-slate-300"
             value={value}
             onFocus={() => { if (hasSearchTerm) setOpen(true); }}
             onBlur={() => window.setTimeout(() => setOpen(false), 120)}
