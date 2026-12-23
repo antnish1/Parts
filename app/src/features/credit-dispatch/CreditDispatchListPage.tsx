@@ -446,6 +446,11 @@ export function CreditDispatchListPage() {
           <div><h1>Credit Dispatch</h1></div>
         </div>
         <label className="cd-pro-search"><Search size={16} aria-hidden="true"/><input aria-label="Search credit dispatches" value={searchText} onChange={event=>setSearchText(event.target.value)} placeholder="Find customer"/>{searchText&&<button type="button" aria-label="Clear search" onClick={()=>setSearchText('')}><X size={14}/></button>}</label>
+        <div className="cd-pro-header-filters"><label className="cd-pro-filter-select cd-pro-branch"><span className="sr-only">Branch</span><select aria-label="Filter by branch" value={branchFilter} onChange={event=>setBranchFilter(event.target.value)}><option value="">All branches</option>{branchOptions.map(branch=><option key={branch} value={branch}>{branch.replace(/_/g,' ')}</option>)}</select></label>
+        <label className="cd-pro-filter-select cd-pro-sort"><ArrowDownUp size={15}/><span className="sr-only">Sort credits</span><select aria-label="Sort credits" value={sortBy} onChange={event=>setSortBy(event.target.value as SortKey)}><option value="newest">Newest</option><option value="due">Due first</option><option value="balance">Highest balance</option></select></label>
+        <DateRangeFilter from={dateFrom} to={dateTo} onChange={(from,to)=>{setDateFrom(from);setDateTo(to)}}/>
+
+        {(searchText||branchFilter||sortBy!=='newest'||dateFrom||dateTo)&&<button className="cd-pro-reset" type="button" onClick={()=>{setSearchText('');setBranchFilter('');setSortBy('newest');setDateFrom('');setDateTo('');}} title="Clear search and filters">Clear</button>}</div>
         <div className="cd-pro-top-actions">
           <Link to="/credit-dispatch/customers" className="cd-pro-top-link" title="Customer Credit Ledger" aria-label="Customer Credit Ledger"><LayoutGrid size={17}/><span>Customer Ledger</span></Link>
           <Link to="/credit-dispatch/customers/aging" className="cd-pro-top-link" title="Aging Report" aria-label="Aging Report"><Clock size={17}/><span>Aging</span></Link>
@@ -467,11 +472,7 @@ export function CreditDispatchListPage() {
         </div>
       </nav>
         
-        <label className="cd-pro-filter-select cd-pro-branch"><span className="sr-only">Branch</span><select aria-label="Filter by branch" value={branchFilter} onChange={event=>setBranchFilter(event.target.value)}><option value="">All branches</option>{branchOptions.map(branch=><option key={branch} value={branch}>{branch.replace(/_/g,' ')}</option>)}</select></label>
-        <label className="cd-pro-filter-select cd-pro-sort"><ArrowDownUp size={15}/><span className="sr-only">Sort credits</span><select aria-label="Sort credits" value={sortBy} onChange={event=>setSortBy(event.target.value as SortKey)}><option value="newest">Newest</option><option value="due">Due first</option><option value="balance">Highest balance</option></select></label>
-        <DateRangeFilter from={dateFrom} to={dateTo} onChange={(from,to)=>{setDateFrom(from);setDateTo(to)}}/>
 
-        {(searchText||branchFilter||sortBy!=='newest'||dateFrom||dateTo)&&<button className="cd-pro-reset" type="button" onClick={()=>{setSearchText('');setBranchFilter('');setSortBy('newest');setDateFrom('');setDateTo('');}} title="Clear search and filters">Clear</button>}
        </div>
        <div className="cd-pro-results"><span><strong>{filteredRows.length}</strong> records · {kpiFilter}</span></div>
        {approvalMutation.error||paymentMutation.error?<div className="cd-pro-error" role="alert">{((approvalMutation.error||paymentMutation.error) as Error).message||'Could not complete action.'}</div>:null}
