@@ -15,7 +15,12 @@ function recoveryStorageKey(pathname: string) {
   return `${recoveryKey}:${pathname}`;
 }
 const errorReportKey = 'pc-last-route-error';
-const safeReadOnlyRoute = /^(\/credit-dispatch|\/approvals\/[^/]+|\/orders\/(track|delayed-vor|pending-issue)|\/inventory|\/reports|\/ta-da|\/developer\/workspace|\/parts\/diary)$/;
+// Only automatically reload read-only views. Entry/edit forms keep their data and
+// present the explicit reload action instead.
+const unsafeAutoReloadRoute = /(?:\\/(?:new|edit|correct|create|manage|review)(?:\\/|$)|\\/inventory\\/upload$|\\/developer\\/workspace$)/;
+function canAutoReloadRoute(pathname: string) {
+  return !unsafeAutoReloadRoute.test(pathname);
+}
 
 export class ChunkLoadRecovery extends Component<{ children: ReactNode }, State> {
   state: State = { error: null, attempts: 0, recovering: false };
@@ -27,7 +32,7 @@ export class ChunkLoadRecovery extends Component<{ children: ReactNode }, State>
     try { sessionStorage.setItem(errorReportKey, JSON.stringify({ path: location.pathname, kind: chunk ? 'asset-loading' : 'runtime', message: error.message, stack: error.stack?.slice(0, 2000), at: new Date().toISOString() })); } catch { /* storage may be unavailable */ }
     // A stale deployment chunk cannot be retried without a document reload.
     // Do that at most once, only for read-only routes, and never show a confirm dialog.
-    if (chunk && safeReadOnlyRoute.test(location.pathname) && !location.pathname.includes('/review/')) {
+    if (chunk && canAutoReloadRoute(location.pathname) && !location.pathname.includes('/review/')) {
       if (navigator.onLine) {
         try {
           const key = recoveryStorageKey(location.pathname);
