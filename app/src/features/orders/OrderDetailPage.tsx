@@ -169,13 +169,13 @@ export function OrderDetailPage() {
     { label: 'Order Type', value: order.order_type },
     { label: 'Order For', value: order.order_for === 'Customer' ? order.customer_name || 'Customer' : 'Stock' },
     { label: 'Branch', value: order.branch },
+    { label: 'Call ID', value: order.call_id || '-' },
     { label: 'Employee Name', value: order.employee?.full_name || '-' },
     { label: 'Status', value: displayStatus, type: 'status' },
     { label: 'Machine No', value: order.machine_no || '-' },
     { label: 'Customer', value: order.customer_name || '-' },
     { label: 'Machine Type', value: order.warranty_status || '-' },
     { label: 'Approved By', value: order.approver?.full_name || '-' },
-    { label: 'Call ID', value: order.call_id || '-' },
   ];
 
   async function saveEditedQty(itemId: string) {
@@ -658,8 +658,16 @@ export function OrderDetailPage() {
         <div className="order-detail-reference-right">
           <section className="order-detail-summary order-detail-information rounded-lg border border-[#d9dee7] bg-white px-4 py-3">
             <h2 className="order-detail-info-title">Order Details</h2>
-            <div className="order-detail-info-grid grid grid-cols-3 gap-2 text-xs">
-              {summaryRows.map((row) => (
+            <div className="order-detail-info-grid order-detail-info-first-row grid gap-2 text-xs">
+              {summaryRows.slice(0, 4).map((row) => (
+                <div key={row.label} className="min-w-0 border-b border-[#f1f5f9] pb-1.5">
+                  <p className="text-[10px] font-medium uppercase tracking-[0.11em] text-[#64748b]">{row.label}</p>
+                  {row.type === 'status' ? <div className="mt-1"><StatusBadge status={displayStatus} /></div> : <p className="mt-0.5 truncate text-sm font-normal text-[#0f172a]" title={summaryValue(row.value)}>{summaryValue(row.value)}</p>}
+                </div>
+              ))}
+            </div>
+            <div className="order-detail-info-grid order-detail-info-rest grid gap-2 text-xs">
+              {summaryRows.slice(4).map((row) => (
                 <div key={row.label} className="min-w-0 border-b border-[#f1f5f9] pb-1.5">
                   <p className="text-[10px] font-medium uppercase tracking-[0.11em] text-[#64748b]">{row.label}</p>
                   {row.type === 'status' ? <div className="mt-1"><StatusBadge status={displayStatus} /></div> : <p className="mt-0.5 truncate text-sm font-normal text-[#0f172a]" title={summaryValue(row.value)}>{summaryValue(row.value)}</p>}
@@ -711,7 +719,6 @@ export function OrderDetailPage() {
               </div>
             );
           })}
-          {comments.length === 0 ? <p className="text-xs text-[#667085]">No user comments yet.</p> : null}
         </div>
 
         {showLogs ? <div className="mt-3"><OrderActivityPanel events={events} /></div> : null}
