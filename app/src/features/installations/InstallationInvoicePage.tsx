@@ -3,7 +3,6 @@ import { createPortal } from 'react-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
 import { FileText, Plus, Search, Upload, X } from 'lucide-react';
-import { PageIcon } from '../../layouts/PageIcon';
 import { PageCard } from '../../components/ui/PageCard';
 import {
   createInstallationInvoice,
@@ -34,6 +33,7 @@ export function InstallationInvoicePage() {
   const [partLoading, setPartLoading] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [search, setSearch] = useState('');
+  const [invoiceFilter, setInvoiceFilter] = useState<'all' | 'ENGINE' | 'ROCK_BREAKER' | 'pending'>('all');
   const [message, setMessage] = useState('');
 
   const invoices = useQuery({
@@ -110,28 +110,25 @@ export function InstallationInvoicePage() {
 
   const filtered = useMemo(() => {
     const needle = search.trim().toLowerCase();
-    return (invoices.data ?? []).filter((row) => !needle || [
+    return (invoices.data ?? []).filter((row) => (invoiceFilter === 'all' || (invoiceFilter === 'pending' ? !row.installation_id : row.equipment_type === invoiceFilter)) && (!needle || [
       row.jcb_invoice_no,
       row.part_no,
       row.serial_no,
       row.dbms_no,
       row.equipment_type,
-    ].some((value) => String(value ?? '').toLowerCase().includes(needle)));
-  }, [invoices.data, search]);
+    ].some((value) => String(value ?? '').toLowerCase().includes(needle))));
+  }, [invoices.data, search, invoiceFilter]);
 
   const dropdown = inputRef.current?.getBoundingClientRect();
 
   return <PageCard eyebrow="Engine & Breaker" title="Invoice" description="">
-    <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
-      {[
-        ['Total Invoices', invoices.data?.length, '/reports', 'All invoices'],
-        ['Engine Parts', invoices.data?.filter(row=>row.equipment_type==='ENGINE').length, '/installations', 'JCB diesel engines'],
-        ['Rock Breakers', invoices.data?.filter(row=>row.equipment_type==='ROCK_BREAKER').length, '/inventory', 'Hydraulic rock breakers'],
-        ['Pending Register', invoices.data?.filter(row=>!row.installation_id).length, '/orders/pending-issue', 'Awaiting registration'],
-      ].map(([label,count,route,description])=><div key={label} className="flex min-w-0 items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white p-3 text-slate-900 shadow-sm transition-transform hover:scale-[.99] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">
-        <div><p className="text-xs font-semibold">{label}</p><p className="text-2xl font-bold tabular-nums">{invoices.isError?'—':count??'—'}</p><p className="text-[10px] opacity-75">{description}</p></div>
-        <PageIcon route={String(route)} fallback={FileText} className="h-14 w-14 shrink-0"/>
-      </div>)}
+    <div role="tablist" aria-label="Invoice filters" className="flex w-full overflow-x-auto border-b border-[#292929] bg-[#090909] text-white">
+      {([
+        ['all', 'Total Invoices', invoices.data?.length],
+        ['ENGINE', 'Engine Parts', invoices.data?.filter(row => row.equipment_type === 'ENGINE').length],
+        ['ROCK_BREAKER', 'Rock Breakers', invoices.data?.filter(row => row.equipment_type === 'ROCK_BREAKER').length],
+        ['pending', 'Pending Register', invoices.data?.filter(row => !row.installation_id).length],
+      ] as const).map(([key, label, count]) => <button key={key} type="button" role="tab" aria-selected={invoiceFilter === key} onClick={() => setInvoiceFilter(key)} className={`relative min-w-max flex-1 whitespace-nowrap px-4 py-3 text-center text-[11px] font-medium transition-colors hover:text-white ${invoiceFilter === key ? 'text-white after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:bg-[#facc15]' : 'text-[#b7b7b7]'}`}>{label} <span className="text-[#facc15]">({invoices.isError ? '—' : count ?? '—'})</span></button>)}
     </div>
 
     {expanded ? <section className="mt-3 rounded-xl border border-[#d8e0ea] bg-white p-4">
