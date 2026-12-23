@@ -149,3 +149,53 @@
 .pc-app[data-theme='dark-pro'] [data-page-title='Docket Scanner'] .ds-reference .ds-receive tbody button:not(:disabled) {
   color:#ffd21a !important;
 }
+
+/* Docket Scanner: Parts Diary-style compact header within ONE outer workspace.
+   No separate hero card, artwork, or reserved image space. */
+.pc-app[data-theme='dark-pro'] [data-page-title='Docket Scanner'] .ds-reference {
+  min-height:100%;
+  padding:0;
+  overflow:hidden;
+  border:1px solid #4a4025;
+  border-radius:12px;
+  background:#000;
+}
+.pc-app[data-theme='dark-pro'] [data-page-title='Docket Scanner'] .ds-reference .ds-hero {
+  box-sizing:border-box;
+  min-height:56px;
+  height:auto;
+  margin:0;
+  padding:10px 16px;
+  border:0 !important;
+  border-bottom:1px solid #69541c !important;
+  border-radius:0;
+  background-color:#0b0c0f !important;
+  background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.028) 0px,rgba(255,255,255,.028) 1px,transparent 1px,transparent 6px) !important;
+  background-size:auto !important;
+  background-position:center !important;
+  background-repeat:repeat !important;
+  box-shadow:none !important;
+}
+.pc-app[data-theme='dark-pro'] [data-page-title='Docket Scanner'] .ds-reference .ds-hero h1 {
+  max-width:none;
+  margin:0;
+  color:#f5f5f5 !important;
+  font-family:Inter,"Segoe UI",system-ui,sans-serif;
+  font-size:17px;
+  font-weight:750;
+  letter-spacing:-.03em;
+  line-height:1.2;
+}
+.pc-app[data-theme='dark-pro'] [data-page-title='Docket Scanner'] .ds-reference .ds-grid {
+  margin:0;
+  padding:14px;
+  align-items:stretch;
+}
+@media(max-width:600px) {
+  .pc-app[data-theme='dark-pro'] [data-page-title='Docket Scanner'] .ds-reference .ds-hero {
+    min-height:52px;
+    padding:10px 12px;
+  }
+  .pc-app[data-theme='dark-pro'] [data-page-title='Docket Scanner'] .ds-reference .ds-hero h1 {font-size:16px;}
+  .pc-app[data-theme='dark-pro'] [data-page-title='Docket Scanner'] .ds-reference .ds-grid {padding:10px;}
+}
