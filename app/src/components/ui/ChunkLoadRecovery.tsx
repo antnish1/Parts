@@ -15,6 +15,7 @@ function recoveryStorageKey(pathname: string) {
   return `${recoveryKey}:${pathname}`;
 }
 const errorReportKey = 'pc-last-route-error';
+// Route chunks are shared across the portal; do not treat this as an order-only issue.
 // Only automatically reload read-only views. Entry/edit forms keep their data and
 // present the explicit reload action instead.
 const unsafeAutoReloadRoute = new RegExp('(?:/(?:new|edit|correct|create|manage|review)(?:/|$)|/inventory/upload$|/developer/workspace$)');
@@ -66,11 +67,11 @@ export class ChunkLoadRecovery extends Component<{ children: ReactNode }, State>
       <div className="flex items-start gap-3">
         <span aria-hidden="true" className="mt-0.5 text-xl text-amber-400">!</span>
         <div className="min-w-0 flex-1">
-          <h2 className="text-sm font-semibold text-amber-300">This section is temporarily unavailable</h2>
-          <p className="mt-1 text-xs text-slate-300">The rest of Parts Connect is still available. You can reopen this section without refreshing the entire website.</p>
+          <h2 className="text-sm font-semibold text-amber-300">{isChunkError(this.state.error) ? 'This page needs the latest website files' : 'This section is temporarily unavailable'}</h2>
+          <p className="mt-1 text-xs text-slate-300">{isChunkError(this.state.error) ? 'A page file could not be loaded, often after a website update. Reload to fetch the current version. Save any unsent form details first.' : 'The rest of Parts Connect is still available. You can reopen this section without refreshing the entire website.'}</p>
           <div className="mt-3 flex flex-wrap gap-2">
-            <button type="button" className="rounded-md bg-amber-400 px-3 py-2 text-xs font-semibold text-black hover:bg-amber-300" onClick={() => this.setState({ error: null, attempts: 0, recovering: false })}>Reopen section</button>
-            {isChunkError(this.state.error) ? <button type="button" className="rounded-md border border-amber-500/50 px-3 py-2 text-xs font-semibold text-amber-200" onClick={() => location.reload()}>Reload updated page</button> : null}
+            <button type="button" className="rounded-md bg-amber-400 px-3 py-2 text-xs font-semibold text-black hover:bg-amber-300" onClick={() => this.setState({ error: null, attempts: 0, recovering: false })} disabled={isChunkError(this.state.error)}>Reopen section</button>
+            {isChunkError(this.state.error) ? <button type="button" className="rounded-md border border-amber-500/50 px-3 py-2 text-xs font-semibold text-amber-200" onClick={() => location.reload()}>Reload latest website</button> : null}
             <button type="button" className="rounded-md border border-amber-500/50 px-3 py-2 text-xs font-semibold text-amber-200" onClick={() => { try { navigator.clipboard?.writeText(sessionStorage.getItem(errorReportKey) || this.state.error?.message || 'Unknown route error'); } catch { /* clipboard may be unavailable */ } }}>Copy error details</button>
           </div>
         </div>
