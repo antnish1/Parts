@@ -1,6 +1,6 @@
 import './part-location-premium.css';
 import { FormEvent, useEffect, useMemo, useRef, useState } from 'react';
-import { Camera, MapPin, PackageCheck, Plus, RefreshCw, Search, Warehouse, X } from 'lucide-react';
+import { Camera, MapPin, PackageCheck, Plus, RefreshCw, Search, X } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../auth/useAuth';
 import { Button } from '../../components/ui/Button';
@@ -222,9 +222,20 @@ export function PartLocationFinderPage() {
 
   return (
     <PageCard eyebrow="Inventory" title="Part Location Finder" description="Find the physical storage location of a part.">
-      <div className="pc-locator-premium pc-locator-unified pc-locator-reference w-full"><header className="pc-locator-unified-header"><div className="pc-locator-header-title"><span className="pc-locator-header-icon"><Warehouse size={27} /></span><h2>Part Location Finder</h2></div><span className="pc-locator-inventory-badge">INVENTORY</span></header>
+      <div className="pc-locator-premium pc-locator-unified pc-locator-reference w-full">
+        <header className="pc-locator-unified-header">
+          <div className="pc-locator-header-title">
+            <div><h2>PART LOCATION FINDER</h2><p className="pc-locator-header-subtitle">Find parts and check Jabalpur stock availability</p></div>
+          </div>
+          {searchedPartNo && !isSearching ? (
+            <div className="pc-locator-header-actions">
+              <button type="button" onClick={() => void searchForPart(searchedPartNo)} aria-label="Refresh Jabalpur stock and locations" className="pc-locator-header-refresh"><RefreshCw className="h-4 w-4" />Refresh</button>
+              {canManage ? <Button type="button" variant="secondary" className="pc-locator-header-add" onClick={() => navigate(`/parts/location-finder/manage?partNo=${encodeURIComponent(searchedPartNo)}`)}><Plus className="h-4 w-4" />Add</Button> : null}
+            </div>
+          ) : null}
+        </header>
         <form onSubmit={handleSubmit} className="pc-locator-search">
-          <label htmlFor="part-location-search" className="mb-1 block text-[11px] font-black uppercase tracking-[0.08em] text-[#475569]">Part Number</label>
+          <label htmlFor="part-location-search" className="mb-1 block text-[11px] font-black uppercase tracking-[0.08em] text-[#475569]">Find a Part</label>
           <div className="pc-locator-input-row flex flex-wrap gap-2 sm:flex-nowrap">
             <div className="relative min-w-0 flex-1">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748b]" />
@@ -282,7 +293,7 @@ export function PartLocationFinderPage() {
             <button type="button" disabled={isSearching} onClick={() => { scanLockedRef.current = false; setScannerError(''); setScannerOpen(true); }} aria-label="Scan part barcode or QR code" title="Scan part barcode or QR code" className="pc-locator-scan inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#cbd5e1] bg-[#f8fbff] text-[#0f4c81] hover:bg-[#eef8ff] disabled:opacity-50"><Camera className="h-5 w-5" /></button>
             <Button type="submit" disabled={isSearching} className="pc-locator-submit h-10 w-full shrink-0 rounded-xl px-4 sm:w-auto">{isSearching ? 'Searching…' : 'Search'}</Button>
           </div>
-
+          <p className="pc-locator-search-hint">Search Jabalpur stock and storage locations</p>
         </form>
 
         {!searchedPartNo && !isSearching ? (
@@ -323,13 +334,10 @@ export function PartLocationFinderPage() {
             <div className="pc-locator-part-head flex flex-wrap items-start justify-between gap-3 border-b border-[#e2e8f0] p-3 sm:p-4">
               <div className="min-w-0 flex-1">
                 <p className="text-[10px] font-black uppercase tracking-[0.14em] text-[#64748b]">Verified lookup</p>
+                <img src="/abd.jpeg" alt="Warehouse part reference" className="pc-locator-verified-image" />
                 <h2 className="break-all text-lg font-black text-[#0b2a52]">{searchedPartNo}</h2>
                 <p className="mt-1 text-sm text-[#475569]">{part?.description || 'Description unavailable'}</p>
                 {part?.dnp != null ? <p className="mt-1 text-xs font-bold text-[#0f4c81]">DNP ₹{part.dnp.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</p> : null}
-              </div>
-              <div className="flex shrink-0 gap-2">
-                <button type="button" onClick={() => void searchForPart(searchedPartNo)} aria-label="Refresh Jabalpur stock and locations" className="inline-flex h-10 items-center gap-2 rounded-lg border border-[#cbd5e1] bg-white px-3 text-xs font-bold text-[#0b2a52] hover:bg-[#f1f7fd]"><RefreshCw className="h-4 w-4" /><span className="hidden sm:inline">Refresh</span></button>
-                {canManage ? <Button type="button" variant="secondary" className="rounded-lg px-3 py-2 text-xs" onClick={() => navigate(`/parts/location-finder/manage?partNo=${encodeURIComponent(searchedPartNo)}`)}><Plus className="h-4 w-4" />Add</Button> : null}
               </div>
             </div>
             <div className="pc-locator-metrics grid grid-cols-2 gap-2 p-3 sm:gap-3 sm:p-4">
