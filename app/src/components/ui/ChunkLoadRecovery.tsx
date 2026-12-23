@@ -35,13 +35,14 @@ export class ChunkLoadRecovery extends Component<{ children: ReactNode }, State>
         } catch { /* session storage may be blocked */ }
       }
     }
-    // Retry transient render failures briefly, without reloading the document or losing forms.
-    if (!chunk && this.state.attempts < 3) {
+    // Retry a transient render failure only once. Repeated retries delay the error
+    // message and cannot repair a deterministic component exception.
+    if (!chunk && this.state.attempts < 1) {
       const next = this.state.attempts + 1;
       this.setState({ recovering: true, attempts: next });
       this.timer = window.setTimeout(() => {
         this.setState({ error: null, recovering: false });
-      }, 600 * next);
+      }, 250);
     }
   }
   componentWillUnmount() { window.clearTimeout(this.timer); }
