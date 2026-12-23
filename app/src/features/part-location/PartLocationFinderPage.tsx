@@ -222,7 +222,7 @@ export function PartLocationFinderPage() {
 
   return (
     <PageCard eyebrow="Inventory" title="Part Location Finder" description="Find the physical storage location of a part.">
-      <div className="pc-locator-premium pc-locator-unified pc-locator-reference w-full">
+      <div className={`pc-locator-premium pc-locator-unified pc-locator-reference w-full ${searchedPartNo && !isSearching ? "pc-locator-has-results" : "pc-locator-idle"}`}>
         <header className="pc-locator-unified-header">
           <div className="pc-locator-header-title">
             <div><h2>PART LOCATION FINDER</h2><p className="pc-locator-header-subtitle">Find parts and check Jabalpur stock availability</p></div>
