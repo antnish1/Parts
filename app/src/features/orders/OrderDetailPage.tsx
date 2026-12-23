@@ -644,41 +644,24 @@ export function OrderDetailPage() {
         </div>
       </article>
 
-      <div className="order-detail-reference-layout">
-        <div className="order-detail-reference-left">
-          <section className="order-detail-summary rounded-lg border border-[#d9dee7] bg-white px-4 py-3">
-            <img className="order-detail-machine-image" src="/AA.jpeg" alt="JCB backhoe loader in workshop" />
-            <div className="order-detail-facts">
-              <div><span>Total Ordered Qty</span><strong>{totalQty}</strong></div>
-              <div><span>Total Value</span><strong>{formatMoney(totalValue)}</strong></div>
-              <div><span>Date</span><strong>{formatDate(order.created_at)}</strong></div>
-            </div>
-          </section>
-        </div>
-        <div className="order-detail-reference-right">
-          <section className="order-detail-summary order-detail-information rounded-lg border border-[#d9dee7] bg-white px-4 py-3">
-            <h2 className="order-detail-info-title">Order Details</h2>
-            <div className="order-detail-info-grid order-detail-info-first-row grid gap-2 text-xs">
-              {summaryRows.slice(0, 4).map((row) => (
-                <div key={row.label} className="min-w-0 border-b border-[#f1f5f9] pb-1.5">
-                  <p className="text-[10px] font-medium uppercase tracking-[0.11em] text-[#64748b]">{row.label}</p>
-                  {row.type === 'status' ? <div className="mt-1"><StatusBadge status={displayStatus} /></div> : <p className="mt-0.5 truncate text-sm font-normal text-[#0f172a]" title={summaryValue(row.value)}>{summaryValue(row.value)}</p>}
-                </div>
-              ))}
-            </div>
-            <div className="order-detail-info-grid order-detail-info-rest grid gap-2 text-xs">
-              {summaryRows.slice(4).map((row) => (
-                <div key={row.label} className="min-w-0 border-b border-[#f1f5f9] pb-1.5">
-                  <p className="text-[10px] font-medium uppercase tracking-[0.11em] text-[#64748b]">{row.label}</p>
-                  {row.type === 'status' ? <div className="mt-1"><StatusBadge status={displayStatus} /></div> : <p className="mt-0.5 truncate text-sm font-normal text-[#0f172a]" title={summaryValue(row.value)}>{summaryValue(row.value)}</p>}
-                </div>
-              ))}
-            </div>
-          </section>
-      <section id="order-comments" className="order-detail-comments mt-3 rounded-xl border border-[#d9dee7] bg-white p-3">
-        <div className="mb-2 flex flex-wrap items-center gap-2">
+      <div className="order-detail-reference-layout order-detail-ref-redesign">
+        <section className="order-detail-summary order-detail-information order-detail-stepped-card">
+          <div className="order-detail-stepped-heading"><span className="order-detail-heading-icon" aria-hidden="true">▣</span><h2 className="order-detail-info-title">Order Summary</h2><span className="order-detail-heading-stripes" aria-hidden="true" /></div>
+          <div className="order-detail-summary-totals"><span>Total Ordered Qty: <strong>{totalQty}</strong></span><span>Total Value: <strong>{formatMoney(totalValue)}</strong></span></div>
+          <div className="order-detail-info-grid order-detail-summary-grid">
+            {summaryRows.map((row) => (
+              <div key={row.label} className="order-detail-summary-field min-w-0">
+                <p className="text-[10px] font-medium uppercase">{row.label}</p>
+                {row.type === 'status' ? <div className="mt-1"><StatusBadge status={displayStatus} /></div> : <p className="mt-0.5 text-sm" title={summaryValue(row.value)}>{summaryValue(row.value)}</p>}
+              </div>
+            ))}
+          </div>
+        </section>
+      <section id="order-comments" className="order-detail-comments order-detail-stepped-card">
+        <div className="order-detail-stepped-heading mb-2 flex flex-wrap items-center gap-2"><span className="order-detail-heading-icon" aria-hidden="true">▤</span>
           <p className="text-xs font-black uppercase tracking-[0.16em] text-[#0f4c81]">Comments ({comments.length})</p>
           <button type="button" disabled={isBlockingAction} className="rounded-md border border-[#d9dee7] px-2 py-1 text-[10px] font-black text-[#0f172a]" onClick={() => setShowLogs((current) => !current)}>{showLogs ? 'Hide Logs' : 'Show Logs'}</button>
+          <span className="order-detail-heading-stripes" aria-hidden="true" />
           {attachmentMessage ? <p className="text-xs text-[#667085]">{attachmentMessage}</p> : null}
         </div>
 
@@ -723,10 +706,8 @@ export function OrderDetailPage() {
 
         {showLogs ? <div className="mt-3"><OrderActivityPanel events={events} /></div> : null}
       </section>
-        </div>
-        <div className="order-detail-reference-bottom">
-      <section className="order-detail-parts mt-3 rounded-xl border border-[#d9dee7] bg-white p-3">
-        <p className="mb-2 text-xs font-black uppercase tracking-[0.16em] text-[#0f4c81]">Part Details · {displayItems.length} {displayItems.length === 1 ? "item" : "items"}</p>
+      <section className="order-detail-parts order-detail-stepped-card">
+        <p className="order-detail-stepped-heading mb-2 text-xs font-black uppercase tracking-[0.16em] text-[#0f4c81]"><span className="order-detail-heading-icon" aria-hidden="true">🔧</span>Part Details · {displayItems.length} {displayItems.length === 1 ? "item" : "items"}<span className="order-detail-heading-stripes" aria-hidden="true" /></p>
         {inTransitQuery.isError ? <p className="mb-2 rounded-md border border-[#f2c8c8] bg-[#fff7f7] px-2.5 py-1.5 text-[11px] font-semibold text-[#b42318]">In Transit quantity could not be loaded. Refresh the page or contact Developer support.</p> : null}
         {inventoryQuery.isError ? <p className="mb-2 text-[11px] font-semibold text-[#b42318]">Current inventory could not be loaded. Refresh to retry.</p> : null}
         <div className="overflow-hidden rounded-lg border border-[#d9dee7]">
@@ -810,7 +791,6 @@ export function OrderDetailPage() {
           </div>
         </div>
       </section>
-        </div>
       </div>
 
       {selectedInTransit ? (
