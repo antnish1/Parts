@@ -129,3 +129,19 @@
 .credit-dispatch-redesign .cd-unified :is(input,select,textarea) {font-weight:500!important;}
 .credit-dispatch-redesign .cd-unified .cd-signatures :is(h2,h3,strong) {font-weight:650!important;}
 .credit-dispatch-redesign [role='dialog'] .font-black {font-weight:650!important;}
+
+/* New Credit Dispatch: four balanced customer fields on desktop.
+   Customer Name occupies one column (half its previous two-column span);
+   Sales Employee Name remains on the following row. */
+@media (min-width:1024px) {
+  .credit-dispatch-redesign .cd-unified .credit-dispatch-customer-grid {
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  }
+  .credit-dispatch-redesign .cd-unified .credit-dispatch-customer-grid > label:first-child {
+    grid-column:1 / span 1!important;
+    grid-row:auto!important;
+  }
+  .credit-dispatch-redesign .cd-unified .credit-dispatch-customer-grid > label:nth-child(5) {
+    grid-column:1 / span 1!important;
+  }
+}
