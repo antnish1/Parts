@@ -103,7 +103,7 @@ export function PortalHeader({ crumbs, name, role, branch, alerts, onSignOut, th
               <button type="button" aria-pressed={layout === 'top'} onClick={() => onLayoutChange('top')} className={`flex items-center justify-center gap-2 rounded-lg border px-2 py-2 text-xs font-semibold ${layout === 'top' ? 'border-[#6038e8] bg-violet-50 text-[#6038e8]' : 'border-slate-200 text-slate-600'}`}><PanelTop className="h-4 w-4" />Top Menu</button>
             </div>
           </div>
-          <button type="button" onClick={onSignOut} className="flex w-full items-center justify-between border-t border-slate-100 px-4 py-3 text-sm font-semibold text-red-600 hover:bg-red-50"><span>Logout</span><LogOut className="h-4 w-4" /></button>
+          <button type="button" onClick={onSignOut} className="pc-profile-logout flex w-full items-center justify-between border-t border-slate-100 px-4 py-3 text-sm font-semibold text-red-600 hover:bg-red-50"><span>Logout</span><LogOut className="h-4 w-4" /></button>
         </div>}
       </div>
     </div>
