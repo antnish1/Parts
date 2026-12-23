@@ -878,3 +878,67 @@ html body #root .pc-app section.pc-page-card[data-page-title="Pending Issue Orde
 }
 
 
+
+
+/* Installation list: compact single-row header controls. */
+html body #root .pc-page-card[data-page-title="Engine Installation Management"] > .pc-page-heading {
+  display:flex!important;
+  align-items:center!important;
+  gap:12px!important;
+  flex-wrap:nowrap;
+}
+html body #root .pc-page-card[data-page-title="Engine Installation Management"] > .pc-page-heading > .pc-page-title {
+  flex:0 0 auto;
+  white-space:nowrap;
+  font-size:clamp(12px,1vw,17px)!important;
+  letter-spacing:0!important;
+}
+html body #root .pc-page-card[data-page-title="Engine Installation Management"] .pc-page-header-leading {
+  flex:1 1 auto;
+  min-width:0;
+  max-width:none;
+}
+html body #root .pc-page-card[data-page-title="Engine Installation Management"] .installation-header-controls {
+  width:100%;
+  min-width:0;
+}
+html body #root .pc-page-card[data-page-title="Engine Installation Management"] .installation-header-search {
+  flex:0 1 270px;
+  width:min(270px,30vw);
+  min-width:130px;
+}
+html body #root .pc-page-card[data-page-title="Engine Installation Management"] .installation-header-tabs {
+  flex:1 1 auto;
+  min-width:0;
+  scrollbar-width:thin;
+}
+html body #root .pc-page-card[data-page-title="Engine Installation Management"] .installation-header-add {
+  white-space:nowrap;
+}
+html body #root .pc-page-card[data-page-title="Engine Installation Management"] > .pc-page-heading .pc-page-eyebrow {
+  display:none!important;
+}
+@media(max-width:1100px) {
+  html body #root .pc-page-card[data-page-title="Engine Installation Management"] > .pc-page-heading {
+    flex-wrap:wrap!important;
+  }
+  html body #root .pc-page-card[data-page-title="Engine Installation Management"] .pc-page-header-leading {
+    flex-basis:100%;
+    order:3;
+  }
+  html body #root .pc-page-card[data-page-title="Engine Installation Management"] .installation-header-search {
+    width:min(270px,30vw);
+  }
+}
+@media(max-width:600px) {
+  html body #root .pc-page-card[data-page-title="Engine Installation Management"] .installation-header-controls {
+    flex-wrap:wrap;
+  }
+  html body #root .pc-page-card[data-page-title="Engine Installation Management"] .installation-header-search {
+    flex:1 1 100%;
+    width:100%;
+  }
+  html body #root .pc-page-card[data-page-title="Engine Installation Management"] .installation-header-tabs {
+    flex:1 1 100%;
+  }
+}
