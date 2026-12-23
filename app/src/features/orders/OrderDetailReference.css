@@ -719,3 +719,31 @@ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-
    top:18px!important;
  }
 }
+
+/* Order Details: compact single-row hero and readable section titles. */
+@media screen {
+ html body #root .pc-page-card[data-page-title="Order Detail"] > .pc-page-heading {
+   min-height:68px!important;
+   height:auto!important;
+   padding:8px 14px!important;
+   gap:8px!important;
+   align-items:center!important;
+ }
+ html body #root .pc-page-card[data-page-title="Order Detail"] > .pc-page-heading .pc-page-title {
+   margin:0!important;
+ }
+ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-stepped-heading .order-detail-info-title,
+ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-comments .order-detail-stepped-heading > p,
+ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts .order-detail-stepped-heading > h2,
+ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts .order-detail-stepped-heading > p {
+   font-size:16px!important;
+   font-weight:700!important;
+   line-height:1.25!important;
+   letter-spacing:0!important;
+   text-transform:none!important;
+   color:#f5f1e9!important;
+ }
+ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-stepped-heading {
+   align-items:center!important;
+ }
+}
