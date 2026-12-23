@@ -187,3 +187,26 @@
     border-radius: 9999px !important;
   }
 }
+
+
+/* Keep profile dropdown Logout legible in both themes, overriding header button colors. */
+.pc-app[data-theme] .pc-desktop-header button.pc-profile-logout,
+.pc-app[data-theme] .pc-mobile-header button.pc-profile-logout {
+  color: #ef4444 !important;
+  -webkit-text-fill-color: #ef4444 !important;
+}
+.pc-app[data-theme] .pc-desktop-header button.pc-profile-logout svg,
+.pc-app[data-theme] .pc-mobile-header button.pc-profile-logout svg {
+  color: #ef4444 !important;
+  stroke: currentColor;
+}
+.pc-app[data-theme] .pc-desktop-header button.pc-profile-logout:hover,
+.pc-app[data-theme] .pc-mobile-header button.pc-profile-logout:hover {
+  background-color: rgba(239, 68, 68, .1) !important;
+  color: #f87171 !important;
+  -webkit-text-fill-color: #f87171 !important;
+}
+.pc-app[data-theme] .pc-desktop-header button.pc-profile-logout:hover svg,
+.pc-app[data-theme] .pc-mobile-header button.pc-profile-logout:hover svg {
+  color: #f87171 !important;
+}
