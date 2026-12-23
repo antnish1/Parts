@@ -649,7 +649,7 @@ export function OrderDetailPage() {
             ))}
           </div>
         </section>
-      <section id="order-comments" className="order-detail-comments order-detail-stepped-card">
+      <section id="order-comments" className={`order-detail-comments order-detail-stepped-card${showLogs ? ' order-detail-logs-open' : ''}`}>
           <svg className="order-detail-card-outline" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1000 200"><path d="M 10 1 H 205 L 229 23 H 990 Q 999 23 999 32 V 190 Q 999 199 990 199 H 10 Q 1 199 1 190 V 10 Q 1 1 10 1 Z" /></svg>
         <div className="order-detail-stepped-heading mb-2 flex flex-wrap items-center gap-2"><span className="order-detail-heading-icon" aria-hidden="true">▤</span>
           <p className="text-xs font-black uppercase tracking-[0.16em] text-[#0f4c81]">Comments ({comments.length})</p>
@@ -658,7 +658,7 @@ export function OrderDetailPage() {
           {attachmentMessage ? <p className="text-xs text-[#667085]">{attachmentMessage}</p> : null}
         </div>
 
-        <form onSubmit={handleCommentSubmit} className="no-print mb-2 flex flex-col gap-2 md:flex-row md:items-center">
+        <form onSubmit={handleCommentSubmit} className="order-detail-comment-composer no-print mb-2 flex flex-col gap-2 md:flex-row md:items-center">
           <input className="h-9 flex-1 rounded-md border border-[#d9dee7] bg-white px-3 text-xs text-[#0f172a] outline-none focus:border-[#82C8E5]" placeholder="Add comment for this order" value={commentText} onChange={(event) => setCommentText(event.target.value)} disabled={isBlockingAction} />
           <label className="inline-flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-md border border-[#d9dee7] bg-white px-3 text-xs font-black text-[#0f4c81] hover:bg-[#f8fbff]">
             <Paperclip className="h-3.5 w-3.5" />
