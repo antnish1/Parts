@@ -1302,3 +1302,34 @@ html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order sta
   outline:2px solid #eab308 !important;
   outline-offset:-2px !important;
 }
+
+/* Track Orders: remove the redundant outer PageCard frame, retaining table/pagination. */
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"].pc-page-card {
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  background:transparent !important;
+  padding:0 !important;
+  margin:0 !important;
+}
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] > .pc-page-body {
+  margin-top:0 !important;
+}
+/* Keep the date filter immediately beside search instead of at the far right. */
+@media (min-width:1101px) {
+  html body #root .pc-app[data-theme] .track-reference > div:has(> .track-date-filter) {
+    grid-template-columns:max-content minmax(200px,330px) minmax(145px,190px) minmax(0,1fr) !important;
+    justify-content:start !important;
+  }
+  html body #root .pc-app[data-theme] .track-reference > div:has(> .track-date-filter) > .track-date-filter {
+    grid-column:3 !important;
+    justify-self:start !important;
+  }
+  html body #root .pc-app[data-theme] .track-reference > div:has(> .track-date-filter) > select {
+    grid-column:4 !important;
+  }
+  html body #root .pc-app[data-theme] .track-reference .track-orders-inline-header .track-orders-inline-date {
+    margin-left:0 !important;
+    margin-right:auto !important;
+  }
+}
