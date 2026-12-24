@@ -552,10 +552,10 @@ export function OrderDetailPage() {
       {canProcess ? <button type="button" className="order-detail-process" disabled={isBlockingAction} onClick={() => void runProcessAction()}>{busyAction === 'process' ? 'Processing' : 'Process'}</button> : null}
       {canApprove ? <button type="button" className="order-detail-reject" disabled={isBlockingAction} onClick={() => void runApprovalAction('reject')}>Reject</button> : null}
       {(role === 'manager' || role === 'director' || role === 'developer') ? <button type="button" className="order-detail-correct" disabled={isBlockingAction} onClick={() => navigate(`/orders/${orderId}/correct`)}><Pencil className="h-4 w-4" /> Correct Data</button> : null}
-      <button type="button" disabled={isBlockingAction} onClick={downloadOrderWorkbook}>Download</button>
-      <button type="button" disabled={isBlockingAction} onClick={() => window.print()}>Print</button>
-      <button type="button" disabled={isBlockingAction} onClick={() => document.getElementById('order-comments')?.scrollIntoView({ behavior: 'smooth' })}>Comment</button>
-      <button type="button" disabled={isBlockingAction} onClick={() => navigate(-1)}>Back</button>
+      <button type="button" disabled={isBlockingAction} className="order-detail-download" onClick={downloadOrderWorkbook}>Download</button>
+      <button type="button" disabled={isBlockingAction} className="order-detail-print" onClick={() => window.print()}>Print</button>
+      <button type="button" disabled={isBlockingAction} className="order-detail-comment" onClick={() => document.getElementById('order-comments')?.scrollIntoView({ behavior: 'smooth' })}>Comment</button>
+      <button type="button" disabled={isBlockingAction} className="order-detail-back" onClick={() => navigate(-1)}>Back</button>
     </div>}>
       <BlockingActionOverlay show={isBlockingAction} label={blockingLabel} />
 
