@@ -217,9 +217,9 @@ export function InstallationInvoicePage() {
       <button type="button" onClick={() => { setMessage(''); setExpanded(true); }} className="inline-flex h-9 shrink-0 items-center gap-2 rounded-md bg-[#facc15] px-4 text-xs font-semibold text-[#111111] hover:bg-[#eab308]"><Plus aria-hidden="true" className="h-4 w-4 shrink-0 !text-[#111111]" color="#111111" strokeWidth={2.75} />Add</button>
     </>}>
     {expanded ? createPortal(<div className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/75 p-4" onMouseDown={(event) => { if (event.target === event.currentTarget && !saveMutation.isPending) setExpanded(false); }}>
-      <section role="dialog" aria-modal="true" aria-labelledby="invoice-dialog-title" className="max-h-[90vh] w-full max-w-[850px] overflow-y-auto rounded-xl border border-[#3f3f46] bg-[#000000] p-5 text-white shadow-2xl">
+      <section role="dialog" aria-modal="true" aria-labelledby="invoice-dialog-title" className="max-h-[90vh] w-full max-w-[750px] overflow-y-auto rounded-xl border border-[#3f3f46] bg-[#000000] p-5 text-white shadow-2xl">
       <div className="flex items-center justify-between gap-3"><h3 id="invoice-dialog-title" className="text-base font-semibold">Add Invoice</h3><button type="button" aria-label="Close Add Invoice" disabled={saveMutation.isPending} onClick={() => setExpanded(false)} className="rounded-md p-1 text-white hover:bg-[#333]"><X className="h-5 w-5" /></button></div>
-      <div className="mt-3 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
+      <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         <label className="text-xs font-semibold text-[#d1d5db]">Date *
           <input type="date" value={invoiceDate} onChange={(e) => setInvoiceDate(e.target.value)} className="mt-1 h-10 w-full rounded-md border border-[#52525b] bg-[#181818] px-3 text-sm text-white" />
         </label>
