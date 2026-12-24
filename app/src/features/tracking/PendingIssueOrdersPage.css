@@ -196,3 +196,39 @@
 .pc-app [data-page-title="Pending Issue Orders"] [data-pending-issue-pagination] button {
   min-height:26px;
 }
+
+/* Pending Issue: distribute up to 15 records across the available desktop viewport.
+   The pager stays at the bottom; shorter filtered pages remain naturally readable. */
+@media screen and (min-width:1024px) {
+  html body #root .pc-app[data-theme] .pc-content [data-page-title="Pending Issue Orders"] [data-testid="unified-issue-table"] {
+    flex:1 1 auto!important;
+    height:auto!important;
+    min-height:0!important;
+    display:flex!important;
+    flex-direction:column!important;
+  }
+  html body #root .pc-app[data-theme] .pc-content [data-page-title="Pending Issue Orders"] [data-testid="unified-issue-table"] > div:first-child {
+    flex:1 1 auto!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    overflow:auto!important;
+    display:flex;
+    flex-direction:column;
+  }
+  html body #root .pc-app[data-theme] .pc-content [data-page-title="Pending Issue Orders"] table.pending-issue-records {
+    flex:1 0 auto;
+    height:100%!important;
+    min-height:0!important;
+  }
+  html body #root .pc-app[data-theme] .pc-content [data-page-title="Pending Issue Orders"] table.pending-issue-records tbody {
+    height:auto!important;
+  }
+  html body #root .pc-app[data-theme] .pc-content [data-page-title="Pending Issue Orders"] table.pending-issue-records tbody tr {
+    height:max(46px, calc((100dvh - 370px) / 15));
+  }
+  html body #root .pc-app[data-theme] .pc-content [data-page-title="Pending Issue Orders"] [data-pending-issue-pagination] {
+    flex:0 0 auto!important;
+    margin-top:auto!important;
+  }
+}
