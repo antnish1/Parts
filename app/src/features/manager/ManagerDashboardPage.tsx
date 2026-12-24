@@ -1,6 +1,6 @@
 import './manager-inventory-unified.css';
 import { TablePagination } from '../../components/tables/TablePagination';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { PageCard } from '../../components/ui/PageCard';
 import { getLatestInventoryReportDate, getManagerInventoryLookup, getManagerInventoryTransactions } from '../../services/managerInventory.service';
@@ -31,26 +31,24 @@ export function ManagerDashboardPage() {
   const [inventorySearch, setInventorySearch] = useState('');
   const [inventoryPage, setInventoryPage] = useState(1);
   const [movementPage, setMovementPage] = useState(1);
-  const [inventoryBranch, setInventoryBranch] = useState('all');
-  const [inventoryDate, setInventoryDate] = useState('');
 
   const latestDateQuery = useQuery({
     queryKey: ['manager-inventory-latest-date'],
     queryFn: getLatestInventoryReportDate,
   });
 
-  const effectiveInventoryDate = inventoryDate || latestDateQuery.data || '';
+  const effectiveInventoryDate = latestDateQuery.data || '';
   const hasInventorySearch = inventorySearch.trim().length > 0;
 
   const inventoryQuery = useQuery({
-    queryKey: ['manager-inventory', inventorySearch, inventoryBranch, effectiveInventoryDate],
-    queryFn: () => getManagerInventoryLookup(inventorySearch, inventoryBranch, effectiveInventoryDate),
+    queryKey: ['manager-inventory', inventorySearch, 'all', effectiveInventoryDate],
+    queryFn: () => getManagerInventoryLookup(inventorySearch, 'all', effectiveInventoryDate),
     enabled: hasInventorySearch,
   });
 
   const txnQuery = useQuery({
-    queryKey: ['manager-inventory-txn', inventorySearch, inventoryBranch, effectiveInventoryDate],
-    queryFn: () => getManagerInventoryTransactions(inventorySearch, inventoryBranch, effectiveInventoryDate),
+    queryKey: ['manager-inventory-txn', inventorySearch, 'all', effectiveInventoryDate],
+    queryFn: () => getManagerInventoryTransactions(inventorySearch, 'all', effectiveInventoryDate),
     enabled: hasInventorySearch,
   });
 
@@ -60,17 +58,7 @@ export function ManagerDashboardPage() {
   const txnPage = Math.min(movementPage, Math.max(1, Math.ceil(txnRows.length / 15)));
   const pagedInventory = inventoryRows.slice((invPage - 1) * 15, invPage * 15);
   const pagedMovements = txnRows.slice((txnPage - 1) * 15, txnPage * 15);
-  useEffect(() => { setInventoryPage(1); setMovementPage(1); }, [inventorySearch, inventoryBranch, inventoryDate]);
-  const inventoryBranches = useMemo(() => {
-    const map = new Map<string, string>();
-    inventoryRows.forEach((row) => {
-      const key = row.branch_key || row.branch_code;
-      if (!key) return;
-      map.set(key, row.branch_name ? `${row.branch_name} (${row.branch_code})` : key);
-    });
-    return [...map.entries()].sort((a, b) => a[0].localeCompare(b[0]));
-  }, [inventoryRows]);
-
+  useEffect(() => { setInventoryPage(1); setMovementPage(1); }, [inventorySearch]);
   function exportInventory() {
     downloadCsv(
       `manager-inventory-${effectiveInventoryDate || 'latest'}.csv`,
@@ -90,7 +78,7 @@ export function ManagerDashboardPage() {
   return (
     <PageCard eyebrow="" title="Inventory" description="Search inventory position by part number."
       headerLeadingAction={<div className="inventory-header-search"><input aria-label="Search inventory part number" className="rounded-md border border-[#504527] bg-[#111111] px-3 py-2 text-xs text-white outline-none focus:border-[#ffd229]" placeholder="Enter part no to view inventory position" value={inventorySearch} onChange={(event) => setInventorySearch(event.target.value)} /></div>}
-      headerAction={<div className="inventory-header-filters"><input aria-label="Inventory report date" type="date" className="rounded-md border border-[#4a422e] bg-[#111111] px-2.5 py-1.5 text-xs text-white outline-none focus:border-[#ffd229]" value={inventoryDate} onChange={(event) => setInventoryDate(event.target.value)} /><select aria-label="Inventory branch" className="rounded-md border border-[#4a422e] bg-[#111111] px-2.5 py-1.5 text-xs text-white outline-none focus:border-[#ffd229]" value={inventoryBranch} onChange={(event) => setInventoryBranch(event.target.value)}><option value="all">All Branches</option>{inventoryBranches.map(([branchKey, label]) => <option key={branchKey} value={branchKey}>{label}</option>)}</select></div>}>
+      >
       <div className="inventory-unified-content min-h-[calc(100dvh-190px)] bg-black px-0 py-3 text-white">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <p className="text-xs font-black uppercase tracking-[0.12em] text-[#ffd229]">Inventory Position • {effectiveInventoryDate || 'Latest date not found'}</p>
