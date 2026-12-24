@@ -33,6 +33,18 @@
   html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities .order-detail-correct svg {
     width:14px;height:14px;flex-shrink:0;
   }
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities .order-detail-process-reference {
+    width:170px !important;height:32px !important;min-height:32px !important;box-sizing:border-box !important;
+    border:1px solid #62666e !important;border-radius:8px !important;
+    padding:0 10px !important;background:#181a1e !important;color:#fff !important;font-size:12px !important;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities .order-detail-process {
+    display:inline-flex !important;align-items:center !important;justify-content:center !important;
+    height:32px !important;min-height:32px !important;box-sizing:border-box !important;
+    padding:6px 12px !important;border-radius:999px !important;
+    background:#24262b !important;border:1px solid #5b5d63 !important;color:#fff !important;
+    font-size:12px !important;font-weight:650 !important;
+  }
   html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities button:hover:not(:disabled) {
     background:#303238;border-color:#a1a1aa;
   }
