@@ -326,3 +326,50 @@
   --tw-ring-shadow:0 0 #0000!important;
   --tw-ring-offset-shadow:0 0 #0000!important;
 }
+
+/* Single-frame picker: input owns the only visible border, icon overlays inside it.
+   This avoids wrapper + input double borders regardless of global focus styles. */
+.credit-dispatch-redesign .cd-unified .credit-dispatch-customer-grid .cd-customer-search-field{
+ position:relative!important;
+ display:block!important;
+ padding:0!important;
+ gap:0!important;
+ border:0!important;
+ background:transparent!important;
+ box-shadow:none!important;
+ outline:0!important;
+}
+.credit-dispatch-redesign .cd-unified .credit-dispatch-customer-grid .cd-customer-search-field:focus-within{
+ border:0!important;
+ box-shadow:none!important;
+ outline:0!important;
+}
+.credit-dispatch-redesign .cd-unified .credit-dispatch-customer-grid .cd-customer-search-field .cd-customer-search-icon{
+ position:absolute!important;
+ left:12px!important;
+ top:50%!important;
+ transform:translateY(-50%)!important;
+ z-index:1!important;
+ pointer-events:none!important;
+}
+.credit-dispatch-redesign .cd-unified .credit-dispatch-customer-grid .cd-customer-search-field > input.cd-customer-search-input,
+.credit-dispatch-redesign .cd-unified .credit-dispatch-customer-grid .cd-customer-search-field > input.cd-customer-search-input:focus,
+.credit-dispatch-redesign .cd-unified .credit-dispatch-customer-grid .cd-customer-search-field > input.cd-customer-search-input:focus-visible{
+ display:block!important;
+ box-sizing:border-box!important;
+ width:100%!important;
+ height:40px!important;
+ padding:0 12px 0 38px!important;
+ border:1px solid #454545!important;
+ border-radius:7px!important;
+ outline:0!important;
+ box-shadow:none!important;
+ background:#151515!important;
+ appearance:none!important;
+ --tw-ring-shadow:0 0 #0000!important;
+ --tw-ring-offset-shadow:0 0 #0000!important;
+}
+.credit-dispatch-redesign .cd-unified .credit-dispatch-customer-grid .cd-customer-search-field > input.cd-customer-search-input:focus,
+.credit-dispatch-redesign .cd-unified .credit-dispatch-customer-grid .cd-customer-search-field > input.cd-customer-search-input:focus-visible{
+ border-color:#e9ad24!important;
+}
