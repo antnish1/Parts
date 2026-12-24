@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
-import { FileText, Plus, Search, Upload, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, FileText, Plus, Search, Upload, X } from 'lucide-react';
 import { PageCard } from '../../components/ui/PageCard';
 import {
   createInstallationInvoice,
@@ -15,6 +15,7 @@ import {
 
 const today = new Date().toISOString().slice(0, 10);
 const norm = (value: string) => value.trim().toUpperCase();
+const PAGE_SIZE = 15;
 
 export function InstallationInvoicePage() {
   const navigate = useNavigate();
@@ -33,6 +34,7 @@ export function InstallationInvoicePage() {
   const [partLoading, setPartLoading] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [search, setSearch] = useState('');
+  const [page, setPage] = useState(1);
   const [invoiceFilter, setInvoiceFilter] = useState<'all' | 'ENGINE' | 'ROCK_BREAKER' | 'pending'>('all');
   const [message, setMessage] = useState('');
 
@@ -128,12 +130,30 @@ export function InstallationInvoicePage() {
     return () => document.removeEventListener('keydown', onKeyDown);
   }, [expanded, saveMutation.isPending]);
 
+  const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const currentPage = Math.min(page, pageCount);
+  const firstRecord = filtered.length ? (currentPage - 1) * PAGE_SIZE + 1 : 0;
+  const lastRecord = Math.min(currentPage * PAGE_SIZE, filtered.length);
+  const pageRows = filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
+
   const dropdown = inputRef.current?.getBoundingClientRect();
 
-  return <PageCard eyebrow="" title="Invoice" description=""
+  return <div className="invoice-page-header-fix"><style>{`
+    .invoice-page-header-fix .pc-page-card > header.pc-page-heading {
+      border-bottom: 1px solid #555555 !important;
+      border-bottom-color: #555555 !important;
+    }
+    .invoice-page-header-fix .pc-page-card > header.pc-page-heading::before,
+    .invoice-page-header-fix .pc-page-card > header.pc-page-heading::after {
+      border-bottom-color: #555555 !important;
+    }
+    .invoice-page-header-fix .pc-page-card > header.pc-page-heading button svg {
+      flex-shrink: 0;
+    }
+  `}</style><PageCard eyebrow="" title="Invoice" description=""
     headerLeadingAction={<label className="relative block w-full min-w-0 max-w-[340px] lg:w-[340px]">
       <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#facc15]" />
-      <input value={search} onChange={(e) => setSearch(e.target.value)} aria-label="Search invoices" placeholder="Search Serial" className="h-9 w-full rounded-md border border-[#facc15] bg-[#151515] pl-9 pr-3 text-xs text-white outline-none focus:border-[#facc15] focus:ring-0" />
+      <input value={search} onChange={(e) => { setSearch(e.target.value); setPage(1); }} aria-label="Search invoices" placeholder="Search Serial" className="h-9 w-full rounded-md border border-[#facc15] bg-[#151515] pl-9 pr-3 text-xs text-white outline-none focus:border-[#facc15] focus:ring-0" />
     </label>}
     headerAction={<>
       <nav aria-label="Invoice filters" className="flex flex-wrap items-center gap-x-4 gap-y-1">
@@ -143,13 +163,13 @@ export function InstallationInvoicePage() {
           ['ROCK_BREAKER', 'ROCK BREAKERS', invoices.data?.filter(row => row.equipment_type === 'ROCK_BREAKER').length],
           ['pending', 'PENDING REGISTER', invoices.data?.filter(row => !row.installation_id).length],
         ] as const).map(([value, label, count]) => (
-          <button key={value} type="button" onClick={() => setInvoiceFilter(value)} aria-current={invoiceFilter === value ? 'true' : undefined}
+          <button key={value} type="button" onClick={() => { setInvoiceFilter(value); setPage(1); }} aria-current={invoiceFilter === value ? 'true' : undefined}
             className={'relative whitespace-nowrap border-0 bg-transparent px-0 py-2 text-[10px] font-semibold uppercase tracking-wide shadow-none hover:text-[#facc15] ' + (invoiceFilter === value ? 'text-[#facc15] after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-[#facc15]' : 'text-[#e5e5e5]')}>
             {label} <span className="text-[#facc15]">{invoices.isError ? '—' : count ?? '—'}</span>
           </button>
         ))}
       </nav>
-      <button type="button" onClick={() => { setMessage(''); setExpanded(true); }} className="inline-flex h-9 shrink-0 items-center gap-2 rounded-md bg-[#facc15] px-4 text-xs font-semibold text-[#111111] hover:bg-[#eab308]"><Plus className="h-4 w-4" />Add</button>
+      <button type="button" onClick={() => { setMessage(''); setExpanded(true); }} className="inline-flex h-9 shrink-0 items-center gap-2 rounded-md bg-[#facc15] px-4 text-xs font-semibold text-[#111111] hover:bg-[#eab308]"><Plus aria-hidden="true" className="h-4 w-4 shrink-0 !text-[#111111]" color="#111111" strokeWidth={2.75} />Add</button>
     </>}>
     {expanded ? createPortal(<div className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/75 p-4" onMouseDown={(event) => { if (event.target === event.currentTarget && !saveMutation.isPending) setExpanded(false); }}>
       <section role="dialog" aria-modal="true" aria-labelledby="invoice-dialog-title" className="max-h-[90vh] w-full max-w-[850px] overflow-y-auto rounded-xl border border-[#b68d24] bg-[#151515] p-5 text-white shadow-2xl">
@@ -210,7 +230,7 @@ export function InstallationInvoicePage() {
     <section className="mt-3 overflow-hidden rounded-xl border border-[#d8e0ea] bg-white">
       {invoices.isLoading ? <p className="p-5 text-center text-xs text-[#64748b]">Loading invoice details…</p> : invoices.error ? <p className="p-5 text-center text-xs text-red-700">Could not load invoice details.</p> : <div className="overflow-x-auto"><table className="w-full min-w-[980px] text-left text-xs">
         <thead className="bg-[#eaf0f6] text-[10px] uppercase text-[#334155]"><tr><th className="px-3 py-1.5">Date</th><th className="px-3 py-1.5">JCB Invoice No.</th><th className="px-3 py-1.5">Part No.</th><th className="px-3 py-1.5">Type</th><th className="px-3 py-1.5">Serial No.</th><th className="px-3 py-1.5">DBMS No.</th><th className="px-3 py-1.5">JCB Invoice</th><th className="px-3 py-1.5 text-right">Action</th></tr></thead>
-        <tbody>{filtered.map((row) => <tr key={row.id} className="border-b last:border-0">
+        <tbody>{pageRows.map((row) => <tr key={row.id} className="border-b last:border-0">
           <td className="px-3 py-1.5">{new Date(row.invoice_date).toLocaleDateString('en-IN')}</td>
           <td className="px-3 py-1.5 font-semibold text-[#0f172a]">{row.jcb_invoice_no}</td>
           <td className="px-3 py-1.5 font-semibold text-[#075fb8]">{row.part_no}</td>
@@ -221,6 +241,17 @@ export function InstallationInvoicePage() {
           <td className="px-3 py-1.5 text-right">{row.installation_id ? <button type="button" onClick={() => navigate(`/installations/${row.installation_id}`)} className="h-8 rounded-md border border-[#b9cee2] bg-[#eef7ff] px-3 text-[11px] font-semibold text-[#0b4d8a]">Registered</button> : <button type="button" onClick={() => navigate('/installations/new', { state: { sourceInvoiceId: row.id } })} className="h-7 rounded-md border border-[#facc15] bg-[#222222] px-3 text-[11px] font-semibold text-[#facc15] hover:bg-[#333333]">Register</button>}</td>
         </tr>)}</tbody>
       </table>{filtered.length === 0 ? <p className="p-5 text-center text-xs text-[#64748b]">No invoice details found.</p> : null}</div>}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#555555] px-3 py-2.5 text-xs text-[#334155]">
+        <span>Showing {firstRecord}–{lastRecord} of {filtered.length} records</span>
+        <nav aria-label="Invoice table pagination" className="flex items-center gap-1">
+          <button type="button" aria-label="Previous page" disabled={currentPage === 1} onClick={() => setPage(currentPage - 1)} className="inline-flex h-8 w-8 items-center justify-center rounded border border-[#555555] bg-[#222222] text-white disabled:cursor-not-allowed disabled:opacity-35"><ChevronLeft className="h-4 w-4" /></button>
+          {Array.from({ length: pageCount }, (_, index) => index + 1).filter((number) => pageCount <= 7 || number === 1 || number === pageCount || Math.abs(number - currentPage) <= 1).map((number) => (
+            <button key={number} type="button" aria-label={`Page ${number}`} aria-current={currentPage === number ? 'page' : undefined} onClick={() => setPage(number)}
+              className={`h-8 min-w-8 rounded px-2 text-xs font-semibold ${currentPage === number ? 'bg-[#facc15] text-[#111111]' : 'border border-[#555555] bg-[#222222] text-white hover:border-[#facc15]'}`}>{number}</button>
+          ))}
+          <button type="button" aria-label="Next page" disabled={currentPage === pageCount} onClick={() => setPage(currentPage + 1)} className="inline-flex h-8 w-8 items-center justify-center rounded border border-[#555555] bg-[#222222] text-white disabled:cursor-not-allowed disabled:opacity-35"><ChevronRight className="h-4 w-4" /></button>
+        </nav>
+      </div>
     </section>
-  </PageCard>;
+  </PageCard></div>;
 }
