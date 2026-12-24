@@ -53,3 +53,51 @@
 @media(max-width:700px){
  .installation-info-rows .installation-grid-cols-1{grid-template-columns:1fr}
 }
+
+/* Unified official installation file and distinct document actions. */
+.installation-unified-card{
+  overflow:hidden;
+  border:1px solid #b99b39;
+  border-radius:12px;
+  background:#14191f;
+}
+.installation-unified-card .installation-detail-header{
+  margin:0;
+  border:0;
+  border-bottom:1px solid #777;
+  border-radius:0;
+}
+.installation-unified-card .installation-file-panel{
+  margin:0;
+  border:0;
+  border-radius:0;
+  overflow:hidden;
+}
+.installation-document-actions .installation-preview-button{
+  border:1px solid #d4af37;
+  background:transparent;
+  color:#ffd21f;
+  transition:background .18s ease,color .18s ease,border-color .18s ease;
+}
+.installation-document-actions .installation-preview-button:hover,
+.installation-document-actions .installation-preview-button:focus-visible{
+  border-color:#ffd21f;
+  background:#ffd21f;
+  color:#000;
+}
+.installation-document-actions .installation-download-button{
+  border:1px solid #22c55e;
+  background:transparent;
+  color:#22c55e;
+  transition:background .18s ease,color .18s ease,border-color .18s ease;
+}
+.installation-document-actions .installation-download-button:hover,
+.installation-document-actions .installation-download-button:focus-visible{
+  border-color:#22c55e;
+  background:#22c55e;
+  color:#000;
+}
+.installation-report-button:hover{
+  border-color:#d9a900;
+  background:#d9a900;
+}
