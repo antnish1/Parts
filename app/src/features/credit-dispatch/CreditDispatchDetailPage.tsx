@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useAuth } from '../../auth/useAuth';
 import { supabase } from '../../lib/supabase';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { MessageSquarePlus, Printer, X, FileText, Wallet, Clock3 } from 'lucide-react';
+import { MessageSquarePlus, Printer, X, FileText } from 'lucide-react';
 import { Button } from '../../components/ui/Button';
 import './CreditDispatchDetailPremium.css';
 import { formatMoney } from '../../services/creditDispatch.service';
@@ -68,16 +68,16 @@ export function CreditDispatchDetailPage() {
   if (query.isLoading) return <div className="rounded-3xl bg-white p-6 font-bold text-slate-600">Loading...</div>;
   if (query.error || !query.data) return <div className="rounded-3xl bg-red-50 p-6 font-bold text-red-700">Unable to load record.</div>;
 
-  const { dispatch, payments, events, customerSignatureUrl, issuerSignatureUrl } = query.data;
+  const { dispatch, payments, customerSignatureUrl, issuerSignatureUrl } = query.data;
   const sameBranch = (value: string) => value.toUpperCase().replace(/[^A-Z0-9]/g, '');
   const canComment = Boolean(profile && (profile.role !== 'branch' || sameBranch(dispatch.branch) === sameBranch(profile.branch) || crossBranchCommentGrant.data === true));
 
   return (
-    <div className="cdd-shell w-full space-y-3 pb-12 print:max-w-none print:space-y-0 print:pb-0">
+    <div className="cdd-shell w-full space-y-3 pb-0 print:max-w-none print:space-y-0 print:pb-0">
       <style>{'@media print { @page { size: A4; margin: 10mm; } html, body { background: white !important; } }'}</style>
       <section className="cdd-document print:border-none print:p-0 print:shadow-none">
         <div className="cdd-document-header print:pb-2">
-          <div className="cdd-document-identity"><div className="cdd-document-icon print:hidden"><FileText size={20}/></div><div><p className="cdd-eyebrow print:text-[9px]">FRONTIER COMMERCIAL VEHICLE PVT. LTD.</p><h1 className="cdd-heading print:text-lg">Credit Dispatch Slip</h1><p className="cdd-document-number">{dispatch.dispatch_no ?? 'Pending No.'}</p></div></div>
+          <div className="cdd-document-identity"><div className="cdd-document-icon print:hidden"><FileText size={20}/></div><h1 className="cdd-heading print:text-lg">Credit Dispatch Slip</h1><span className="cdd-document-number">{dispatch.dispatch_no ?? 'Pending No.'}</span><span className="cdd-eyebrow print:text-[9px]">FRONTIER COMMERCIAL VEHICLE PVT. LTD.</span></div>
           <div className="cdd-toolbar-actions flex items-center gap-2 print:hidden">{canComment ? <Button type="button" variant="secondary" onClick={openComment}><MessageSquarePlus className="h-4 w-4"/>Add Comment</Button> : null}<Button type="button" onClick={() => window.print()}><Printer className="h-4 w-4"/>Print / PDF</Button></div>
         </div>
         <div className="cdd-progress print:hidden" aria-label={`Approval progress: ${dispatch.approval_status}`}>
@@ -95,14 +95,14 @@ export function CreditDispatchDetailPage() {
         {dispatch.remarks ? <div className="cdd-remarks print:mt-2"><p className="cdd-label">Remarks</p><p>{dispatch.remarks}</p></div> : null}
         <div className="cdd-bottom-grid">
           <div className="cdd-bottom-signatures"><h2 className="cdd-section-title">SIGNATURES</h2><div className="cdd-signature-grid grid grid-cols-2 gap-2 print:gap-1.5"><SignatureBox label="Customer Signature" url={customerSignatureUrl}/><SignatureBox label="Issuing Official Signature" url={issuerSignatureUrl}/></div><div className="cdd-approved"><Box label="Approved At" value={dispatch.approved_at ? formatDateTime(dispatch.approved_at) : '-'}/></div></div>
-          <div className="cdd-bottom-activity print:hidden"><h2 className="cdd-section-title">PAYMENTS & ACTIVITY</h2><h3 className="cdd-subtitle"><Wallet size={14}/>Payments</h3><div className="cdd-activity-list">{payments.length === 0 ? <p>No payments recorded.</p> : payments.map(payment => <div key={payment.id} className="cdd-activity-item">{payment.received_date} • {payment.payment_mode} • {formatMoney(payment.received_amount)} • {payment.reference_no || '-'}</div>)}</div><h3 className="cdd-subtitle"><Clock3 size={14}/>Activity timeline</h3><div className="cdd-events">{events.length === 0 ? <p>No timeline yet.</p> : events.map(event => <div key={event.id} className={event.event_type === 'Comment' ? 'cdd-comment' : 'cdd-event'}><strong>{event.event_type}</strong> · {formatDateTime(event.created_at)}{event.actor_name ? ` · ${event.actor_name}` : ''}{event.event_note ? <p className="whitespace-pre-wrap">{event.event_note}</p> : null}</div>)}</div></div>
+          <div className="cdd-bottom-activity print:hidden"><h2 className="cdd-section-title">PAYMENTS</h2><div className="cdd-activity-list">{payments.length === 0 ? <p>No payments recorded.</p> : payments.map(payment => <div key={payment.id} className="cdd-activity-item">{payment.received_date} • {payment.payment_mode} • {formatMoney(payment.received_amount)} • {payment.reference_no || '-'}</div>)}</div></div>
         </div>
       </section>
       {commentOpen ? (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/45 p-4 print:hidden" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) closeComment(); }}>
           <div className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-4 shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="credit-dispatch-comment-title">
             <div className="flex items-start justify-between gap-3">
-              <div><h2 id="credit-dispatch-comment-title" className="text-base font-bold text-slate-950">Add Comment</h2><p className="mt-1 text-xs text-slate-500">The comment will be saved permanently in this Credit Dispatch timeline.</p></div>
+              <div><h2 id="credit-dispatch-comment-title" className="text-base font-bold text-slate-950">Add Comment</h2><p className="mt-1 text-xs text-slate-500">The comment will be saved permanently with this Credit Dispatch record.</p></div>
               <button type="button" className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-800 disabled:opacity-50" onClick={closeComment} disabled={commentMutation.isPending} aria-label="Close comment dialog"><X className="h-4 w-4" /></button>
             </div>
             <textarea autoFocus value={commentText} onChange={(event) => { setCommentText(event.target.value); if (commentError) setCommentError(''); }} maxLength={2000} rows={5} placeholder="Enter comment..." className="mt-4 w-full resize-y rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100" />
