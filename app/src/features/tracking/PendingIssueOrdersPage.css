@@ -155,3 +155,28 @@
 .pc-app [data-page-title="Pending Issue Orders"] [data-testid="unified-issue-table"] table.pending-issue-records tbody {
   height: auto !important;
 }
+
+
+/* Pending Issue exception to full-height-pages.css: that shared stylesheet forces
+   paginated table shells and viewports to flex:1, creating the empty blue area.
+   Keep this table content-sized; cap only its scroll viewport. */
+@media screen and (min-width:1024px) {
+  html body #root .pc-app[data-theme] .pc-content [data-testid="unified-issue-table"] {
+    flex:0 0 auto !important;
+    height:auto !important;
+    min-height:0 !important;
+    display:flex;
+    flex-direction:column;
+  }
+  html body #root .pc-app[data-theme] .pc-content [data-testid="unified-issue-table"] > div:first-child {
+    flex:0 1 auto !important;
+    height:auto !important;
+    min-height:0 !important;
+    max-height:calc(100dvh - 350px) !important;
+    overflow:auto !important;
+  }
+  html body #root .pc-app[data-theme] .pc-content [data-testid="unified-issue-table"] > [data-page-pagination] {
+    flex:0 0 auto !important;
+    margin-top:0 !important;
+  }
+}
