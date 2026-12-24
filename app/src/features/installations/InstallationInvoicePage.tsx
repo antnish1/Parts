@@ -195,6 +195,48 @@ export function InstallationInvoicePage() {
       display:flex!important; flex:0 0 auto!important; margin-left:auto!important;
       justify-content:flex-end!important;
     }
+
+    /* Keep the record count and navigation in one bottom-anchored footer.
+       The footer must not create a second horizontal divider above it. */
+    .invoice-page-header-fix .invoice-table-section {
+      position:relative!important;
+      padding-bottom:52px!important;
+    }
+    .invoice-page-header-fix .invoice-table-section > .overflow-x-auto {
+      min-height:0!important;
+    }
+    .invoice-page-header-fix .invoice-pagination-row {
+      position:absolute!important;
+      bottom:0!important;
+      left:0!important;
+      right:0!important;
+      width:100%!important;
+      min-height:52px!important;
+      margin:0!important;
+      padding:8px 12px!important;
+      border:0!important;
+      border-top:0!important;
+      box-shadow:none!important;
+      display:flex!important;
+      flex-direction:row!important;
+      align-items:center!important;
+      justify-content:space-between!important;
+      flex-wrap:nowrap!important;
+      background:#000!important;
+    }
+    .invoice-page-header-fix .invoice-pagination-count {
+      position:static!important;
+      display:block!important;
+      margin:0!important;
+      white-space:nowrap!important;
+    }
+    .invoice-page-header-fix .invoice-pagination-controls {
+      position:static!important;
+      display:flex!important;
+      margin:0 0 0 auto!important;
+      align-items:center!important;
+      justify-content:flex-end!important;
+    }
   `}</style><PageCard eyebrow="" title="Invoice" description=""
     headerLeadingAction={<label className="relative block w-full min-w-0 max-w-[340px] lg:w-[340px]">
       <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#facc15]" />
@@ -286,7 +328,7 @@ export function InstallationInvoicePage() {
           <td className="px-3 py-1.5 text-right">{row.installation_id ? <button type="button" onClick={() => navigate(`/installations/${row.installation_id}`)} className="h-8 rounded-md border border-[#b9cee2] bg-[#eef7ff] px-3 text-[11px] font-semibold text-[#0b4d8a]">Registered</button> : <button type="button" onClick={() => navigate('/installations/new', { state: { sourceInvoiceId: row.id } })} className="h-7 rounded-md border border-[#facc15] bg-[#222222] px-3 text-[11px] font-semibold text-[#facc15] hover:bg-[#333333]">Register</button>}</td>
         </tr>)}</tbody>
       </table>{filtered.length === 0 ? <p className="p-5 text-center text-xs text-[#64748b]">No invoice details found.</p> : null}</div>}
-      <div className="invoice-pagination-row flex flex-wrap items-center justify-between gap-3 border-t border-[#555555] px-3 py-2.5 text-xs text-[#e5e5e5]">
+      <div className="invoice-pagination-row flex items-center justify-between gap-3 px-3 py-2.5 text-xs text-[#e5e5e5]">
         <span className="invoice-pagination-count">Showing {firstRecord}–{lastRecord} of {filtered.length} records</span>
         <nav aria-label="Invoice table pagination" className="invoice-pagination-controls flex items-center gap-1">
           <button type="button" aria-label="Previous page" disabled={currentPage === 1} onClick={() => setPage(currentPage - 1)} className="inline-flex h-8 w-8 items-center justify-center rounded border border-[#555555] bg-[#222222] text-white disabled:cursor-not-allowed disabled:opacity-35"><ChevronLeft className="h-4 w-4" /></button>
