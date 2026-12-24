@@ -26,9 +26,11 @@ function reloadFreshEntrypoint() {
 // Route chunks are shared across the portal; do not treat this as an order-only issue.
 // Only automatically reload read-only views. Entry/edit forms keep their data and
 // present the explicit reload action instead.
-const unsafeAutoReloadRoute = new RegExp('(?:/(?:new|edit|correct|create|manage|review)(?:/|$)|/inventory/upload$|/developer/workspace$)');
 function canAutoReloadRoute(pathname: string) {
-  // The new-order route cannot mount its form when its lazy module fails to load.\n  // One guarded refresh is safe here and fetches the current deployment manifest.\n  if (pathname === '/orders/new') return true;\n  return !unsafeAutoReloadRoute.test(pathname);
+  // When a lazy page module fails, its form has not mounted yet.
+  // One guarded document refresh can safely recover any route from a stale build.
+  // Never loop when the current deployment itself is broken.
+  return Boolean(pathname) && !pathname.includes('/review/');
 }
 
 export class ChunkLoadRecovery extends Component<{ children: ReactNode }, State> {
@@ -41,7 +43,7 @@ export class ChunkLoadRecovery extends Component<{ children: ReactNode }, State>
     try { sessionStorage.setItem(errorReportKey, JSON.stringify({ path: location.pathname, kind: chunk ? 'asset-loading' : 'runtime', message: error.message, stack: error.stack?.slice(0, 2000), at: new Date().toISOString() })); } catch { /* storage may be unavailable */ }
     // A stale deployment chunk cannot be retried without a document reload.
     // Do that at most once, only for read-only routes, and never show a confirm dialog.
-    if (chunk && canAutoReloadRoute(location.pathname) && !location.pathname.includes('/review/')) {
+    if (chunk && canAutoReloadRoute(location.pathname)) {
       if (navigator.onLine) {
         try {
           const key = recoveryStorageKey(location.pathname);
