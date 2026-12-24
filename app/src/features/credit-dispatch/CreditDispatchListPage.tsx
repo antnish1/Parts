@@ -474,7 +474,6 @@ export function CreditDispatchListPage() {
         
 
        </div>
-       <div className="cd-pro-results"><span><strong>{filteredRows.length}</strong> records · {kpiFilter}</span></div>
        {approvalMutation.error||paymentMutation.error?<div className="cd-pro-error" role="alert">{((approvalMutation.error||paymentMutation.error) as Error).message||'Could not complete action.'}</div>:null}
        {dispatchQuery.isLoading?<div className="cd-pro-loading" role="status">Loading credits…</div>:
         dispatchQuery.error?<div className="cd-pro-error" role="alert">Could not load Credit Dispatch records.</div>:
