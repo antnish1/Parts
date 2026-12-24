@@ -554,7 +554,7 @@ export function OrderDetailPage() {
       {(role === 'manager' || role === 'director' || role === 'developer') ? <button type="button" className="order-detail-correct" disabled={isBlockingAction} onClick={() => navigate(`/orders/${orderId}/correct`)}><Pencil className="h-4 w-4" /> Correct Data</button> : null}
       <button type="button" disabled={isBlockingAction} className="order-detail-download" onClick={downloadOrderWorkbook}>Download</button>
       <button type="button" disabled={isBlockingAction} className="order-detail-print" onClick={() => window.print()}>Print</button>
-      <button type="button" disabled={isBlockingAction} className="order-detail-comment" onClick={() => document.getElementById('order-comments')?.scrollIntoView({ behavior: 'smooth' })}>Comment</button>
+      <button type="button" disabled={isBlockingAction} className="order-detail-comment" onClick={() => { setShowLogs(false); document.getElementById('order-comments')?.scrollIntoView({ behavior: 'smooth' }); }}>Comment</button>
       <button type="button" disabled={isBlockingAction} className="order-detail-back" onClick={() => navigate(-1)}>Back</button>
     </div>}>
       <BlockingActionOverlay show={isBlockingAction} label={blockingLabel} />
@@ -660,56 +660,6 @@ export function OrderDetailPage() {
             ))}
           </div>
         </section>
-      <section id="order-comments" className={`order-detail-comments order-detail-stepped-card${showLogs ? ' order-detail-logs-open' : ''}`}>
-          <svg className="order-detail-card-outline" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1000 200"><path d="M 10 1 H 205 L 229 23 H 990 Q 999 23 999 32 V 190 Q 999 199 990 199 H 10 Q 1 199 1 190 V 10 Q 1 1 10 1 Z" /></svg>
-        <div className="order-detail-stepped-heading mb-2 flex flex-wrap items-center gap-2"><span className="order-detail-heading-icon" aria-hidden="true">▤</span>
-          <p className="text-xs font-black uppercase tracking-[0.16em] text-[#0f4c81]">Comments ({comments.length})</p>
-          <button type="button" disabled={isBlockingAction} className="rounded-md border border-[#d9dee7] px-2 py-1 text-[10px] font-black text-[#0f172a]" onClick={() => setShowLogs((current) => !current)}>{showLogs ? 'Hide Logs' : 'Show Logs'}</button>
-          
-          {attachmentMessage ? <p className="text-xs text-[#667085]">{attachmentMessage}</p> : null}
-        </div>
-
-        <form onSubmit={handleCommentSubmit} className="order-detail-comment-composer no-print mb-2 flex flex-col gap-2 md:flex-row md:items-center">
-          <input className="h-9 flex-1 rounded-md border border-[#d9dee7] bg-white px-3 text-xs text-[#0f172a] outline-none focus:border-[#82C8E5]" placeholder="Add comment for this order" value={commentText} onChange={(event) => setCommentText(event.target.value)} disabled={isBlockingAction} />
-          <label className="inline-flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-md border border-[#d9dee7] bg-white px-3 text-xs font-black text-[#0f4c81] hover:bg-[#f8fbff]">
-            <Paperclip className="h-3.5 w-3.5" />
-            Attach
-            <input key={commentFileInputKey} type="file" className="hidden" disabled={isBlockingAction} onChange={handleCommentFileChange} />
-          </label>
-          {commentFile ? (
-            <button type="button" className="inline-flex h-9 items-center gap-1 rounded-md border border-[#d9dee7] bg-[#f8fbff] px-2 text-[11px] font-semibold text-[#344054]" onClick={() => { setCommentFile(null); setCommentFileInputKey((current) => current + 1); setAttachmentMessage(''); }} disabled={isBlockingAction}>
-              <span className="max-w-[180px] truncate">{commentFile.name}</span><X className="h-3.5 w-3.5" />
-            </button>
-          ) : null}
-          <button type="submit" disabled={isBlockingAction} className="h-9 rounded-md border border-[#d9dee7] px-4 text-xs font-black text-[#0f172a] disabled:opacity-50">{commentMutation.isPending ? 'Posting' : 'Post'}</button>
-        </form>
-
-        {commentMessage ? <p className="mb-2 text-xs text-[#667085]">{commentMessage}</p> : null}
-
-        <div className="space-y-2">
-          {comments.map((comment) => {
-            const authorName = comment.author?.full_name || 'Unknown User';
-            return (
-              <div key={comment.id} className="rounded-md border border-[#e4e7ec] bg-[#f8fbff] px-3 py-2 text-xs">
-                <p className="font-semibold text-[#0f172a]">{comment.body || '-'}</p>
-                <p className="mt-1 text-[10px] uppercase tracking-[0.12em] text-[#667085]">Comment by {authorName} • {formatDate(comment.created_at)}</p>
-                {comment.attachments.length ? (
-                  <div className="no-print mt-2 flex flex-wrap items-center gap-3">
-                    {comment.attachments.map((attachment) => (
-                      <button key={attachment.id} type="button" className="inline-flex items-center gap-1.5 rounded-md border border-[#d9dee7] bg-white px-2 py-1 text-[11px] font-black text-[#0f4c81] hover:bg-[#eef8ff] disabled:opacity-50" disabled={isBlockingAction} onClick={() => void handleAttachmentDownload(attachment.id)}>
-                        <Paperclip className="h-3.5 w-3.5" />
-                        {attachmentBusy === attachment.id ? 'Opening...' : `${attachment.original_file_name} (${formatBytes(attachment.file_size_bytes)})`}
-                      </button>
-                    ))}
-                  </div>
-                ) : null}
-              </div>
-            );
-          })}
-        </div>
-
-        {showLogs ? <div className="mt-3"><OrderActivityPanel events={events} /></div> : null}
-      </section>
       <section className="order-detail-parts order-detail-stepped-card">
           <svg className="order-detail-card-outline" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1000 200"><path d="M 10 1 H 178 L 199 20 H 990 Q 999 20 999 30 V 190 Q 999 199 990 199 H 10 Q 1 199 1 190 V 10 Q 1 1 10 1 Z" /></svg>
         <p className="order-detail-stepped-heading mb-2 text-xs font-black uppercase tracking-[0.16em] text-[#0f4c81]"><span className="order-detail-heading-icon" aria-hidden="true">🔧</span>Part Details · {displayItems.length} {displayItems.length === 1 ? "item" : "items"}</p>
@@ -795,6 +745,59 @@ export function OrderDetailPage() {
             <div className="rounded-lg border border-[#d9dee7] bg-white px-3 py-2 shadow-sm"><span className="text-[10px] font-black uppercase tracking-[0.12em] text-[#667085]">Total Value</span><p className="mt-1 text-lg font-black text-[#0f172a]">{formatMoney(totalValue)}</p></div>
           </div>
         </div>
+      </section>
+      <section id="order-comments" className={`order-detail-comments order-detail-stepped-card${showLogs ? ' order-detail-logs-open' : ''}`}>
+          <svg className="order-detail-card-outline" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1000 200"><path d="M 10 1 H 205 L 229 23 H 990 Q 999 23 999 32 V 190 Q 999 199 990 199 H 10 Q 1 199 1 190 V 10 Q 1 1 10 1 Z" /></svg>
+        <div className="order-detail-stepped-heading mb-2 flex flex-wrap items-center gap-4" role="tablist" aria-label="Order comments and activity">
+          <span className="order-detail-heading-icon" aria-hidden="true">▤</span>
+          <button type="button" role="tab" aria-selected={!showLogs} aria-controls="order-comments-panel" className={`order-detail-history-tab ${!showLogs ? 'is-active' : ''}`} onClick={() => setShowLogs(false)}>Comments ({comments.length})</button>
+          <button type="button" role="tab" aria-selected={showLogs} aria-controls="order-activity-panel" className={`order-detail-history-tab ${showLogs ? 'is-active' : ''}`} onClick={() => setShowLogs(true)}>Activity Logs</button>
+          {attachmentMessage && !showLogs ? <p className="text-xs text-[#667085]">{attachmentMessage}</p> : null}
+        </div>
+
+        {!showLogs ? <div id="order-comments-panel" role="tabpanel">
+        <form onSubmit={handleCommentSubmit} className="order-detail-comment-composer no-print mb-2 flex flex-col gap-2 md:flex-row md:items-center">
+          <input className="h-9 flex-1 rounded-md border border-[#d9dee7] bg-white px-3 text-xs text-[#0f172a] outline-none focus:border-[#82C8E5]" placeholder="Add comment for this order" value={commentText} onChange={(event) => setCommentText(event.target.value)} disabled={isBlockingAction} />
+          <label className="inline-flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-md border border-[#d9dee7] bg-white px-3 text-xs font-black text-[#0f4c81] hover:bg-[#f8fbff]">
+            <Paperclip className="h-3.5 w-3.5" />
+            Attach
+            <input key={commentFileInputKey} type="file" className="hidden" disabled={isBlockingAction} onChange={handleCommentFileChange} />
+          </label>
+          {commentFile ? (
+            <button type="button" className="inline-flex h-9 items-center gap-1 rounded-md border border-[#d9dee7] bg-[#f8fbff] px-2 text-[11px] font-semibold text-[#344054]" onClick={() => { setCommentFile(null); setCommentFileInputKey((current) => current + 1); setAttachmentMessage(''); }} disabled={isBlockingAction}>
+              <span className="max-w-[180px] truncate">{commentFile.name}</span><X className="h-3.5 w-3.5" />
+            </button>
+          ) : null}
+          <button type="submit" disabled={isBlockingAction} className="h-9 rounded-md border border-[#d9dee7] px-4 text-xs font-black text-[#0f172a] disabled:opacity-50">{commentMutation.isPending ? 'Posting' : 'Post'}</button>
+        </form>
+
+        {commentMessage ? <p className="mb-2 text-xs text-[#667085]">{commentMessage}</p> : null}
+
+        <div className="space-y-2">
+          {comments.map((comment) => {
+            const authorName = comment.author?.full_name || 'Unknown User';
+            return (
+              <div key={comment.id} className="rounded-md border border-[#e4e7ec] bg-[#f8fbff] px-3 py-2 text-xs">
+                <p className="font-semibold text-[#0f172a]">{comment.body || '-'}</p>
+                <p className="mt-1 text-[10px] uppercase tracking-[0.12em] text-[#667085]">Comment by {authorName} • {formatDate(comment.created_at)}</p>
+                {comment.attachments.length ? (
+                  <div className="no-print mt-2 flex flex-wrap items-center gap-3">
+                    {comment.attachments.map((attachment) => (
+                      <button key={attachment.id} type="button" className="inline-flex items-center gap-1.5 rounded-md border border-[#d9dee7] bg-white px-2 py-1 text-[11px] font-black text-[#0f4c81] hover:bg-[#eef8ff] disabled:opacity-50" disabled={isBlockingAction} onClick={() => void handleAttachmentDownload(attachment.id)}>
+                        <Paperclip className="h-3.5 w-3.5" />
+                        {attachmentBusy === attachment.id ? 'Opening...' : `${attachment.original_file_name} (${formatBytes(attachment.file_size_bytes)})`}
+                      </button>
+                    ))}
+                  </div>
+                ) : null}
+              </div>
+            );
+          })}
+        </div>
+
+        </div> : null}
+
+        {showLogs ? <div id="order-activity-panel" role="tabpanel" className="mt-3"><OrderActivityPanel events={events} /></div> : null}
       </section>
       </div>
 
