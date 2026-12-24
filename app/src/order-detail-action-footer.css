@@ -95,3 +95,28 @@
     opacity:.45 !important;cursor:not-allowed !important;
   }
 }
+
+/* Order Detail header only: coloured outlines at rest, matching solid fill on hover. */
+@media screen {
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities button {
+    background:#171717!important;color:#fff!important;
+    border:1px solid var(--order-header-accent,#71717a)!important;
+    box-shadow:none!important;
+    transition:background-color 200ms ease,border-color 200ms ease,color 200ms ease!important;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities .order-detail-process {--order-header-accent:#22c55e}
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities .order-detail-correct {--order-header-accent:#f59e0b}
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities .order-detail-download {--order-header-accent:#3b82f6}
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities .order-detail-print {--order-header-accent:#94a3b8}
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities .order-detail-comment {--order-header-accent:#a78bfa}
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities .order-detail-back {--order-header-accent:#71717a}
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities button:hover:not(:disabled) {
+    background:var(--order-header-accent,#71717a)!important;
+    border-color:var(--order-header-accent,#71717a)!important;
+    color:#111!important;filter:none!important;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities :is(.order-detail-download,.order-detail-back):hover:not(:disabled) {color:#fff!important}
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities button:focus-visible {
+    outline:2px solid var(--order-header-accent,#facc15)!important;outline-offset:2px;
+  }
+}
