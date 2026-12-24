@@ -197,38 +197,39 @@
   min-height:26px;
 }
 
-/* Pending Issue: one predictable vertical scroll surface for the records.
-   Avoid nested flex/auto scroll regions and scroll chaining that jumps to page ends. */
+/* Pending Issue: use the available card height for records, not blank space below
+   pagination. Keep the records as the only scroll viewport. */
 @media screen and (min-width:1024px) {
   html body #root .pc-app[data-theme] .pc-content [data-page-title="Pending Issue Orders"] [data-testid="unified-issue-table"] {
     flex:1 1 auto!important;
-    display:flex!important;
-    flex-direction:column!important;
+    display:grid!important;
+    grid-template-rows:minmax(0, 1fr) auto!important;
+    height:100%!important;
     min-height:0!important;
     overflow:hidden!important;
   }
   html body #root .pc-app[data-theme] .pc-content [data-page-title="Pending Issue Orders"] [data-testid="unified-issue-table"] > div:first-child {
-    flex:1 1 auto!important;
     display:block!important;
-    height:calc(100dvh - 350px)!important;
+    flex:none!important;
+    height:100%!important;
     min-height:0!important;
-    max-height:calc(100dvh - 350px)!important;
+    max-height:none!important;
     overflow-x:auto!important;
     overflow-y:auto!important;
     overscroll-behavior:auto!important;
-    scroll-behavior:auto!important;
   }
   html body #root .pc-app[data-theme] .pc-content [data-page-title="Pending Issue Orders"] table.pending-issue-records {
     display:table!important;
-    flex:none!important;
-    height:auto!important;
+    height:100%!important;
     min-height:0!important;
+    width:100%;
   }
   html body #root .pc-app[data-theme] .pc-content [data-page-title="Pending Issue Orders"] table.pending-issue-records tbody tr {
-    height:max(46px, calc((100dvh - 410px) / 15));
+    height:max(52px, calc((100dvh - 345px) / 15));
   }
   html body #root .pc-app[data-theme] .pc-content [data-page-title="Pending Issue Orders"] [data-pending-issue-pagination] {
-    flex:0 0 auto!important;
+    flex:none!important;
     margin-top:0!important;
+    align-self:end;
   }
 }
