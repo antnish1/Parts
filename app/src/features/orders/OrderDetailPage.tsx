@@ -148,7 +148,8 @@ export function OrderDetailPage() {
   const displayStatus = isManagerApprovalWorkflow ? 'PENDING MANAGER APPROVAL' : status;
   const isPendingWorkflow = workflowStatusKey.includes('pending');
   const isSelectedSuperApprover = role === 'super' && order.approver_id === profile?.id;
-  const canApprove = (role === 'developer' || isSelectedSuperApprover || role === 'manager' || role === 'director') && isPendingWorkflow;
+  const canApprove = (role === 'developer' || role === 'manager' || role === 'director') && isPendingWorkflow
+    || isSelectedSuperApprover && !isManagerApprovalWorkflow && isPendingWorkflow;
   const canAdmin = role === 'developer' || role === 'admin' || role === 'director';
   const canProcess = (canAdmin || role === 'manager') && rawStatus === 'approved';
   const pendingStatuses = new Set(['pending', 'pending_approval', 'pending_super_approval', 'pending_manager_approval']);
