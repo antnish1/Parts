@@ -1413,3 +1413,115 @@ html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .tra
   html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] > .pc-page-heading { flex-wrap:wrap !important; }
   html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-orders-top-controls { flex-wrap:wrap; }
 }
+
+/* Track Orders: single edge-aligned rounded surface, controls beside heading. */
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"].pc-page-card {
+  display:flex !important;
+  flex-direction:column !important;
+  width:100% !important;
+  min-width:0 !important;
+  border:1px solid #626262 !important;
+  border-radius:10px !important;
+  overflow:hidden !important;
+  background:#000 !important;
+  padding:0 !important;
+  gap:0 !important;
+}
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] > .pc-page-heading {
+  width:100% !important;
+  min-width:0 !important;
+  margin:0 !important;
+  padding:8px 12px !important;
+  gap:14px !important;
+  border:0 !important;
+  border-bottom:1px solid #626262 !important;
+  border-radius:0 !important;
+  justify-content:flex-start !important;
+}
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] > .pc-page-heading .pc-page-title {
+  flex:0 0 auto !important;
+  margin:0 !important;
+}
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] > .pc-page-heading > div:has(.track-orders-top-controls) {
+  flex:0 1 auto !important;
+  width:auto !important;
+  min-width:0 !important;
+  margin:0 !important;
+  justify-content:flex-start !important;
+}
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-orders-top-controls {
+  flex:0 1 auto !important;
+  width:auto !important;
+  justify-content:flex-start !important;
+  gap:10px !important;
+}
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-orders-top-controls .track-orders-inline-search,
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-orders-top-controls .track-orders-inline-search:is(:hover,:focus,:focus-visible,:active) {
+  box-sizing:border-box !important;
+  flex:0 1 290px !important;
+  width:290px !important;
+  height:38px !important;
+  border:2px solid #eab308 !important;
+  border-radius:6px !important;
+  outline:none !important;
+  box-shadow:none !important;
+}
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] > .pc-page-body {
+  flex:1 1 auto !important;
+  display:flex !important;
+  flex-direction:column !important;
+  width:100% !important;
+  min-width:0 !important;
+  min-height:0 !important;
+  padding:0 !important;
+  margin:0 !important;
+  gap:0 !important;
+  background:#000 !important;
+}
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference {
+  flex:1 1 auto !important;
+  width:100% !important;
+  min-width:0 !important;
+  margin:0 !important;
+  padding:0 !important;
+  gap:0 !important;
+}
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference > div[aria-label="Order status cards"] {
+  margin:0 !important;
+  padding:0 !important;
+  border-radius:0 !important;
+}
+@media(min-width:768px) {
+  html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-orders-table-frame {
+    flex:1 1 auto !important;
+    width:100% !important;
+    min-width:0 !important;
+    margin:0 !important;
+    border:0 !important;
+    border-radius:0 !important;
+    box-shadow:none !important;
+    background:#000 !important;
+  }
+  html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-orders-table-viewport {
+    width:100% !important;
+    margin:0 !important;
+    border:0 !important;
+    border-radius:0 !important;
+    background:#000 !important;
+  }
+  html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-orders-table-frame > .track-orders-pagination {
+    border-radius:0 !important;
+    margin:0 !important;
+  }
+}
+@media(max-width:700px) {
+  html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] > .pc-page-heading {
+    flex-wrap:wrap !important;
+  }
+  html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] > .pc-page-heading > div:has(.track-orders-top-controls) {
+    flex:1 1 100% !important;
+  }
+  html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-orders-top-controls {
+    width:100% !important;
+  }
+}
