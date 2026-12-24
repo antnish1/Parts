@@ -83,9 +83,8 @@ export function DelayedVorPage() {
   return (
     <PageCard eyebrow="VOR Monitoring" title="Delayed VOR" description="VOR orders where at least one item row is Processed or Partially Dispatched, grouped by processing age."
       headerLeadingAction={<div className="dvor-search mb-3 flex items-center gap-2 rounded-xl border border-[#d9dee7] px-3 py-2"><Search className="h-4 w-4 text-[#facc15]" /><SearchAutocomplete className="min-w-0 flex-1 bg-transparent text-sm font-semibold text-[#eeeeee] outline-none" value={search} onValueChange={setSearch} placeholder="Search order, branch, customer or machine" suggestions={delayedOrders.flatMap(({ order }) => [order.order_no, order.final_order_no, order.branch, order.customer_name, order.machine_no].map(value => String(value ?? '')).filter(Boolean))} /></div>}
-
+      headerAction={<div className="dvor-age-tabs" role="group" aria-label="Filter delayed VOR by pending days">{tabs.map((tab) => <button key={tab.key} type="button" className="dvor-header-tab" aria-pressed={ageTab === tab.key} onClick={() => setAgeTab(tab.key)}><span>{tab.label}</span><span className="dvor-header-tab-count">{tab.count}</span></button>)}</div>}
     >
-      <div className="dvor-age-tabs" role="group" aria-label="Filter delayed VOR by pending days">{tabs.map((tab) => <button key={tab.key} type="button" className="dvor-header-tab" aria-pressed={ageTab === tab.key} onClick={() => setAgeTab(tab.key)}><span>{tab.label}</span><span className="dvor-header-tab-count">{tab.count}</span></button>)}</div>
       <div className="dvor-records">
 
       {isLoading ? <p className="text-xs text-[#a3a3a3]">Loading delayed VOR orders...</p> : null}
