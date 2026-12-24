@@ -1117,44 +1117,29 @@ html body #root .pc-page-card[data-page-title="Engine Installation Management"] 
   html body #root .pc-app .pc-page-card[data-page-title="Engine Installation Management"] .installation-header-add:hover {
     background:#d9a900!important;border-color:#d9a900!important;
   }
-  html body #root .pc-app .pc-page-card[data-page-title="Engine Installation Management"] .installation-header-tabs {
-    gap:5px!important;
-  }
+  /* Restore the original compact neutral status tabs with only a yellow active underline. */
   html body #root .pc-app .pc-page-card[data-page-title="Engine Installation Management"] .installation-status-tab {
-    border:1px solid transparent!important;
+    border:0!important;
+    border-radius:6px!important;
     background:transparent!important;
-    color:#d1d5db!important;
-    transition:background .18s ease,border-color .18s ease,color .18s ease!important;
+    color:#b7b7b7!important;
+    box-shadow:none!important;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Engine Installation Management"] .installation-status-tab.is-active {
+    background:#252525!important;
+    color:#fff!important;
   }
   html body #root .pc-app .pc-page-card[data-page-title="Engine Installation Management"] .installation-status-tab span {
-    color:inherit!important;
+    color:#facc15!important;
   }
-  html body #root .pc-app .pc-page-card[data-page-title="Engine Installation Management"] .installation-status-tab-all.is-active {
-    background:#ffd21f!important;color:#171717!important;border-color:#ffd21f!important;
+  html body #root .pc-app .pc-page-card[data-page-title="Engine Installation Management"] .installation-header-add svg {
+    color:#000!important;
+    stroke:#000!important;
   }
-  html body #root .pc-app .pc-page-card[data-page-title="Engine Installation Management"] .installation-status-tab-all:hover {
-    background:#d9a900!important;color:#171717!important;border-color:#d9a900!important;
-  }
-  html body #root .pc-app .pc-page-card[data-page-title="Engine Installation Management"] .installation-status-tab-pending {
-    border-color:#f59e0b!important;color:#fbbf24!important;
-  }
-  html body #root .pc-app .pc-page-card[data-page-title="Engine Installation Management"] .installation-status-tab-pending:hover,
-  html body #root .pc-app .pc-page-card[data-page-title="Engine Installation Management"] .installation-status-tab-pending.is-active {
-    background:#f59e0b!important;color:#171717!important;
-  }
-  html body #root .pc-app .pc-page-card[data-page-title="Engine Installation Management"] .installation-status-tab-acceptance-pending {
-    border-color:#fb923c!important;color:#fdba74!important;
-  }
-  html body #root .pc-app .pc-page-card[data-page-title="Engine Installation Management"] .installation-status-tab-acceptance-pending:hover,
-  html body #root .pc-app .pc-page-card[data-page-title="Engine Installation Management"] .installation-status-tab-acceptance-pending.is-active {
-    background:#fb923c!important;color:#171717!important;
-  }
-  html body #root .pc-app .pc-page-card[data-page-title="Engine Installation Management"] .installation-status-tab-accepted {
-    border-color:#22c55e!important;color:#4ade80!important;
-  }
-  html body #root .pc-app .pc-page-card[data-page-title="Engine Installation Management"] .installation-status-tab-accepted:hover,
-  html body #root .pc-app .pc-page-card[data-page-title="Engine Installation Management"] .installation-status-tab-accepted.is-active {
-    background:#22c55e!important;color:#07140b!important;
+  /* Rows must stay black even when hovered, focused, or selected by pointer. */
+  html body #root .pc-app .pc-page-card[data-page-title="Engine Installation Management"] .installation-records-table tbody tr:hover {
+    background-color:transparent!important;
+    background-image:none!important;
   }
   html body #root .pc-app .pc-page-card[data-page-title="Engine Installation Management"] .installation-open-report {
     color:#ffd21f!important;
@@ -1164,7 +1149,7 @@ html body #root .pc-page-card[data-page-title="Engine Installation Management"] 
     display:inline-block!important;
     transition:background .18s ease,color .18s ease!important;
   }
-  html body #root .pc-app .pc-page-card[data-page-title="Engine Installation Management"] tr:hover .installation-open-report {
+  html body #root .pc-app .pc-page-card[data-page-title="Engine Installation Management"] .installation-open-report:hover {
     background:#ffd21f!important;color:#171717!important;
   }
   html body #root .pc-app .pc-page-card[data-page-title="Engine Installation Management"] .installation-page-nav {
