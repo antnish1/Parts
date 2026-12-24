@@ -159,3 +159,24 @@
 }
 @media screen and (max-width:900px){.pc-app .cdd-info-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 @media screen and (max-width:650px){.pc-app .cdd-document-header{flex-wrap:wrap}.pc-app .cdd-info-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.pc-app .cdd-bottom-grid{grid-template-columns:1fr}.pc-app .cdd-bottom-signatures{border-right:0;border-bottom:1px solid #67552a}.pc-app .cdd-progress-step{font-size:8px}}
+
+/* Compact detail layout: single desktop header row, no internal info separators. */
+@media screen {
+  .pc-app .cdd-shell{min-height:0!important;padding-bottom:0!important}
+  .pc-app .cdd-document-header{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:12px!important}
+  .pc-app .cdd-document-identity{display:flex!important;flex:1 1 auto;min-width:0;gap:10px!important;align-items:center!important;flex-wrap:nowrap!important}
+  .pc-app .cdd-document-identity .cdd-heading{flex:0 0 auto;margin:0!important;white-space:nowrap}
+  .pc-app .cdd-document-identity .cdd-document-number{flex:0 0 auto;display:inline-flex;align-items:center;white-space:nowrap;border:1px solid #d4a52b;border-radius:6px;padding:5px 9px;background:#302713;color:#f6c747;font-size:10px}
+  .pc-app .cdd-document-identity .cdd-eyebrow{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.02em}
+  .pc-app .cdd-document-header .cdd-toolbar-actions{flex:0 0 auto;display:flex!important;flex-wrap:nowrap!important;white-space:nowrap;margin-left:auto}
+  .pc-app .cdd-info-grid{gap:0!important;border:1px solid #373737!important;background:#1b1b1b!important}
+  .pc-app .cdd-info-grid .cdd-info{border:0!important;box-shadow:none!important}
+  .pc-app .cdd-financial{gap:0!important}
+  .pc-app .cdd-bottom-grid{min-height:0!important;align-items:start}
+  .pc-app .cdd-bottom-activity{align-self:start}
+  .pc-app .cdd-activity-list{padding-bottom:0!important;border-bottom:0!important}
+}
+@media screen and (max-width:650px){
+  .pc-app .cdd-document-header{flex-wrap:nowrap!important;overflow-x:auto}
+  .pc-app .cdd-document-identity .cdd-eyebrow{display:none}
+}
