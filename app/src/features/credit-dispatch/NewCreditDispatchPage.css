@@ -252,8 +252,8 @@
   --tw-ring-shadow:0 0 #0000!important;
   --tw-ring-offset-shadow:0 0 #0000!important;
 }
-.credit-dispatch-redesign .cd-unified :is(input,select,textarea):focus,
-.credit-dispatch-redesign .cd-unified :is(input,select,textarea):focus-visible {
+.credit-dispatch-redesign .cd-unified :is(input,select,textarea):not(.cd-customer-search-input):focus,
+.credit-dispatch-redesign .cd-unified :is(input,select,textarea):not(.cd-customer-search-input):focus-visible {
   border:2px solid #e9ad24!important;
   outline:none!important;
   box-shadow:none!important;
@@ -306,6 +306,20 @@
 .credit-dispatch-redesign .cd-unified .credit-dispatch-customer-grid > label:last-child > div > div > input:focus,
 .credit-dispatch-redesign .cd-unified .credit-dispatch-customer-grid > label:last-child > div > div > input:focus-visible {
   border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+  --tw-ring-shadow:0 0 #0000!important;
+  --tw-ring-offset-shadow:0 0 #0000!important;
+}
+
+/* Customer picker: explicitly exclude its nested input from every focus border.
+   The containing .cd-customer-search-field owns the sole yellow focus frame. */
+.credit-dispatch-redesign .cd-unified .credit-dispatch-customer-grid .cd-customer-search-field > input.cd-customer-search-input,
+.credit-dispatch-redesign .cd-unified .credit-dispatch-customer-grid .cd-customer-search-field > input.cd-customer-search-input:focus,
+.credit-dispatch-redesign .cd-unified .credit-dispatch-customer-grid .cd-customer-search-field > input.cd-customer-search-input:focus-visible {
+  border:0!important;
+  border-width:0!important;
   outline:0!important;
   box-shadow:none!important;
   background:transparent!important;
