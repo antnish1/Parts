@@ -659,3 +659,30 @@ html body #root .pc-app .cd-pro[data-cd-theme="tracker"] .cd-pro-single-row {
     order:3!important;flex:1 1 100%!important;
   }
 }
+
+/* Credit Dispatch header: one yellow outline around the complete search control. */
+html body #root .pc-app .cd-pro[data-cd-theme="tracker"] .cd-pro-hero > .cd-pro-search {
+  border:1px solid #ffd000 !important;
+  box-shadow:none !important;
+}
+html body #root .pc-app .cd-pro[data-cd-theme="tracker"] .cd-pro-hero > .cd-pro-search:focus-within {
+  border-color:#ffd000 !important;
+  box-shadow:0 0 0 1px #ffd000 !important;
+}
+html body #root .pc-app .cd-pro[data-cd-theme="tracker"] .cd-pro-hero > .cd-pro-search input {
+  border:0 !important;
+  outline:0 !important;
+  box-shadow:none !important;
+}
+/* Keep the dropdown's outer border; remove the nested select outline. */
+html body #root .pc-app .cd-pro[data-cd-theme="tracker"] .cd-pro-hero .cd-pro-header-filters .cd-pro-filter-select select,
+html body #root .pc-app .cd-pro[data-cd-theme="tracker"] .cd-pro-hero .cd-pro-header-filters .cd-pro-filter-select select:focus,
+html body #root .pc-app .cd-pro[data-cd-theme="tracker"] .cd-pro-hero .cd-pro-header-filters .cd-pro-filter-select select:focus-visible {
+  border:0 !important;
+  outline:0 !important;
+  box-shadow:none !important;
+}
+html body #root .pc-app .cd-pro[data-cd-theme="tracker"] .cd-pro-hero .cd-pro-header-filters .cd-pro-filter-select:focus-within {
+  outline:2px solid #ffd000;
+  outline-offset:2px;
+}
