@@ -76,7 +76,7 @@ export function ApprovalsPage() {
   const { role, profile } = useAuth();
   const { reviewOrderId = '' } = useParams();
   const isReviewPage = !!reviewOrderId;
-  const [orderGroup, setOrderGroup] = useState<'customer' | 'stock'>('customer');
+  const [orderGroup, setOrderGroup] = useState<'all' | 'customer' | 'stock'>('customer');
   const [warrantyFilter, setWarrantyFilter] = useState('');
   const [message, setMessage] = useState('');
   const [search, setSearch] = useState('');
@@ -130,7 +130,7 @@ export function ApprovalsPage() {
 
   const groupOf = (order: OrderRow) => String(order.order_for ?? '').trim().toLowerCase() === 'customer' ? 'customer' : 'stock';
   const warrantyOf = (order: OrderRow) => String(order.warranty_status ?? '').toUpperCase().replace(/[^A-Z]/g, '');
-  const visibleOrders = useMemo(() => filteredOrders.filter(order => groupOf(order) === orderGroup && (orderGroup !== 'customer' || !warrantyFilter || warrantyOf(order) === warrantyFilter) && (!typeFilter || order.order_type === typeFilter) && (!branchFilter || order.branch === branchFilter) && (!minValue || getOrderTotalValue(order) >= Number(minValue)) && (!maxValue || getOrderTotalValue(order) <= Number(maxValue))), [filteredOrders,typeFilter,branchFilter,minValue,maxValue,orderGroup,warrantyFilter]);
+  const visibleOrders = useMemo(() => filteredOrders.filter(order => (orderGroup === 'all' || groupOf(order) === orderGroup) && (orderGroup !== 'customer' || !warrantyFilter || warrantyOf(order) === warrantyFilter) && (!typeFilter || order.order_type === typeFilter) && (!branchFilter || order.branch === branchFilter) && (!minValue || getOrderTotalValue(order) >= Number(minValue)) && (!maxValue || getOrderTotalValue(order) <= Number(maxValue))), [filteredOrders,typeFilter,branchFilter,minValue,maxValue,orderGroup,warrantyFilter]);
   const totalPages = Math.max(1, Math.ceil(visibleOrders.length / fullscreenPageSize));
   const currentPage = Math.min(page, totalPages);
   const pageRows = visibleOrders.slice((currentPage - 1) * fullscreenPageSize, currentPage * fullscreenPageSize);
@@ -224,25 +224,31 @@ export function ApprovalsPage() {
       <BlockingActionOverlay show={isBlockingAction} label={blockingLabel} />
 
       {!isReviewPage ? <div className="approval-reference approval-unified-panel">
-        <header className="approval-unified-header"><span className="approval-unified-header-icon" aria-hidden="true">▣</span><h1>Approval Queue</h1>
-          <div className="approval-group-tabs" aria-label="Order category">{(['customer', 'stock'] as const).map(group => <button key={group} type="button" aria-pressed={orderGroup === group} onClick={() => { setOrderGroup(group); setWarrantyFilter(''); setPage(1); }}>{group === 'customer' ? 'Customer' : 'Stock'} <span>({pendingOrders.filter(o => groupOf(o) === group).length})</span></button>)}</div>
-        </header>
-        <div className="mb-2 flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between">
+        <header className="approval-unified-header">
+          <span className="approval-unified-header-icon" aria-hidden="true">▣</span>
+          <h1>Approval Queue</h1>
           <input
-            className="min-h-[44px] rounded-md border border-[#263244] bg-[#0b1020] px-2.5 py-2 text-sm text-white outline-none focus:border-[#82C8E5] md:min-h-0 md:py-1.5 md:text-xs lg:w-96"
-            placeholder="Search order, branch, customer, machine, approver"
+            className="approval-header-search"
+            type="search"
+            aria-label="Search approvals"
+            placeholder="Search machine"
             value={search}
             onChange={(event) => setSearch(event.target.value)}
             disabled={isBlockingAction}
           />
-          <div className="approval-filters">
-            {orderGroup === 'customer' && <select aria-label="Warranty status" value={warrantyFilter} onChange={e => setWarrantyFilter(e.target.value)}><option value="">Warranty · All</option><option value="UW">U/W</option><option value="BW">B/W</option></select>}
+          <div className="approval-header-filters">
+            <select aria-label="Order for" value={orderGroup} onChange={e => { setOrderGroup(e.target.value as 'all' | 'customer' | 'stock'); setWarrantyFilter(''); setPage(1); }}>
+              <option value="all">Order For · All ({pendingOrders.length})</option>
+              <option value="customer">Customer ({pendingOrders.filter(o => groupOf(o) === 'customer').length})</option>
+              <option value="stock">Stock ({pendingOrders.filter(o => groupOf(o) === 'stock').length})</option>
+            </select>
+            {orderGroup !== 'stock' && <select aria-label="Warranty status" value={warrantyFilter} onChange={e => setWarrantyFilter(e.target.value)} disabled={orderGroup === 'all'}><option value="">Warranty · All</option><option value="UW">U/W</option><option value="BW">B/W</option></select>}
             <select aria-label="Type" value={typeFilter} onChange={e=>setTypeFilter(e.target.value)}><option value="">Type · All</option>{Array.from(new Set(pendingOrders.map(o=>o.order_type))).filter(Boolean).map(v=><option key={v} value={v}>{v}</option>)}</select>
             <select aria-label="Branch" value={branchFilter} onChange={e=>setBranchFilter(e.target.value)}><option value="">Branch · All</option>{Array.from(new Set(pendingOrders.map(o=>o.branch))).filter(Boolean).map(v=><option key={v} value={v}>{v}</option>)}</select>
             <div className="approval-value-filter"><label>Value <input type="number" min="0" aria-label="Minimum order value" placeholder="Min" value={minValue} onChange={e=>setMinValue(e.target.value)}/></label><input type="number" min="0" aria-label="Maximum order value" placeholder="Max" value={maxValue} onChange={e=>setMaxValue(e.target.value)}/></div>
           </div>
-          {message ? <p className="text-xs text-[#c7d2df]">{message}</p> : null}
-        </div>
+        </header>
+        {message ? <p className="approval-header-message text-xs text-[#c7d2df]">{message}</p> : null}
 
         {isLoading ? <p className="text-xs text-[#c7d2df]">Loading approvals...</p> : null}
 
