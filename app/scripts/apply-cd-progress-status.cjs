@@ -102,6 +102,11 @@ for (const relativePath of [
   'src/features/credit-dispatch/CreditDispatchDetailPage.tsx',
   'src/features/credit-dispatch/CreditDispatchViewPage.tsx',
 ]) {
+  // The redesigned detail page uses a progress tracker instead of a status Box.
+  // Only apply the legacy status replacement when that Box still exists.
+  const detailSource = fs.readFileSync(path.join(root, relativePath), 'utf8');
+  if (!detailSource.includes('value={`\u0024{dispatch.approval_status} / \u0024{dispatch.recovery_status}`}') &&
+      !detailSource.includes('value={getCreditDispatchProgressStatus(dispatch)}')) continue;
   patch(relativePath, [
     [
       "import { formatMoney } from '../../services/creditDispatch.service';",
