@@ -13,6 +13,10 @@ import { getOrderList } from '../../services/orderList.service';
 
 type StatusTab = 'all' | 'processed' | 'partially-dispatched';
 
+function normalizeOrderStatus(status: unknown): string {
+  return String(status ?? '').trim().toLowerCase().replace(/[_\\s]+/g, '-');
+}
+
 function elapsedDays(value: string | null | undefined) {
   if (!value) return 0;
   return Math.max(0, Math.floor((Date.now() - new Date(value).getTime()) / 86_400_000));
@@ -46,7 +50,7 @@ export function DelayedVorPage() {
   const visibleOrders = useMemo(() => {
     const term = search.trim().toLowerCase();
     return delayedOrders
-      .filter(({ order }) => statusTab === 'all' || String(order.status ?? '').trim().toLowerCase().replace(/[_\s]+/g, '-') === statusTab)
+      .filter(({ order }) => statusTab === 'all' || normalizeOrderStatus(order.status) === statusTab)
       .filter(({ order }) => !term || `${order.order_no} ${order.final_order_no ?? ''} ${order.branch} ${order.customer_name ?? ''} ${order.machine_no ?? ''}`.toLowerCase().includes(term))
       .sort((a, b) => b.days - a.days);
   }, [statusTab, delayedOrders, search]);
@@ -55,9 +59,9 @@ export function DelayedVorPage() {
   const error = ordersError || itemsError;
 
   const tabs: Array<{ key: StatusTab; label: string; count: number }> = [
-    { key: 'all', label: 'ALL', count: delayedOrders.length },
-    { key: 'processed', label: 'PROCESSED', count: delayedOrders.filter(({ order }) => String(order.status ?? '').trim().toLowerCase().replace(/[_\\s]+/g, '-') === 'processed').length },
-    { key: 'partially-dispatched', label: 'PARTIALLY DISPATCHED', count: delayedOrders.filter(({ order }) => String(order.status ?? '').trim().toLowerCase().replace(/[_\\s]+/g, '-') === 'partially-dispatched').length },
+    { key: 'all', label: 'ALL DELAYED', count: delayedOrders.length },
+    { key: 'processed', label: 'AWAITING DISPATCH', count: delayedOrders.filter(({ order }) => normalizeOrderStatus(order.status) === 'processed').length },
+    { key: 'partially-dispatched', label: 'PARTIALLY DISPATCHED', count: delayedOrders.filter(({ order }) => normalizeOrderStatus(order.status) === 'partially-dispatched').length },
   ];
 
   const totalPages = Math.max(1, Math.ceil(visibleOrders.length / fullscreenPageSize));
