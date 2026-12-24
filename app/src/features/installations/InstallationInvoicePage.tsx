@@ -150,6 +150,51 @@ export function InstallationInvoicePage() {
     .invoice-page-header-fix .pc-page-card > header.pc-page-heading button svg {
       flex-shrink: 0;
     }
+
+    .invoice-page-header-fix .pc-page-card[data-page-title="Invoice"] {
+      display:flex!important; flex-direction:column!important;
+      min-height:calc(100dvh - 180px)!important; padding:0!important;
+      overflow:hidden!important; border:1px solid #a88c3b!important;
+      border-radius:12px!important; background:#000!important;
+    }
+    .invoice-page-header-fix .pc-page-card[data-page-title="Invoice"] > .pc-page-heading {
+      width:100%!important; margin:0!important; padding:10px 16px!important;
+      border:0!important; border-bottom:1px solid #777!important;
+      border-radius:0!important; flex:0 0 auto!important;
+    }
+    .invoice-page-header-fix .pc-page-card[data-page-title="Invoice"] > .pc-page-body {
+      display:flex!important; flex-direction:column!important; flex:1 1 auto!important;
+      min-height:0!important; margin:0!important; padding:0!important;
+      background:#000!important;
+    }
+    .invoice-page-header-fix .invoice-table-section {
+      display:flex!important; flex-direction:column!important; flex:1 1 auto!important;
+      min-height:0!important; margin:0!important; border:0!important;
+      border-radius:0!important; background:#000!important; color:#f5f5f5!important;
+    }
+    .invoice-page-header-fix .invoice-table-section > .overflow-x-auto {
+      flex:1 1 auto!important; min-height:0!important; background:#000!important;
+    }
+    .invoice-page-header-fix .invoice-table-section table,
+    .invoice-page-header-fix .invoice-table-section tbody,
+    .invoice-page-header-fix .invoice-table-section tbody tr,
+    .invoice-page-header-fix .invoice-table-section tbody td {
+      background-color:#000!important; color:#f5f5f5;
+    }
+    .invoice-page-header-fix .invoice-pagination-row {
+      display:flex!important; flex-direction:row!important; align-items:center!important;
+      justify-content:space-between!important; flex-wrap:wrap!important;
+      gap:12px!important; margin-top:auto!important; border-top:1px solid #555!important;
+      background:#000!important; color:#e5e5e5!important;
+    }
+    .invoice-page-header-fix .invoice-pagination-count {
+      flex:0 1 auto!important; margin:0!important; text-align:left!important;
+      color:#e5e5e5!important;
+    }
+    .invoice-page-header-fix .invoice-pagination-controls {
+      display:flex!important; flex:0 0 auto!important; margin-left:auto!important;
+      justify-content:flex-end!important;
+    }
   `}</style><PageCard eyebrow="" title="Invoice" description=""
     headerLeadingAction={<label className="relative block w-full min-w-0 max-w-[340px] lg:w-[340px]">
       <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#facc15]" />
@@ -227,7 +272,7 @@ export function InstallationInvoicePage() {
 
     {message ? <p className="mt-3 rounded-md border border-[#d8e0ea] bg-[#f8fafc] px-3 py-1.5 text-xs font-semibold text-[#334155]">{message}</p> : null}
 
-    <section className="mt-3 overflow-hidden rounded-xl border border-[#d8e0ea] bg-white">
+    <section className="invoice-table-section mt-3 overflow-hidden rounded-xl border border-[#d8e0ea] bg-white">
       {invoices.isLoading ? <p className="p-5 text-center text-xs text-[#64748b]">Loading invoice details…</p> : invoices.error ? <p className="p-5 text-center text-xs text-red-700">Could not load invoice details.</p> : <div className="overflow-x-auto"><table className="w-full min-w-[980px] text-left text-xs">
         <thead className="bg-[#eaf0f6] text-[10px] uppercase text-[#334155]"><tr><th className="px-3 py-1.5">Date</th><th className="px-3 py-1.5">JCB Invoice No.</th><th className="px-3 py-1.5">Part No.</th><th className="px-3 py-1.5">Type</th><th className="px-3 py-1.5">Serial No.</th><th className="px-3 py-1.5">DBMS No.</th><th className="px-3 py-1.5">JCB Invoice</th><th className="px-3 py-1.5 text-right">Action</th></tr></thead>
         <tbody>{pageRows.map((row) => <tr key={row.id} className="border-b last:border-0">
@@ -241,9 +286,9 @@ export function InstallationInvoicePage() {
           <td className="px-3 py-1.5 text-right">{row.installation_id ? <button type="button" onClick={() => navigate(`/installations/${row.installation_id}`)} className="h-8 rounded-md border border-[#b9cee2] bg-[#eef7ff] px-3 text-[11px] font-semibold text-[#0b4d8a]">Registered</button> : <button type="button" onClick={() => navigate('/installations/new', { state: { sourceInvoiceId: row.id } })} className="h-7 rounded-md border border-[#facc15] bg-[#222222] px-3 text-[11px] font-semibold text-[#facc15] hover:bg-[#333333]">Register</button>}</td>
         </tr>)}</tbody>
       </table>{filtered.length === 0 ? <p className="p-5 text-center text-xs text-[#64748b]">No invoice details found.</p> : null}</div>}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#555555] px-3 py-2.5 text-xs text-[#334155]">
-        <span>Showing {firstRecord}–{lastRecord} of {filtered.length} records</span>
-        <nav aria-label="Invoice table pagination" className="flex items-center gap-1">
+      <div className="invoice-pagination-row flex flex-wrap items-center justify-between gap-3 border-t border-[#555555] px-3 py-2.5 text-xs text-[#e5e5e5]">
+        <span className="invoice-pagination-count">Showing {firstRecord}–{lastRecord} of {filtered.length} records</span>
+        <nav aria-label="Invoice table pagination" className="invoice-pagination-controls flex items-center gap-1">
           <button type="button" aria-label="Previous page" disabled={currentPage === 1} onClick={() => setPage(currentPage - 1)} className="inline-flex h-8 w-8 items-center justify-center rounded border border-[#555555] bg-[#222222] text-white disabled:cursor-not-allowed disabled:opacity-35"><ChevronLeft className="h-4 w-4" /></button>
           {Array.from({ length: pageCount }, (_, index) => index + 1).filter((number) => pageCount <= 7 || number === 1 || number === pageCount || Math.abs(number - currentPage) <= 1).map((number) => (
             <button key={number} type="button" aria-label={`Page ${number}`} aria-current={currentPage === number ? 'page' : undefined} onClick={() => setPage(number)}
