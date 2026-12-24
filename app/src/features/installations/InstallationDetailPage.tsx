@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, Download, Eye, FileText, FileUp, ShieldCheck } from 'lucide-react';
+import { Download, Eye, FileText, FileUp, ShieldCheck } from 'lucide-react';
 import { useAuth } from '../../auth/useAuth';
 import { PageCard } from '../../components/ui/PageCard';
 import { ConfirmDialog } from '../../components/ui/ConfirmDialog';
@@ -70,23 +70,23 @@ export function InstallationDetailPage() {
         <span className="installation-equipment-badge">{entry.equipment_no || entry.entry_no}</span>
       </div>
       <div className="installation-header-actions">
-        <button type="button" onClick={()=>navigate('/installations')} className="installation-back-button"><ArrowLeft className="h-4 w-4"/>Back</button>
-        {isAcceptanceStage?<button type="button" onClick={handleReport} disabled={reportBusy} className="installation-report-button"><FileText className="h-4 w-4"/>{reportBusy?'Preparing…':'Download Report'}</button>:null}
+{isAcceptanceStage?<button type="button" onClick={handleReport} disabled={reportBusy} className="installation-report-button"><FileText className="h-4 w-4"/>{reportBusy?'Preparing…':'Download Report'}</button>:null}
+        <button type="button" onClick={()=>navigate('/installations')} className="installation-back-button">Back</button>
       </div>
     </header>
     <main className="installation-file-panel">
       <section className="installation-file-section">
         <h2 className="installation-section-label">File Information &amp; Specifications</h2>
-        <div className="installation-info-grid installation-specs-grid">{specs.map(([label,value])=><Info key={label} label={label} value={value}/>)}</div>
+        <InstallationInfoRows fields={specs}/>
         {(entry.portal_installation_items??[]).length>1?<div className="installation-additional-parts"><strong>Additional Parts</strong>{entry.portal_installation_items?.slice(1).map(item=><span key={item.id}>{item.part_no} · {item.description} · Qty {item.quantity}</span>)}</div>:null}
       </section>
       <section className="installation-file-section">
         <h2 className="installation-section-label">Entry Information</h2>
-        <div className="installation-info-grid installation-entry-grid">{entryInfo.map(([label,value])=><Info key={label} label={label} value={value}/>)}</div>
+        <InstallationInfoRows fields={entryInfo}/>
       </section>
       <section className="installation-file-section">
         <h2 className="installation-section-label">Installation References</h2>
-        <div className="installation-info-grid installation-references-grid">{references.map(([label,value])=><Info key={label} label={label} value={value}/>)}</div>
+        <InstallationInfoRows fields={references}/>
       </section>
       <section className="installation-file-section">
         <h2 className="installation-section-label">Uploaded Documents</h2>
@@ -115,3 +115,13 @@ export function InstallationDetailPage() {
   </div>;
 }
 function Info({label,value}:{label:string;value:string}) { return <div className="installation-info-item"><p className="installation-info-label">{label}</p><p className="installation-info-value">{value}</p></div>; }
+
+function InstallationInfoRows({fields}:{fields:string[][]}) {
+  const rows: string[][][] = [];
+  for (let i = 0; i < fields.length; i += 6) rows.push(fields.slice(i,i+6));
+  return <div className="installation-info-rows">
+    {rows.map((row,index)=><div key={index} className={`installation-info-grid installation-grid-cols-${row.length}`}>
+      {row.map(([label,value])=><Info key={label} label={label} value={value}/>)}
+    </div>)}
+  </div>;
+}
