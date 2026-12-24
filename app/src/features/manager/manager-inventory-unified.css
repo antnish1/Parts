@@ -50,3 +50,31 @@ html body #root .pc-page-card[data-page-title="Inventory"] .inventory-unified-co
 @media(max-width:640px){
  html body #root .pc-page-card[data-page-title="Inventory"]{min-height:calc(100dvh - 85px)!important}
 }
+
+/* Shared Inventory header used by both /inventory and /manager/dashboard. */
+html body #root .pc-page-card[data-page-title="Inventory"]>.pc-page-heading {
+  display:flex!important;align-items:center!important;gap:14px!important;flex-wrap:nowrap!important;
+  padding:9px 12px!important;min-height:60px!important;
+}
+html body #root .pc-page-card[data-page-title="Inventory"]>.pc-page-heading .pc-page-title{flex:0 0 auto;white-space:nowrap}
+html body #root .pc-page-card[data-page-title="Inventory"]>.pc-page-heading .pc-page-header-leading{
+  flex:0 1 32%;min-width:180px;max-width:420px;margin:0!important;
+}
+html body #root .pc-page-card[data-page-title="Inventory"] .inventory-header-search{width:100%}
+html body #root .pc-page-card[data-page-title="Inventory"] .inventory-header-search input{width:100%;min-width:0}
+html body #root .pc-page-card[data-page-title="Inventory"] .inventory-header-filters{display:flex;align-items:center;gap:9px;white-space:nowrap}
+html body #root .pc-page-card[data-page-title="Inventory"] .inventory-header-filters input{width:155px}
+html body #root .pc-page-card[data-page-title="Inventory"] .inventory-header-filters select{width:175px}
+html body #root .pc-page-card[data-page-title="Inventory"]>.pc-page-heading :is(input,select){
+  height:38px;min-height:38px;background:#151515!important;color:#fff!important;
+  border:1px solid #49412d!important;border-radius:6px!important;font-size:12px;
+}
+html body #root .pc-page-card[data-page-title="Inventory"]>.pc-page-heading :is(input,select):focus{
+  border-color:#ffd229!important;outline:none!important;box-shadow:none!important;
+}
+html body #root .pc-page-card[data-page-title="Inventory"]>.pc-page-heading .pc-page-eyebrow{display:none!important}
+@media(max-width:850px){
+ html body #root .pc-page-card[data-page-title="Inventory"]>.pc-page-heading{flex-wrap:wrap!important}
+ html body #root .pc-page-card[data-page-title="Inventory"]>.pc-page-heading .pc-page-header-leading{flex:1 1 65%;max-width:none}
+ html body #root .pc-page-card[data-page-title="Inventory"]>.pc-page-heading .inventory-header-filters{flex-wrap:wrap}
+}
