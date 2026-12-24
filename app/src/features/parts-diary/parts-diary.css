@@ -441,3 +441,28 @@ html body #root .pc-app[data-theme="dark-pro"] .pd-root .pd-page-heading h1 {
     flex:1 1 100%!important;justify-content:flex-end!important;
   }
 }
+
+/* Text-only status tabs in the Parts Diary header; preserve the requirement dropdown. */
+.pd-root .pd-header-controls .pd-header-status-tabs {
+ display:flex;align-items:center;gap:14px;min-width:0;white-space:nowrap;
+}
+.pd-root .pd-header-controls button.pd-header-status-tab {
+ display:inline-flex;align-items:center;gap:5px;min-height:35px;padding:7px 0 5px!important;
+ background:transparent!important;background-image:none!important;border:0!important;
+ border-bottom:2px solid transparent!important;border-radius:0!important;
+ box-shadow:none!important;color:#bdbdbd!important;font-size:11px;font-weight:700;
+ cursor:pointer;white-space:nowrap;
+}
+.pd-root .pd-header-controls button.pd-header-status-tab[aria-pressed="true"] {
+ color:#fff!important;border-bottom-color:#facc15!important;
+}
+.pd-root .pd-header-controls .pd-header-status-count {color:#eab308!important}
+.pd-root .pd-header-controls button.pd-header-status-tab:focus-visible {
+ outline:2px solid #facc15!important;outline-offset:2px;
+}
+@media(max-width:1100px) {
+ .pd-root .pd-header-controls .pd-header-status-tabs {gap:10px;overflow-x:auto;max-width:100%}
+}
+@media(max-width:620px) {
+ .pd-root .pd-header-controls .pd-header-status-tabs {order:0;width:100%}
+}
