@@ -338,3 +338,46 @@
  .pc-app[data-theme="dark-pro"] .clp-summary-row{grid-template-columns:repeat(2,minmax(0,1fr))}
  .pc-app[data-theme="dark-pro"] .clp-tab{font-size:10px}
 }
+
+/* Customer ledger: keep tabs, immediate search, and far-right filter in one header row. */
+@media screen and (min-width: 761px) {
+  html body #root .pc-app[data-theme="dark-pro"] .clp-panel-head {
+    display:flex!important;align-items:center!important;justify-content:flex-start!important;
+    flex-wrap:nowrap!important;gap:10px!important;min-height:48px!important;
+    padding:5px 12px!important;
+  }
+  html body #root .pc-app[data-theme="dark-pro"] .clp-panel-head .clp-tabs {
+    flex:0 0 auto!important;flex-wrap:nowrap!important;
+  }
+  html body #root .pc-app[data-theme="dark-pro"] .clp-panel-head .clp-inline-search {
+    flex:0 1 260px!important;width:260px!important;max-width:260px!important;margin:0!important;
+  }
+  html body #root .pc-app[data-theme="dark-pro"] .clp-panel-head .clp-head-right {
+    margin-left:auto!important;display:flex!important;align-items:center!important;gap:12px!important;
+  }
+}
+html body #root .pc-app .clp-panel-head .clp-inline-status {
+  display:flex!important;align-items:center!important;gap:7px!important;
+  border:1px solid #777!important;border-radius:7px!important;box-shadow:none!important;
+}
+html body #root .pc-app .clp-panel-head .clp-inline-status select {
+  border:0!important;outline:0!important;box-shadow:none!important;
+  border-radius:0!important;background:transparent!important;appearance:none;
+  padding:0 14px 0 0!important;
+}
+html body #root .pc-app .clp-panel-head .clp-inline-status select:focus,
+html body #root .pc-app .clp-panel-head .clp-inline-status select:focus-visible {
+  outline:0!important;box-shadow:none!important;border:0!important;
+}
+html body #root .pc-app .clp-panel-head .clp-inline-search input:focus,
+html body #root .pc-app .clp-panel-head .clp-inline-search input:focus-visible {
+  border:0!important;outline:0!important;box-shadow:none!important;
+}
+@media screen and (max-width:760px) {
+  html body #root .pc-app[data-theme="dark-pro"] .clp-panel-head {
+    display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:8px!important;
+    padding:8px!important;
+  }
+  html body #root .pc-app .clp-panel-head .clp-inline-search {flex:1 1 180px!important;max-width:none!important;}
+  html body #root .pc-app .clp-panel-head .clp-head-right {margin-left:auto;display:flex;align-items:center;gap:8px;}
+}
