@@ -42,7 +42,16 @@ if (!detail.includes("{ label: 'Issued Doc Type'")) {
   ].join('\n');
   detail = detail.slice(0, summaryStart) + summary.replace(anchor, '$1\n' + fields) + detail.slice(summaryEnd);
 }
-detail = replaceOnce(detail, `        <button type="button" className="h-8 rounded-md border border-[#cfd8e3] bg-white px-3 text-xs font-medium text-[#0f172a] hover:bg-[#f3f8ff]" disabled={isBlockingAction} onClick={downloadOrderWorkbook}>Download</button>`, `        {canIssue ? <button type="button" className="h-8 rounded-md border border-[#0f5fa8] bg-[#0f5fa8] px-3 text-xs font-semibold text-white hover:bg-[#0b4d8a] disabled:opacity-50" disabled={isBlockingAction} onClick={() => setShowIssueModal(true)}>Issue Parts</button> : null}\n        <button type="button" className="h-8 rounded-md border border-[#cfd8e3] bg-white px-3 text-xs font-medium text-[#0f172a] hover:bg-[#f3f8ff]" disabled={isBlockingAction} onClick={downloadOrderWorkbook}>Download</button>`, 'issued button');
+// Support the redesigned header while preserving the existing Issue Parts workflow.
+if (!detail.includes('onClick={() => setShowIssueModal(true)}')) {
+  const newHeaderDownload = '<button type="button" disabled={isBlockingAction} onClick={downloadOrderWorkbook}>Download</button>';
+  const oldFooterDownload = '<button type="button" className="h-8 rounded-md border border-[#cfd8e3] bg-white px-3 text-xs font-medium text-[#0f172a] hover:bg-[#f3f8ff]" disabled={isBlockingAction} onClick={downloadOrderWorkbook}>Download</button>';
+  const marker = detail.includes(newHeaderDownload) ? newHeaderDownload : oldFooterDownload;
+  detail = replaceOnce(detail, marker,
+    '{canIssue ? <button type="button" className="order-detail-issue" disabled={isBlockingAction} onClick={() => setShowIssueModal(true)}>Issue Parts</button> : null}\\n      ' + marker,
+    'issued button');
+}
+
 detail = replaceOnce(detail, `      {actionMessage ? <p className=\"no-print mb-2`, `      {showIssueModal ? (\n        <IssueOrderPartsDialog orderId={orderId} orderLabel={order.final_order_no || order.order_no}\n          onClose={() => setShowIssueModal(false)}\n          onIssued={async (message) => {\n            setActionMessage(message);\n            await refetch();\n            await Promise.all([\n              queryClient.invalidateQueries({ queryKey: ['test-orders'] }),\n              queryClient.invalidateQueries({ queryKey: ['order-list-paged'] }),\n              queryClient.invalidateQueries({ queryKey: ['tracking-meta'] }),\n              queryClient.invalidateQueries({ queryKey: ['pending-issue-orders'] }),\n              queryClient.invalidateQueries({ queryKey: ['pending-issue-nav-count'] }),\n            ]);\n          }} />\n      ) : null}\n\n      {actionMessage ? <p className=\"no-print mb-2`, 'issued modal');
 detail = detail.replace(`const rowDisplayStatus = getResolvedRowStatus(item);`, `const rowDisplayStatus = rawStatus === 'issued' ? 'ISSUED' : getResolvedRowStatus(item);`);
 fs.writeFileSync(detailPath, detail);
