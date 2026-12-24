@@ -63,6 +63,7 @@ export function InstallationDetailPage() {
     ['Accepted',entry.accepted_at ? new Date(entry.accepted_at).toLocaleString('en-IN') : '-'],
   ];
   return <div className="installation-detail-reference w-full max-w-none pb-6 text-slate-100">
+    <div className="installation-unified-card">
     <header className="installation-detail-header">
       <div className="installation-header-title">
         <span className="installation-header-icon"><FileText className="h-6 w-6"/></span>
@@ -99,7 +100,7 @@ export function InstallationDetailPage() {
               <span className="installation-document-meta">{doc?sizeLabel(doc.file_size):'—'}</span>
               <span className="installation-document-meta">{doc?new Date(doc.uploaded_at).toLocaleDateString('en-IN'):'—'}</span>
               <div className="installation-document-actions">
-                {doc?<><button type="button" onClick={()=>openDocument(doc.storage_path)}><Eye className="h-3 w-3"/>Preview</button><button type="button" onClick={()=>openDocument(doc.storage_path,true)}><Download className="h-3 w-3"/>Download</button></>:null}
+                {doc?<><button type="button" onClick={()=>openDocument(doc.storage_path)} className="installation-preview-button"><Eye className="h-3 w-3"/>Preview</button><button type="button" onClick={()=>openDocument(doc.storage_path,true)} className="installation-download-button"><Download className="h-3 w-3"/>Download</button></>:null}
                 {entry.status==='PENDING'&&canComplete?<label className="installation-upload-button"><FileUp className="h-3 w-3"/>{uploading===type?'Uploading…':doc?'Replace File':'Upload File'}<input type="file" accept="application/pdf,image/jpeg,image/png,image/webp" className="hidden" disabled={Boolean(uploading)} onChange={e=>handleUpload(type,e.target.files?.[0])}/></label>:null}
               </div>
             </div>;
@@ -107,6 +108,7 @@ export function InstallationDetailPage() {
         </div>
       </section>
     </main>
+    </div>
     {entry.status==='PENDING'&&canComplete?<div className="mt-3 rounded-xl border border-[#3b3b3b] bg-[#151515] text-slate-100 p-4"><h3 className="text-sm font-semibold">Stage Two Completion</h3><p className="mt-1 text-xs text-slate-400">Assigned branch users, Manager, HQ and Developer may complete this entry.</p><div className={`mt-3 grid gap-3 md:grid-cols-2 ${entry.jcb_invoice_no ? 'lg:grid-cols-3' : 'lg:grid-cols-4'}`}><label className="text-xs font-semibold">Equipment No.<input value={equipmentNo} onChange={(e)=>setEquipmentNo(e.target.value.toUpperCase())} className="mt-1 h-10 w-full rounded-md border px-3 uppercase"/></label>{!entry.jcb_invoice_no?<label className="text-xs font-semibold">JCB Invoice No.<input value={jcbNo} onChange={(e)=>setJcbNo(e.target.value.toUpperCase())} className="mt-1 h-10 w-full rounded-md border px-3 uppercase"/></label>:null}<label className="text-xs font-semibold">DBMS Invoice No.<input value={dbmsInvoiceNo} onChange={(e)=>setDbmsInvoiceNo(e.target.value.toUpperCase())} className="mt-1 h-10 w-full rounded-md border px-3 uppercase"/></label><label className="text-xs font-semibold">SVR No.<input value={svrNo} onChange={(e)=>setSvrNo(e.target.value.toUpperCase())} className="mt-1 h-10 w-full rounded-md border px-3 uppercase"/></label></div><div className="mt-3 flex justify-end"><button disabled={!equipmentNo.trim()||(!entry.jcb_invoice_no&&!jcbNo.trim())||!dbmsInvoiceNo.trim()||!svrNo.trim()||submitMutation.isPending} onClick={()=>setConfirmAction('submit')} className="h-9 rounded-md bg-amber-400 px-5 text-xs font-semibold text-black disabled:bg-[#dbe7f1] disabled:text-slate-400 disabled:opacity-100">{submitMutation.isPending?'Submitting…':'Submit Documents'}</button></div></div>:null}
     {entry.status==='ACCEPTANCE_PENDING'&&isServiceCrm?<div className="mt-3 rounded-xl border border-[#b9d5ef] bg-amber-400/10 p-4"><h3 className="text-sm font-semibold text-amber-400">Service CRM Acceptance</h3><p className="mt-1 text-xs text-slate-400">Review all invoice and SVR documents before recording the equipment registration number.</p><label className="mt-3 block max-w-md text-xs font-semibold">Equipment Registration No.<input value={registrationNo} onChange={(e)=>setRegistrationNo(e.target.value.toUpperCase())} className="mt-1 h-10 w-full rounded-md border border-[#525252] bg-[#242424] text-white px-3 uppercase"/></label><button disabled={!registrationNo.trim()||acceptMutation.isPending} onClick={()=>setConfirmAction('accept')} className="mt-3 h-9 rounded-md bg-amber-400 px-5 text-xs font-semibold text-black disabled:bg-[#dbe7f1] disabled:text-slate-400 disabled:opacity-100">{acceptMutation.isPending?'Accepting…':'Accept Entry'}</button></div>:null}
     {message?<p className="mt-3 rounded-md border border-[#b9d5ef] bg-amber-400/10 p-3 text-sm text-amber-400">{message}</p>:null}
