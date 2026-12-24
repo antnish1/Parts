@@ -45,12 +45,15 @@ if (!source.includes('const { counts, kpiValues } = useMemo(')) {
   source = source.slice(0, start) + calculation + source.slice(end);
 }
 
-// The native status dropdown must support all new cards and the catch-all.
-replaceOnce(
-  '<option value="received">Received</option><option value="rejected">Rejected</option>',
-  '<option value="received">Received</option><option value="partially_received">Partially Received</option><option value="rejected">Rejected</option><option value="other">Other / Unclassified</option>',
-  'dropdown partial received / other',
-);
+// The integrated Track Orders header intentionally has no native status dropdown.
+// Keep legacy dropdown patching for pages still using that control.
+if (!source.includes('className="track-orders-top-controls"')) {
+  replaceOnce(
+    '<option value="received">Received</option><option value="rejected">Rejected</option>',
+    '<option value="received">Received</option><option value="partially_received">Partially Received</option><option value="rejected">Rejected</option><option value="other">Other / Unclassified</option>',
+    'dropdown partial received / other',
+  );
+}
 
 replaceOnce(
   "statusFilter === 'pending' ? resolvedStatus.includes('pending') : resolvedStatus === statusFilter",
