@@ -43,7 +43,7 @@ serve(async (req) => {
   const body = await req.json().catch(() => ({}));
   const action = String(body.action ?? '');
   const orderId = String(body.orderId ?? '');
-  const { data: order, error: orderError } = await adminClient.from('portal_orders').select('id,order_no,status,approver_id').eq('id', orderId).maybeSingle();
+  const { data: order, error: orderError } = await adminClient.from('portal_orders').select('id,order_no,status,approval_status,approver_id').eq('id', orderId).maybeSingle();
   if (orderError) return json({ error: orderError.message }, 400);
   if (!order) return json({ error: 'Order not found' }, 404);
 
@@ -56,8 +56,9 @@ serve(async (req) => {
   }
 
   async function updateOrder(status: string, approvalStatus: string) {
-    const { error } = await adminClient.from('portal_orders').update({ status, approval_status: approvalStatus, updated_at: now }).eq('id', order.id);
+    const { data, error } = await adminClient.from('portal_orders').update({ status, approval_status: approvalStatus, updated_at: now }).eq('id', order.id).eq('status', order.status).eq('approval_status', order.approval_status).select('id');
     if (error) throw error;
+    if (data?.length !== 1) throw new Error('Order approval stage has changed. Refresh and try again.');
   }
 
   async function updateItems(rowStatus: string) {
@@ -85,33 +86,47 @@ serve(async (req) => {
     return json({ ok: true });
   }
 
+  const stage = String(order.status ?? '').toLowerCase().replace(/[\\s-]+/g, '_');
+  const approvalStage = String(order.approval_status ?? '').toLowerCase().replace(/[\\s-]+/g, '_');
+  const superPending = ['pending', 'pending_approval', 'pending_super_approval'].includes(stage) && ['pending', 'pending_approval', 'pending_super_approval'].includes(approvalStage);
+  const managerPending = stage === 'pending_manager_approval' && approvalStage === 'pending_manager_approval';
+  const managerRole = ['manager', 'director', 'developer'].includes(profile.role);
+  const superRole = profile.role === 'super' && isSelectedApprover();
+  if (!superPending && !managerPending) return json({ error: 'Order is not pending approval.' }, 409);
+
   try {
     if (action === 'approve') {
-      if ((profile.role === 'manager' || profile.role === 'director')) return await approveByManager('MANAGER_DIRECT_APPROVED');
-      if (profile.role !== 'developer' && !isSelectedApprover()) return json({ error: 'Only the selected super approver can approve this order.' }, 403);
+      if (managerRole && (managerPending || (superPending && ['manager', 'director'].includes(profile.role)))) return await approveByManager('MANAGER_DIRECT_APPROVED');
+      if (!superPending || !(superRole || profile.role === 'developer')) return json({ error: 'Only the selected super approver can approve at this stage.' }, 403);
       await updateOrder('pending_manager_approval', 'pending_manager_approval');
       await updateItems('pending_manager_approval');
       await event('SUPER_APPROVED_PENDING_MANAGER', 'pending_manager_approval', `Approved by ${profile.full_name || 'super'}; pending manager approval.`);
       return json({ ok: true });
     }
     if (action === 'reject') {
-      if (profile.role === 'manager' || profile.role === 'developer') return await rejectByManager();
-      if (profile.role === 'super' && !isSelectedApprover()) return json({ error: 'Only the selected super approver can reject this order.' }, 403);
+      if (managerPending && ['manager', 'developer'].includes(profile.role)) return await rejectByManager();
+      if (!superPending || !(superRole || profile.role === 'developer')) return json({ error: 'Only the selected super approver can reject at this stage.' }, 403);
       await updateOrder('rejected', 'rejected');
       await updateItems('rejected');
       await event('ORDER_REJECTED', 'rejected', 'Order item rows rejected.');
       return json({ ok: true });
     }
     if (action === 'forward_manager') {
-      if (profile.role !== 'developer' && !isSelectedApprover()) return json({ error: 'Only the selected super approver can forward this order to manager.' }, 403);
+      if (!superPending || !(superRole || profile.role === 'developer')) return json({ error: 'Only the selected super approver can forward at this stage.' }, 403);
       const managerName = String(body.managerName ?? 'Manager').trim() || 'Manager';
       await updateOrder('pending_manager_approval', 'pending_manager_approval');
       await updateItems('pending_manager_approval');
       await event('SUPER_FORWARDED_MANAGER', 'pending_manager_approval', `Forwarded to ${managerName}.`);
       return json({ ok: true });
     }
-    if (action === 'manager_approve') return await approveByManager('MANAGER_APPROVED');
-    if (action === 'manager_reject') return await rejectByManager();
+    if (action === 'manager_approve') {
+      if (!managerPending || !managerRole) return json({ error: 'Manager approval is not available at this stage.' }, 403);
+      return await approveByManager('MANAGER_APPROVED');
+    }
+    if (action === 'manager_reject') {
+      if (!managerPending || !['manager', 'developer'].includes(profile.role)) return json({ error: 'Manager rejection is not available at this stage.' }, 403);
+      return await rejectByManager();
+    }
     return json({ error: 'Unknown action' }, 400);
   } catch (error) {
     return json({ error: error instanceof Error ? error.message : 'Approval action failed' }, 400);
