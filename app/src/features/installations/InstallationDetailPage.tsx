@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNavigate, useParams } from 'react-router-dom';
-import { Download, Eye, FileText, FileUp, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, Download, Eye, FileText, FileUp, ShieldCheck } from 'lucide-react';
 import { useAuth } from '../../auth/useAuth';
 import { PageCard } from '../../components/ui/PageCard';
 import { ConfirmDialog } from '../../components/ui/ConfirmDialog';
 import { acceptInstallationEntry, getInstallationDocumentUrl, getInstallationEntry, INSTALLATION_VIEWER_PROFILE_ID, submitInstallationEntry, uploadInstallationDocument, type InstallationDocumentType } from '../../services/installations.service';
 import { downloadInstallationReport } from './installationReport';
+import './InstallationDetailReference.css';
 
 const normalizeBranch = (value?: string | null) => String(value ?? '').trim().toUpperCase().replace(/\s+/g,'_');
 const statusLabel = (status:string) => status === 'ACCEPTANCE_PENDING' ? 'Acceptance Pending' : status.charAt(0)+status.slice(1).toLowerCase();
@@ -32,72 +33,85 @@ export function InstallationDetailPage() {
   const isAcceptanceStage = entry.status === 'ACCEPTANCE_PENDING' || entry.status === 'ACCEPTED';
   const primaryItem = entry.portal_installation_items?.[0];
   const equipmentType = entry.equipment_type==='ROCK_BREAKER'?'Rock Breaker':'Engine';
-  const detailFields = [
+
+  const specs = [
+    ['Name',primaryItem?.description || equipmentType],
     ['Equipment No.',entry.equipment_no || '—'],
     ['Equipment Type',equipmentType],
     ['Part No.',primaryItem?.part_no || '—'],
-    ['Description',primaryItem?.description || '—'],
     ['Quantity',String((entry.portal_installation_items??[]).reduce((total,item)=>total+Number(item.quantity||0),0))],
     ['Branch',entry.branch],
-    ['Customer',entry.customer_name],
+    ['Customer Name',entry.customer_name],
+    ['Description',primaryItem?.description || '—'],
   ];
-  return <div className="w-full max-w-none space-y-3 pb-6 text-slate-100">
-    <header className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#45413a] bg-[#1c1c1c] px-4 py-4">
-      <div className="min-w-0">
-        <div className="flex flex-wrap items-center gap-2">
-          <h1 className="text-base font-semibold text-white md:text-xl">OFFICIAL INSTALLATION FILE · {entry.equipment_no || entry.entry_no}</h1>
-          <span className="rounded-md border border-amber-500/30 bg-amber-400/10 px-2 py-1 text-xs font-semibold text-amber-300">{statusLabel(entry.status)}</span>
-        </div>
-        <p className="mt-1 text-xs text-slate-400">Review the complete documentation and download a formal report for the official file.</p>
+  const entryInfo = [
+    ['Invoice Date',new Date(entry.invoice_date).toLocaleDateString('en-IN')],
+    ['Branch',entry.branch],
+    ['Customer',entry.customer_name],
+    ['JCB Invoice No.',entry.jcb_invoice_no || entry.invoice_no],
+    ['Equipment Type',equipmentType],
+    ['Status',statusLabel(entry.status)],
+  ];
+  const references = [
+    ['Equipment No.',entry.equipment_no || (entry.status==='PENDING'?'Pending':'-')],
+    ['JCB Invoice No.',entry.jcb_invoice_no || (entry.status==='PENDING'?'Pending':'-')],
+    ['DBMS No.',entry.dbms_no || '-'],
+    ['DBMS Invoice No.',entry.dbms_invoice_no || (entry.status==='PENDING'?'Pending':'-')],
+    ['SVR No.',entry.svr_no || (entry.status==='PENDING'?'Pending':'-')],
+    ['Equipment Registration No.',entry.equipment_registration_no || 'Pending'],
+    ['Submitted',entry.branch_submitted_at ? new Date(entry.branch_submitted_at).toLocaleString('en-IN') : '-'],
+    ['Accepted',entry.accepted_at ? new Date(entry.accepted_at).toLocaleString('en-IN') : '-'],
+  ];
+  return <div className="installation-detail-reference w-full max-w-none pb-6 text-slate-100">
+    <header className="installation-detail-header">
+      <div className="installation-header-title">
+        <span className="installation-header-icon"><FileText className="h-6 w-6"/></span>
+        <h1>Official Installation File</h1>
+        <span className="installation-equipment-badge">{entry.equipment_no || entry.entry_no}</span>
       </div>
-      {isAcceptanceStage?<button onClick={handleReport} disabled={reportBusy} className="inline-flex h-9 items-center gap-2 rounded-md bg-amber-400 px-4 text-xs font-semibold text-black disabled:opacity-50"><FileText className="h-4 w-4"/>{reportBusy?'Preparing…':'Download Report'}</button>:null}
+      <div className="installation-header-actions">
+        <button type="button" onClick={()=>navigate('/installations')} className="installation-back-button"><ArrowLeft className="h-4 w-4"/>Back</button>
+        {isAcceptanceStage?<button type="button" onClick={handleReport} disabled={reportBusy} className="installation-report-button"><FileText className="h-4 w-4"/>{reportBusy?'Preparing…':'Download Report'}</button>:null}
+      </div>
     </header>
-    <div className="grid items-start gap-3 lg:grid-cols-[minmax(260px,28%)_minmax(0,1fr)]">
-      <aside className="rounded-xl border border-[#3b3b3b] bg-[#191919] p-4">
-        <img src="/WhatsApp%20Image%202026-12-23%20at%2012.58.19.jpeg" alt={primaryItem?.description || equipmentType} className="aspect-[4/3] w-full rounded-lg object-cover" />
-        <h2 className="mt-3 text-base font-semibold text-white">{primaryItem?.description || equipmentType}</h2>
-        <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-4">
-          {detailFields.map(([label,value])=><Info key={label} label={label} value={value}/>)}
+    <main className="installation-file-panel">
+      <section className="installation-file-section">
+        <h2 className="installation-section-label">File Information &amp; Specifications</h2>
+        <div className="installation-info-grid installation-specs-grid">{specs.map(([label,value])=><Info key={label} label={label} value={value}/>)}</div>
+        {(entry.portal_installation_items??[]).length>1?<div className="installation-additional-parts"><strong>Additional Parts</strong>{entry.portal_installation_items?.slice(1).map(item=><span key={item.id}>{item.part_no} · {item.description} · Qty {item.quantity}</span>)}</div>:null}
+      </section>
+      <section className="installation-file-section">
+        <h2 className="installation-section-label">Entry Information</h2>
+        <div className="installation-info-grid installation-entry-grid">{entryInfo.map(([label,value])=><Info key={label} label={label} value={value}/>)}</div>
+      </section>
+      <section className="installation-file-section">
+        <h2 className="installation-section-label">Installation References</h2>
+        <div className="installation-info-grid installation-references-grid">{references.map(([label,value])=><Info key={label} label={label} value={value}/>)}</div>
+      </section>
+      <section className="installation-file-section">
+        <h2 className="installation-section-label">Uploaded Documents</h2>
+        <div className="installation-document-list">
+          {(['JCB_INVOICE','DBMS_INVOICE','SVR'] as InstallationDocumentType[]).map(type=>{
+            const doc=docs.find(d=>d.document_type===type);
+            return <div key={type} className="installation-document-row">
+              <div className="installation-document-kind"><span>{type.replace(/_/g,' ')}</span><strong>{type==='JCB_INVOICE'?(entry.jcb_invoice_no||'Pending'):type==='DBMS_INVOICE'?(entry.dbms_invoice_no||'Pending'):(entry.svr_no||'Pending')}</strong></div>
+              <span className="installation-document-name" title={doc?.file_name || ''}>{doc?.file_name || 'Not uploaded'}</span>
+              <span className="installation-document-meta">{doc?sizeLabel(doc.file_size):'—'}</span>
+              <span className="installation-document-meta">{doc?new Date(doc.uploaded_at).toLocaleDateString('en-IN'):'—'}</span>
+              <div className="installation-document-actions">
+                {doc?<><button type="button" onClick={()=>openDocument(doc.storage_path)}><Eye className="h-3 w-3"/>Preview</button><button type="button" onClick={()=>openDocument(doc.storage_path,true)}><Download className="h-3 w-3"/>Download</button></>:null}
+                {entry.status==='PENDING'&&canComplete?<label className="installation-upload-button"><FileUp className="h-3 w-3"/>{uploading===type?'Uploading…':doc?'Replace File':'Upload File'}<input type="file" accept="application/pdf,image/jpeg,image/png,image/webp" className="hidden" disabled={Boolean(uploading)} onChange={e=>handleUpload(type,e.target.files?.[0])}/></label>:null}
+              </div>
+            </div>;
+          })}
         </div>
-        {(entry.portal_installation_items??[]).length>1?<div className="mt-4 border-t border-[#383838] pt-3"><h3 className="mb-2 text-[10px] font-semibold uppercase text-slate-400">Additional Parts</h3>{entry.portal_installation_items?.slice(1).map(item=><div key={item.id} className="mb-2 text-xs text-slate-200">{item.part_no} · {item.description} · Qty {item.quantity}</div>)}</div>:null}
-      </aside>
-      <div className="min-w-0 space-y-3">
-        <section className="rounded-xl border border-[#3b3b3b] bg-[#191919] p-3">
-          <h2 className="mb-2 text-[10px] font-semibold uppercase text-slate-200">Entry Information</h2>
-          <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
-            <Info label="Invoice Date" value={new Date(entry.invoice_date).toLocaleDateString('en-IN')}/>
-            <Info label="Branch" value={entry.branch}/>
-            <Info label="Customer Name" value={entry.customer_name}/>
-            <Info label="JCB Invoice No." value={entry.jcb_invoice_no || entry.invoice_no}/>
-            <Info label="Equipment Type" value={equipmentType}/>
-            <Info label="Status" value={statusLabel(entry.status)}/>
-          </div>
-        </section>
-        <section className="rounded-xl border border-[#3b3b3b] bg-[#191919] p-3">
-          <h2 className="mb-2 text-[10px] font-semibold uppercase text-slate-200">Installation References</h2>
-          <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
-            <Info label="Equipment No." value={entry.equipment_no || (entry.status==='PENDING'?'Pending':'-')}/>
-            <Info label="JCB Invoice No." value={entry.jcb_invoice_no || (entry.status==='PENDING'?'Pending':'-')}/>
-            <Info label="DBMS No." value={entry.dbms_no || '-'}/>
-            <Info label="DBMS Invoice No." value={entry.dbms_invoice_no || (entry.status==='PENDING'?'Pending':'-')}/>
-            <Info label="SVR No." value={entry.svr_no || (entry.status==='PENDING'?'Pending':'-')}/>
-            <Info label="Equipment Registration No." value={entry.equipment_registration_no || 'Pending'}/>
-            <Info label="Branch Submitted On" value={entry.branch_submitted_at ? new Date(entry.branch_submitted_at).toLocaleString('en-IN') : '-'}/>
-            <Info label="Accepted On" value={entry.accepted_at ? new Date(entry.accepted_at).toLocaleString('en-IN') : '-'}/>
-          </div>
-        </section>
-        <section className="rounded-xl border border-[#3b3b3b] bg-[#191919] p-3">
-          <h2 className="mb-2 text-[10px] font-semibold uppercase text-slate-200">Uploaded Documents</h2>
-          <div className="grid gap-2 md:grid-cols-3">{(['JCB_INVOICE','DBMS_INVOICE','SVR'] as InstallationDocumentType[]).map(type=>{const doc=docs.find(d=>d.document_type===type);return <div key={type} className="min-w-0 rounded-lg border border-[#3b3b3b] bg-[#242424] p-3"><div className="flex items-center gap-2"><FileText className="h-5 w-5 text-amber-400"/><div className="min-w-0"><p className="text-[10px] uppercase text-slate-400">{type.replace(/_/g,' ')}</p><p className="truncate text-xs font-semibold">{type==='JCB_INVOICE'?(entry.jcb_invoice_no||'Pending'):type==='DBMS_INVOICE'?(entry.dbms_invoice_no||'Pending'):(entry.svr_no||'Pending')}</p></div></div>{doc?<div className="mt-3 border-t border-[#3b3b3b] pt-2"><p className="truncate text-xs font-semibold" title={doc.file_name}>{doc.file_name}</p><p className="mt-1 text-[10px] text-slate-400">{sizeLabel(doc.file_size)} · {new Date(doc.uploaded_at).toLocaleDateString('en-IN')}</p><div className="mt-2 flex flex-wrap gap-2"><button onClick={()=>openDocument(doc.storage_path)} className="inline-flex items-center gap-1 rounded border border-[#525252] px-2 py-1 text-[11px]"><Eye className="h-3 w-3"/>Preview</button><button onClick={()=>openDocument(doc.storage_path,true)} className="inline-flex items-center gap-1 rounded border border-[#525252] px-2 py-1 text-[11px]"><Download className="h-3 w-3"/>Download</button></div></div>:<p className="mt-3 text-xs text-amber-300">Not uploaded</p>}{entry.status==='PENDING'&&canComplete?<label className="mt-3 inline-flex cursor-pointer items-center gap-2 rounded-md bg-amber-400 px-3 py-2 text-xs font-semibold text-black"><FileUp className="h-4 w-4"/>{uploading===type?'Uploading…':doc?'Replace File':'Upload File'}<input type="file" accept="application/pdf,image/jpeg,image/png,image/webp" className="hidden" disabled={Boolean(uploading)} onChange={e=>handleUpload(type,e.target.files?.[0])}/></label>:null}</div>})}</div>
-        </section>
-      </div>
-    </div>
+      </section>
+    </main>
     {entry.status==='PENDING'&&canComplete?<div className="mt-3 rounded-xl border border-[#3b3b3b] bg-[#151515] text-slate-100 p-4"><h3 className="text-sm font-semibold">Stage Two Completion</h3><p className="mt-1 text-xs text-slate-400">Assigned branch users, Manager, HQ and Developer may complete this entry.</p><div className={`mt-3 grid gap-3 md:grid-cols-2 ${entry.jcb_invoice_no ? 'lg:grid-cols-3' : 'lg:grid-cols-4'}`}><label className="text-xs font-semibold">Equipment No.<input value={equipmentNo} onChange={(e)=>setEquipmentNo(e.target.value.toUpperCase())} className="mt-1 h-10 w-full rounded-md border px-3 uppercase"/></label>{!entry.jcb_invoice_no?<label className="text-xs font-semibold">JCB Invoice No.<input value={jcbNo} onChange={(e)=>setJcbNo(e.target.value.toUpperCase())} className="mt-1 h-10 w-full rounded-md border px-3 uppercase"/></label>:null}<label className="text-xs font-semibold">DBMS Invoice No.<input value={dbmsInvoiceNo} onChange={(e)=>setDbmsInvoiceNo(e.target.value.toUpperCase())} className="mt-1 h-10 w-full rounded-md border px-3 uppercase"/></label><label className="text-xs font-semibold">SVR No.<input value={svrNo} onChange={(e)=>setSvrNo(e.target.value.toUpperCase())} className="mt-1 h-10 w-full rounded-md border px-3 uppercase"/></label></div><div className="mt-3 flex justify-end"><button disabled={!equipmentNo.trim()||(!entry.jcb_invoice_no&&!jcbNo.trim())||!dbmsInvoiceNo.trim()||!svrNo.trim()||submitMutation.isPending} onClick={()=>setConfirmAction('submit')} className="h-9 rounded-md bg-amber-400 px-5 text-xs font-semibold text-black disabled:bg-[#dbe7f1] disabled:text-slate-400 disabled:opacity-100">{submitMutation.isPending?'Submitting…':'Submit Documents'}</button></div></div>:null}
     {entry.status==='ACCEPTANCE_PENDING'&&isServiceCrm?<div className="mt-3 rounded-xl border border-[#b9d5ef] bg-amber-400/10 p-4"><h3 className="text-sm font-semibold text-amber-400">Service CRM Acceptance</h3><p className="mt-1 text-xs text-slate-400">Review all invoice and SVR documents before recording the equipment registration number.</p><label className="mt-3 block max-w-md text-xs font-semibold">Equipment Registration No.<input value={registrationNo} onChange={(e)=>setRegistrationNo(e.target.value.toUpperCase())} className="mt-1 h-10 w-full rounded-md border border-[#525252] bg-[#242424] text-white px-3 uppercase"/></label><button disabled={!registrationNo.trim()||acceptMutation.isPending} onClick={()=>setConfirmAction('accept')} className="mt-3 h-9 rounded-md bg-amber-400 px-5 text-xs font-semibold text-black disabled:bg-[#dbe7f1] disabled:text-slate-400 disabled:opacity-100">{acceptMutation.isPending?'Accepting…':'Accept Entry'}</button></div>:null}
     {message?<p className="mt-3 rounded-md border border-[#b9d5ef] bg-amber-400/10 p-3 text-sm text-amber-400">{message}</p>:null}
-    <div className="mt-3 flex flex-wrap gap-2"><button onClick={()=>navigate('/installations')} className="h-9 rounded-md border border-[#525252] bg-[#242424] px-4 text-xs font-semibold text-slate-300">Back to Installations</button>{isAcceptanceStage?<button onClick={handleReport} disabled={reportBusy} className="inline-flex h-9 items-center gap-2 rounded-md border border-amber-500/50 bg-[#242424] px-4 text-xs font-semibold text-amber-400"><Download className="h-4 w-4"/>Download Report</button>:null}</div>
     <ConfirmDialog open={confirmAction==='submit'} title="Submit installation documents?" message="Mark this entry as Acceptance Pending and send it to Service CRM for equipment registration and final acceptance?" confirmLabel="Submit for Acceptance" busy={submitMutation.isPending} onCancel={()=>setConfirmAction(null)} onConfirm={()=>submitMutation.mutate()}/>
     <ConfirmDialog open={confirmAction==='accept'} title="Accept installation entry?" message={`Confirm equipment registration number ${registrationNo || '-'} and mark this entry as Accepted.`} confirmLabel="Accept Entry" tone="success" busy={acceptMutation.isPending} onCancel={()=>setConfirmAction(null)} onConfirm={()=>acceptMutation.mutate()}/>
   </div>;
 }
-function Info({label,value}:{label:string;value:string}) { return <div className="min-w-0 rounded-lg border border-[#353535] bg-[#242424] px-3 py-2"><p className="text-[10px] text-slate-400">{label}</p><p className="mt-0.5 break-words text-xs font-medium text-slate-100">{value}</p></div>; }
+function Info({label,value}:{label:string;value:string}) { return <div className="installation-info-item"><p className="installation-info-label">{label}</p><p className="installation-info-value">{value}</p></div>; }
