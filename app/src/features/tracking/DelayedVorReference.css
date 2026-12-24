@@ -220,3 +220,19 @@ html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Delayed VOR"]
   }
   html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Delayed VOR"] > .pc-page-heading .dvor-status-filter {width:100%;}
 }
+
+/* Delayed VOR: neutral header divider and uninterrupted black record surfaces. */
+@media screen {
+html body #root .pc-app[data-theme] .pc-content > .pc-page-card[data-page-title="Delayed VOR"] > .pc-page-heading::after {background:#555!important;}
+html body #root .pc-app[data-theme] .pc-content > .pc-page-card[data-page-title="Delayed VOR"] .dvor-records,
+html body #root .pc-app[data-theme] .pc-content > .pc-page-card[data-page-title="Delayed VOR"] .dvor-table,
+html body #root .pc-app[data-theme] .pc-content > .pc-page-card[data-page-title="Delayed VOR"] .dvor-table > .overflow-x-auto,
+html body #root .pc-app[data-theme] .pc-content > .pc-page-card[data-page-title="Delayed VOR"] .dvor-table tbody,
+html body #root .pc-app[data-theme] .pc-content > .pc-page-card[data-page-title="Delayed VOR"] .dvor-table tbody tr,
+html body #root .pc-app[data-theme] .pc-content > .pc-page-card[data-page-title="Delayed VOR"] .dvor-table tbody td {background:#101010!important;color:#e5e7eb;}
+html body #root .pc-app[data-theme] .pc-content > .pc-page-card[data-page-title="Delayed VOR"] .dvor-table tbody tr:hover,
+html body #root .pc-app[data-theme] .pc-content > .pc-page-card[data-page-title="Delayed VOR"] .dvor-table tbody tr:hover td {background:#1d1d1d!important;}
+html body #root .pc-app[data-theme] .pc-content > .pc-page-card[data-page-title="Delayed VOR"] .dvor-table tbody {border-color:#303030!important;}
+html body #root .pc-app[data-theme] .pc-content > .pc-page-card[data-page-title="Delayed VOR"] .dvor-table nav[aria-label="Table pagination"] {background:#101010!important;color:#ddd!important;}
+html body #root .pc-app[data-theme] .pc-content > .pc-page-card[data-page-title="Delayed VOR"] .dvor-table .animate-pulse {background:#222!important;}
+}

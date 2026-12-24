@@ -11,7 +11,7 @@ import { StatusBadge } from '../../components/tables/StatusBadge';
 import { getDelayedVorEligibleOrderIds } from '../../services/delayedVor.service';
 import { getOrderList } from '../../services/orderList.service';
 
-type Bucket = 'today' | '1-2' | '3-5' | '5+';
+type Bucket = 'all' | 'today' | '1-2' | '3-5' | '5+';
 
 function elapsedDays(value: string | null | undefined) {
   if (!value) return 0;
@@ -24,6 +24,7 @@ function formatDate(value: string | null | undefined) {
 }
 
 function matchesBucket(days: number, bucket: Bucket) {
+  if (bucket === 'all') return true;
   if (bucket === 'today') return days === 0;
   if (bucket === '1-2') return days >= 1 && days <= 2;
   if (bucket === '3-5') return days >= 3 && days <= 5;
@@ -38,7 +39,7 @@ function ageLabel(days: number) {
 export function DelayedVorPage() {
   const fullscreenPageSize = useFullscreenPageSize(15);
   const navigate = useNavigate();
-  const [bucket, setBucket] = useState<Bucket>('today');
+  const [bucket, setBucket] = useState<Bucket>('all');
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
   const { data: orders = [], isLoading: ordersLoading, error: ordersError } = useQuery({ queryKey: ['delayed-vor-orders'], queryFn: getOrderList, refetchInterval: 30_000 });
@@ -69,6 +70,7 @@ export function DelayedVorPage() {
   const error = ordersError || itemsError;
 
   const cards: Array<{ key: Bucket; label: string; count: number }> = [
+    { key: 'all', label: 'All Delayed VOR', count: delayedOrders.length },
     { key: 'today', label: 'Today', count: counts.today },
     { key: '1-2', label: 'Pending 1–2 Days', count: counts.oneToTwo },
     { key: '3-5', label: 'Pending 3–5 Days', count: counts.threeToFive },
@@ -81,24 +83,24 @@ export function DelayedVorPage() {
   useEffect(() => { setPage(1); }, [search, bucket]);
   return (
     <PageCard eyebrow="VOR Monitoring" title="Delayed VOR" description="VOR orders where at least one item row is Processed or Partially Dispatched, grouped by processing age."
-      headerLeadingAction={<div className="dvor-search mb-3 flex items-center gap-2 rounded-xl border border-[#d9dee7] px-3 py-2"><Search className="h-4 w-4 text-[#0f4c81]" /><SearchAutocomplete className="min-w-0 flex-1 bg-transparent text-sm font-semibold text-[#0f172a] outline-none" value={search} onValueChange={setSearch} placeholder="Search order, branch, customer or machine" suggestions={delayedOrders.flatMap(({ order }) => [order.order_no, order.final_order_no, order.branch, order.customer_name, order.machine_no].map(value => String(value ?? '')).filter(Boolean))} /></div>}
+      headerLeadingAction={<div className="dvor-search mb-3 flex items-center gap-2 rounded-xl border border-[#d9dee7] px-3 py-2"><Search className="h-4 w-4 text-[#facc15]" /><SearchAutocomplete className="min-w-0 flex-1 bg-transparent text-sm font-semibold text-[#eeeeee] outline-none" value={search} onValueChange={setSearch} placeholder="Search order, branch, customer or machine" suggestions={delayedOrders.flatMap(({ order }) => [order.order_no, order.final_order_no, order.branch, order.customer_name, order.machine_no].map(value => String(value ?? '')).filter(Boolean))} /></div>}
       headerAction={<select className="dvor-status-filter" aria-label="Filter VOR by processing age" value={bucket} onChange={(event) => setBucket(event.target.value as Bucket)}>
             {cards.map((card) => <option key={card.key} value={card.key}>{card.label} ({card.count})</option>)}
           </select>}
     >
       <div className="dvor-records">
 
-      {isLoading ? <p className="text-xs text-[#667085]">Loading delayed VOR orders...</p> : null}
-      {error ? <p className="rounded-xl border border-red-200 bg-red-50 p-3 text-xs font-semibold text-red-700">Could not load delayed VOR orders.</p> : null}
-      <div className="dvor-table flex min-h-0 flex-col overflow-hidden rounded-lg border border-[#d9dee7]">
-        <div className="overflow-x-auto">
+      {isLoading ? <p className="text-xs text-[#a3a3a3]">Loading delayed VOR orders...</p> : null}
+      {error ? <p className="rounded-xl border border-red-900 bg-[#200f0f] p-3 text-xs font-semibold text-red-300">Could not load delayed VOR orders.</p> : null}
+      <div className="dvor-table flex min-h-0 flex-col overflow-hidden rounded-lg border border-[#303030] bg-[#101010]">
+        <div className="overflow-x-auto bg-[#101010]">
         <table className="w-full min-w-[960px] border-collapse text-left text-xs">
           <thead className="bg-[#092e63] text-[10px] uppercase tracking-[0.08em] text-white"><tr><th className="px-3 py-2">Age</th><th className="px-3 py-2">Processed At</th><th className="px-3 py-2">Order No</th><th className="px-3 py-2">Branch</th><th className="px-3 py-2">Customer</th><th className="px-3 py-2">Machine</th><th className="px-3 py-2">Status</th></tr></thead>
-          <tbody className="divide-y divide-[#e4e7ec]">
-            {pageRows.map(({ order, days }) => <tr key={order.id} className="cursor-pointer bg-white transition hover:bg-[#f8fbff]" onClick={() => navigate(`/orders/${order.id}`)} title="Click to open order detail"><td className={`px-3 py-2 font-black ${days > 5 ? 'text-[#b42318]' : days >= 3 ? 'text-[#9a6700]' : 'text-[#0f4c81]'}`}>{ageLabel(days)}</td><td className="px-3 py-2 text-[#475569]">{formatDate(order.processed_date)}</td><td className="px-3 py-2 font-black text-[#0f172a]">{order.final_order_no || order.order_no}</td><td className="px-3 py-2 text-[#475569]">{order.branch}</td><td className="px-3 py-2 text-[#0f172a]">{order.customer_name || '-'}</td><td className="px-3 py-2 text-[#475569]">{order.machine_no || '-'}</td><td className="px-3 py-2"><StatusBadge status={order.status} /></td></tr>)}
+          <tbody className="divide-y divide-[#303030]">
+            {pageRows.map(({ order, days }) => <tr key={order.id} className="cursor-pointer bg-[#101010] text-[#e5e7eb] transition hover:bg-[#1c1c1c]" onClick={() => navigate(`/orders/${order.id}`)} title="Click to open order detail"><td className={`px-3 py-2 font-black ${days > 5 ? 'text-[#b42318]' : days >= 3 ? 'text-[#9a6700]' : 'text-[#0f4c81]'}`}>{ageLabel(days)}</td><td className="px-3 py-2 text-[#b5b5b5]">{formatDate(order.processed_date)}</td><td className="px-3 py-2 font-black text-[#0f172a]">{order.final_order_no || order.order_no}</td><td className="px-3 py-2 text-[#475569]">{order.branch}</td><td className="px-3 py-2 text-[#0f172a]">{order.customer_name || '-'}</td><td className="px-3 py-2 text-[#475569]">{order.machine_no || '-'}</td><td className="px-3 py-2"><StatusBadge status={order.status} /></td></tr>)}
           </tbody>
         </table>
-        {!isLoading && visibleOrders.length === 0 ? <p className="p-4 text-center text-xs font-semibold text-[#667085]">No VOR orders in this aging category.</p> : null}
+        {!isLoading && visibleOrders.length === 0 ? <p className="p-4 text-center text-xs font-semibold text-[#a3a3a3]">No VOR orders match the selected filter.</p> : null}
         </div>
       <TablePagination page={currentPage} onPageChange={setPage} total={visibleOrders.length} />
       </div></div>
