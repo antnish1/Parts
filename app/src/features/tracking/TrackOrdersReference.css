@@ -1525,3 +1525,32 @@ html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .tra
     width:100% !important;
   }
 }
+
+/* Final Track Orders header contract: left search, right date, grey divider. */
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] > .pc-page-heading {
+  border-bottom:1px solid #626262 !important;
+}
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] > .pc-page-heading > div:has(.track-orders-top-controls) {
+  flex:1 1 auto !important;
+  width:auto !important;
+  min-width:0 !important;
+  justify-content:stretch !important;
+}
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-orders-top-controls {
+  display:flex !important;
+  flex:1 1 auto !important;
+  width:100% !important;
+  min-width:0 !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+}
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-orders-top-controls .track-orders-inline-date {
+  margin-left:auto !important;
+  margin-right:0 !important;
+  flex:0 0 auto !important;
+}
+@media(max-width:700px) {
+  html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-orders-top-controls {
+    flex-wrap:wrap !important;
+  }
+}
