@@ -385,3 +385,59 @@ html body #root .pc-app[data-theme="dark-pro"] .pd-root .pd-page-heading h1 {
   background: #000000 !important;
   background-image: none !important;
 }
+
+/* Parts Diary: search immediately after title; status and requirement filters right. */
+@media screen {
+  html body #root .pc-app[data-theme="dark-pro"] .pd-root > header.pd-unified-heading {
+    display:flex!important;align-items:center!important;justify-content:flex-start!important;
+    gap:14px!important;flex-wrap:nowrap!important;min-height:56px!important;
+    padding:8px 16px!important;border-bottom:1px solid #777!important;
+  }
+  html body #root .pc-app[data-theme="dark-pro"] .pd-root > header.pd-unified-heading h1 {
+    flex:0 0 auto!important;margin:0!important;white-space:nowrap!important;
+  }
+  html body #root .pc-app[data-theme="dark-pro"] .pd-root .pd-header-search {
+    flex:0 1 260px!important;width:260px!important;max-width:260px!important;
+    min-width:130px!important;height:35px!important;margin:0!important;
+    border:1px solid #b89b35!important;background:#121416!important;
+    color:#e5e5e5!important;box-shadow:none!important;
+  }
+  html body #root .pc-app[data-theme="dark-pro"] .pd-root .pd-header-search input {
+    color:#f5f5f5!important;background:transparent!important;box-shadow:none!important;
+    outline:0!important;border:0!important;
+  }
+  html body #root .pc-app[data-theme="dark-pro"] .pd-root .pd-header-controls {
+    margin-left:auto!important;display:flex!important;align-items:center!important;
+    justify-content:flex-end!important;gap:9px!important;min-width:0!important;
+  }
+  html body #root .pc-app[data-theme="dark-pro"] .pd-root .pd-header-controls .pd-filter,
+  html body #root .pc-app[data-theme="dark-pro"] .pd-root .pd-header-controls .pd-branch-select {
+    flex:0 0 auto!important;min-height:35px!important;max-width:170px!important;
+    padding:6px 28px 6px 10px!important;border:1px solid #777!important;
+    border-radius:8px!important;outline:0!important;box-shadow:none!important;
+    background-color:#17191d!important;color:#f4f4f4!important;font-size:11px!important;
+  }
+  html body #root .pc-app[data-theme="dark-pro"] .pd-root .pd-header-controls .pd-filter:focus,
+  html body #root .pc-app[data-theme="dark-pro"] .pd-root .pd-header-controls .pd-filter:focus-visible {
+    border-color:#777!important;outline:0!important;box-shadow:none!important;
+  }
+  html body #root .pc-app[data-theme="dark-pro"] .pd-root .pd-header-controls .pd-reference-action {
+    flex:0 0 auto!important;min-height:35px!important;font-size:11px!important;
+  }
+}
+@media screen and (max-width:920px) {
+  html body #root .pc-app[data-theme="dark-pro"] .pd-root > header.pd-unified-heading {
+    flex-wrap:wrap!important;gap:8px!important;
+  }
+  html body #root .pc-app[data-theme="dark-pro"] .pd-root .pd-header-search {
+    flex:1 1 175px!important;width:auto!important;max-width:260px!important;
+  }
+  html body #root .pc-app[data-theme="dark-pro"] .pd-root .pd-header-controls {
+    flex-wrap:wrap!important;gap:7px!important;
+  }
+}
+@media screen and (max-width:620px) {
+  html body #root .pc-app[data-theme="dark-pro"] .pd-root .pd-header-controls {
+    flex:1 1 100%!important;justify-content:flex-end!important;
+  }
+}
