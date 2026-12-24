@@ -63,7 +63,7 @@ export function InstallationDetailPage() {
     ['Accepted',entry.accepted_at ? new Date(entry.accepted_at).toLocaleString('en-IN') : '-'],
   ];
   return <div className="installation-detail-reference w-full max-w-none pb-6 text-slate-100">
-    <header className="installation-detail-header">
+    <div className="installation-unified-card">\n    <header className="installation-detail-header">
       <div className="installation-header-title">
         <span className="installation-header-icon"><FileText className="h-6 w-6"/></span>
         <h1>Official Installation File</h1>
@@ -99,7 +99,7 @@ export function InstallationDetailPage() {
               <span className="installation-document-meta">{doc?sizeLabel(doc.file_size):'—'}</span>
               <span className="installation-document-meta">{doc?new Date(doc.uploaded_at).toLocaleDateString('en-IN'):'—'}</span>
               <div className="installation-document-actions">
-                {doc?<><button type="button" onClick={()=>openDocument(doc.storage_path)}><Eye className="h-3 w-3"/>Preview</button><button type="button" onClick={()=>openDocument(doc.storage_path,true)}><Download className="h-3 w-3"/>Download</button></>:null}
+                {doc?<><button type="button" onClick={()=>openDocument(doc.storage_path)} className="installation-preview-button"><Eye className="h-3 w-3"/>Preview</button><button type="button" onClick={()=>openDocument(doc.storage_path,true)} className="installation-download-button"><Download className="h-3 w-3"/>Download</button></>:null}
                 {entry.status==='PENDING'&&canComplete?<label className="installation-upload-button"><FileUp className="h-3 w-3"/>{uploading===type?'Uploading…':doc?'Replace File':'Upload File'}<input type="file" accept="application/pdf,image/jpeg,image/png,image/webp" className="hidden" disabled={Boolean(uploading)} onChange={e=>handleUpload(type,e.target.files?.[0])}/></label>:null}
               </div>
             </div>;
