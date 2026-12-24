@@ -197,25 +197,29 @@
   min-height:26px;
 }
 
-/* Pending Issue: keep the table scrollable while using the available desktop height.
-   A bounded viewport is essential: an unconstrained flex table prevents overflow. */
+/* Pending Issue: one predictable vertical scroll surface for the records.
+   Avoid nested flex/auto scroll regions and scroll chaining that jumps to page ends. */
 @media screen and (min-width:1024px) {
   html body #root .pc-app[data-theme] .pc-content [data-page-title="Pending Issue Orders"] [data-testid="unified-issue-table"] {
     flex:1 1 auto!important;
-    min-height:0!important;
     display:flex!important;
     flex-direction:column!important;
+    min-height:0!important;
+    overflow:hidden!important;
   }
   html body #root .pc-app[data-theme] .pc-content [data-page-title="Pending Issue Orders"] [data-testid="unified-issue-table"] > div:first-child {
     flex:1 1 auto!important;
-    height:auto!important;
+    display:block!important;
+    height:calc(100dvh - 350px)!important;
     min-height:0!important;
     max-height:calc(100dvh - 350px)!important;
-    overflow:auto!important;
-    display:block!important;
-    overscroll-behavior:contain;
+    overflow-x:auto!important;
+    overflow-y:auto!important;
+    overscroll-behavior:auto!important;
+    scroll-behavior:auto!important;
   }
   html body #root .pc-app[data-theme] .pc-content [data-page-title="Pending Issue Orders"] table.pending-issue-records {
+    display:table!important;
     flex:none!important;
     height:auto!important;
     min-height:0!important;
@@ -225,6 +229,6 @@
   }
   html body #root .pc-app[data-theme] .pc-content [data-page-title="Pending Issue Orders"] [data-pending-issue-pagination] {
     flex:0 0 auto!important;
-    margin-top:auto!important;
+    margin-top:0!important;
   }
 }
