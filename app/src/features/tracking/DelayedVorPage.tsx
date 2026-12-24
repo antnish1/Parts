@@ -11,7 +11,7 @@ import { StatusBadge } from '../../components/tables/StatusBadge';
 import { getDelayedVorEligibleOrderIds } from '../../services/delayedVor.service';
 import { getOrderList } from '../../services/orderList.service';
 
-type Bucket = 'all' | 'today' | '1-2' | '3-5' | '5+';
+type StatusTab = 'all' | 'processed' | 'partially-dispatched';
 
 function elapsedDays(value: string | null | undefined) {
   if (!value) return 0;
@@ -23,14 +23,6 @@ function formatDate(value: string | null | undefined) {
   return new Date(value).toLocaleString('en-IN', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 }
 
-function matchesBucket(days: number, bucket: Bucket) {
-  if (bucket === 'all') return true;
-  if (bucket === 'today') return days === 0;
-  if (bucket === '1-2') return days >= 1 && days <= 2;
-  if (bucket === '3-5') return days >= 3 && days <= 5;
-  return days > 5;
-}
-
 function ageLabel(days: number) {
   if (days === 0) return 'Today';
   return `${days} day${days === 1 ? '' : 's'}`;
@@ -39,7 +31,7 @@ function ageLabel(days: number) {
 export function DelayedVorPage() {
   const fullscreenPageSize = useFullscreenPageSize(15);
   const navigate = useNavigate();
-  const [bucket, setBucket] = useState<Bucket>('all');
+  const [statusTab, setStatusTab] = useState<StatusTab>('all');
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
   const { data: orders = [], isLoading: ordersLoading, error: ordersError } = useQuery({ queryKey: ['delayed-vor-orders'], queryFn: getOrderList, refetchInterval: 30_000 });
@@ -51,42 +43,31 @@ export function DelayedVorPage() {
     .filter((order) => eligibleOrderIdSet.has(String(order.id)))
     .map((order) => ({ order, days: elapsedDays(order.processed_date) })), [eligibleOrderIdSet, orders]);
 
-  const counts = {
-    today: delayedOrders.filter(({ days }) => days === 0).length,
-    oneToTwo: delayedOrders.filter(({ days }) => days >= 1 && days <= 2).length,
-    threeToFive: delayedOrders.filter(({ days }) => days >= 3 && days <= 5).length,
-    overFive: delayedOrders.filter(({ days }) => days > 5).length,
-  };
-
   const visibleOrders = useMemo(() => {
     const term = search.trim().toLowerCase();
     return delayedOrders
-      .filter(({ days }) => matchesBucket(days, bucket))
+      .filter(({ order }) => statusTab === 'all' || String(order.status ?? '').trim().toLowerCase().replace(/[_\s]+/g, '-') === statusTab)
       .filter(({ order }) => !term || `${order.order_no} ${order.final_order_no ?? ''} ${order.branch} ${order.customer_name ?? ''} ${order.machine_no ?? ''}`.toLowerCase().includes(term))
       .sort((a, b) => b.days - a.days);
-  }, [bucket, delayedOrders, search]);
+  }, [statusTab, delayedOrders, search]);
 
   const isLoading = ordersLoading || itemsLoading;
   const error = ordersError || itemsError;
 
-  const cards: Array<{ key: Bucket; label: string; count: number }> = [
-    { key: 'all', label: 'All Delayed VOR', count: delayedOrders.length },
-    { key: 'today', label: 'Today', count: counts.today },
-    { key: '1-2', label: 'Pending 1–2 Days', count: counts.oneToTwo },
-    { key: '3-5', label: 'Pending 3–5 Days', count: counts.threeToFive },
-    { key: '5+', label: 'Pending More Than 5 Days', count: counts.overFive },
+  const tabs: Array<{ key: StatusTab; label: string; count: number }> = [
+    { key: 'all', label: 'ALL', count: delayedOrders.length },
+    { key: 'processed', label: 'PROCESSED', count: delayedOrders.filter(({ order }) => String(order.status ?? '').trim().toLowerCase().replace(/[_\\s]+/g, '-') === 'processed').length },
+    { key: 'partially-dispatched', label: 'PARTIALLY DISPATCHED', count: delayedOrders.filter(({ order }) => String(order.status ?? '').trim().toLowerCase().replace(/[_\\s]+/g, '-') === 'partially-dispatched').length },
   ];
 
   const totalPages = Math.max(1, Math.ceil(visibleOrders.length / fullscreenPageSize));
   const currentPage = Math.min(page, totalPages);
   const pageRows = visibleOrders.slice((currentPage - 1) * fullscreenPageSize, currentPage * fullscreenPageSize);
-  useEffect(() => { setPage(1); }, [search, bucket]);
+  useEffect(() => { setPage(1); }, [search, statusTab]);
   return (
     <PageCard eyebrow="VOR Monitoring" title="Delayed VOR" description="VOR orders where at least one item row is Processed or Partially Dispatched, grouped by processing age."
       headerLeadingAction={<div className="dvor-search mb-3 flex items-center gap-2 rounded-xl border border-[#d9dee7] px-3 py-2"><Search className="h-4 w-4 text-[#facc15]" /><SearchAutocomplete className="min-w-0 flex-1 bg-transparent text-sm font-semibold text-[#eeeeee] outline-none" value={search} onValueChange={setSearch} placeholder="Search order, branch, customer or machine" suggestions={delayedOrders.flatMap(({ order }) => [order.order_no, order.final_order_no, order.branch, order.customer_name, order.machine_no].map(value => String(value ?? '')).filter(Boolean))} /></div>}
-      headerAction={<select className="dvor-status-filter" aria-label="Filter VOR by processing age" value={bucket} onChange={(event) => setBucket(event.target.value as Bucket)}>
-            {cards.map((card) => <option key={card.key} value={card.key}>{card.label} ({card.count})</option>)}
-          </select>}
+      headerAction={<div className="dvor-header-tabs" role="group" aria-label="Filter delayed VOR by status">{tabs.map((tab) => <button key={tab.key} type="button" className="dvor-header-tab" aria-pressed={statusTab === tab.key} onClick={() => setStatusTab(tab.key)}><span>{tab.label}</span><span className="dvor-header-tab-count">{tab.count}</span></button>)}</div>}
     >
       <div className="dvor-records">
 
