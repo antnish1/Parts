@@ -173,3 +173,8 @@ html body #root .approval-unified-panel > .mb-2 > input:not([type]):focus-visibl
     justify-content:flex-end;
   }
 }
+
+/* Keep 10px breathing room between the textured Approval Queue header and its filter row. */
+html body #root .approval-unified-panel > .mb-2 {
+  margin-top:10px !important;
+}
