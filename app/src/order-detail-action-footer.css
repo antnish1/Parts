@@ -146,3 +146,22 @@
     -webkit-text-fill-color:#fff!important;
   }
 }
+
+/* Bottom comments/activity switcher: one visible panel, no filled tab backgrounds. */
+@media screen {
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-history-tab {
+    appearance:none;background:transparent!important;border:0!important;border-bottom:2px solid transparent!important;
+    border-radius:0!important;padding:6px 2px!important;color:#e5e5e5!important;
+    font-size:12px!important;font-weight:700!important;cursor:pointer;
+    transition:color 180ms ease,border-color 180ms ease!important;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-history-tab.is-active {
+    color:#facc15!important;border-bottom-color:#facc15!important;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-history-tab:hover {
+    color:#facc15!important;background:transparent!important;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-history-tab:focus-visible {
+    outline:2px solid #facc15;outline-offset:3px;
+  }
+}
