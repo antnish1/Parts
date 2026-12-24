@@ -325,3 +325,24 @@ html body #root .pc-app[data-theme] .pc-content > .pc-page-card[data-page-title=
  }
  html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Delayed VOR"] .dvor-age-tabs {justify-content:flex-start}
 }
+
+/* Thick, centered separators between pending-day tabs, without outer separators. */
+@media screen {
+ html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Delayed VOR"] .dvor-age-tabs {gap:0!important}
+ html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Delayed VOR"] .dvor-age-tabs .dvor-header-tab {
+  position:relative;
+  margin:0!important;
+  padding:10px 12px 8px!important;
+ }
+ html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Delayed VOR"] .dvor-age-tabs .dvor-header-tab + .dvor-header-tab::before {
+  content:"";
+  position:absolute;
+  left:0;
+  top:50%;
+  width:2px;
+  height:23px;
+  background:#777;
+  transform:translateY(-50%);
+  pointer-events:none;
+ }
+}
