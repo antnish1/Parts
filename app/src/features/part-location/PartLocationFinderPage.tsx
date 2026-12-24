@@ -221,19 +221,8 @@ export function PartLocationFinderPage() {
   const inventoryDate = inventory?.reportDate ? inventory.reportDate.split('-').reverse().join('/') : 'Not uploaded';
 
   return (
-    <PageCard eyebrow="Inventory" title="Part Location Finder" description="Find the physical storage location of a part.">
+    <PageCard eyebrow="" title="Part Location Finder" description="Find the physical storage location of a part.">
       <div className={`pc-locator-premium pc-locator-unified pc-locator-reference w-full ${searchedPartNo && !isSearching ? "pc-locator-has-results" : "pc-locator-idle"}`}>
-        <header className="pc-locator-unified-header">
-          <div className="pc-locator-header-title">
-            <div><h2>PART LOCATION FINDER</h2></div>
-          </div>
-          {searchedPartNo && !isSearching ? (
-            <div className="pc-locator-header-actions">
-              <button type="button" onClick={() => void searchForPart(searchedPartNo)} aria-label="Refresh Jabalpur stock and locations" className="pc-locator-header-refresh"><RefreshCw className="h-4 w-4" />Refresh</button>
-              {canManage ? <Button type="button" variant="secondary" className="pc-locator-header-add" onClick={() => navigate(`/parts/location-finder/manage?partNo=${encodeURIComponent(searchedPartNo)}`)}><Plus className="h-4 w-4" />Add</Button> : null}
-            </div>
-          ) : null}
-        </header>
         <form onSubmit={handleSubmit} className="pc-locator-search">
           <label htmlFor="part-location-search" className="mb-1 block text-[11px] font-black uppercase tracking-[0.08em] text-[#475569]">Find a Part</label>
           <div className="pc-locator-input-row flex flex-wrap gap-2 sm:flex-nowrap">
@@ -295,6 +284,13 @@ export function PartLocationFinderPage() {
           </div>
           <p className="pc-locator-search-hint">Search Jabalpur stock and storage locations</p>
         </form>
+        {searchedPartNo && !isSearching ? (
+            <div className="pc-locator-header-actions">
+              <button type="button" onClick={() => void searchForPart(searchedPartNo)} aria-label="Refresh Jabalpur stock and locations" className="pc-locator-header-refresh"><RefreshCw className="h-4 w-4" />Refresh</button>
+              {canManage ? <Button type="button" variant="secondary" className="pc-locator-header-add" onClick={() => navigate(`/parts/location-finder/manage?partNo=${encodeURIComponent(searchedPartNo)}`)}><Plus className="h-4 w-4" />Add</Button> : null}
+            </div>
+          ) : null}
+
 
 
         {scannerOpen ? (
