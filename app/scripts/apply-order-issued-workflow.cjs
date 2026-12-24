@@ -48,7 +48,7 @@ if (!detail.includes('onClick={() => setShowIssueModal(true)}')) {
   const oldFooterDownload = '<button type="button" className="h-8 rounded-md border border-[#cfd8e3] bg-white px-3 text-xs font-medium text-[#0f172a] hover:bg-[#f3f8ff]" disabled={isBlockingAction} onClick={downloadOrderWorkbook}>Download</button>';
   const marker = detail.includes(newHeaderDownload) ? newHeaderDownload : oldFooterDownload;
   detail = replaceOnce(detail, marker,
-    '{canIssue ? <button type="button" className="order-detail-issue" disabled={isBlockingAction} onClick={() => setShowIssueModal(true)}>Issue Parts</button> : null}\\n      ' + marker,
+    '{canIssue ? <button type="button" className="order-detail-issue" disabled={isBlockingAction} onClick={() => setShowIssueModal(true)}>Issue Parts</button> : null}\n      ' + marker,
     'issued button');
 }
 
