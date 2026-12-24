@@ -80,13 +80,6 @@ export function CreditDispatchDetailPage() {
           <div className="cdd-document-identity"><div className="cdd-document-icon print:hidden"><FileText size={20}/></div><h1 className="cdd-heading print:text-lg">Credit Dispatch Slip</h1><span className="cdd-document-number">{dispatch.dispatch_no ?? 'Pending No.'}</span><span className="cdd-eyebrow print:text-[9px]">FRONTIER COMMERCIAL VEHICLE PVT. LTD.</span></div>
           <div className="cdd-toolbar-actions flex items-center gap-2 print:hidden">{canComment ? <Button type="button" variant="secondary" onClick={openComment}><MessageSquarePlus className="h-4 w-4"/>Add Comment</Button> : null}<Button type="button" onClick={() => window.print()}><Printer className="h-4 w-4"/>Print / PDF</Button></div>
         </div>
-        <div className="cdd-progress print:hidden" aria-label={`Approval progress: ${dispatch.approval_status}`}>
-          {(['Created', 'Manager Approved', 'Pending Accounts Approval', 'Closed'] as const).map((stage, index) => {
-            const status = dispatch.approval_status.toLowerCase();
-            const current = status.includes('closed') || dispatch.recovery_status?.toLowerCase().includes('closed') ? 3 : status.includes('accounts') ? 2 : status.includes('manager') && status.includes('approved') ? 1 : 0;
-            return <div key={stage} className={`cdd-progress-step ${index < current ? 'is-done' : index === current ? 'is-current' : ''}`}><span className="cdd-progress-dot">{index < current ? '✓' : index === current ? '●' : ''}</span><span>{stage}</span></div>;
-          })}
-        </div>
         <div className="cdd-info-grid grid gap-2 md:grid-cols-5 print:grid-cols-2 print:gap-1.5">
           <Box label="Branch" value={dispatch.branch}/><Box label="Customer" value={dispatch.customer_name}/><Box label="Mobile" value={dispatch.mobile_no}/><Box label="Customer Type" value={dispatch.customer_type}/><Box label="Document" value={`${dispatch.document_type} ${dispatch.document_no || ''}`}/>
           <Box label="Document Date" value={dispatch.document_date}/><Box label="Closure" value={`Within ${dispatch.tentative_closure_days} Days`}/><Box label="Due Date" value={dispatch.due_date}/><Box label="Created At" value={formatDateTime(dispatch.created_at)}/><Box label="Printed At" value={formatDateTime(new Date().toISOString())}/>
