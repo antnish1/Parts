@@ -56,3 +56,27 @@
 .tada-dossier .tada-receipt-section .rounded-lg.border.bg-white{background:#111111!important;border-color:#354357!important}
 .tada-dossier .tada-receipt-section .rounded-lg.border.bg-white p{color:#e8edf4!important}
 .tada-dossier .tada-receipt-section .rounded-lg.border.bg-white:hover{background:#191919!important}
+
+/* Full-width TA/DA dispatch reference layout, with compact outside spacing. */
+.tada-dossier{min-height:0!important;padding:6px!important;border:0!important;background:#0b0b0b!important}
+.tada-detail-header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-height:50px;padding:9px 12px;margin-bottom:8px;background:linear-gradient(90deg,#111c,#1119),url('/PART.jpeg') center/cover;border:1px solid #3e3522;border-radius:7px}
+.tada-detail-header h1{font-size:17px;font-weight:750;color:#fff;white-space:nowrap}
+.tada-detail-id{color:#e8bd43;background:#302818;border:1px solid #5c4925;border-radius:6px;padding:5px 8px;font-size:11px;font-weight:700}
+.tada-detail-summary{margin-left:auto;color:#aeb3bd;font-size:10px;white-space:nowrap}
+.tada-detail-meta-section{margin:0 0 8px;padding:0 9px 9px;border:1px solid #9c7927;border-radius:7px;background:#14171d}
+.tada-detail-ribbon{display:inline-block;background:#f1b72d;color:#25201a;font-size:12px;font-weight:800;padding:7px 11px;margin-left:-9px;clip-path:polygon(0 0,100% 0,94% 100%,0 100%)}
+.tada-detail-meta-section .tada-dossier-meta{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:7px!important;background:transparent!important;border:0!important;padding:8px 0 0!important;margin:0!important}
+.tada-detail-meta-section .tada-dossier-meta>div{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;padding:9px 10px;background:#1c2330;border:1px solid #293244;border-radius:6px}
+.tada-detail-meta-section .tada-dossier-meta strong{max-width:100%;text-align:left;font-size:11px}
+.tada-dossier-main{padding:0!important;min-width:0}
+.tada-dossier-main>.tada-movement-section,.tada-dossier-main>.tada-receipt-section,.tada-dossier-main>.tada-dossier-timeline{margin:0 0 8px!important;padding:9px!important;background:#14171d!important;border:1px solid #9c7927!important;border-radius:7px!important}
+.tada-dossier-main>.tada-dossier-timeline{display:block;color:#dce6f1}
+.tada-dossier-main>.tada-dossier-timeline summary{color:#f1b72d}
+.tada-dossier-main>.tada-dossier-timeline p{color:#aeb3bd!important}
+.tada-dossier-main>.tada-movement-section>div:first-child{margin-bottom:7px!important}
+.tada-dossier-main>.tada-movement-section>div:first-child p{color:#f1b72d!important}
+.tada-movement-section table{background:#12151b!important}
+.tada-movement-section thead{background:#202631!important}
+.tada-movement-section th,.tada-movement-section td{padding-top:7px!important;padding-bottom:7px!important}
+@media(max-width:900px){.tada-detail-summary{margin-left:0;width:100%;white-space:normal}.tada-detail-meta-section .tada-dossier-meta{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:560px){.tada-detail-header{gap:6px}.tada-detail-header h1{font-size:15px}.tada-detail-meta-section .tada-dossier-meta{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
