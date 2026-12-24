@@ -243,25 +243,30 @@
   outline:0!important;
 }
 
-/* Single focus border for New Credit Dispatch controls; no nested yellow ring. */
-.credit-dispatch-redesign .cd-unified .cd-panel :is(input,select,textarea):focus,
-.credit-dispatch-redesign .cd-unified .cd-panel :is(input,select,textarea):focus-visible {
+/* One focus treatment on the unified panel itself (not a nested .cd-panel).
+   The previous selector matched nothing because .cd-unified and .cd-panel
+   are classes on the same element. */
+.credit-dispatch-redesign .cd-unified :is(input,select,textarea) {
   outline:none!important;
   box-shadow:none!important;
   --tw-ring-shadow:0 0 #0000!important;
   --tw-ring-offset-shadow:0 0 #0000!important;
-  border:2px solid #e9ad24!important;
 }
-.credit-dispatch-redesign .cd-unified .cd-panel :is(input,select,textarea):not(:focus) {
+.credit-dispatch-redesign .cd-unified :is(input,select,textarea):focus,
+.credit-dispatch-redesign .cd-unified :is(input,select,textarea):focus-visible {
+  border:2px solid #e9ad24!important;
   outline:none!important;
   box-shadow:none!important;
 }
-.credit-dispatch-redesign .cd-unified .cd-panel .cd-customer-search-field:focus-within {
+/* The customer picker is a single outer field with its icon and input inside. */
+.credit-dispatch-redesign .cd-unified .cd-customer-search-field:focus-within {
   border:2px solid #e9ad24!important;
-  box-shadow:none!important;
   outline:none!important;
+  box-shadow:none!important;
 }
-.credit-dispatch-redesign .cd-unified .cd-panel .cd-customer-search-field :is(input,input:focus,input:focus-visible) {
+.credit-dispatch-redesign .cd-unified .cd-customer-search-field .cd-customer-search-input,
+.credit-dispatch-redesign .cd-unified .cd-customer-search-field .cd-customer-search-input:focus,
+.credit-dispatch-redesign .cd-unified .cd-customer-search-field .cd-customer-search-input:focus-visible {
   border:0!important;
   outline:none!important;
   box-shadow:none!important;
