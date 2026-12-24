@@ -78,3 +78,16 @@ html body #root .pc-page-card[data-page-title="Inventory"]>.pc-page-heading .pc-
  html body #root .pc-page-card[data-page-title="Inventory"]>.pc-page-heading .pc-page-header-leading{flex:1 1 65%;max-width:none}
  html body #root .pc-page-card[data-page-title="Inventory"]>.pc-page-heading .inventory-header-filters{flex-wrap:wrap}
 }
+
+/* Keep Inventory title and search together on both routes; filters remain right-aligned. */
+@media (min-width:851px) {
+ html body #root .pc-page-card[data-page-title="Inventory"]>.pc-page-heading {
+   justify-content:flex-start!important;column-gap:10px!important;
+ }
+ html body #root .pc-page-card[data-page-title="Inventory"]>.pc-page-heading .pc-page-header-leading {
+   flex:0 0 260px!important;width:260px!important;min-width:0!important;max-width:260px!important;margin:0!important;
+ }
+ html body #root .pc-page-card[data-page-title="Inventory"]>.pc-page-heading>.flex.shrink-0 {
+   margin-left:auto!important;
+ }
+}
