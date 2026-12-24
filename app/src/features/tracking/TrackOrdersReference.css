@@ -1357,3 +1357,59 @@ html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .tra
   background: #101010 !important;
   background-color: #101010 !important;
 }
+
+/* Integrated Track Orders textured heading and uninterrupted black records. */
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] > .pc-page-heading {
+  display:flex !important;
+  flex-wrap:nowrap !important;
+  align-items:center !important;
+  gap:16px !important;
+  border-bottom:1px solid #626262 !important;
+}
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] > .pc-page-heading .pc-page-eyebrow {
+  display:none !important;
+}
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-orders-top-controls {
+  display:flex;
+  flex:1 1 auto;
+  min-width:0;
+  align-items:center;
+  gap:12px;
+}
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-orders-top-controls .track-orders-inline-search {
+  flex:0 1 290px;
+  width:290px;
+  max-width:100%;
+  min-width:100px;
+  height:38px;
+  padding:0 12px;
+  border:2px solid #eab308 !important;
+  border-radius:6px;
+  background:#0b0b0c;
+  color:#fff;
+  outline:none !important;
+  box-shadow:none !important;
+}
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-orders-top-controls .track-orders-inline-search:focus {
+  border-color:#eab308 !important;
+  outline:none !important;
+  box-shadow:none !important;
+}
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-orders-top-controls .track-orders-inline-date {
+  flex:0 0 auto;
+}
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-orders-table-viewport table thead.sr-only {
+  position:absolute !important;
+  width:1px !important;
+  height:1px !important;
+  overflow:hidden !important;
+  clip:rect(0,0,0,0) !important;
+  white-space:nowrap !important;
+}
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-orders-table-frame {
+  margin-top:0 !important;
+}
+@media(max-width:700px) {
+  html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] > .pc-page-heading { flex-wrap:wrap !important; }
+  html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-orders-top-controls { flex-wrap:wrap; }
+}
