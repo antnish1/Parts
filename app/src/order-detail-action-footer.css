@@ -120,3 +120,29 @@
     outline:2px solid var(--order-header-accent,#facc15)!important;outline-offset:2px;
   }
 }
+
+/* Header action state correction: override older filled approve/reject styles. */
+@media screen {
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities .order-detail-approve {--order-header-accent:#22c55e}
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities .order-detail-reject {--order-header-accent:#ef4444}
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities .order-detail-process {--order-header-accent:#166534}
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities :is(.order-detail-approve,.order-detail-reject,.order-detail-process,.order-detail-correct,.order-detail-download,.order-detail-print,.order-detail-comment,.order-detail-back) {
+    background:#171717!important;
+    border:1px solid var(--order-header-accent)!important;
+    color:#fff!important;
+    -webkit-text-fill-color:#fff!important;
+    opacity:1;
+    filter:none!important;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities :is(.order-detail-approve,.order-detail-reject,.order-detail-process,.order-detail-correct,.order-detail-download,.order-detail-print,.order-detail-comment,.order-detail-back):hover:not(:disabled) {
+    background:var(--order-header-accent)!important;
+    border-color:var(--order-header-accent)!important;
+    color:#111!important;
+    -webkit-text-fill-color:#111!important;
+    filter:none!important;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities :is(.order-detail-process,.order-detail-download,.order-detail-back,.order-detail-reject):hover:not(:disabled) {
+    color:#fff!important;
+    -webkit-text-fill-color:#fff!important;
+  }
+}
