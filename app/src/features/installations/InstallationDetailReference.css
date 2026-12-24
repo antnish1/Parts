@@ -1,0 +1,39 @@
+/* Official Installation File — compact black/yellow reference layout */
+.installation-detail-reference{color:#f1f1f1}
+.installation-detail-header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;min-height:76px;padding:12px 20px;border:1px solid #9d7b22;border-radius:12px 12px 0 0;background:linear-gradient(90deg,rgba(0,0,0,.32),rgba(0,0,0,.68)),url('/WhatsApp Image 2026-12-18 at 13.10.31.jpeg') center/cover,#111}
+.installation-header-title,.installation-header-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.installation-header-title h1{font-size:20px;font-weight:750;letter-spacing:-.02em}
+.installation-header-icon{display:grid;place-items:center;width:48px;height:48px;border:1px solid #555;border-radius:12px;background:#242424;color:#eaf8ff}
+.installation-equipment-badge{padding:8px 12px;border:1px solid #d5a21a;border-radius:7px;background:#322609;color:#facc15;font-size:13px;font-weight:750}
+.installation-header-actions button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:8px 16px;border-radius:7px;font-size:13px;font-weight:650}
+.installation-back-button{border:1px solid #686868;background:#242424;color:white}
+.installation-back-button:hover{background:#353535}
+.installation-report-button{border:1px solid #facc15;background:#facc15;color:#141414}
+.installation-report-button:hover{background:#ffdc52}
+.installation-report-button:disabled{opacity:.5}
+.installation-file-panel{margin-top:12px;overflow:hidden;border:1px solid #a68120;border-radius:8px;background:#14191f}
+.installation-file-section{border-bottom:1px solid #32363b;padding:0 0 12px}
+.installation-file-section:last-child{border-bottom:0;padding-bottom:0}
+.installation-section-label{display:table;position:relative;max-width:calc(100% - 24px);margin:0 0 12px;padding:7px 24px 7px 12px;background:#facc15;color:#161616;font-size:12px;font-weight:750;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+.installation-info-grid{display:grid;gap:14px 18px;padding:4px 18px 10px}
+.installation-specs-grid,.installation-references-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.installation-entry-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+.installation-info-item{min-width:0;padding-left:11px;position:relative}
+.installation-info-item:before{content:'';position:absolute;left:0;top:5px;width:5px;height:5px;border-radius:50%;background:#facc15}
+.installation-info-label{color:#aab0b9;font-size:10px}
+.installation-info-value{margin-top:3px;color:#e4e7eb;font-size:12px;font-weight:500;overflow-wrap:anywhere}
+.installation-additional-parts{display:flex;flex-wrap:wrap;gap:8px 18px;padding:8px 20px;color:#e4e7eb;font-size:12px}
+.installation-additional-parts strong{color:#facc15}
+.installation-document-row{display:grid;grid-template-columns:minmax(100px,1fr) minmax(140px,2fr) 90px 100px minmax(165px,auto);align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid #2c3137;font-size:12px}
+.installation-document-row:last-child{border-bottom:0}
+.installation-document-kind{display:flex;flex-direction:column;gap:3px;position:relative;padding-left:11px}
+.installation-document-kind:before{content:'';position:absolute;left:0;top:5px;width:5px;height:5px;border-radius:50%;background:#facc15}
+.installation-document-kind span{color:#aab0b9;font-size:10px}
+.installation-document-kind strong{font-weight:500}
+.installation-document-name{min-width:0;overflow-wrap:anywhere}
+.installation-document-meta{color:#aab0b9;font-size:11px}
+.installation-document-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+.installation-document-actions button,.installation-upload-button{display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border:1px solid #454d56;border-radius:5px;background:#242b34;color:#e4e7eb;font-size:11px;cursor:pointer}
+.installation-document-actions button:hover,.installation-upload-button:hover{border-color:#facc15}
+@media(max-width:1100px){.installation-entry-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.installation-document-row{grid-template-columns:minmax(90px,1fr) minmax(120px,2fr) 65px 85px minmax(145px,auto)}}
+@media(max-width:700px){.installation-detail-header{padding:12px}.installation-header-title h1{font-size:16px}.installation-header-icon{width:40px;height:40px}.installation-info-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.installation-document-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.installation-document-kind{grid-column:1}.installation-document-name{grid-column:2}.installation-document-actions{grid-column:1/-1;justify-content:flex-start}.installation-header-actions{width:100%;justify-content:flex-end}}
