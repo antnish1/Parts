@@ -220,7 +220,7 @@ export function ApprovalsPage() {
   }
 
   return (
-    <PageCard eyebrow="Approvals" title="Approval Queue" description="Review, approve, reject, or send orders to final manager approval.">
+    <PageCard eyebrow="Approvals" title="Approval Queue" description="Review, approve, reject, or send orders to final manager approval." hideHeading>
       <BlockingActionOverlay show={isBlockingAction} label={blockingLabel} />
 
       {!isReviewPage ? <div className="approval-reference approval-unified-panel">
