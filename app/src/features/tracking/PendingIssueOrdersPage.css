@@ -180,3 +180,19 @@
     margin-top:0 !important;
   }
 }
+
+
+/* The shared full-height pagination selectors match [data-page-pagination] and
+   stretch this page's table shell. Use a page-specific pagination marker so
+   this table remains content-sized and its pager follows the scroll viewport. */
+.pc-app [data-page-title="Pending Issue Orders"] [data-pending-issue-pagination] {
+  flex:0 0 auto !important;
+  margin-top:0 !important;
+  min-height:32px;
+  background:#111111 !important;
+  border-top-color:#404040 !important;
+  color:#d1d5db !important;
+}
+.pc-app [data-page-title="Pending Issue Orders"] [data-pending-issue-pagination] button {
+  min-height:26px;
+}
