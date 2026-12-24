@@ -415,23 +415,24 @@ html body #root .pc-app .clp-panel-head .clp-inline-search input:focus-visible {
   }
 }
 
-/* Credit Customer Ledger: remove nested office filter borders only; preserve hero frame and action buttons. */
+/* Credit Customer Ledger: exactly one yellow outer border for the office selector, in all states. */
 .pc-app .clp-shell .clp-hero .clp-hero-actions .clp-office,
-.pc-app[data-theme="dark-pro"] .clp-shell .clp-hero .clp-hero-actions .clp-office {
-  border:0!important;
-  box-shadow:none!important;
+.pc-app[data-theme="dark-pro"] .clp-shell .clp-hero .clp-hero-actions .clp-office,
+.pc-app .clp-shell .clp-hero .clp-hero-actions .clp-office:hover,
+.pc-app .clp-shell .clp-hero .clp-hero-actions .clp-office:focus-within {
+  border:1px solid #facc15!important;
+  border-radius:8px!important;
   outline:0!important;
+  box-shadow:none!important;
   background:transparent!important;
 }
 .pc-app .clp-shell .clp-hero .clp-hero-actions .clp-office select,
-.pc-app[data-theme="dark-pro"] .clp-shell .clp-hero .clp-hero-actions .clp-office select {
+.pc-app[data-theme="dark-pro"] .clp-shell .clp-hero .clp-hero-actions .clp-office select,
+.pc-app .clp-shell .clp-hero .clp-hero-actions .clp-office select:hover,
+.pc-app .clp-shell .clp-hero .clp-hero-actions .clp-office select:focus,
+.pc-app .clp-shell .clp-hero .clp-hero-actions .clp-office select:focus-visible {
   border:0!important;
   outline:0!important;
   box-shadow:none!important;
   background:transparent!important;
-}
-.pc-app .clp-shell .clp-hero .clp-hero-actions .clp-office:focus-within {
-  outline:2px solid #facc15!important;
-  outline-offset:2px!important;
-  border-radius:6px;
 }
