@@ -747,3 +747,25 @@ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-
    align-items:center!important;
  }
 }
+
+/* Compact order activity: one horizontal row per event, with no nested cards. */
+@media screen {
+  .order-activity-panel{background:#101317!important;border-color:#34383d!important}
+  .order-activity-scroll{overflow-y:auto;max-height:440px}
+  .order-activity-record{
+    display:grid!important;grid-template-columns:minmax(210px,1.1fr) minmax(0,2fr) max-content;
+    align-items:center;gap:16px;min-height:42px;padding:9px 12px;
+    border:0!important;border-bottom:1px solid #34383d!important;border-radius:0!important;
+    background:#111418!important;color:#e9edf1;font-size:12px;
+  }
+  .order-activity-record:last-child{border-bottom:0!important}
+  .order-activity-status{min-width:0;color:#f0f0f0;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .order-activity-notes{min-width:0;color:#aeb7c2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .order-activity-date{color:#aeb7c2;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+  @media(max-width:750px){
+    .order-activity-record{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}
+    .order-activity-status{grid-column:1}
+    .order-activity-notes{grid-column:1/-1;grid-row:2;white-space:normal}
+    .order-activity-date{grid-column:2;grid-row:1}
+  }
+}
