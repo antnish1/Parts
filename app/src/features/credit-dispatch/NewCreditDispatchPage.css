@@ -273,3 +273,42 @@
   --tw-ring-shadow:0 0 #0000!important;
   --tw-ring-offset-shadow:0 0 #0000!important;
 }
+
+/* Search controls: exactly one visible frame. Prevent global focus rules from
+   drawing a second rectangle inside Customer Name / Sales Employee Name. */
+.credit-dispatch-redesign .cd-unified .credit-dispatch-customer-grid > label:first-child > .cd-customer-name-input,
+.credit-dispatch-redesign .cd-unified .credit-dispatch-customer-grid > label:first-child > .cd-customer-name-input:focus,
+.credit-dispatch-redesign .cd-unified .credit-dispatch-customer-grid > label:first-child > .cd-customer-name-input:focus-visible {
+  border:1px solid #454545!important;
+  outline:0!important;
+  box-shadow:none!important;
+  --tw-ring-shadow:0 0 #0000!important;
+  --tw-ring-offset-shadow:0 0 #0000!important;
+}
+.credit-dispatch-redesign .cd-unified .credit-dispatch-customer-grid > label:first-child > .cd-customer-name-input:focus,
+.credit-dispatch-redesign .cd-unified .credit-dispatch-customer-grid > label:first-child > .cd-customer-name-input:focus-visible {
+  border-color:#e9ad24!important;
+}
+.credit-dispatch-redesign .cd-unified .credit-dispatch-customer-grid > label:last-child > div > div {
+  border:1px solid #454545!important;
+  border-radius:7px!important;
+  background:#151515!important;
+  display:flex!important;
+  align-items:center!important;
+  min-height:40px!important;
+  box-shadow:none!important;
+  outline:0!important;
+}
+.credit-dispatch-redesign .cd-unified .credit-dispatch-customer-grid > label:last-child > div > div:focus-within {
+  border-color:#e9ad24!important;
+}
+.credit-dispatch-redesign .cd-unified .credit-dispatch-customer-grid > label:last-child > div > div > input,
+.credit-dispatch-redesign .cd-unified .credit-dispatch-customer-grid > label:last-child > div > div > input:focus,
+.credit-dispatch-redesign .cd-unified .credit-dispatch-customer-grid > label:last-child > div > div > input:focus-visible {
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+  --tw-ring-shadow:0 0 #0000!important;
+  --tw-ring-offset-shadow:0 0 #0000!important;
+}
