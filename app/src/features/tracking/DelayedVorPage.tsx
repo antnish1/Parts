@@ -11,10 +11,18 @@ import { StatusBadge } from '../../components/tables/StatusBadge';
 import { getDelayedVorEligibleOrderIds } from '../../services/delayedVor.service';
 import { getOrderList } from '../../services/orderList.service';
 
-type StatusTab = 'all' | 'processed' | 'partially-dispatched';
+type AgeTab = 'all' | 'today' | '1-3' | '4-7' | '8-15' | '16-30' | '30+';
 
-function normalizeOrderStatus(status: unknown): string {
-  return String(status ?? '').trim().toLowerCase().replace(/[_\\s]+/g, '-');
+function matchesAgeTab(days: number, tab: AgeTab) {
+  switch (tab) {
+    case 'today': return days === 0;
+    case '1-3': return days >= 1 && days <= 3;
+    case '4-7': return days >= 4 && days <= 7;
+    case '8-15': return days >= 8 && days <= 15;
+    case '16-30': return days >= 16 && days <= 30;
+    case '30+': return days > 30;
+    default: return true;
+  }
 }
 
 function elapsedDays(value: string | null | undefined) {
@@ -35,7 +43,7 @@ function ageLabel(days: number) {
 export function DelayedVorPage() {
   const fullscreenPageSize = useFullscreenPageSize(15);
   const navigate = useNavigate();
-  const [statusTab, setStatusTab] = useState<StatusTab>('all');
+  const [ageTab, setAgeTab] = useState<AgeTab>('all');
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
   const { data: orders = [], isLoading: ordersLoading, error: ordersError } = useQuery({ queryKey: ['delayed-vor-orders'], queryFn: getOrderList, refetchInterval: 30_000 });
@@ -50,29 +58,34 @@ export function DelayedVorPage() {
   const visibleOrders = useMemo(() => {
     const term = search.trim().toLowerCase();
     return delayedOrders
-      .filter(({ order }) => statusTab === 'all' || normalizeOrderStatus(order.status) === statusTab)
+      .filter(({ days }) => matchesAgeTab(days, ageTab))
       .filter(({ order }) => !term || `${order.order_no} ${order.final_order_no ?? ''} ${order.branch} ${order.customer_name ?? ''} ${order.machine_no ?? ''}`.toLowerCase().includes(term))
       .sort((a, b) => b.days - a.days);
-  }, [statusTab, delayedOrders, search]);
+  }, [ageTab, delayedOrders, search]);
 
   const isLoading = ordersLoading || itemsLoading;
   const error = ordersError || itemsError;
 
-  const tabs: Array<{ key: StatusTab; label: string; count: number }> = [
-    { key: 'all', label: 'ALL DELAYED', count: delayedOrders.length },
-    { key: 'processed', label: 'AWAITING DISPATCH', count: delayedOrders.filter(({ order }) => normalizeOrderStatus(order.status) === 'processed').length },
-    { key: 'partially-dispatched', label: 'PARTIALLY DISPATCHED', count: delayedOrders.filter(({ order }) => normalizeOrderStatus(order.status) === 'partially-dispatched').length },
+  const tabs: Array<{ key: AgeTab; label: string; count: number }> = [
+    { key: 'all', label: 'All', count: delayedOrders.length },
+    { key: 'today', label: 'Today', count: delayedOrders.filter(({ days }) => matchesAgeTab(days, 'today')).length },
+    { key: '1-3', label: '1–3 Days', count: delayedOrders.filter(({ days }) => matchesAgeTab(days, '1-3')).length },
+    { key: '4-7', label: '4–7 Days', count: delayedOrders.filter(({ days }) => matchesAgeTab(days, '4-7')).length },
+    { key: '8-15', label: '8–15 Days', count: delayedOrders.filter(({ days }) => matchesAgeTab(days, '8-15')).length },
+    { key: '16-30', label: '16–30 Days', count: delayedOrders.filter(({ days }) => matchesAgeTab(days, '16-30')).length },
+    { key: '30+', label: '30+ Days', count: delayedOrders.filter(({ days }) => matchesAgeTab(days, '30+')).length },
   ];
 
   const totalPages = Math.max(1, Math.ceil(visibleOrders.length / fullscreenPageSize));
   const currentPage = Math.min(page, totalPages);
   const pageRows = visibleOrders.slice((currentPage - 1) * fullscreenPageSize, currentPage * fullscreenPageSize);
-  useEffect(() => { setPage(1); }, [search, statusTab]);
+  useEffect(() => { setPage(1); }, [search, ageTab]);
   return (
     <PageCard eyebrow="VOR Monitoring" title="Delayed VOR" description="VOR orders where at least one item row is Processed or Partially Dispatched, grouped by processing age."
       headerLeadingAction={<div className="dvor-search mb-3 flex items-center gap-2 rounded-xl border border-[#d9dee7] px-3 py-2"><Search className="h-4 w-4 text-[#facc15]" /><SearchAutocomplete className="min-w-0 flex-1 bg-transparent text-sm font-semibold text-[#eeeeee] outline-none" value={search} onValueChange={setSearch} placeholder="Search order, branch, customer or machine" suggestions={delayedOrders.flatMap(({ order }) => [order.order_no, order.final_order_no, order.branch, order.customer_name, order.machine_no].map(value => String(value ?? '')).filter(Boolean))} /></div>}
-      headerAction={<div className="dvor-header-tabs" role="group" aria-label="Filter delayed VOR by status">{tabs.map((tab) => <button key={tab.key} type="button" className="dvor-header-tab" aria-pressed={statusTab === tab.key} onClick={() => setStatusTab(tab.key)}><span>{tab.label}</span><span className="dvor-header-tab-count">{tab.count}</span></button>)}</div>}
+
     >
+      <div className="dvor-age-tabs" role="group" aria-label="Filter delayed VOR by pending days">{tabs.map((tab) => <button key={tab.key} type="button" className="dvor-header-tab" aria-pressed={ageTab === tab.key} onClick={() => setAgeTab(tab.key)}><span>{tab.label}</span><span className="dvor-header-tab-count">{tab.count}</span></button>)}</div>
       <div className="dvor-records">
 
       {isLoading ? <p className="text-xs text-[#a3a3a3]">Loading delayed VOR orders...</p> : null}
