@@ -381,3 +381,36 @@ html body #root .pc-app .clp-panel-head .clp-inline-search input:focus-visible {
   html body #root .pc-app .clp-panel-head .clp-inline-search {flex:1 1 180px!important;max-width:none!important;}
   html body #root .pc-app .clp-panel-head .clp-head-right {margin-left:auto;display:flex;align-items:center;gap:8px;}
 }
+
+/* Ledger: single outlined dropdown, no nested native-select rectangle. */
+@media screen {
+  html body #root .pc-app[data-theme="dark-pro"] .clp-panel-head .clp-inline-status {
+    position:relative!important;min-width:112px!important;min-height:35px!important;
+    padding:0 9px!important;border:1px solid #777!important;border-radius:8px!important;
+    background:#17191d!important;box-shadow:none!important;outline:0!important;
+  }
+  html body #root .pc-app[data-theme="dark-pro"] .clp-panel-head .clp-inline-status select {
+    display:block!important;width:100%!important;min-width:0!important;
+    height:32px!important;margin:0!important;padding:0 16px 0 0!important;
+    border:0!important;border-radius:0!important;outline:0!important;
+    box-shadow:none!important;background:transparent!important;background-image:none!important;
+    appearance:none!important;-webkit-appearance:none!important;
+    color:#f4f4f4!important;font-size:11px!important;
+  }
+  html body #root .pc-app[data-theme="dark-pro"] .clp-panel-head .clp-inline-status:after {
+    content:"";position:absolute;right:11px;top:12px;width:7px;height:7px;
+    border-right:1px solid #cfcfcf;border-bottom:1px solid #cfcfcf;
+    transform:rotate(45deg);pointer-events:none;
+  }
+  html body #root .pc-app[data-theme="dark-pro"] .clp-panel-head .clp-inline-status select:focus-visible {
+    border:0!important;outline:0!important;box-shadow:none!important;
+  }
+  /* Customer identity header and its ledger panel share the yellow rounded outline. */
+  html body #root .pc-app[data-theme="dark-pro"] .clp-hero {
+    border:1px solid #a58b36!important;border-radius:9px!important;
+    overflow:hidden!important;
+  }
+  html body #root .pc-app[data-theme="dark-pro"] .clp-panel {
+    border:1px solid #a58b36!important;border-radius:9px!important;overflow:hidden!important;
+  }
+}
