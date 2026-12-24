@@ -165,3 +165,28 @@
     outline:2px solid #facc15;outline-offset:3px;
   }
 }
+
+/* Keep Order Detail activity history inside the card; show six rows before scrolling. */
+@media screen {
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-comments {
+    min-width:0;min-height:0;overflow:hidden;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-comments #order-activity-panel {
+    min-width:0;max-width:100%;overflow:hidden;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-activity-panel {
+    box-sizing:border-box;min-width:0;max-width:100%;overflow:hidden;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-activity-scroll {
+    box-sizing:border-box;max-height:424px;overflow-y:auto;overflow-x:hidden;
+    overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#7e6b3e #151515;
+    padding-right:4px;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-activity-record {
+    box-sizing:border-box;min-height:64px;max-height:64px;overflow:hidden;
+    display:flex;flex-direction:column;justify-content:center;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-activity-record p {
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+}
