@@ -547,6 +547,11 @@ export function OrderDetailPage() {
 
   return (
     <PageCard eyebrow="" title="Order Detail" description="Shared order review workspace." headerLeadingAction={<div className="order-detail-hero-meta"><span className="order-detail-hero-number">{order.final_order_no || order.order_no}</span><span className="order-detail-hero-date">{formatDate(order.created_at)}</span></div>} headerAction={<div className="order-detail-header-utilities no-print">
+      {canApprove ? <button type="button" className="order-detail-approve" disabled={isBlockingAction} onClick={() => void runApprovalAction('approve')}>Approve</button> : null}
+      {canProcess ? <input aria-label="DBMS Order No." className="order-detail-process-reference" placeholder="DBMS Order No." value={processReference} onChange={(event) => setProcessReference(event.target.value)} disabled={isBlockingAction} /> : null}
+      {canProcess ? <button type="button" className="order-detail-process" disabled={isBlockingAction} onClick={() => void runProcessAction()}>{busyAction === 'process' ? 'Processing' : 'Process'}</button> : null}
+      {canApprove ? <button type="button" className="order-detail-reject" disabled={isBlockingAction} onClick={() => void runApprovalAction('reject')}>Reject</button> : null}
+      {(role === 'manager' || role === 'director' || role === 'developer') ? <button type="button" className="order-detail-correct" disabled={isBlockingAction} onClick={() => navigate(`/orders/${orderId}/correct`)}><Pencil className="h-4 w-4" /> Correct Data</button> : null}
       <button type="button" disabled={isBlockingAction} onClick={downloadOrderWorkbook}>Download</button>
       <button type="button" disabled={isBlockingAction} onClick={() => window.print()}>Print</button>
       <button type="button" disabled={isBlockingAction} onClick={() => document.getElementById('order-comments')?.scrollIntoView({ behavior: 'smooth' })}>Comment</button>
@@ -791,16 +796,6 @@ export function OrderDetailPage() {
           </div>
         </div>
       </section>
-      </div>
-
-      <div className="order-detail-bottom-actions no-print" aria-label="Order actions">
-        <div className="order-detail-actions">
-          {canProcess ? <input className="order-detail-process-reference" placeholder="DBMS Order No." value={processReference} onChange={(event) => setProcessReference(event.target.value)} disabled={isBlockingAction} /> : null}
-          {canProcess ? <button type="button" className="order-detail-process" disabled={isBlockingAction} onClick={() => void runProcessAction()}>{busyAction === 'process' ? 'Processing' : 'Process'}</button> : null}
-          {(role === 'manager' || role === 'director' || role === 'developer') ? <button type="button" className="order-detail-correct" disabled={isBlockingAction} onClick={() => navigate(`/orders/${orderId}/correct`)}><Pencil className="h-4 w-4" /> Correct Data</button> : null}
-          {canApprove ? <button type="button" className="order-detail-approve" disabled={isBlockingAction} onClick={() => void runApprovalAction('approve')}>Approve</button> : null}
-          {canApprove ? <button type="button" className="order-detail-reject" disabled={isBlockingAction} onClick={() => void runApprovalAction('reject')}>Reject</button> : null}
-        </div>
       </div>
 
       {selectedInTransit ? (
