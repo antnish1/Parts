@@ -1015,3 +1015,48 @@ html body #root .pc-page-card[data-page-title="Engine Installation Management"] 
     flex-wrap:wrap;
   }
 }
+
+/* Invoice header: search directly after the title, actions pinned to the right. */
+@media screen and (min-width: 768px) {
+  html body #root .pc-app .pc-page-card[data-page-title="Invoice"] > .pc-page-heading {
+    display:flex!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    flex-wrap:nowrap!important;
+    gap:14px!important;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Invoice"] > .pc-page-heading > .pc-page-title {
+    flex:0 0 auto!important;
+    white-space:nowrap!important;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Invoice"] > .pc-page-heading > .pc-page-header-leading {
+    flex:0 1 340px!important;
+    width:340px!important;
+    max-width:340px!important;
+    min-width:150px!important;
+    margin:0!important;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Invoice"] > .pc-page-heading > .pc-page-header-leading > label {
+    width:100%!important;
+    max-width:none!important;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Invoice"] > .pc-page-heading > :last-child {
+    margin-left:auto!important;
+  }
+}
+@media screen and (max-width: 767px) {
+  html body #root .pc-app .pc-page-card[data-page-title="Invoice"] > .pc-page-heading {
+    display:flex!important;
+    align-items:center!important;
+    flex-wrap:wrap!important;
+    gap:9px!important;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Invoice"] > .pc-page-heading > .pc-page-header-leading {
+    flex:1 1 180px!important;
+    min-width:140px!important;
+    margin:0!important;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Invoice"] > .pc-page-heading > :last-child {
+    margin-left:auto!important;
+  }
+}
