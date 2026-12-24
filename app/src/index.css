@@ -1060,3 +1060,124 @@ html body #root .pc-page-card[data-page-title="Engine Installation Management"] 
     margin-left:auto!important;
   }
 }
+
+/* Engine Installation Management: status-aware buttons and full-height black table. */
+@media screen {
+  html body #root .pc-app .pc-page-card[data-page-title="Engine Installation Management"] {
+    min-height:calc(100dvh - 180px)!important;
+    height:auto!important;
+    border:1px solid #b99b39!important;
+    border-radius:12px!important;
+    overflow:hidden!important;
+    background:#090909!important;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Engine Installation Management"] > .pc-page-heading {
+    margin-bottom:0!important;
+    border-bottom:1px solid #777!important;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Engine Installation Management"] > .pc-page-body {
+    flex:1 1 auto!important;
+    min-height:0!important;
+    display:flex!important;
+    flex-direction:column!important;
+    padding:10px!important;
+    background:#090909!important;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Engine Installation Management"] .installation-records-card {
+    flex:1 1 auto!important;
+    min-height:calc(100dvh - 290px)!important;
+    max-height:none!important;
+    width:100%!important;
+    margin-top:0!important;
+    display:flex!important;
+    flex-direction:column!important;
+    border:1px solid #b99b39!important;
+    border-radius:9px!important;
+    background:#050505!important;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Engine Installation Management"] .installation-records-scroll {
+    flex:1 1 auto!important;
+    min-height:0!important;
+    overflow:auto!important;
+    background:#050505!important;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Engine Installation Management"] .installation-records-pagination {
+    flex:0 0 auto!important;
+    margin-top:auto!important;
+    border-top:1px solid #555!important;
+    background:#111!important;
+    color:#e5e7eb!important;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Engine Installation Management"] .installation-header-add {
+    background:#ffd21f!important;
+    color:#171717!important;
+    border:1px solid #ffd21f!important;
+    transition:background .18s ease,border-color .18s ease!important;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Engine Installation Management"] .installation-header-add:hover {
+    background:#d9a900!important;border-color:#d9a900!important;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Engine Installation Management"] .installation-header-tabs {
+    gap:5px!important;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Engine Installation Management"] .installation-status-tab {
+    border:1px solid transparent!important;
+    background:transparent!important;
+    color:#d1d5db!important;
+    transition:background .18s ease,border-color .18s ease,color .18s ease!important;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Engine Installation Management"] .installation-status-tab span {
+    color:inherit!important;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Engine Installation Management"] .installation-status-tab-all.is-active {
+    background:#ffd21f!important;color:#171717!important;border-color:#ffd21f!important;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Engine Installation Management"] .installation-status-tab-all:hover {
+    background:#d9a900!important;color:#171717!important;border-color:#d9a900!important;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Engine Installation Management"] .installation-status-tab-pending {
+    border-color:#f59e0b!important;color:#fbbf24!important;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Engine Installation Management"] .installation-status-tab-pending:hover,
+  html body #root .pc-app .pc-page-card[data-page-title="Engine Installation Management"] .installation-status-tab-pending.is-active {
+    background:#f59e0b!important;color:#171717!important;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Engine Installation Management"] .installation-status-tab-acceptance-pending {
+    border-color:#fb923c!important;color:#fdba74!important;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Engine Installation Management"] .installation-status-tab-acceptance-pending:hover,
+  html body #root .pc-app .pc-page-card[data-page-title="Engine Installation Management"] .installation-status-tab-acceptance-pending.is-active {
+    background:#fb923c!important;color:#171717!important;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Engine Installation Management"] .installation-status-tab-accepted {
+    border-color:#22c55e!important;color:#4ade80!important;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Engine Installation Management"] .installation-status-tab-accepted:hover,
+  html body #root .pc-app .pc-page-card[data-page-title="Engine Installation Management"] .installation-status-tab-accepted.is-active {
+    background:#22c55e!important;color:#07140b!important;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Engine Installation Management"] .installation-open-report {
+    color:#ffd21f!important;
+    border:1px solid #e5ba35!important;
+    border-radius:6px!important;
+    padding:5px 8px!important;
+    display:inline-block!important;
+    transition:background .18s ease,color .18s ease!important;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Engine Installation Management"] tr:hover .installation-open-report {
+    background:#ffd21f!important;color:#171717!important;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Engine Installation Management"] .installation-page-nav {
+    border:1px solid #64748b!important;
+    background:transparent!important;
+    color:#cbd5e1!important;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Engine Installation Management"] .installation-page-nav:not(:disabled):hover {
+    background:#374151!important;
+  }
+}
+@media screen and (max-width: 600px) {
+  html body #root .pc-app .pc-page-card[data-page-title="Engine Installation Management"] .installation-records-card {
+    min-height:calc(100dvh - 350px)!important;
+  }
+}
