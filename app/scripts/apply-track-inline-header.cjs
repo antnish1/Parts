@@ -5,6 +5,10 @@ const path = require('path');
 // restore the status dropdown or the previous header grid.
 const file = path.resolve(__dirname, '../src/features/tracking/TrackOrdersPage.tsx');
 let source = fs.readFileSync(file, 'utf8');
+if (source.includes('className="track-orders-top-controls"')) {
+  console.log('Track Orders controls already placed in PageCard header.');
+  process.exit(0);
+}
 const startMarker = '<h1 className="track-header-title"';
 const titleAt = source.indexOf(startMarker);
 if (titleAt < 0) throw new Error('Track header: title marker not found');
