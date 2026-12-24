@@ -180,3 +180,29 @@
   .pc-app .cdd-document-header{flex-wrap:nowrap!important;overflow-x:auto}
   .pc-app .cdd-document-identity .cdd-eyebrow{display:none}
 }
+
+/* Credit Dispatch detail: taller single-row header, larger typography. */
+@media screen {
+  .pc-app .cdd-document-header {
+    min-height:75px!important;
+    padding:14px 18px!important;
+    flex-wrap:nowrap!important;
+    align-items:center!important;
+  }
+  .pc-app .cdd-document-identity{align-items:center!important;flex-wrap:nowrap!important}
+  .pc-app .cdd-document-identity .cdd-heading{font-size:20px!important;font-weight:650!important;line-height:1.2!important}
+  .pc-app .cdd-document-identity .cdd-document-number{font-size:12px!important}
+  .pc-app .cdd-document-identity .cdd-eyebrow{font-size:12px!important}
+  .pc-app .cdd-document-header .cdd-toolbar-actions button{font-size:12px!important}
+  /* Signature canvases are white; preserve stored signature images. */
+  .pc-app .cdd-signature{background:#fff!important;border:1px solid #d4d4d4!important}
+  .pc-app .cdd-signature img{background:#fff!important}
+  .pc-app .cdd-signature > p{color:#555!important}
+  /* The lower two-column area reaches the bottom of the document. */
+  .pc-app .cdd-bottom-grid{align-items:stretch!important;min-height:0!important}
+  .pc-app .cdd-bottom-signatures{align-self:stretch!important;border-right:1px solid #67552a!important}
+  .pc-app .cdd-bottom-activity{align-self:stretch!important}
+}
+@media screen and (max-width:650px){
+  .pc-app .cdd-bottom-signatures{border-right:0!important;border-bottom:1px solid #67552a!important}
+}
