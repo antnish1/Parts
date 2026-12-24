@@ -121,16 +121,22 @@ export function InstallationInvoicePage() {
 
   const dropdown = inputRef.current?.getBoundingClientRect();
 
-  return <PageCard eyebrow="Engine & Breaker" title="Invoice" description="">
-    <div role="tablist" aria-label="Invoice filters" className="flex w-full overflow-x-auto border-b border-[#292929] bg-[#090909] text-white">
-      {([
-        ['all', 'Total Invoices', invoices.data?.length],
-        ['ENGINE', 'Engine Parts', invoices.data?.filter(row => row.equipment_type === 'ENGINE').length],
-        ['ROCK_BREAKER', 'Rock Breakers', invoices.data?.filter(row => row.equipment_type === 'ROCK_BREAKER').length],
-        ['pending', 'Pending Register', invoices.data?.filter(row => !row.installation_id).length],
-      ] as const).map(([key, label, count]) => <button key={key} type="button" role="tab" aria-selected={invoiceFilter === key} onClick={() => setInvoiceFilter(key)} className={`relative min-w-max flex-1 whitespace-nowrap px-4 py-3 text-center text-[11px] font-medium transition-colors hover:text-white ${invoiceFilter === key ? 'text-white after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:bg-[#facc15]' : 'text-[#b7b7b7]'}`}>{label} <span className="text-[#facc15]">({invoices.isError ? '—' : count ?? '—'})</span></button>)}
-    </div>
-
+  return <PageCard eyebrow="" title="Invoice" description=""
+    headerLeadingAction={<label className="relative block w-full min-w-0 max-w-[340px] lg:w-[340px]">
+      <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#facc15]" />
+      <input value={search} onChange={(e) => setSearch(e.target.value)} aria-label="Search invoices" placeholder="Search Serial" className="h-9 w-full rounded-md border border-[#facc15] bg-[#151515] pl-9 pr-3 text-xs text-white outline-none focus:border-[#facc15] focus:ring-0" />
+    </label>}
+    headerAction={<>
+      <select aria-label="Filter invoices" value={invoiceFilter} onChange={(e) => setInvoiceFilter(e.target.value as typeof invoiceFilter)} className="h-9 rounded-md border border-[#555] bg-[#151515] px-3 text-xs text-white">
+        <option value="all">Total Invoices ({invoices.isError ? '—' : invoices.data?.length ?? '—'})</option>
+        <option value="ENGINE">Engine Parts ({invoices.isError ? '—' : invoices.data?.filter(row => row.equipment_type === 'ENGINE').length ?? '—'})</option>
+        <option value="ROCK_BREAKER">Rock Breakers ({invoices.isError ? '—' : invoices.data?.filter(row => row.equipment_type === 'ROCK_BREAKER').length ?? '—'})</option>
+        <option value="pending">Pending Register ({invoices.isError ? '—' : invoices.data?.filter(row => !row.installation_id).length ?? '—'})</option>
+      </select>
+      <button type="button" onClick={() => setExpanded((value) => !value)} className="inline-flex h-9 items-center gap-2 rounded-md bg-[#00877e] px-4 text-xs font-semibold text-white hover:bg-[#006d65]">
+        {expanded ? <X className="h-4 w-4" /> : <Plus className="h-4 w-4" />}{expanded ? 'Close' : 'Add'}
+      </button>
+    </>}>
     {expanded ? <section className="mt-3 rounded-xl border border-[#d8e0ea] bg-white p-4">
       <h3 className="text-xs font-semibold uppercase tracking-[0.08em] text-[#334155]">Add Invoice</h3>
       <div className="mt-3 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
@@ -186,13 +192,6 @@ export function InstallationInvoicePage() {
     {message ? <p className="mt-3 rounded-md border border-[#d8e0ea] bg-[#f8fafc] px-3 py-1.5 text-xs font-semibold text-[#334155]">{message}</p> : null}
 
     <section className="mt-3 overflow-hidden rounded-xl border border-[#d8e0ea] bg-white">
-      <div className="flex flex-wrap items-center gap-3 border-b bg-[#f8fafc] px-3 py-1.5">
-        <h3 className="text-xs font-semibold uppercase tracking-[0.08em] text-[#334155]">Invoice Details</h3>
-        <label className="relative min-w-[180px] flex-1 md:flex-none md:w-[340px]"><Search className="absolute left-2.5 top-2.5 h-4 w-4 text-[#64748b]" /><input value={search} onChange={(e) => setSearch(e.target.value)} aria-label="Search invoices" placeholder="Search DBMS no., Invoice, Serial or Part..." className="h-9 w-full rounded-md border border-[#cbd5e1] bg-white pl-8 pr-3 text-xs" /></label>
-        <div className="ml-auto shrink-0"><button type="button" onClick={() => setExpanded((value) => !value)} className="inline-flex h-9 items-center gap-2 rounded-md bg-[#00877e] px-4 text-xs font-semibold text-white hover:bg-[#006d65]">
-        {expanded ? <X className="h-4 w-4" /> : <Plus className="h-4 w-4" />}{expanded ? 'Close' : 'Add'}
-      </button></div>
-      </div>
       {invoices.isLoading ? <p className="p-5 text-center text-xs text-[#64748b]">Loading invoice details…</p> : invoices.error ? <p className="p-5 text-center text-xs text-red-700">Could not load invoice details.</p> : <div className="overflow-x-auto"><table className="w-full min-w-[980px] text-left text-xs">
         <thead className="bg-[#eaf0f6] text-[10px] uppercase text-[#334155]"><tr><th className="px-3 py-1.5">Date</th><th className="px-3 py-1.5">JCB Invoice No.</th><th className="px-3 py-1.5">Part No.</th><th className="px-3 py-1.5">Type</th><th className="px-3 py-1.5">Serial No.</th><th className="px-3 py-1.5">DBMS No.</th><th className="px-3 py-1.5">JCB Invoice</th><th className="px-3 py-1.5 text-right">Action</th></tr></thead>
         <tbody>{filtered.map((row) => <tr key={row.id} className="border-b last:border-0">
