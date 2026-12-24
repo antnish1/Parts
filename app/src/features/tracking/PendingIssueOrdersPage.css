@@ -138,3 +138,20 @@
 .pc-app .pc-page-card[data-page-title="Pending Issue Orders"] > .pc-page-body {
   padding-top:0 !important;
 }
+
+
+/* Keep the scrolling table content-sized instead of inheriting full-height table styles.
+   The viewport cap still enables scrolling for long pages; pagination stays outside. */
+.pc-app [data-page-title="Pending Issue Orders"] [data-testid="unified-issue-table"] > div:first-child {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: calc(100dvh - 350px);
+  overflow: auto;
+}
+.pc-app [data-page-title="Pending Issue Orders"] [data-testid="unified-issue-table"] table.pending-issue-records {
+  height: auto !important;
+  min-height: 0 !important;
+}
+.pc-app [data-page-title="Pending Issue Orders"] [data-testid="unified-issue-table"] table.pending-issue-records tbody {
+  height: auto !important;
+}
