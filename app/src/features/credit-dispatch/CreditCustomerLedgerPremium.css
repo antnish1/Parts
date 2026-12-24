@@ -414,3 +414,24 @@ html body #root .pc-app .clp-panel-head .clp-inline-search input:focus-visible {
     border:1px solid #a58b36!important;border-radius:9px!important;overflow:hidden!important;
   }
 }
+
+/* Credit Customer Ledger: remove nested office filter borders only; preserve hero frame and action buttons. */
+.pc-app .clp-shell .clp-hero .clp-hero-actions .clp-office,
+.pc-app[data-theme="dark-pro"] .clp-shell .clp-hero .clp-hero-actions .clp-office {
+  border:0!important;
+  box-shadow:none!important;
+  outline:0!important;
+  background:transparent!important;
+}
+.pc-app .clp-shell .clp-hero .clp-hero-actions .clp-office select,
+.pc-app[data-theme="dark-pro"] .clp-shell .clp-hero .clp-hero-actions .clp-office select {
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+}
+.pc-app .clp-shell .clp-hero .clp-hero-actions .clp-office:focus-within {
+  outline:2px solid #facc15!important;
+  outline-offset:2px!important;
+  border-radius:6px;
+}
