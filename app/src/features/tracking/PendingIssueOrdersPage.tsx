@@ -218,9 +218,9 @@ export function PendingIssueOrdersPage() {
       {query.error ? <p className="mt-3 rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-700">Could not load pending issue orders.</p> : null}
 
       <div data-testid="unified-issue-table" className="mt-3 overflow-hidden rounded-lg border border-[#cce6e7] bg-white">
-        <div className="overflow-x-auto">
+        <div className="max-h-[calc(100dvh-350px)] min-h-[240px] overflow-auto overscroll-contain">
           <table className="pending-issue-records w-full min-w-[1100px] text-left text-xs">
-            <thead className="bg-[#ccecef] text-[10px] font-bold uppercase tracking-wide text-[#183b46]">
+            <thead className="sticky top-0 z-10 bg-[#ccecef] text-[10px] font-bold uppercase tracking-wide text-[#183b46]">
               <tr>
                 <th className="px-2 py-1.5">Pending Days</th><th className="px-2 py-1.5">Received</th>
                 <th className="px-2 py-1.5">Order</th><th className="px-2 py-1.5">Branch</th>
