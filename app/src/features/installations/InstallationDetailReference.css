@@ -101,3 +101,16 @@
   border-color:#d9a900;
   background:#d9a900;
 }
+
+/* Keep second-row fields aligned with the six-column first row.
+   Description follows Customer Name; Accepted follows Submitted. */
+@media (min-width:1101px){
+  .installation-detail-reference .installation-info-rows .installation-grid-cols-2{
+    grid-template-columns:repeat(6,minmax(0,1fr));
+  }
+}
+@media (min-width:701px) and (max-width:1100px){
+  .installation-detail-reference .installation-info-rows .installation-grid-cols-2{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+}
