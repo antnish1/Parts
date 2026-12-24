@@ -133,28 +133,9 @@ export function TadaDispatchDetailPage() {
 
   return (
     <div className="tada-dossier">
-      <div className="tada-dossier-columns">
-        <aside className="tada-dossier-aside">
-          <div className="tada-dossier-title"><span>DISPATCH DOSSIER</span><div className="tada-dossier-title-row"><h1>{dispatch.dispatch_no}</h1><TadaStatusBadge status={dispatch.status} /></div></div>
-          <img className="tada-dossier-photo" src="/newta.jpeg" alt="JCB machine and service engineer at worksite" />
-          <div className="tada-dossier-stats">
-            <div><span>SENT</span><strong>{allItems.length} <small>claims</small></strong></div>
-            <div><span>HQ VERIFIED</span><strong>{hqReceivedCount} / {allItems.length}</strong></div>
-            <div><span>ACCOUNTS</span><strong>{accountsReceivedCount} / {hqReceivedCount}</strong></div>
-            <div><span>EXCEPTIONS</span><strong>{missingCount}</strong></div>
-          </div>
-          <div className="tada-dossier-meta">
-            <div><span>Date</span><strong>{dispatch.dispatch_date}</strong></div>
-            <div><span>Mode</span><strong>{dispatch.dispatch_mode} (ref: {dispatch.reference_no ?? '-'})</strong></div>
-            <div><span>Dispatched By</span><strong>{dispatch.dispatched_by}</strong></div>
-            <div><span>Office</span><strong>{dispatch.branch_name_snapshot}</strong></div>
-          </div>
-          <details className="tada-dossier-timeline group mt-2 rounded-xl border border-[#dbe3ec] bg-white p-2.5 sm:p-3">
-        <summary className="flex cursor-pointer list-none items-center justify-between gap-2"><div className="flex items-center gap-1.5"><ReceiptText className="h-4 w-4 text-[#475569]"/><p className="text-xs font-black text-[#172033]">Traceability Timeline</p></div><div className="flex items-center gap-1 text-[10px] font-bold text-[#64748b]">{dispatchEvents.length} events <ChevronDown className="h-3.5 w-3.5 transition group-open:rotate-180"/></div></summary>
-        <div className="mt-2 space-y-1.5">{dispatchEvents.map((event) => <div key={event.id} className="grid grid-cols-[5px_1fr] gap-2"><span className="mt-1 h-full min-h-7 rounded-full bg-[#bfdbfe]"/><div><p className="text-[11px] font-black text-[#172033]">{event.event_type.replace(/_/g, ' ')}</p><p className="text-[10px] text-[#64748b]">{new Date(event.created_at).toLocaleString()} • {event.actor_name_snapshot ?? 'System'}{event.actor_role_snapshot ? ` (${event.actor_role_snapshot})` : ''}</p></div></div>)}{!dispatchEvents.length ? <p className="text-xs text-[#64748b]">No timeline events yet.</p> : null}</div>
-      </details>
-        </aside>
-        <main className="tada-dossier-main">
+      <header className="tada-detail-header"><h1>TA/DA Dispatch</h1><span className="tada-detail-id">{dispatch.dispatch_no}</span><TadaStatusBadge status={dispatch.status}/><div className="tada-detail-summary">Sent: {allItems.length} claims · HQ Verified: {hqReceivedCount}/{allItems.length} · Accounts: {accountsReceivedCount}/{hqReceivedCount} · Exceptions: {missingCount}</div></header>
+      <section className="tada-detail-meta-section"><h2 className="tada-detail-ribbon">Dispatch Details</h2><div className="tada-dossier-meta"><div><span>Date</span><strong>{dispatch.dispatch_date}</strong></div><div><span>Mode</span><strong>{dispatch.dispatch_mode} (ref: {dispatch.reference_no ?? '-'})</strong></div><div><span>Dispatched by</span><strong>{dispatch.dispatched_by}</strong></div><div><span>Office</span><strong>{dispatch.branch_name_snapshot}</strong></div></div></section>
+      <main className="tada-dossier-main">
       {['developer', 'director'].includes(profile?.role ?? '') ? <TadaDeveloperControls dispatch={dispatch} items={allItems} onChanged={async () => { await Promise.all([refetch(), queryClient.invalidateQueries({ queryKey: ['tada-dispatches'] })]); }} onDispatchDeleted={() => navigate('/ta-da', { replace: true })} /> : null}
 
       {receiptStage ? <section className={`tada-receipt-section mt-2 rounded-xl border p-2.5 sm:p-3 ${receiptStage === 'ACCOUNTS' ? 'border-blue-200 bg-blue-50/70' : 'border-amber-200 bg-amber-50/70'}`}>
@@ -197,6 +178,11 @@ export function TadaDispatchDetailPage() {
           return <tr key={item.id}><td className="px-2.5 py-2 font-black text-[#172033]">{item.svr_no}</td><td className="px-2.5 py-2">{item.engineer_name_snapshot}</td><td className="px-2.5 py-2">{item.date_from === item.date_to ? item.date_from : `${item.date_from} → ${item.date_to}`}</td><td className="px-2.5 py-2"><b>{item.machine_no}</b><br/><span className="text-[10px] text-[#64748b]">{item.customer_name}</span></td><td className="px-2.5 py-2"><TadaMiniBadge className={location.badgeClass}>{location.label}</TadaMiniBadge></td><td className="px-2.5 py-2"><div className="flex items-center gap-1">{receiptBadge(item.hq_received, item.hq_exception_reason)}{missingAction(item)}</div></td><td className="px-2.5 py-2">{item.hq_received !== true ? '—' : receiptBadge(item.accounts_received, item.accounts_exception_reason)}</td></tr>;
         })}</tbody></table></div>
       </section>
+          <details className="tada-dossier-timeline group mt-2 rounded-xl border border-[#dbe3ec] bg-white p-2.5 sm:p-3">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-2"><div className="flex items-center gap-1.5"><ReceiptText className="h-4 w-4 text-[#475569]"/><p className="text-xs font-black text-[#172033]">Traceability Timeline</p></div><div className="flex items-center gap-1 text-[10px] font-bold text-[#64748b]">{dispatchEvents.length} events <ChevronDown className="h-3.5 w-3.5 transition group-open:rotate-180"/></div></summary>
+        <div className="mt-2 space-y-1.5">{dispatchEvents.map((event) => <div key={event.id} className="grid grid-cols-[5px_1fr] gap-2"><span className="mt-1 h-full min-h-7 rounded-full bg-[#bfdbfe]"/><div><p className="text-[11px] font-black text-[#172033]">{event.event_type.replace(/_/g, ' ')}</p><p className="text-[10px] text-[#64748b]">{new Date(event.created_at).toLocaleString()} • {event.actor_name_snapshot ?? 'System'}{event.actor_role_snapshot ? ` (${event.actor_role_snapshot})` : ''}</p></div></div>)}{!dispatchEvents.length ? <p className="text-xs text-[#64748b]">No timeline events yet.</p> : null}</div>
+      </details>
+
 
       {lateReceiptItem ? <div className="fixed inset-0 z-[120] flex items-center justify-center bg-slate-950/60 p-4" role="dialog" aria-modal="true" aria-label="Receive missing SVR at HQ">
         <div className="w-full max-w-sm rounded-xl bg-white p-4 shadow-xl">
@@ -249,10 +235,7 @@ export function TadaDispatchDetailPage() {
           </div>
         </div>
       </div> : null}
-
-
-        </main>
-      </div>
+      </main>
     </div>
   );
 }
