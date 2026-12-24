@@ -242,3 +242,29 @@
   box-shadow:none!important;
   outline:0!important;
 }
+
+/* Single focus border for New Credit Dispatch controls; no nested yellow ring. */
+.credit-dispatch-redesign .cd-unified .cd-panel :is(input,select,textarea):focus,
+.credit-dispatch-redesign .cd-unified .cd-panel :is(input,select,textarea):focus-visible {
+  outline:none!important;
+  box-shadow:none!important;
+  --tw-ring-shadow:0 0 #0000!important;
+  --tw-ring-offset-shadow:0 0 #0000!important;
+  border:2px solid #e9ad24!important;
+}
+.credit-dispatch-redesign .cd-unified .cd-panel :is(input,select,textarea):not(:focus) {
+  outline:none!important;
+  box-shadow:none!important;
+}
+.credit-dispatch-redesign .cd-unified .cd-panel .cd-customer-search-field:focus-within {
+  border:2px solid #e9ad24!important;
+  box-shadow:none!important;
+  outline:none!important;
+}
+.credit-dispatch-redesign .cd-unified .cd-panel .cd-customer-search-field :is(input,input:focus,input:focus-visible) {
+  border:0!important;
+  outline:none!important;
+  box-shadow:none!important;
+  --tw-ring-shadow:0 0 #0000!important;
+  --tw-ring-offset-shadow:0 0 #0000!important;
+}
