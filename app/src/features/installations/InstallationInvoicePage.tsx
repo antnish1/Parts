@@ -217,32 +217,32 @@ export function InstallationInvoicePage() {
       <button type="button" onClick={() => { setMessage(''); setExpanded(true); }} className="inline-flex h-9 shrink-0 items-center gap-2 rounded-md bg-[#facc15] px-4 text-xs font-semibold text-[#111111] hover:bg-[#eab308]"><Plus aria-hidden="true" className="h-4 w-4 shrink-0 !text-[#111111]" color="#111111" strokeWidth={2.75} />Add</button>
     </>}>
     {expanded ? createPortal(<div className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/75 p-4" onMouseDown={(event) => { if (event.target === event.currentTarget && !saveMutation.isPending) setExpanded(false); }}>
-      <section role="dialog" aria-modal="true" aria-labelledby="invoice-dialog-title" className="max-h-[90vh] w-full max-w-[850px] overflow-y-auto rounded-xl border border-[#b68d24] bg-[#151515] p-5 text-white shadow-2xl">
+      <section role="dialog" aria-modal="true" aria-labelledby="invoice-dialog-title" className="max-h-[90vh] w-full max-w-[850px] overflow-y-auto rounded-xl border border-[#3f3f46] bg-[#000000] p-5 text-white shadow-2xl">
       <div className="flex items-center justify-between gap-3"><h3 id="invoice-dialog-title" className="text-base font-semibold">Add Invoice</h3><button type="button" aria-label="Close Add Invoice" disabled={saveMutation.isPending} onClick={() => setExpanded(false)} className="rounded-md p-1 text-white hover:bg-[#333]"><X className="h-5 w-5" /></button></div>
       <div className="mt-3 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
-        <label className="text-xs font-semibold text-[#334155]">Date *
-          <input type="date" value={invoiceDate} onChange={(e) => setInvoiceDate(e.target.value)} className="mt-1 h-10 w-full rounded-md border border-[#cbd5e1] px-3 text-sm" />
+        <label className="text-xs font-semibold text-[#d1d5db]">Date *
+          <input type="date" value={invoiceDate} onChange={(e) => setInvoiceDate(e.target.value)} className="mt-1 h-10 w-full rounded-md border border-[#52525b] bg-[#181818] px-3 text-sm text-white" />
         </label>
-        <label className="text-xs font-semibold text-[#334155]">JCB Invoice No. *
-          <input value={jcbInvoiceNo} onChange={(e) => setJcbInvoiceNo(e.target.value.toUpperCase())} className="mt-1 h-10 w-full rounded-md border border-[#cbd5e1] px-3 text-sm uppercase" />
+        <label className="text-xs font-semibold text-[#d1d5db]">JCB Invoice No. *
+          <input value={jcbInvoiceNo} onChange={(e) => setJcbInvoiceNo(e.target.value.toUpperCase())} className="mt-1 h-10 w-full rounded-md border border-[#52525b] bg-[#181818] px-3 text-sm text-white uppercase" />
         </label>
-        <label className="relative text-xs font-semibold text-[#334155]">Part No. *
-          <div className="relative mt-1"><Search className="absolute left-2.5 top-3 h-3.5 w-3.5 text-[#64748b]" /><input ref={inputRef} value={partNo} onFocus={() => partNo.length >= 2 && setDropdownOpen(true)} onChange={(e) => changePart(e.target.value)} placeholder="Start typing part no." className="h-10 w-full rounded-md border border-[#cbd5e1] pl-8 pr-2 text-sm uppercase" /></div>
+        <label className="relative text-xs font-semibold text-[#d1d5db]">Part No. *
+          <div className="relative mt-1"><Search className="absolute left-2.5 top-3 h-3.5 w-3.5 text-[#64748b]" /><input ref={inputRef} value={partNo} onFocus={() => partNo.length >= 2 && setDropdownOpen(true)} onChange={(e) => changePart(e.target.value)} placeholder="Start typing part no." className="h-10 w-full rounded-md border border-[#52525b] bg-[#181818] pl-8 pr-2 text-sm text-white placeholder:text-[#a1a1aa] uppercase" /></div>
           {description ? <span className="mt-1 block truncate text-[10px] font-normal text-[#64748b]">{description}</span> : null}
         </label>
-        <label className="text-xs font-semibold text-[#334155]">Type *
-          <select value={equipmentType} onChange={(e) => setEquipmentType(e.target.value as EquipmentType)} className="mt-1 h-10 w-full rounded-md border border-[#cbd5e1] bg-white px-3 text-sm">
+        <label className="text-xs font-semibold text-[#d1d5db]">Type *
+          <select value={equipmentType} onChange={(e) => setEquipmentType(e.target.value as EquipmentType)} className="mt-1 h-10 w-full rounded-md border border-[#52525b] bg-[#181818] px-3 text-sm text-white">
             <option value="ENGINE">Engine</option>
             <option value="ROCK_BREAKER">Rock Breaker</option>
           </select>
         </label>
-        <label className="text-xs font-semibold text-[#334155]">Serial No. *
-          <input value={serialNo} onChange={(e) => setSerialNo(e.target.value.toUpperCase())} className="mt-1 h-10 w-full rounded-md border border-[#cbd5e1] px-3 text-sm uppercase" />
+        <label className="text-xs font-semibold text-[#d1d5db]">Serial No. *
+          <input value={serialNo} onChange={(e) => setSerialNo(e.target.value.toUpperCase())} className="mt-1 h-10 w-full rounded-md border border-[#52525b] bg-[#181818] px-3 text-sm text-white uppercase" />
         </label>
-        <label className="text-xs font-semibold text-[#334155]">DBMS No.
-          <input value={dbmsNo} onChange={(e) => setDbmsNo(e.target.value.toUpperCase())} className="mt-1 h-10 w-full rounded-md border border-[#cbd5e1] px-3 text-sm uppercase" />
+        <label className="text-xs font-semibold text-[#d1d5db]">DBMS No.
+          <input value={dbmsNo} onChange={(e) => setDbmsNo(e.target.value.toUpperCase())} className="mt-1 h-10 w-full rounded-md border border-[#52525b] bg-[#181818] px-3 text-sm text-white uppercase" />
         </label>
-        <div className="text-xs font-semibold text-[#334155]">
+        <div className="text-xs font-semibold text-[#d1d5db]">
           <span className="block">JCB Invoice *</span>
           <label className="relative mt-1 block cursor-pointer">
             <input
@@ -250,7 +250,7 @@ export function InstallationInvoicePage() {
               readOnly
               value={file?.name ?? ''}
               aria-label="Selected JCB invoice file"
-              className="h-10 w-full cursor-pointer rounded-md border border-[#cbd5e1] bg-white px-3 pr-9 text-sm font-normal text-[#334155]"
+              className="h-10 w-full cursor-pointer rounded-md border border-[#52525b] bg-[#181818] px-3 pr-9 text-sm font-normal text-white"
             />
             <Upload className="pointer-events-none absolute right-3 top-3 h-4 w-4 text-[#0f5fa8]" />
             <input
