@@ -130,7 +130,19 @@ export function InstallationInvoicePage() {
 
   const dropdown = inputRef.current?.getBoundingClientRect();
 
-  return <PageCard eyebrow="" title="Invoice" description=""
+  return <div className="invoice-page-header-fix"><style>{`
+    .invoice-page-header-fix .pc-page-card > header.pc-page-heading {
+      border-bottom: 1px solid #555555 !important;
+      border-bottom-color: #555555 !important;
+    }
+    .invoice-page-header-fix .pc-page-card > header.pc-page-heading::before,
+    .invoice-page-header-fix .pc-page-card > header.pc-page-heading::after {
+      border-bottom-color: #555555 !important;
+    }
+    .invoice-page-header-fix .pc-page-card > header.pc-page-heading button svg {
+      flex-shrink: 0;
+    }
+  `}</style><PageCard eyebrow="" title="Invoice" description=""
     headerLeadingAction={<label className="relative block w-full min-w-0 max-w-[340px] lg:w-[340px]">
       <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#facc15]" />
       <input value={search} onChange={(e) => setSearch(e.target.value)} aria-label="Search invoices" placeholder="Search Serial" className="h-9 w-full rounded-md border border-[#facc15] bg-[#151515] pl-9 pr-3 text-xs text-white outline-none focus:border-[#facc15] focus:ring-0" />
@@ -149,7 +161,7 @@ export function InstallationInvoicePage() {
           </button>
         ))}
       </nav>
-      <button type="button" onClick={() => { setMessage(''); setExpanded(true); }} className="inline-flex h-9 shrink-0 items-center gap-2 rounded-md bg-[#facc15] px-4 text-xs font-semibold text-[#111111] hover:bg-[#eab308]"><Plus className="h-4 w-4" />Add</button>
+      <button type="button" onClick={() => { setMessage(''); setExpanded(true); }} className="inline-flex h-9 shrink-0 items-center gap-2 rounded-md bg-[#facc15] px-4 text-xs font-semibold text-[#111111] hover:bg-[#eab308]"><Plus aria-hidden="true" className="h-4 w-4 shrink-0 !text-[#111111]" color="#111111" strokeWidth={2.75} />Add</button>
     </>}>
     {expanded ? createPortal(<div className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/75 p-4" onMouseDown={(event) => { if (event.target === event.currentTarget && !saveMutation.isPending) setExpanded(false); }}>
       <section role="dialog" aria-modal="true" aria-labelledby="invoice-dialog-title" className="max-h-[90vh] w-full max-w-[850px] overflow-y-auto rounded-xl border border-[#b68d24] bg-[#151515] p-5 text-white shadow-2xl">
@@ -222,5 +234,5 @@ export function InstallationInvoicePage() {
         </tr>)}</tbody>
       </table>{filtered.length === 0 ? <p className="p-5 text-center text-xs text-[#64748b]">No invoice details found.</p> : null}</div>}
     </section>
-  </PageCard>;
+  </PageCard></div>;
 }
