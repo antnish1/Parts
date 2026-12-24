@@ -35,6 +35,7 @@ import './complete-dark-theme.css';
 import './light-sidebar-texture.css';
 import './global-search-row-hover.css';
 import './page-header-grey-contract.css';
+import './order-detail-action-footer.css';
 
 installChunkLoadRecovery();
 installAdaptiveForeground();
