@@ -224,7 +224,6 @@ export function PartLocationFinderPage() {
     <PageCard eyebrow="" title="Part Location Finder" description="Find the physical storage location of a part.">
       <div className={`pc-locator-premium pc-locator-unified pc-locator-reference w-full ${searchedPartNo && !isSearching ? "pc-locator-has-results" : "pc-locator-idle"}`}>
         <form onSubmit={handleSubmit} className="pc-locator-search">
-          <label htmlFor="part-location-search" className="mb-1 block text-[11px] font-black uppercase tracking-[0.08em] text-[#475569]">Find a Part</label>
           <div className="pc-locator-input-row flex flex-wrap gap-2 sm:flex-nowrap">
             <div className="relative min-w-0 flex-1">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748b]" />
@@ -282,7 +281,6 @@ export function PartLocationFinderPage() {
             <button type="button" disabled={isSearching} onClick={() => { scanLockedRef.current = false; setScannerError(''); setScannerOpen(true); }} aria-label="Scan part barcode or QR code" title="Scan part barcode or QR code" className="pc-locator-scan inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#cbd5e1] bg-[#f8fbff] text-[#0f4c81] hover:bg-[#eef8ff] disabled:opacity-50"><Camera className="h-5 w-5" /></button>
             <Button type="submit" disabled={isSearching} className="pc-locator-submit h-10 w-full shrink-0 rounded-xl px-4 sm:w-auto">{isSearching ? 'Searching…' : 'Search'}</Button>
           </div>
-          <p className="pc-locator-search-hint">Search Jabalpur stock and storage locations</p>
         </form>
         {searchedPartNo && !isSearching ? (
             <div className="pc-locator-header-actions">

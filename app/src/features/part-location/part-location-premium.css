@@ -576,3 +576,19 @@ html body #root .pc-app[data-theme] .pc-content .pc-locator-reference {
 html body #root .pc-app[data-theme] .pc-content .pc-locator-reference.pc-locator-idle {
   gap:8px!important;
 }
+
+/* Part Location Finder: unbox the search form while preserving its input frame. */
+html body #root .pc-app[data-theme] .pc-content .pc-locator-reference .pc-locator-search {
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  outline:0!important;
+  padding:0!important;
+  margin:0!important;
+  min-height:0!important;
+}
+html body #root .pc-app[data-theme] .pc-content .pc-locator-reference .pc-locator-input-row {
+  margin:0!important;
+}
