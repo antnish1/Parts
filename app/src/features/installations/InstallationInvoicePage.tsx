@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
@@ -119,6 +119,15 @@ export function InstallationInvoicePage() {
     ].some((value) => String(value ?? '').toLowerCase().includes(needle))));
   }, [invoices.data, search, invoiceFilter]);
 
+  useEffect(() => {
+    if (!expanded) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && !saveMutation.isPending) setExpanded(false);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [expanded, saveMutation.isPending]);
+
   const dropdown = inputRef.current?.getBoundingClientRect();
 
   return <PageCard eyebrow="" title="Invoice" description=""
@@ -127,18 +136,24 @@ export function InstallationInvoicePage() {
       <input value={search} onChange={(e) => setSearch(e.target.value)} aria-label="Search invoices" placeholder="Search Serial" className="h-9 w-full rounded-md border border-[#facc15] bg-[#151515] pl-9 pr-3 text-xs text-white outline-none focus:border-[#facc15] focus:ring-0" />
     </label>}
     headerAction={<>
-      <select aria-label="Filter invoices" value={invoiceFilter} onChange={(e) => setInvoiceFilter(e.target.value as typeof invoiceFilter)} className="h-9 rounded-md border border-[#555] bg-[#151515] px-3 text-xs text-white">
-        <option value="all">Total Invoices ({invoices.isError ? '—' : invoices.data?.length ?? '—'})</option>
-        <option value="ENGINE">Engine Parts ({invoices.isError ? '—' : invoices.data?.filter(row => row.equipment_type === 'ENGINE').length ?? '—'})</option>
-        <option value="ROCK_BREAKER">Rock Breakers ({invoices.isError ? '—' : invoices.data?.filter(row => row.equipment_type === 'ROCK_BREAKER').length ?? '—'})</option>
-        <option value="pending">Pending Register ({invoices.isError ? '—' : invoices.data?.filter(row => !row.installation_id).length ?? '—'})</option>
-      </select>
-      <button type="button" onClick={() => setExpanded((value) => !value)} className="inline-flex h-9 items-center gap-2 rounded-md bg-[#00877e] px-4 text-xs font-semibold text-white hover:bg-[#006d65]">
-        {expanded ? <X className="h-4 w-4" /> : <Plus className="h-4 w-4" />}{expanded ? 'Close' : 'Add'}
-      </button>
+      <nav aria-label="Invoice filters" className="flex flex-wrap items-center gap-x-4 gap-y-1">
+        {([
+          ['all', 'TOTAL INVOICES', invoices.data?.length],
+          ['ENGINE', 'ENGINE PARTS', invoices.data?.filter(row => row.equipment_type === 'ENGINE').length],
+          ['ROCK_BREAKER', 'ROCK BREAKERS', invoices.data?.filter(row => row.equipment_type === 'ROCK_BREAKER').length],
+          ['pending', 'PENDING REGISTER', invoices.data?.filter(row => !row.installation_id).length],
+        ] as const).map(([value, label, count]) => (
+          <button key={value} type="button" onClick={() => setInvoiceFilter(value)} aria-current={invoiceFilter === value ? 'true' : undefined}
+            className={'relative whitespace-nowrap border-0 bg-transparent px-0 py-2 text-[10px] font-semibold uppercase tracking-wide shadow-none hover:text-[#facc15] ' + (invoiceFilter === value ? 'text-[#facc15] after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-[#facc15]' : 'text-[#e5e5e5]')}>
+            {label} <span className="text-[#facc15]">{invoices.isError ? '—' : count ?? '—'}</span>
+          </button>
+        ))}
+      </nav>
+      <button type="button" onClick={() => { setMessage(''); setExpanded(true); }} className="inline-flex h-9 shrink-0 items-center gap-2 rounded-md bg-[#facc15] px-4 text-xs font-semibold text-[#111111] hover:bg-[#eab308]"><Plus className="h-4 w-4" />Add</button>
     </>}>
-    {expanded ? <section className="mt-3 rounded-xl border border-[#d8e0ea] bg-white p-4">
-      <h3 className="text-xs font-semibold uppercase tracking-[0.08em] text-[#334155]">Add Invoice</h3>
+    {expanded ? createPortal(<div className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/75 p-4" onMouseDown={(event) => { if (event.target === event.currentTarget && !saveMutation.isPending) setExpanded(false); }}>
+      <section role="dialog" aria-modal="true" aria-labelledby="invoice-dialog-title" className="max-h-[90vh] w-full max-w-[850px] overflow-y-auto rounded-xl border border-[#b68d24] bg-[#151515] p-5 text-white shadow-2xl">
+      <div className="flex items-center justify-between gap-3"><h3 id="invoice-dialog-title" className="text-base font-semibold">Add Invoice</h3><button type="button" aria-label="Close Add Invoice" disabled={saveMutation.isPending} onClick={() => setExpanded(false)} className="rounded-md p-1 text-white hover:bg-[#333]"><X className="h-5 w-5" /></button></div>
       <div className="mt-3 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
         <label className="text-xs font-semibold text-[#334155]">Date *
           <input type="date" value={invoiceDate} onChange={(e) => setInvoiceDate(e.target.value)} className="mt-1 h-10 w-full rounded-md border border-[#cbd5e1] px-3 text-sm" />
@@ -182,8 +197,9 @@ export function InstallationInvoicePage() {
           </label>
         </div>
       </div>
-      <div className="mt-4 flex justify-end"><button type="button" disabled={saveMutation.isPending} onClick={save} className="h-9 rounded-md bg-[#0f5fa8] px-6 text-xs font-semibold text-white disabled:opacity-50">{saveMutation.isPending ? 'Saving…' : 'Save'}</button></div>
-    </section> : null}
+      {message ? <p role="alert" className="mt-3 text-xs text-[#facc15]">{message}</p> : null}
+      <div className="mt-5 flex justify-end gap-2"><button type="button" disabled={saveMutation.isPending} onClick={() => setExpanded(false)} className="h-9 rounded-md border border-[#52525b] bg-[#27272a] px-5 text-xs font-semibold text-white">Cancel</button><button type="button" disabled={saveMutation.isPending} onClick={save} className="h-9 rounded-md bg-[#16a34a] px-5 text-xs font-semibold text-white hover:bg-[#15803d] disabled:opacity-50">{saveMutation.isPending ? 'Saving…' : 'Save Invoice'}</button></div>
+      </section></div>, document.body) : null}
 
     {dropdownOpen && dropdown ? createPortal(<div style={{ position: 'fixed', left: dropdown.left, top: dropdown.bottom + 4, width: Math.max(dropdown.width, 360), zIndex: 9999 }} className="max-h-72 overflow-y-auto rounded-lg border border-[#b9cee2] bg-white shadow-2xl">
       {partLoading ? <p className="px-3 py-3 text-xs text-[#64748b]">Searching Parts Master…</p> : matches.length ? matches.map((match) => <button type="button" key={match.part_no} onMouseDown={(e) => { e.preventDefault(); e.stopPropagation(); choosePart(match); }} onClick={(e) => { e.stopPropagation(); choosePart(match); }} className="block w-full border-b px-3 py-1.5 text-left last:border-0 hover:bg-[#eef7ff]"><strong className="block text-sm text-[#075fb8]">{match.part_no}</strong><span className="mt-0.5 block text-xs text-[#64748b]">{match.description || 'No description'}</span></button>) : <p className="px-3 py-3 text-xs text-[#64748b]">No matching part.</p>}
@@ -202,7 +218,7 @@ export function InstallationInvoicePage() {
           <td className="px-3 py-1.5">{row.serial_no}</td>
           <td className="px-3 py-1.5">{row.dbms_no || '-'}</td>
           <td className="px-3 py-1.5"><button type="button" onClick={async () => window.open(await getInstallationInvoiceDocumentUrl(row.document_path), '_blank', 'noopener,noreferrer')} className="inline-flex items-center gap-1 rounded border border-slate-200 px-1.5 py-0.5 font-semibold text-[#075fb8]"><FileText className="h-3.5 w-3.5" />{row.document_name}</button></td>
-          <td className="px-3 py-1.5 text-right">{row.installation_id ? <button type="button" onClick={() => navigate(`/installations/${row.installation_id}`)} className="h-8 rounded-md border border-[#b9cee2] bg-[#eef7ff] px-3 text-[11px] font-semibold text-[#0b4d8a]">Registered</button> : <button type="button" onClick={() => navigate('/installations/new', { state: { sourceInvoiceId: row.id } })} className="h-7 rounded-md bg-[#00877e] px-3 text-[11px] font-semibold text-white">Register</button>}</td>
+          <td className="px-3 py-1.5 text-right">{row.installation_id ? <button type="button" onClick={() => navigate(`/installations/${row.installation_id}`)} className="h-8 rounded-md border border-[#b9cee2] bg-[#eef7ff] px-3 text-[11px] font-semibold text-[#0b4d8a]">Registered</button> : <button type="button" onClick={() => navigate('/installations/new', { state: { sourceInvoiceId: row.id } })} className="h-7 rounded-md border border-[#facc15] bg-[#222222] px-3 text-[11px] font-semibold text-[#facc15] hover:bg-[#333333]">Register</button>}</td>
         </tr>)}</tbody>
       </table>{filtered.length === 0 ? <p className="p-5 text-center text-xs text-[#64748b]">No invoice details found.</p> : null}</div>}
     </section>
