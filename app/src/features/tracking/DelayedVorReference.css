@@ -236,3 +236,23 @@ html body #root .pc-app[data-theme] .pc-content > .pc-page-card[data-page-title=
 html body #root .pc-app[data-theme] .pc-content > .pc-page-card[data-page-title="Delayed VOR"] .dvor-table nav[aria-label="Table pagination"] {background:#101010!important;color:#ddd!important;}
 html body #root .pc-app[data-theme] .pc-content > .pc-page-card[data-page-title="Delayed VOR"] .dvor-table .animate-pulse {background:#222!important;}
 }
+
+/* Delayed VOR status tabs: one header row, text-only, grey divider. */
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Delayed VOR"] > .pc-page-heading {flex-wrap:nowrap!important;gap:12px!important}
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Delayed VOR"] > .pc-page-heading .pc-page-header-leading {flex:0 1 260px;max-width:260px;min-width:160px}
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Delayed VOR"] > .pc-page-heading > div:last-child {min-width:0}
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Delayed VOR"] .dvor-header-tabs {display:flex;align-items:center;gap:16px;white-space:nowrap}
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Delayed VOR"] .dvor-header-tab {
+ display:inline-flex;align-items:center;gap:5px;padding:10px 0 8px!important;
+ border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;color:#c9c9c9!important;
+ font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;
+}
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Delayed VOR"] .dvor-header-tab[aria-pressed="true"] {border-bottom-color:#facc15!important;color:#fff!important}
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Delayed VOR"] .dvor-header-tab-count {color:#eab308!important}
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Delayed VOR"] .dvor-header-tab:focus-visible {outline:2px solid #facc15!important;outline-offset:2px}
+html body #root .pc-app[data-theme] .pc-content > .pc-page-card[data-page-title="Delayed VOR"] > .pc-page-heading::after {background:#777!important}
+@media(max-width:900px){
+ html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Delayed VOR"] > .pc-page-heading {flex-wrap:wrap!important}
+ html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Delayed VOR"] > .pc-page-heading > div:last-child {width:100%;margin-left:0;overflow-x:auto}
+}
