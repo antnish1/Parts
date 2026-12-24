@@ -22,7 +22,7 @@
 .new-installation-part-search{position:relative}
 .new-installation-part-search svg{position:absolute;left:10px;top:16px;color:#aab2bb}
 .new-installation-part-search input{padding-left:32px}
-.new-installation-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;border-top:1px solid #303740}
+.new-installation-footer{display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:13px 15px;border-top:1px solid #303740}
 .new-installation-footer p{font-size:11px;color:#9ca3af}
 .new-installation-footer>div{display:flex;gap:8px}
 .new-installation-footer button{height:34px;padding:0 14px;border-radius:6px;font-size:12px;font-weight:650}
