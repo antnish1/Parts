@@ -88,7 +88,9 @@ export function ManagerDashboardPage() {
   }
 
   return (
-    <PageCard eyebrow="Manager" title="Inventory" description="Search inventory position by part number.">
+    <PageCard eyebrow="" title="Inventory" description="Search inventory position by part number."
+      headerLeadingAction={<div className="inventory-header-search"><input aria-label="Search inventory part number" className="rounded-md border border-[#504527] bg-[#111111] px-3 py-2 text-xs text-white outline-none focus:border-[#ffd229]" placeholder="Enter part no to view inventory position" value={inventorySearch} onChange={(event) => setInventorySearch(event.target.value)} /></div>}
+      headerAction={<div className="inventory-header-filters"><input aria-label="Inventory report date" type="date" className="rounded-md border border-[#4a422e] bg-[#111111] px-2.5 py-1.5 text-xs text-white outline-none focus:border-[#ffd229]" value={inventoryDate} onChange={(event) => setInventoryDate(event.target.value)} /><select aria-label="Inventory branch" className="rounded-md border border-[#4a422e] bg-[#111111] px-2.5 py-1.5 text-xs text-white outline-none focus:border-[#ffd229]" value={inventoryBranch} onChange={(event) => setInventoryBranch(event.target.value)}><option value="all">All Branches</option>{inventoryBranches.map(([branchKey, label]) => <option key={branchKey} value={branchKey}>{label}</option>)}</select></div>}>
       <div className="inventory-unified-content min-h-[calc(100dvh-190px)] bg-black px-0 py-3 text-white">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <p className="text-xs font-black uppercase tracking-[0.12em] text-[#ffd229]">Inventory Position • {effectiveInventoryDate || 'Latest date not found'}</p>
@@ -98,14 +100,6 @@ export function ManagerDashboardPage() {
           </div>
         </div>
 
-        <div className="mb-2 grid gap-2 lg:grid-cols-[1fr_150px_180px]">
-          <input className="rounded-md border border-[#504527] bg-[#111111] px-3 py-2 text-xs text-white outline-none focus:border-[#ffd229]" placeholder="Enter part no to view inventory position" value={inventorySearch} onChange={(event) => setInventorySearch(event.target.value)} />
-          <input type="date" className="rounded-md border border-[#4a422e] bg-[#111111] px-2.5 py-1.5 text-xs text-white outline-none focus:border-[#ffd229]" value={inventoryDate} onChange={(event) => setInventoryDate(event.target.value)} />
-          <select className="rounded-md border border-[#4a422e] bg-[#111111] px-2.5 py-1.5 text-xs text-white outline-none focus:border-[#ffd229]" value={inventoryBranch} onChange={(event) => setInventoryBranch(event.target.value)}>
-            <option value="all">All Branches</option>
-            {inventoryBranches.map(([branchKey, label]) => <option key={branchKey} value={branchKey}>{label}</option>)}
-          </select>
-        </div>
 
         {hasInventorySearch && inventoryQuery.isLoading ? <p className="text-xs text-[#c7d2df]">Searching inventory...</p> : null}
 
