@@ -404,3 +404,26 @@ html body #root .pc-app .pc-water-breadcrumb .pc-water-crumb-link {transition:tr
 @media(prefers-reduced-motion:reduce) {
   html body #root .pc-app .pc-water-breadcrumb .pc-water-crumb-link {transition:none;}
 }
+
+
+/* Slightly tighter header while retaining existing glossy 3D colors and depth. */
+html body #root .pc-app .pc-water-breadcrumb {gap:4px!important;min-height:28px;}
+html body #root .pc-app .pc-water-breadcrumb > span {gap:4px!important;}
+html body #root .pc-app .pc-water-breadcrumb .pc-water-crumb {
+  height:26px!important;
+  padding:0 8px!important;
+  border-radius:9px!important;
+  font-size:10.5px!important;
+}
+html body #root .pc-app .pc-water-breadcrumb .pc-water-crumb > svg {width:13px!important;height:13px!important;}
+html body #root .pc-app .pc-water-breadcrumb > span > svg {width:12px!important;height:12px!important;}
+html body #root .pc-app .pc-header-water-controls {gap:5px!important;}
+html body #root .pc-app .pc-header-water-controls [role="group"][aria-label="Theme selection"] {gap:4px!important;}
+html body #root .pc-app .pc-header-water-controls .pc-water-btn {
+  height:29px!important;
+  min-height:29px!important;
+  border-radius:9px!important;
+}
+html body #root .pc-app .pc-header-water-controls :is(.pc-water-light,.pc-water-dark,.pc-water-bell,.pc-water-profile) {width:29px!important;}
+html body #root .pc-app .pc-header-water-controls .pc-water-fullscreen {padding:0 8px!important;gap:5px!important;font-size:10.5px!important;}
+html body #root .pc-app .pc-header-water-controls .pc-water-btn > svg {width:14px!important;height:14px!important;}
