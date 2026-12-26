@@ -543,7 +543,7 @@ html body #root .pc-app[data-theme="light-pro"] .pc-page-card[data-page-title="R
 }
 
 
-/* Light theme: equal-height 36px glossy teal KPI pills and cyan export action. */
+/* Light theme: 36px glossy teal KPI pills and compact cyan export action. */
 html body #root .pc-app[data-theme="light-pro"] .pc-page-card[data-page-title="Reports & Analytics"] > .pc-page-heading .reports-header-count {
   box-sizing:border-box;
   display:inline-flex;
@@ -571,10 +571,12 @@ html body #root .pc-app[data-theme="light-pro"] .pc-page-card[data-page-title="R
 }
 html body #root .pc-app[data-theme="light-pro"] .pc-page-card[data-page-title="Reports & Analytics"] > .pc-page-heading button.reports-export-water-button[aria-expanded] {
   box-sizing:border-box;
-  height:36px!important;
-  min-height:36px!important;
-  max-height:36px!important;
-  padding:0 16px!important;
+  height:32px!important;
+  min-height:32px!important;
+  max-height:32px!important;
+  width:max-content;
+  padding:0 10px!important;
+  gap:5px!important;
 }
 
 
