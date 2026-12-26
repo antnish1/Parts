@@ -178,3 +178,69 @@ html body #root .approval-unified-panel > .mb-2 > input:not([type]):focus-visibl
 html body #root .approval-unified-panel > .mb-2 {
   margin-top:10px !important;
 }
+
+
+/* Approval Queue: light palette only; preserve dark-pro and the existing layout. */
+@media screen {
+  html body #root .pc-app:not([data-theme="dark-pro"]) [data-page-title="Approval Queue"]:has(.approval-unified-panel),
+  html body #root .pc-app:not([data-theme="dark-pro"]) .approval-unified-panel {
+    background:#fff!important;color:#1f2937!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .approval-unified-panel {
+    border-color:#d9dee7!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .approval-unified-panel > .mb-2 {
+    background:#fff!important;color:#334155!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .approval-unified-panel input,
+  html body #root .pc-app:not([data-theme="dark-pro"]) .approval-unified-panel .approval-filters select {
+    background:#fff!important;color:#1f2937!important;border:1px solid #cbd5e1!important;
+    box-shadow:none!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .approval-unified-panel > .mb-2 > input[type="text"],
+  html body #root .pc-app:not([data-theme="dark-pro"]) .approval-unified-panel > .mb-2 > input:not([type]) {
+    border-color:#eab308!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .approval-unified-panel input::placeholder {color:#94a3b8!important;}
+  html body #root .pc-app:not([data-theme="dark-pro"]) .approval-unified-panel .approval-value-filter label {color:#334155!important;}
+  html body #root .pc-app:not([data-theme="dark-pro"]) .approval-unified-header .approval-group-tabs button:not([aria-pressed="true"]) {
+    color:#f8fafc!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .approval-unified-header .approval-group-tabs button[aria-pressed="true"] {
+    color:#ffd229!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .approval-unified-table,
+  html body #root .pc-app:not([data-theme="dark-pro"]) .approval-unified-table table,
+  html body #root .pc-app:not([data-theme="dark-pro"]) .approval-unified-table table tbody,
+  html body #root .pc-app:not([data-theme="dark-pro"]) .approval-unified-table table tbody tr,
+  html body #root .pc-app:not([data-theme="dark-pro"]) .approval-unified-table table tbody tr:nth-child(odd),
+  html body #root .pc-app:not([data-theme="dark-pro"]) .approval-unified-table table tbody tr:nth-child(even) {
+    background:#fff!important;color:#1f2937!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .approval-unified-table table thead,
+  html body #root .pc-app:not([data-theme="dark-pro"]) .approval-unified-table table th {
+    background:#eaf0f8!important;color:#334155!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .approval-unified-table table tbody tr:hover,
+  html body #root .pc-app:not([data-theme="dark-pro"]) .approval-unified-table table tbody tr:hover td {
+    background:#f1f5f9!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .approval-unified-table table td {
+    color:#1f2937!important;border-color:#e2e8f0!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .approval-unified-table table td div {color:inherit;}
+  html body #root .pc-app:not([data-theme="dark-pro"]) .approval-unified-pagination {
+    background:#fff!important;color:#475569!important;border-top-color:#d9dee7!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .approval-unified-pagination > div {
+    background:#f8fafc!important;border-color:#cbd5e1!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .approval-unified-pagination button {
+    color:#334155!important;
+  }
+  @media(max-width:767px) {
+    html body #root .pc-app:not([data-theme="dark-pro"]) .approval-unified-panel > .space-y-2 > div {
+      background:#fff!important;border-color:#e2e8f0!important;color:#1f2937!important;
+    }
+  }
+}
