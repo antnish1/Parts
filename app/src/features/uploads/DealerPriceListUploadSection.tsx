@@ -284,8 +284,7 @@ export function DealerPriceListUploadSection() {
     </div>
     <div className="flex shrink-0 flex-col items-end gap-1 text-right">
       <span className={`rounded-full px-2 py-0.5 font-bold ${row.status === 'published' ? 'bg-green-100 text-green-800' : row.status === 'previewed' ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-700'}`}>{row.status}</span>
-      <span>{row.publishedAt ? new Date(row.publishedAt).toLocaleDateString('en-IN') : 'Not published'}</span>
-      {row.publishedAt ? <span>{new Date(row.publishedAt).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}</span> : null}
+      <span className="whitespace-nowrap">{row.publishedAt ? `${new Date(row.publishedAt).toLocaleDateString('en-IN')} · ${new Date(row.publishedAt).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}` : 'Not published'}</span>
     </div>
   </div>
   {row.status === 'previewed' ? <button type="button" className="mt-2 rounded-md border border-[#1677ff] bg-[#eef6ff] px-3 py-1.5 text-[11px] font-black text-[#0f5ed7] disabled:opacity-40" disabled={inputLocked} onClick={() => void handleResumePreview(row)}>Review &amp; Publish</button> : null}
