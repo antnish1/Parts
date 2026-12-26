@@ -1437,3 +1437,8 @@ html body #root .pc-app[data-theme="light-pro"] .pc-content section.pc-page-card
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7'/%3E%3Cpath d='M16 5h6M19 2v6'/%3E%3Cpath d='M7 12h8M7 16h5'/%3E%3C/svg%3E") center/contain no-repeat!important;
   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7'/%3E%3Cpath d='M16 5h6M19 2v6'/%3E%3Cpath d='M7 12h8M7 16h5'/%3E%3C/svg%3E") center/contain no-repeat!important;
 }
+
+/* Match Order Setup and Customer Details left accents to Parts Builder in light theme. */
+html body #root .pc-app[data-theme="light-pro"] [data-page-title="New Order"] form.new-order-form > section.new-order-panel:not(.new-order-builder) {
+  border-left:3px solid #12b8cf!important;
+}
