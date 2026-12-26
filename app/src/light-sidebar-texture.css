@@ -115,3 +115,22 @@ html body #root .pc-app[data-theme="dark-pro"][data-theme] aside.pc-sidebar > .p
    transform:translateY(-2px);
  }
 }
+
+/* Remove the Parts Connect brand container's grey pill completely.
+   Preserve logo, title, sidebar toggle, and the sidebar's own texture. */
+html body #root .pc-app[data-theme="light-pro"] aside.pc-sidebar .pc-sidebar-brand,
+html body #root .pc-app[data-theme="dark-pro"] aside.pc-sidebar .pc-sidebar-brand {
+  background:none!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+html body #root .pc-app[data-theme] aside.pc-sidebar .pc-sidebar-brand::before,
+html body #root .pc-app[data-theme] aside.pc-sidebar .pc-sidebar-brand::after {
+  background:none!important;
+  box-shadow:none!important;
+  border:0!important;
+}
