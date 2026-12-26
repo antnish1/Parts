@@ -1333,3 +1333,68 @@ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-
     visibility:visible!important;
   }
 }
+
+/* Order Details: six aligned summary fields per row, no inner dividers. */
+@media screen {
+ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-grid {
+  display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;
+  gap:16px 14px!important;
+ }
+ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-grid > .order-detail-summary-field {
+  border:0!important;border-right:0!important;border-bottom:0!important;
+  box-shadow:none!important;padding:0!important;margin:0!important;
+  min-width:0!important;
+ }
+ html body #root .pc-page-card[data-page-title="Order Detail"] .pc-page-heading-artwork:empty,
+ html body #root .pc-page-card[data-page-title="Order Detail"] .pc-page-header-icon:empty {display:none!important}
+ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities {gap:5px!important}
+ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities button {
+  min-height:29px!important;height:29px!important;padding:4px 10px!important;
+  font-size:11px!important;line-height:17px!important;border-radius:999px!important;
+ }
+ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities button svg {width:13px!important;height:13px!important}
+}
+@media screen and (max-width:1150px) {
+ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-grid {
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ }
+}
+@media screen and (max-width:650px) {
+ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-grid {
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ }
+}
+@media screen and (max-width:380px) {
+ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-grid {
+  grid-template-columns:1fr!important;
+ }
+}
+/* Light theme: black heading, grey glossy portal pill and default green/red actions. */
+@media screen {
+ html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] .pc-page-heading-title,
+ html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] .pc-page-heading-title-stack h1 {
+  color:#000!important;-webkit-text-fill-color:#000!important;
+ }
+ html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] .order-detail-hero-number {
+  position:relative;border-radius:999px!important;
+  background:linear-gradient(180deg,#fff 0%,#f1f5f9 42%,#e2e8f0 100%)!important;
+  border:1px solid #cbd5e1!important;color:#374151!important;-webkit-text-fill-color:#374151!important;
+  box-shadow:inset 0 2px 1px #fff,inset 0 -2px 2px #64748b20,0 2px 0 #b8c4d1,0 4px 7px #33415525!important;
+  text-shadow:0 1px 0 #fff!important;
+ }
+ html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities button.order-detail-approve {
+  background:linear-gradient(180deg,#65df94 0%,#22a85d 48%,#168444 100%)!important;
+  border:1px solid #0b7234!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+  box-shadow:inset 0 2px 1px #ffffffa6,inset 0 -2px 2px #075c2c50,0 2px 0 #0b7234,0 4px 7px #0b723440!important;
+ }
+ html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities button.order-detail-reject {
+  background:linear-gradient(180deg,#ff8c8c 0%,#ef4444 45%,#b91c1c 100%)!important;
+  background-image:linear-gradient(180deg,#ff8c8c 0%,#ef4444 45%,#b91c1c 100%)!important;
+  border:1px solid #991b1b!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+  box-shadow:inset 0 2px 1px #ffffffa6,inset 0 -2px 2px #7f1d1d55,0 2px 0 #991b1b,0 4px 7px #991b1b40!important;
+  text-shadow:0 1px 1px #7f1d1d66!important;
+ }
+ html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities button.order-detail-reject::before {
+  display:block!important;
+ }
+}
