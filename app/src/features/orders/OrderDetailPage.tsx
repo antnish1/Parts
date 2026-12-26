@@ -546,7 +546,7 @@ export function OrderDetailPage() {
   }
 
   return (
-    <PageCard eyebrow="" title="Order Detail" description="Shared order review workspace." headerTitleIcon={<span className="order-detail-parcel-art" role="img" aria-label="Parcel">📦</span>} headerSubtitle={formatDate(order.created_at)} headerLeadingAction={<div className="order-detail-hero-meta"><span className="order-detail-hero-number">{order.final_order_no || order.order_no}</span></div>} headerAction={<div className="order-detail-header-utilities no-print">
+    <PageCard eyebrow="" title="Order Detail" description="Shared order review workspace." headerSubtitle={formatDate(order.created_at)} headerLeadingAction={<div className="order-detail-hero-meta"><span className="order-detail-hero-number">{order.final_order_no || order.order_no}</span></div>} headerAction={<div className="order-detail-header-utilities no-print">
       {canApprove ? <button type="button" className="order-detail-approve" disabled={isBlockingAction} onClick={() => void runApprovalAction('approve')}>Approve</button> : null}
       {canProcess ? <input aria-label="DBMS Order No." className="order-detail-process-reference" placeholder="DBMS Order No." value={processReference} onChange={(event) => setProcessReference(event.target.value)} disabled={isBlockingAction} /> : null}
       {canProcess ? <button type="button" className="order-detail-process" disabled={isBlockingAction} onClick={() => void runProcessAction()}>{busyAction === 'process' ? 'Processing' : 'Process'}</button> : null}
