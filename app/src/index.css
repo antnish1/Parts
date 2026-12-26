@@ -1166,3 +1166,77 @@ html body #root .pc-page-card[data-page-title="Engine Installation Management"] 
     min-height:calc(100dvh - 350px)!important;
   }
 }
+
+
+/* Engine & Breaker list: light theme only. Override the page-level hardcoded
+   black frame and search while retaining the existing dark-pro design. */
+@media screen {
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Engine Installation Management"] {
+    background:#f5f6f8!important;
+    border-color:#d9dee7!important;
+    color:#1f2937!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Engine Installation Management"] > .pc-page-heading {
+    border-bottom-color:#d9dee7!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Engine Installation Management"] > .pc-page-body {
+    background:#f5f6f8!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Engine Installation Management"] .installation-records-card {
+    background:#fff!important;
+    border-color:#d9dee7!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Engine Installation Management"] .installation-records-scroll {
+    background:#fff!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Engine Installation Management"] .installation-records-pagination {
+    background:#fff!important;
+    color:#475569!important;
+    border-top-color:#d9dee7!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Engine Installation Management"] .installation-header-search input {
+    background:#fff!important;
+    color:#1f2937!important;
+    -webkit-text-fill-color:#1f2937!important;
+    border:1px solid #eab308!important;
+    outline:0!important;
+    box-shadow:none!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Engine Installation Management"] .installation-header-search input::placeholder {
+    color:#94a3b8!important;
+    -webkit-text-fill-color:#94a3b8!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Engine Installation Management"] .installation-header-search input:focus {
+    border-color:#ca8a04!important;
+    box-shadow:0 0 0 1px #eab308!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Engine Installation Management"] .installation-status-tab {
+    color:#64748b!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Engine Installation Management"] .installation-status-tab[aria-selected="true"] {
+    color:#0f766e!important;
+    background:#e6f6fa!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Engine Installation Management"] .installation-status-tab span {
+    color:#a16207!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Engine Installation Management"] .installation-open-report {
+    color:#a16207!important;
+    border-color:#d4b04a!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Engine Installation Management"] .installation-open-report:hover {
+    background:#fff7e0!important;
+    color:#854d0e!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Engine Installation Management"] .installation-page-nav {
+    background:#fff!important;
+    color:#334155!important;
+    border-color:#cbd5e1!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Engine Installation Management"] .installation-page-nav:not(:disabled):hover {
+    background:#f1f5f9!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Engine Installation Management"] .installation-records-table tbody tr:hover {
+    background:#f1f5f9!important;
+  }
+}
