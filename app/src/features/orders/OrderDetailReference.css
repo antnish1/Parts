@@ -996,3 +996,24 @@ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-
     gap:8px!important;padding:7px 8px!important;align-items:center!important;
   }
 }
+
+/* Order Summary: tighten whitespace above the card and beneath the right-side totals. */
+@media screen and (min-width:651px) {
+  html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign {
+    padding-top:0!important;
+  }
+  html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary {
+    padding-top:53px!important;
+  }
+  html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary > .order-detail-card-outline {
+    top:16px!important;
+    height:calc(100% - 16px)!important;
+  }
+  html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary > .order-detail-stepped-heading {
+    top:19px!important;
+  }
+  html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-totals {
+    top:0!important;
+    margin:0!important;
+  }
+}
