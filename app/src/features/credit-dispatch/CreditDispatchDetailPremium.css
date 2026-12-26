@@ -297,6 +297,6 @@
 /* Light theme only: use the supplied WhatsApp texture for the Credit Dispatch Slip header. */
 @media screen {
   html body #root .pc-app:not([data-theme="dark-pro"]) .cdd-shell .cdd-document-header {
-    background:linear-gradient(90deg,rgba(17,17,17,.73),rgba(17,17,17,.56)),url('/credit-dispatch-header-texture.jpeg') center/cover no-repeat!important;
+    background:linear-gradient(90deg,rgba(17,17,17,.73),rgba(17,17,17,.56)),url('../../../WhatsApp Image 2026-12-18 at 15.33.24.jpeg') center/cover no-repeat!important;
   }
 }
