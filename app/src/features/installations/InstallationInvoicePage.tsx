@@ -147,6 +147,32 @@ export function InstallationInvoicePage() {
     .invoice-page-header-fix .pc-page-card > header.pc-page-heading::after {
       border-bottom-color: #555555 !important;
     }
+    .invoice-page-header-fix .pc-page-heading .invoice-kpi-tabs {
+      flex:0 1 auto!important; min-width:0!important; align-items:center!important;
+      gap:6px 10px!important; padding:3px 0!important;
+    }
+    .invoice-page-header-fix .pc-page-heading .invoice-kpi-tab {
+      font-size:12px!important; line-height:1.25!important;
+      font-weight:700!important; letter-spacing:0!important;
+      min-height:36px!important; padding:8px 9px!important;
+      overflow:visible!important; flex-shrink:0!important;
+    }
+    .invoice-page-header-fix .pc-page-heading .invoice-kpi-tab[aria-current="true"]::after {
+      bottom:2px!important; left:8px!important; right:8px!important;
+    }
+    .pc-app:not([data-theme="dark-pro"]) .invoice-page-header-fix .pc-page-heading .invoice-kpi-tab {
+      color:#334155!important;
+    }
+    .pc-app:not([data-theme="dark-pro"]) .invoice-page-header-fix .pc-page-heading .invoice-kpi-tab[aria-current="true"] {
+      color:#936900!important;
+    }
+    .pc-app:not([data-theme="dark-pro"]) .invoice-page-header-fix .pc-page-heading .invoice-kpi-tab span {
+      color:#936900!important; font-weight:800!important;
+    }
+    @media(max-width:1100px) {
+      .invoice-page-header-fix .pc-page-heading .invoice-kpi-tabs {gap:4px 6px!important;}
+      .invoice-page-header-fix .pc-page-heading .invoice-kpi-tab {font-size:11px!important;padding:7px!important;}
+    }
     .invoice-page-header-fix .pc-page-card > header.pc-page-heading button svg {
       flex-shrink: 0;
     }
@@ -347,7 +373,7 @@ export function InstallationInvoicePage() {
       <input value={search} onChange={(e) => { setSearch(e.target.value); setPage(1); }} aria-label="Search invoices" placeholder="Search Serial" className="h-9 w-full rounded-md border border-[#facc15] bg-[#151515] pl-9 pr-3 text-xs text-white outline-none focus:border-[#facc15] focus:ring-0" />
     </label>}
     headerAction={<>
-      <nav aria-label="Invoice filters" className="flex flex-wrap items-center gap-x-4 gap-y-1">
+      <nav aria-label="Invoice filters" className="invoice-kpi-tabs flex flex-wrap items-center gap-x-3 gap-y-2">
         {([
           ['all', 'TOTAL INVOICES', invoices.data?.length],
           ['ENGINE', 'ENGINE PARTS', invoices.data?.filter(row => row.equipment_type === 'ENGINE').length],
@@ -355,7 +381,7 @@ export function InstallationInvoicePage() {
           ['pending', 'PENDING REGISTER', invoices.data?.filter(row => !row.installation_id).length],
         ] as const).map(([value, label, count]) => (
           <button key={value} type="button" onClick={() => { setInvoiceFilter(value); setPage(1); }} aria-current={invoiceFilter === value ? 'true' : undefined}
-            className={'relative whitespace-nowrap border-0 bg-transparent px-0 py-2 text-[10px] font-semibold uppercase tracking-wide shadow-none hover:text-[#facc15] ' + (invoiceFilter === value ? 'text-[#facc15] after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-[#facc15]' : 'text-[#e5e5e5]')}>
+            className={'invoice-kpi-tab relative inline-flex min-h-9 items-center justify-center gap-1.5 whitespace-nowrap border-0 bg-transparent px-2 py-2 text-[12px] font-bold uppercase tracking-normal shadow-none hover:text-[#facc15] ' + (invoiceFilter === value ? 'text-[#facc15] after:absolute after:inset-x-2 after:bottom-[3px] after:h-[2px] after:rounded-full after:bg-[#facc15]' : 'text-[#e5e5e5]')}>
             {label} <span className="text-[#facc15]">{invoices.isError ? '—' : count ?? '—'}</span>
           </button>
         ))}
