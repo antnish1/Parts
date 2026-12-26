@@ -751,7 +751,7 @@ export function OrderDetailPage() {
         <div className="order-detail-stepped-heading mb-2 flex flex-wrap items-center gap-4" role="tablist" aria-label="Order comments and activity">
           <span className="order-detail-heading-icon" aria-hidden="true">▤</span>
           <button type="button" role="tab" aria-selected={!showLogs} aria-controls="order-comments-panel" className={`order-detail-history-tab ${!showLogs ? 'is-active' : ''}`} onClick={() => setShowLogs(false)}>Comments ({comments.length})</button>
-          <button type="button" role="tab" aria-selected={showLogs} aria-controls="order-activity-panel" className={`order-detail-history-tab ${showLogs ? 'is-active' : ''}`} onClick={() => setShowLogs(true)}>Activity Logs</button>
+          <button type="button" role="tab" aria-selected={showLogs} aria-controls="order-activity-panel" className={`order-detail-history-tab ${showLogs ? 'is-active' : ''}`} onClick={() => setShowLogs(true)}>Activity Logs ({events.length})</button>
           {attachmentMessage && !showLogs ? <p className="text-xs text-[#667085]">{attachmentMessage}</p> : null}
         </div>
 

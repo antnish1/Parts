@@ -907,3 +907,44 @@ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-
     border-color:#d9dee7!important;
   }
 }
+
+
+/* Compact, readable order activity records in both themes. */
+@media screen {
+  html body #root .pc-page-card[data-page-title="Order Detail"] .order-activity-panel {
+    padding:8px 12px!important;
+  }
+  html body #root .pc-page-card[data-page-title="Order Detail"] .order-activity-record {
+    grid-template-columns:minmax(150px,25fr) minmax(0,58fr) minmax(125px,17fr)!important;
+    gap:10px!important;min-height:0!important;padding:10px 8px!important;
+    align-items:start!important;
+  }
+  html body #root .pc-page-card[data-page-title="Order Detail"] .order-activity-status {
+    overflow-wrap:anywhere!important;white-space:normal!important;text-overflow:clip!important;
+  }
+  html body #root .pc-page-card[data-page-title="Order Detail"] .order-activity-notes {
+    overflow:visible!important;overflow-wrap:anywhere!important;
+    white-space:normal!important;text-overflow:clip!important;
+    line-height:1.45!important;
+  }
+  html body #root .pc-page-card[data-page-title="Order Detail"] .order-activity-date {
+    white-space:normal!important;line-height:1.45!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] .order-detail-hero-date {
+    color:#334155!important;-webkit-text-fill-color:#334155!important;font-weight:500!important;
+  }
+  @media(max-width:750px) {
+    html body #root .pc-page-card[data-page-title="Order Detail"] .order-activity-record {
+      grid-template-columns:minmax(0,1fr) auto!important;gap:4px 10px!important;
+    }
+    html body #root .pc-page-card[data-page-title="Order Detail"] .order-activity-status {
+      grid-column:1!important;grid-row:1!important;
+    }
+    html body #root .pc-page-card[data-page-title="Order Detail"] .order-activity-notes {
+      grid-column:1/-1!important;grid-row:2!important;
+    }
+    html body #root .pc-page-card[data-page-title="Order Detail"] .order-activity-date {
+      grid-column:2!important;grid-row:1!important;
+    }
+  }
+}
