@@ -893,3 +893,17 @@ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-
     }
   }
 }
+
+
+/* Fix the actual black frame: the PageCard's direct .pc-page-body had a
+   hardcoded #0d0e10 background, untouched by previous card-level overrides. */
+@media screen {
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] > .pc-page-body {
+    background:#f5f6f8!important;
+    color:#1f2937!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] {
+    background:#f5f6f8!important;
+    border-color:#d9dee7!important;
+  }
+}
