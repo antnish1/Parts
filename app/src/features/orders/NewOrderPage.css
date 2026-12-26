@@ -1386,3 +1386,20 @@ html body #root .pc-app[data-theme][data-theme] .pc-content section.pc-page-card
   border-bottom:0!important;
   box-shadow:none!important;
 }
+
+/* Light New Order header: reuse the same JCB hero artwork as dark theme.
+   White-to-transparent fade keeps the title readable and machinery on the right. */
+html body #root .pc-app[data-theme="light-pro"] .pc-content section.pc-page-card[data-page-title="New Order"] > header.pc-page-heading {
+  position:relative!important;
+  isolation:isolate;
+  overflow:hidden!important;
+  min-height:76px;
+  background:linear-gradient(90deg,#ffffff 0%,rgba(255,255,255,.97) 26%,rgba(255,255,255,.72) 49%,rgba(255,255,255,.04) 80%),
+    url("/JCV.jpeg") right center / cover no-repeat!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .pc-content section.pc-page-card[data-page-title="New Order"] > header.pc-page-heading .pc-page-title {
+  color:#10263a!important;
+  -webkit-text-fill-color:#10263a!important;
+  position:relative;
+  z-index:1;
+}
