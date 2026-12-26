@@ -49,13 +49,7 @@ export function ReportsPage() {
   const filteredOrders = useMemo(() => orders.filter((order) => (branchFilter === 'all' || order.branch === branchFilter) && (statusFilter === 'all' || order.status === statusFilter)), [orders, branchFilter, statusFilter]);
   const branchRows = useMemo(() => summarizeByBranch(filteredOrders), [filteredOrders]);
   const statusRows = useMemo(() => summarizeByStatus(filteredOrders), [filteredOrders]);
-  const activeFilters = branchFilter !== 'all' || statusFilter !== 'all';
   const [orderDetail, setOrderDetail] = useState<"all" | "filtered" | null>(null);
-  const kpis = [
-    { onClick: () => { setBranchFilter("all"); setStatusFilter("all"); setOrderDetail("all"); }, label: 'Total orders', value: orders.length, Icon: Package, color: '#173c70', background: '#eff6ff' },
-    { onClick: () => setOrderDetail("filtered"), label: 'Filtered orders', value: filteredOrders.length, Icon: Filter, color: '#b45309', background: '#fffbeb' },
-
-  ];
   return <PageCard eyebrow="" title="Reports & Analytics" description="Order volume and branch performance tracking" headerAction={<div className="flex items-center gap-3 flex-wrap justify-end"><div className="reports-header-counts flex items-center gap-3"><div className="reports-header-count"><span>Total Orders</span><strong>{compactNumber(orders.length)}</strong></div><div className="reports-header-count"><span>Filtered Orders</span><strong>{compactNumber(filteredOrders.length)}</strong></div></div>
           <div className="relative">
             <button type="button" aria-expanded={exportOpen} onClick={() => setExportOpen(!exportOpen)} disabled={!filteredOrders.length} className="reports-export-water-button inline-flex items-center gap-1.5 px-3 py-2 text-[11px] font-semibold disabled:opacity-40"><Download className="h-3.5 w-3.5" style={{ color: "#fff" }} /> <span style={{ color: "#fff" }}>Export Report</span> <ChevronDown className="h-3 w-3" style={{ color: "#fff" }} /></button>
