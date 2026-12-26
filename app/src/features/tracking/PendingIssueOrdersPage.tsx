@@ -1,4 +1,3 @@
-import { useFullscreenPageSize } from '../../layouts/useFullscreenPageSize';
 import { useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useNavigate, useSearchParams } from 'react-router-dom';
@@ -35,7 +34,7 @@ type IssueView = 'pending' | 'partially_issued';
 type ExportMode = 'orders' | 'parts' | null;
 
 export function PendingIssueOrdersPage() {
-  const PAGE_SIZE = useFullscreenPageSize(15);
+  const PAGE_SIZE = 15;
   const navigate = useNavigate();
   const { role } = useAuth();
   const [params, setParams] = useSearchParams();
