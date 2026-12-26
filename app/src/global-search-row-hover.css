@@ -87,3 +87,94 @@
     }
   }
 }
+
+
+/* Light-pro search contract across portal pages, header search, lookups,
+   autocomplete and search-with-icon controls. Dark-pro remains untouched.
+   Keep the gold outline on the outermost search surface only. */
+@media screen {
+  html body #root .pc-app[data-theme="light-pro"][data-theme][data-theme] {
+    --pc-search-surface:#fff;
+    --pc-search-ink:#1f2937;
+    --pc-search-placeholder:#64748b;
+  }
+  html body #root .pc-app[data-theme="light-pro"][data-theme][data-theme] :is(
+    .pd-search,.pd-entry-search,.new-order-search,.dvor-search,.cd-pro-search,
+    .inventory-header-search,.installation-header-search,.track-orders-top-controls,
+    .pc-search,.search-input-wrapper,.search-wrapper,.search-field,
+    .aging-report-search,[role="search"]
+  ):has(input:is([type="search"],[placeholder*="search" i],[placeholder*="find" i],[placeholder*="lookup" i],[aria-label*="search" i])),
+  html body #root .pc-app[data-theme="light-pro"][data-theme][data-theme] :is(div,label):has(> svg):has(> input:is([type="search"],[placeholder*="search" i],[aria-label*="search" i])),
+  html body #root .pc-app[data-theme="light-pro"][data-theme][data-theme] :is(div,label):has(> svg):has(> div > input:is([type="search"],[placeholder*="search" i],[aria-label*="search" i])) {
+    background:#fff!important;
+    background-color:#fff!important;
+    color:#1f2937!important;
+    border:1px solid #eab308!important;
+    border-radius:7px!important;
+    outline:0!important;
+    box-shadow:none!important;
+  }
+  /* Inputs inside an outlined wrapper should not paint a second border. */
+  html body #root .pc-app[data-theme="light-pro"][data-theme][data-theme] :is(
+    .pd-search,.pd-entry-search,.new-order-search,.dvor-search,.cd-pro-search,
+    .inventory-header-search,.installation-header-search,.pc-search,
+    .search-input-wrapper,.search-wrapper,.search-field,.aging-report-search,[role="search"]
+  ):has(input) input:is([type="search"],[placeholder*="search" i],[placeholder*="find" i],[placeholder*="lookup" i],[aria-label*="search" i]),
+  html body #root .pc-app[data-theme="light-pro"][data-theme][data-theme] :is(div,label):has(> svg) > input:is([type="search"],[placeholder*="search" i],[aria-label*="search" i]),
+  html body #root .pc-app[data-theme="light-pro"][data-theme][data-theme] :is(div,label):has(> svg) > div > input:is([type="search"],[placeholder*="search" i],[aria-label*="search" i]) {
+    background:transparent!important;
+    color:#1f2937!important;
+    -webkit-text-fill-color:#1f2937!important;
+    caret-color:#1f2937!important;
+    border:0!important;
+    outline:0!important;
+    box-shadow:none!important;
+  }
+  /* Standalone searches, including table and popup searches. */
+  html body #root .pc-app[data-theme="light-pro"][data-theme][data-theme] input:is(
+    [type="search"],[placeholder^="search" i],[placeholder^="find" i],
+    [placeholder^="lookup" i],[aria-label*="search" i]
+  ):not(:is(.pd-search,.pd-entry-search,.new-order-search,.dvor-search,.cd-pro-search,
+    .inventory-header-search,.installation-header-search,.pc-search,.search-input-wrapper,
+    .search-wrapper,.search-field,.aging-report-search,[role="search"]) input)
+  :not(:is(div,label):has(> svg) > input) {
+    background:#fff!important;
+    background-color:#fff!important;
+    color:#1f2937!important;
+    -webkit-text-fill-color:#1f2937!important;
+    caret-color:#1f2937!important;
+    border:1px solid #eab308!important;
+    border-radius:7px!important;
+    outline:0!important;
+    box-shadow:none!important;
+  }
+  html body #root .pc-app[data-theme="light-pro"][data-theme][data-theme] input:is(
+    [type="search"],[placeholder*="search" i],[placeholder*="find" i],
+    [placeholder*="lookup" i],[aria-label*="search" i]
+  )::placeholder {
+    color:#64748b!important;
+    -webkit-text-fill-color:#64748b!important;
+    opacity:1!important;
+  }
+  html body #root .pc-app[data-theme="light-pro"][data-theme][data-theme] :is(
+    .pd-search,.pd-entry-search,.new-order-search,.dvor-search,.cd-pro-search,
+    .inventory-header-search,.installation-header-search,.pc-search,
+    .search-input-wrapper,.search-wrapper,.search-field,.aging-report-search,[role="search"]
+  ):focus-within {
+    border-color:#ca8a04!important;
+    outline:0!important;
+    box-shadow:none!important;
+  }
+  html body #root .pc-app[data-theme="light-pro"][data-theme][data-theme] :is(
+    .pc-search-suggestions,.pd-entry-suggestions
+  ) {
+    background:#fff!important;
+    color:#1f2937!important;
+    border-color:#e2e8f0!important;
+  }
+  html body #root .pc-app[data-theme="light-pro"][data-theme][data-theme] :is(
+    .pc-search-option,.pd-suggestion
+  ) {
+    color:#1f2937!important;
+  }
+}
