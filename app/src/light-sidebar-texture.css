@@ -1,8 +1,8 @@
 /* Light desktop sidebar only; preserve independent scroll and existing geometry. */
 @media screen and (min-width:1024px) {
 html body #root .pc-app[data-theme="light-pro"][data-theme] aside.pc-sidebar {
- background-color:#080808!important;
- background-image:linear-gradient(rgba(255,255,255,.08),rgba(255,255,255,.08)),url('/textures/sidebar-light.jpeg')!important;
+ background-color:#f7f8fa!important;
+ background-image:linear-gradient(rgba(255,255,255,.85),rgba(255,255,255,.85)),url('/textures/sidebar-light.jpeg')!important;
  background-size:auto,560px auto!important;
  background-position:center,center top!important;
  background-repeat:no-repeat,repeat-y!important;
