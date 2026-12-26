@@ -275,3 +275,47 @@ html body #root .pc-app[data-theme="light-pro"] aside.pc-sidebar[data-collapsed=
     stroke-width:2.5;
   }
 }
+
+
+/* Keep original artwork in all states; compact expanded light sidebar uniformly. */
+@media screen and (min-width:1024px) {
+  html body #root .pc-app[data-theme="light-pro"] aside.pc-sidebar[data-collapsed="false"] .pc-sidebar-nav-scroll .pc-nav {
+    gap:2px!important;
+  }
+  html body #root .pc-app[data-theme="light-pro"] aside.pc-sidebar[data-collapsed="false"] .pc-nav .pc-nav-link.pc-sidebar-tab {
+    min-height:30px!important;
+    padding:3px 8px!important;
+    gap:7px!important;
+    font-size:11px!important;
+    line-height:1.2!important;
+  }
+  html body #root .pc-app[data-theme="light-pro"] aside.pc-sidebar[data-collapsed="false"] .pc-nav .pc-nav-link.pc-sidebar-tab > img {
+    width:17px!important;
+    height:17px!important;
+    flex:0 0 17px!important;
+    object-fit:contain;
+  }
+  html body #root .pc-app[data-theme="light-pro"] aside.pc-sidebar[data-collapsed="false"] .pc-nav .pc-nav-link.pc-sidebar-tab[aria-current="page"] {
+    min-height:32px!important;
+    padding:3px 7px!important;
+    gap:7px!important;
+    border-radius:11px!important;
+    border-left-width:3px!important;
+  }
+  html body #root .pc-app[data-theme="light-pro"] aside.pc-sidebar[data-collapsed="false"] .pc-nav .pc-nav-link.pc-sidebar-tab[aria-current="page"] > img {
+    width:20px!important;
+    height:20px!important;
+    flex:0 0 20px!important;
+    filter:drop-shadow(0 1px 1px #087e8340);
+  }
+  html body #root .pc-app[data-theme="light-pro"] aside.pc-sidebar[data-collapsed="false"] .pc-nav .pc-nav-link.pc-sidebar-tab[aria-current="page"] > span:not(.pc-nav-badge) {
+    color:#08777c!important;
+    -webkit-text-fill-color:#08777c!important;
+  }
+  html body #root .pc-app[data-theme="light-pro"] aside.pc-sidebar[data-collapsed="false"] .pc-nav .pc-nav-submenu-link {
+    min-height:25px!important;
+    padding-top:3px!important;
+    padding-bottom:3px!important;
+    font-size:10.5px!important;
+  }
+}

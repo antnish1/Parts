@@ -143,9 +143,7 @@ export function RoleAwareNav({ items, role, collapsed = false }: RoleAwareNavPro
                 }`
               }
             >
-              {!collapsed && item.to === activeTo
-                ? <span className="pc-sidebar-active-icon" aria-hidden="true"><Icon className="h-5 w-5" /></span>
-                : <PageIcon route={item.to} label={label} fallback={Icon} className="h-5 w-5" />}
+              <PageIcon route={item.to} label={label} fallback={Icon} className="h-5 w-5" />
               {!collapsed ? <span className="min-w-0 flex-1 truncate">{label}</span> : null}
               {typeof item.badge === 'number' && !collapsed ? <span className="pc-nav-badge rounded-full bg-[#dc2626] px-1.5 py-0.5 text-[10px] font-black leading-none text-[#ffffff] shadow-sm">{item.badge}</span> : null}
               {typeof item.badge === 'number' && collapsed ? <span className="pc-nav-badge absolute right-1 top-1 h-2 w-2 rounded-full bg-[#dc2626]" /> : null}
