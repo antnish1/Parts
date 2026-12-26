@@ -300,6 +300,45 @@ export function InstallationInvoicePage() {
     body:has(.pc-app[data-theme="light-pro"]) .installation-invoice-dialog button.bg-\\[\\#16a34a\\] {
       background:#16a34a!important;color:#fff!important;
     }
+    /* Compact raised 3D actions: dialog is portalled directly under body. */
+    .installation-invoice-dialog .invoice-dialog-action {
+      display:inline-flex;
+      box-sizing:border-box;
+      align-items:center;
+      justify-content:center;
+      min-height:30px;
+      height:30px;
+      padding:0 12px;
+      border-radius:8px;
+      border:1px solid transparent;
+      color:#fff!important;
+      -webkit-text-fill-color:#fff!important;
+      font-size:12px;
+      font-weight:700;
+      line-height:1;
+      white-space:nowrap;
+      transition:filter .15s ease,box-shadow .15s ease,transform .15s ease;
+    }
+    .installation-invoice-dialog .invoice-dialog-cancel {
+      border-color:#a91b26;
+      background:linear-gradient(180deg,#ffaaa9 0%,#ef5350 24%,#d92d37 52%,#b91c2a 100%);
+      box-shadow:inset 0 2px 1px #ffffffa6,inset 0 -1px 1px #7f1723aa,0 2px 0 #8f1823,0 4px 7px #71162155;
+    }
+    .installation-invoice-dialog .invoice-dialog-save {
+      border-color:#087e3d;
+      background:linear-gradient(180deg,#9bf3b9 0%,#3ed477 24%,#16a34a 53%,#0c8039 100%);
+      box-shadow:inset 0 2px 1px #ffffffb0,inset 0 -1px 1px #065f2daa,0 2px 0 #087536,0 4px 7px #064b2855;
+    }
+    .installation-invoice-dialog .invoice-dialog-action:hover:not(:disabled) {filter:brightness(1.09);}
+    .installation-invoice-dialog .invoice-dialog-action:active:not(:disabled) {
+      transform:translateY(2px);
+      box-shadow:inset 0 2px 5px #00000055,0 1px 2px #00000033;
+    }
+    .installation-invoice-dialog .invoice-dialog-action:disabled {cursor:not-allowed;opacity:.5;}
+    body:has(.pc-app[data-theme="light-pro"]) .installation-invoice-dialog button.invoice-dialog-action {
+      color:#fff!important;
+      -webkit-text-fill-color:#fff!important;
+    }
     body:has(.pc-app[data-theme="light-pro"]) .installation-invoice-dialog [role="alert"] {
       color:#b45309!important;
     }
@@ -476,7 +515,7 @@ export function InstallationInvoicePage() {
         </div>
       </div>
       {message ? <p role="alert" className="mt-3 text-xs text-[#facc15]">{message}</p> : null}
-      <div className="mt-5 flex justify-end gap-2"><button type="button" disabled={saveMutation.isPending} onClick={() => setExpanded(false)} className="h-9 rounded-md border border-[#52525b] bg-[#27272a] px-5 text-xs font-semibold text-white">Cancel</button><button type="button" disabled={saveMutation.isPending} onClick={save} className="h-9 rounded-md bg-[#16a34a] px-5 text-xs font-semibold text-white hover:bg-[#15803d] disabled:opacity-50">{saveMutation.isPending ? 'Saving…' : 'Save Invoice'}</button></div>
+      <div className="mt-5 flex justify-end gap-2"><button type="button" disabled={saveMutation.isPending} onClick={() => setExpanded(false)} className="invoice-dialog-action invoice-dialog-cancel">Cancel</button><button type="button" disabled={saveMutation.isPending} onClick={save} className="invoice-dialog-action invoice-dialog-save disabled:opacity-50">{saveMutation.isPending ? 'Saving…' : 'Save Invoice'}</button></div>
       </section></div>, document.body) : null}
 
     {dropdownOpen && dropdown ? createPortal(<div style={{ position: 'fixed', left: dropdown.left, top: dropdown.bottom + 4, width: Math.max(dropdown.width, 360), zIndex: 9999 }} className="max-h-72 overflow-y-auto rounded-lg border border-[#b9cee2] bg-white shadow-2xl">
