@@ -1240,3 +1240,38 @@ html body #root .pc-page-card[data-page-title="Engine Installation Management"] 
     background:#f1f5f9!important;
   }
 }
+
+/* Track Orders: subtle status boundaries and stable hit targets on filter changes.
+   Scope to the first status-filter row, not the order table or other pages. */
+.pc-app .track-reference > div:first-child:has(> button:nth-child(5)) {
+  display:flex!important;
+  flex-wrap:nowrap!important;
+  align-items:stretch!important;
+  width:100%;
+  min-width:0;
+  overflow-x:auto;
+  overflow-y:hidden;
+  scrollbar-width:thin;
+}
+.pc-app .track-reference > div:first-child:has(> button:nth-child(5)) > button {
+  box-sizing:border-box!important;
+  flex:0 0 auto!important;
+  min-width:max-content!important;
+  white-space:nowrap!important;
+  position:relative;
+  transform:none!important;
+  transition:background-color .15s ease,color .15s ease!important;
+}
+.pc-app .track-reference > div:first-child:has(> button:nth-child(5)) > button + button::before {
+  content:"";
+  position:absolute;
+  left:-5px;
+  top:22%;
+  height:56%;
+  width:1px;
+  background:rgba(130,145,163,.19);
+  pointer-events:none;
+}
+.pc-app[data-theme="light-pro"] .track-reference > div:first-child:has(> button:nth-child(5)) > button + button::before {
+  background:rgba(71,85,105,.13);
+}
