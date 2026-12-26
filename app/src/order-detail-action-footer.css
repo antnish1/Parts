@@ -250,3 +250,63 @@
     box-shadow:inset 0 2px 1px #ffffff99,inset 0 -2px 2px #7f1d1d55,0 2px 0 #991b1b,0 4px 7px #991b1b40!important;
   }
 }
+
+
+/* Reference-matched Order Detail glossy header, scoped to this page only. */
+@media screen {
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] > .pc-page-heading {
+    display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:8px!important;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .pc-page-heading-title-group {
+    display:flex!important;align-items:center!important;gap:7px!important;flex-shrink:0!important;
+    padding:6px 15px!important;min-height:43px!important;border-radius:999px!important;
+    border:1px solid #032354!important;
+    background:linear-gradient(180deg,#4c8dce 0%,#164b98 35%,#001d58 100%)!important;
+    box-shadow:inset 0 2px 1px #ffffffb0,inset 0 -3px 2px #00123b,0 3px 0 #001842,0 5px 10px #092d5770!important;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .pc-page-heading-title-group .pc-page-title {
+    color:#fff!important;-webkit-text-fill-color:#fff!important;font-size:14px!important;font-weight:850!important;letter-spacing:0!important;white-space:nowrap!important;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .pc-page-heading-artwork {
+    display:flex!important;align-items:center!important;justify-content:center!important;color:#fff!important;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .pc-page-header-leading {margin:0!important;min-width:0!important}
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-hero-meta {
+    display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:8px!important;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] :is(.order-detail-hero-date,.order-detail-hero-number) {
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;
+    min-height:37px!important;padding:6px 12px!important;border-radius:999px!important;
+    border:1px solid #a9c8e6!important;white-space:nowrap!important;
+    background:linear-gradient(180deg,#fff 0%,#f1f8ff 36%,#c8e2f8 100%)!important;
+    color:#09254c!important;-webkit-text-fill-color:#09254c!important;font-size:12px!important;font-weight:800!important;
+    box-shadow:inset 0 2px 1px #fff,inset 0 -2px 2px #8aaecb80,0 3px 0 #a5bfd5,0 5px 9px #446d9540!important;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities {display:flex!important;align-items:center!important;gap:7px!important;flex-wrap:wrap!important}
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities :is(button.order-detail-approve,button.order-detail-reject,button.order-detail-correct) {
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;
+    min-height:36px!important;height:36px!important;padding:6px 12px!important;border-radius:999px!important;
+    font-size:12px!important;font-weight:800!important;line-height:1!important;opacity:1!important;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities button.order-detail-approve:not(:disabled),
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities button.order-detail-approve:not(:disabled):hover {
+    background:linear-gradient(180deg,#76f985 0%,#09b92c 43%,#007c16 100%)!important;
+    border:1px solid #00690e!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+    box-shadow:inset 0 2px 1px #ffffffad,inset 0 -3px 2px #006710,0 3px 0 #00660d,0 5px 9px #005b174d!important;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities button.order-detail-reject:not(:disabled),
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities button.order-detail-reject:not(:disabled):hover {
+    background:linear-gradient(180deg,#ff9292 0%,#ed1323 44%,#a7000c 100%)!important;
+    border:1px solid #95000a!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+    box-shadow:inset 0 2px 1px #ffffff9c,inset 0 -3px 2px #8c0010,0 3px 0 #88000c,0 5px 9px #83000c55!important;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities button.order-detail-correct:not(:disabled),
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities button.order-detail-correct:not(:disabled):hover {
+    background:linear-gradient(180deg,#fff9a2 0%,#ffdb24 42%,#f2a900 100%)!important;
+    border:1px solid #c48a00!important;color:#1d1b13!important;-webkit-text-fill-color:#1d1b13!important;
+    box-shadow:inset 0 2px 1px #ffffffbd,inset 0 -3px 2px #bc8200,0 3px 0 #bc8400,0 5px 9px #98650055!important;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities :is(button.order-detail-approve,button.order-detail-reject,button.order-detail-correct) svg {
+    width:16px!important;height:16px!important;stroke:currentColor!important;color:inherit!important;
+  }
+}
