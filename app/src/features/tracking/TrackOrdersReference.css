@@ -1617,3 +1617,28 @@ html body #root .pc-app[data-theme="light-pro"] section[data-page-title="Track O
 html body #root .pc-app[data-theme="light-pro"] section[data-page-title="Track Orders"] .track-reference > div[aria-label="Order status cards"] {
   background:#fff !important;
 }
+
+
+/* Track Orders search: white with a single teal border in light theme only.
+   Explicit states override legacy unconditional dark/yellow input styling. */
+html body #root .pc-app:not([data-theme="dark-pro"]) .pc-content section[data-page-title="Track Orders"] .track-orders-top-controls input.track-orders-inline-search,
+html body #root .pc-app:not([data-theme="dark-pro"]) .pc-content section[data-page-title="Track Orders"] .track-orders-top-controls input.track-orders-inline-search:is(:hover,:focus,:focus-visible,:active) {
+  box-sizing:border-box!important;
+  background:#fff!important;
+  background-image:none!important;
+  color:#1f2937!important;
+  -webkit-text-fill-color:#1f2937!important;
+  caret-color:#1f2937!important;
+  border:2px solid #008d83!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) .pc-content section[data-page-title="Track Orders"] .track-orders-top-controls input.track-orders-inline-search::placeholder {
+  color:#64748b!important;
+  -webkit-text-fill-color:#64748b!important;
+  opacity:1!important;
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) .pc-content section[data-page-title="Track Orders"] .track-orders-top-controls input.track-orders-inline-search:focus {
+  border-color:#008d83!important;
+  box-shadow:0 0 0 1px rgba(0,141,131,.24)!important;
+}
