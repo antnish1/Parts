@@ -99,3 +99,52 @@
 .pc-app:not([data-theme="dark-pro"]) .new-installation-error {
   background:#fef2f2;color:#b91c1c;border-color:#fecaca;
 }
+
+/* New Engine & Breaker: clearer requested texture and raised glossy buttons.
+   Keep the existing light-theme colours and form layout unchanged. */
+.pc-app:not([data-theme="dark-pro"]) .new-installation-header {
+  background:linear-gradient(90deg,rgba(255,255,255,.53),rgba(255,255,255,.48)),
+    url('/WhatsApp Image 2026-12-18 at 15.33.24.jpeg') center/cover,#f8fafc;
+}
+.pc-app:not([data-theme="dark-pro"]) .new-installation-type-tabs button,
+.pc-app:not([data-theme="dark-pro"]) .new-installation-footer .new-installation-cancel,
+.pc-app:not([data-theme="dark-pro"]) .new-installation-footer .new-installation-submit {
+  position:relative;
+  overflow:hidden;
+  border-radius:8px;
+  box-shadow:inset 0 2px 1px #ffffffb0,inset 0 -2px 2px #00000015,0 3px 0 #94a3b8,0 5px 9px #33415530;
+  transition:transform .15s ease,filter .15s ease,box-shadow .15s ease;
+}
+.pc-app:not([data-theme="dark-pro"]) .new-installation-type-tabs button:not(.active),
+.pc-app:not([data-theme="dark-pro"]) .new-installation-footer .new-installation-cancel {
+  background:linear-gradient(180deg,#fff 0%,#fff 30%,#f1f5f9 72%,#e2e8f0 100%);
+}
+.pc-app:not([data-theme="dark-pro"]) .new-installation-type-tabs button.active {
+  background:linear-gradient(180deg,#f0feff 0%,#d7f6f8 40%,#bcebef 100%);
+  box-shadow:inset 0 2px 1px #fff,inset 0 -2px 2px #07536520,0 3px 0 #55aeb6,0 5px 9px #07536526;
+}
+.pc-app:not([data-theme="dark-pro"]) .new-installation-footer .new-installation-submit {
+  background:linear-gradient(180deg,#fff4a5 0%,#ffe35d 25%,#facc15 58%,#eab308 100%);
+  box-shadow:inset 0 2px 1px #ffffffb0,inset 0 -2px 2px #80500030,0 3px 0 #b58a00,0 5px 9px #80500035;
+}
+.pc-app:not([data-theme="dark-pro"]) .new-installation-type-tabs button::before,
+.pc-app:not([data-theme="dark-pro"]) .new-installation-footer .new-installation-cancel::before,
+.pc-app:not([data-theme="dark-pro"]) .new-installation-footer .new-installation-submit::before {
+  content:"";position:absolute;top:2px;left:5px;right:5px;height:42%;
+  border-radius:7px 7px 45% 45%;background:linear-gradient(180deg,#ffffffa6,#ffffff08);pointer-events:none;
+}
+.pc-app:not([data-theme="dark-pro"]) .new-installation-type-tabs button:not([aria-disabled="true"]):hover,
+.pc-app:not([data-theme="dark-pro"]) .new-installation-footer button:not(:disabled):hover {
+  transform:translateY(-1px);filter:brightness(1.04);
+}
+.pc-app:not([data-theme="dark-pro"]) .new-installation-type-tabs button:not([aria-disabled="true"]):active,
+.pc-app:not([data-theme="dark-pro"]) .new-installation-footer button:not(:disabled):active {
+  transform:translateY(2px);box-shadow:inset 0 2px 5px #0000002b,0 1px 2px #00000025;
+}
+.pc-app:not([data-theme="dark-pro"]) .new-installation-type-tabs button[aria-disabled="true"],
+.pc-app:not([data-theme="dark-pro"]) .new-installation-footer button:disabled {
+  cursor:default;filter:saturate(.65);box-shadow:none;
+}
+@media(prefers-reduced-motion:reduce) {
+  .new-installation-type-tabs button,.new-installation-footer button {transition:none!important}
+}
