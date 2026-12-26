@@ -777,9 +777,10 @@ export function OrderDetailPage() {
           {comments.map((comment) => {
             const authorName = comment.author?.full_name || 'Unknown User';
             return (
-              <div key={comment.id} className="rounded-md border border-[#e4e7ec] bg-[#f8fbff] px-3 py-2 text-xs">
-                <p className="font-semibold text-[#0f172a]">{comment.body || '-'}</p>
-                <p className="mt-1 text-[10px] uppercase tracking-[0.12em] text-[#667085]">Comment by {authorName} • {formatDate(comment.created_at)}</p>
+              <div key={comment.id} className="order-detail-comment-record rounded-md border border-[#e4e7ec] bg-[#f8fbff] px-3 py-2 text-xs">
+                <span className="order-detail-comment-author font-semibold text-[#0f172a]">{authorName}</span>
+                <p className="order-detail-comment-body font-semibold text-[#0f172a]">{comment.body || '-'}</p>
+                <time className="order-detail-comment-date text-[10px] text-[#667085]">{formatDate(comment.created_at)}</time>
                 {comment.attachments.length ? (
                   <div className="no-print mt-2 flex flex-wrap items-center gap-3">
                     {comment.attachments.map((attachment) => (
