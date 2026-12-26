@@ -481,3 +481,11 @@ html body #root .pc-app[data-theme] .reports-reference-layout .reports-kpis {
     grid-template-columns:1fr!important;
   }
 }
+
+/* Compact inline header totals, immediately before the Export Report action. */
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Reports & Analytics"] > .pc-page-heading .reports-header-counts {gap:12px;}
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Reports & Analytics"] > .pc-page-heading .reports-header-count {display:flex;align-items:center;gap:5px;white-space:nowrap;padding:5px 10px;border:1px solid #d9dee7;border-radius:8px;background:#ffffffdf;color:#334155;font-size:11px;}
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Reports & Analytics"] > .pc-page-heading .reports-header-count strong {font-size:14px;font-weight:800;color:#0f766e;font-variant-numeric:tabular-nums;}
+html body #root .pc-app[data-theme="dark-pro"] .pc-page-card[data-page-title="Reports & Analytics"] > .pc-page-heading .reports-header-count {background:#171c24;color:#e5e7eb;border-color:#475569;}
+html body #root .pc-app[data-theme="dark-pro"] .pc-page-card[data-page-title="Reports & Analytics"] > .pc-page-heading .reports-header-count strong {color:#5eead4;}
+@media(max-width:700px){html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Reports & Analytics"] > .pc-page-heading .reports-header-counts{flex-wrap:wrap;}}
