@@ -302,3 +302,10 @@ html body #root .pc-app[data-theme="light-pro"] .installation-detail-reference .
   .installation-detail-reference .installation-header-actions {width:auto;margin-left:auto}
   .installation-detail-reference .installation-document-kind {flex-wrap:wrap}
 }
+
+/* Installation detail ribbons: force white headings in both themes, including
+   light-theme overrides with higher specificity from global styles. */
+html body #root .pc-app .installation-detail-reference .installation-unified-card .installation-file-panel .installation-file-section > .installation-section-label {
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+}
