@@ -144,3 +144,38 @@
 .aging-report-page .aging-reminder-button{width:35px;min-width:35px;height:35px;padding:7px!important;flex-shrink:0}
 .pc-app:not([data-theme="dark-pro"]) .aging-report-page .aging-summary-item strong{color:#087f88!important}
 @media(max-width:780px){.aging-report-page .aging-summary-item strong{font-size:15px}}
+
+/* Aging Report: use the viewport for records, not an empty spacer above pagination.
+   Keep pagination at the bottom and stretch the actual rows into the available area. */
+@media (min-width:1280px) {
+  .aging-report-page {
+    height:calc(100dvh - 190px);
+    min-height:460px;
+    padding-bottom:0!important;
+    overflow:hidden!important;
+  }
+  .aging-report-page .aging-report-header,
+  .aging-report-page .aging-summary-strip {flex:0 0 auto}
+  .aging-report-page .aging-report-table-scroll {
+    flex:1 1 0;
+    min-height:0!important;
+    max-height:none!important;
+    overflow:auto;
+    border-radius:0;
+  }
+  .aging-report-page .aging-report-table {
+    height:100%;
+    min-height:100%;
+    border-collapse:collapse;
+  }
+  .aging-report-page .aging-report-table tbody tr {
+    height:calc((100% - 38px) / 15);
+  }
+  .aging-report-page .pc-integrated-pagination {
+    flex:0 0 auto;
+    margin-top:0!important;
+  }
+}
+@media (max-width:1279px) {
+  .aging-report-page {padding-bottom:0!important}
+}
