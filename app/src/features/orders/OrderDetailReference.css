@@ -1462,3 +1462,31 @@ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-
     -webkit-text-fill-color:#111!important;
   }
 }
+
+
+/* Keep Approve and Reject glossy only in their own colors; neutralize shared blue button overlays. */
+@media screen {
+ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities button.order-detail-approve,
+ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities button.order-detail-reject {
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  filter:none!important;outline-color:transparent!important;
+ }
+ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities button.order-detail-approve {
+  background:#16a34a!important;
+  background-image:linear-gradient(180deg,#65df94 0%,#22a85d 48%,#168444 100%)!important;
+  border:1px solid #0b7234!important;
+  box-shadow:inset 0 2px 1px #ffffff99,inset 0 -2px 2px #075c2c50,0 2px 0 #0b7234,0 4px 7px #0b723440!important;
+ }
+ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities button.order-detail-reject {
+  background:#dc2626!important;
+  background-image:linear-gradient(180deg,#ff8c8c 0%,#ef4444 45%,#b91c1c 100%)!important;
+  border:1px solid #991b1b!important;
+  box-shadow:inset 0 2px 1px #ffffff99,inset 0 -2px 2px #7f1d1d55,0 2px 0 #991b1b,0 4px 7px #991b1b40!important;
+ }
+ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities button.order-detail-approve::before,
+ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities button.order-detail-approve::after,
+ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities button.order-detail-reject::before,
+ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities button.order-detail-reject::after {
+  content:none!important;display:none!important;background:none!important;box-shadow:none!important;
+ }
+}
