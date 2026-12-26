@@ -471,3 +471,13 @@ html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Reports & Ana
 @media(prefers-reduced-motion:reduce) {
   html body #root .pc-app[data-theme] .reports-export-water-button {transition:none!important}
 }
+
+/* Two remaining report KPI tiles share the entire available row. */
+html body #root .pc-app[data-theme] .reports-reference-layout .reports-kpis {
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+}
+@media(max-width:400px) {
+  html body #root .pc-app[data-theme] .reports-reference-layout .reports-kpis {
+    grid-template-columns:1fr!important;
+  }
+}
