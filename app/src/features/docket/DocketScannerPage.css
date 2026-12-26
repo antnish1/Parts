@@ -254,3 +254,51 @@
   background-position:center center!important;
   background-repeat:no-repeat!important;
 }
+
+
+/* Light theme: compact Parts Diary-style heading-only bar.
+   Replace the full-height machine banner; retain the dark theme as-is. */
+.pc-app[data-theme="light-pro"] [data-page-title="Docket Scanner"] .ds-reference {
+  box-sizing:border-box;
+  border:1px solid #dce4e8;
+  border-radius:12px;
+  background:#fff;
+  overflow:hidden;
+}
+.pc-app[data-theme="light-pro"] [data-page-title="Docket Scanner"] .ds-reference .ds-hero {
+  box-sizing:border-box;
+  min-height:72px;
+  height:72px;
+  padding:12px 20px;
+  margin:0;
+  border:0;
+  border-bottom:1px solid #dce4e8;
+  border-radius:0;
+  box-shadow:none;
+  background-color:#fff!important;
+  background-image:linear-gradient(rgba(255,255,255,.82),rgba(255,255,255,.82)),url('/textures/sidebar-light.jpeg')!important;
+  background-position:center,center!important;
+  background-size:cover,cover!important;
+  background-repeat:no-repeat,no-repeat!important;
+}
+.pc-app[data-theme="light-pro"] [data-page-title="Docket Scanner"] .ds-reference .ds-hero h1 {
+  max-width:none;
+  margin:0;
+  font-size:18px;
+  font-weight:750;
+  line-height:1.2;
+  color:#243746!important;
+}
+.pc-app[data-theme="light-pro"] [data-page-title="Docket Scanner"] .ds-reference .ds-grid {
+  margin-top:0;
+  padding:14px;
+}
+@media(max-width:600px) {
+  .pc-app[data-theme="light-pro"] [data-page-title="Docket Scanner"] .ds-reference .ds-hero {
+    min-height:60px;
+    height:60px;
+    padding:10px 14px;
+  }
+  .pc-app[data-theme="light-pro"] [data-page-title="Docket Scanner"] .ds-reference .ds-hero h1 {font-size:16px;}
+  .pc-app[data-theme="light-pro"] [data-page-title="Docket Scanner"] .ds-reference .ds-grid {padding:10px;}
+}
