@@ -238,6 +238,49 @@ export function InstallationInvoicePage() {
       justify-content:flex-end!important;
     }
 
+    /* Portal-rendered Add Invoice dialog lives under body, outside .pc-app.
+       Scope it by the active theme via :has(), without affecting dark mode. */
+    body:has(.pc-app[data-theme="light-pro"]) .installation-invoice-dialog {
+      background:#fff!important;color:#172033!important;border-color:#d6dee8!important;
+    }
+    body:has(.pc-app[data-theme="light-pro"]) .installation-invoice-dialog h3 {
+      color:#172033!important;
+    }
+    body:has(.pc-app[data-theme="light-pro"]) .installation-invoice-dialog label,
+    body:has(.pc-app[data-theme="light-pro"]) .installation-invoice-dialog > div.text-xs {
+      color:#344054!important;
+    }
+    body:has(.pc-app[data-theme="light-pro"]) .installation-invoice-dialog input:not([type="file"]),
+    body:has(.pc-app[data-theme="light-pro"]) .installation-invoice-dialog select {
+      background:#fff!important;color:#172033!important;
+      -webkit-text-fill-color:#172033!important;border-color:#cbd5e1!important;
+      color-scheme:light!important;
+    }
+    body:has(.pc-app[data-theme="light-pro"]) .installation-invoice-dialog input::placeholder {
+      color:#64748b!important;-webkit-text-fill-color:#64748b!important;opacity:1!important;
+    }
+    body:has(.pc-app[data-theme="light-pro"]) .installation-invoice-dialog button[aria-label="Close Add Invoice"] {
+      color:#475569!important;background:transparent!important;
+    }
+    body:has(.pc-app[data-theme="light-pro"]) .installation-invoice-dialog button[aria-label="Close Add Invoice"]:hover {
+      background:#f1f5f9!important;
+    }
+    body:has(.pc-app[data-theme="light-pro"]) .installation-invoice-dialog button:not([aria-label]):not(.bg-\\[\\#16a34a\\]) {
+      color:#334155;
+    }
+    body:has(.pc-app[data-theme="light-pro"]) .installation-invoice-dialog button.bg-\\[\\#27272a\\] {
+      background:#f1f5f9!important;color:#334155!important;border-color:#cbd5e1!important;
+    }
+    body:has(.pc-app[data-theme="light-pro"]) .installation-invoice-dialog button.bg-\\[\\#16a34a\\] {
+      background:#16a34a!important;color:#fff!important;
+    }
+    body:has(.pc-app[data-theme="light-pro"]) .installation-invoice-dialog [role="alert"] {
+      color:#b45309!important;
+    }
+    .pc-app[data-theme="light-pro"] .invoice-page-header-fix .pc-page-heading input[aria-label="Search invoices"] {
+      border-color:#eab308!important;
+    }
+
     /* Light theme only: the original invoice styles above are dark-mode defaults. */
     .pc-app:not([data-theme="dark-pro"]) .invoice-page-header-fix .pc-page-card[data-page-title="Invoice"] {
       background:#fff!important;border-color:#d8e0ea!important;
@@ -320,7 +363,7 @@ export function InstallationInvoicePage() {
       <button type="button" onClick={() => { setMessage(''); setExpanded(true); }} className="inline-flex h-9 shrink-0 items-center gap-2 rounded-md bg-[#facc15] px-4 text-xs font-semibold text-[#111111] hover:bg-[#eab308]"><Plus aria-hidden="true" className="h-4 w-4 shrink-0 !text-[#111111]" color="#111111" strokeWidth={2.75} />Add</button>
     </>}>
     {expanded ? createPortal(<div className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/75 p-4" onMouseDown={(event) => { if (event.target === event.currentTarget && !saveMutation.isPending) setExpanded(false); }}>
-      <section role="dialog" aria-modal="true" aria-labelledby="invoice-dialog-title" className="max-h-[90vh] w-full max-w-[750px] overflow-y-auto rounded-xl border border-[#3f3f46] bg-[#000000] p-5 text-white shadow-2xl">
+      <section role="dialog" aria-modal="true" aria-labelledby="invoice-dialog-title" className="installation-invoice-dialog max-h-[90vh] w-full max-w-[750px] overflow-y-auto rounded-xl border border-[#3f3f46] bg-[#000000] p-5 text-white shadow-2xl">
       <div className="flex items-center justify-between gap-3"><h3 id="invoice-dialog-title" className="text-base font-semibold">Add Invoice</h3><button type="button" aria-label="Close Add Invoice" disabled={saveMutation.isPending} onClick={() => setExpanded(false)} className="rounded-md p-1 text-white hover:bg-[#333]"><X className="h-5 w-5" /></button></div>
       <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         <label className="text-xs font-semibold text-[#d1d5db]">Date *
