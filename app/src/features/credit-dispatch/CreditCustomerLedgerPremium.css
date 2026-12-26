@@ -466,3 +466,39 @@ html body #root .pc-app .clp-panel-head .clp-inline-search input:focus-visible {
 .pc-app .clp-shell .clp-hero .clp-office-menu .clp-office-options button[aria-current="true"] {
   background:#34302a!important;color:#facc15!important;
 }
+
+
+/* Light customer ledger: theme-scoped fixes; preserve dark-pro. */
+@media screen {
+html body #root .pc-app:not([data-theme="dark-pro"]) .clp-shell{background:#f5f6f8!important;color:#1f2937!important}
+html body #root .pc-app:not([data-theme="dark-pro"]) .clp-hero{background:linear-gradient(90deg,#ffffffdd,#ffffffdd),url('/PART.jpeg') center/cover!important;color:#1f2937!important;border:1px solid #d9dee7!important}
+html body #root .pc-app:not([data-theme="dark-pro"]) .clp-hero :is(h1,p,p span){color:#334155!important}
+html body #root .pc-app:not([data-theme="dark-pro"]) .clp-back{background:#fff!important;color:#334155!important;border-color:#cbd5e1!important}
+html body #root .pc-app:not([data-theme="dark-pro"]) .clp-summary-frame{position:relative!important;background:#fff!important;border:1px solid #d9dee7!important;border-radius:9px!important;padding:12px!important;margin-top:10px!important}
+html body #root .pc-app:not([data-theme="dark-pro"]) .clp-frame-heading{display:none!important}
+html body #root .pc-app:not([data-theme="dark-pro"]) .clp-summary-row{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:8px!important}
+html body #root .pc-app:not([data-theme="dark-pro"]) .clp-summary-row .clp-stat{min-width:0!important;background:#fff!important;border:1px solid #d9dee7!important;border-radius:8px!important}
+html body #root .pc-app:not([data-theme="dark-pro"]) .clp-summary-row .clp-stat span{color:#64748b!important}
+html body #root .pc-app:not([data-theme="dark-pro"]) .clp-summary-row .clp-stat strong{color:#1f2937!important}
+html body #root .pc-app:not([data-theme="dark-pro"]) :is(.clp-panel,.clp-panel-head,.clp-table-wrap,.clp-office-section){background:#fff!important;border-color:#d9dee7!important;color:#1f2937!important}
+html body #root .pc-app:not([data-theme="dark-pro"]) .clp-search{background:#fff!important;color:#64748b!important;border:1px solid #eab308!important;box-shadow:none!important}
+html body #root .pc-app:not([data-theme="dark-pro"]) .clp-search input{background:transparent!important;color:#1f2937!important;border:0!important;outline:0!important;box-shadow:none!important}
+html body #root .pc-app:not([data-theme="dark-pro"]) .clp-status{background:#fff!important;color:#334155!important;border:1px solid #cbd5e1!important}
+html body #root .pc-app:not([data-theme="dark-pro"]) .clp-status select{color:#1f2937!important;background:transparent!important;border:0!important;outline:0!important;box-shadow:none!important}
+html body #root .pc-app:not([data-theme="dark-pro"]) .clp-office-menu{border-color:#cbd5e1!important;background:#fff!important}
+html body #root .pc-app:not([data-theme="dark-pro"]) .clp-office-menu .clp-office-trigger{color:#334155!important}
+html body #root .pc-app:not([data-theme="dark-pro"]) .clp-office-menu .clp-office-options{background:#fff!important;border-color:#cbd5e1!important}
+html body #root .pc-app:not([data-theme="dark-pro"]) .clp-office-menu .clp-office-options button{color:#334155!important}
+html body #root .pc-app:not([data-theme="dark-pro"]) .clp-office-menu .clp-office-options button:hover{background:#f1f5f9!important;color:#1f2937!important}
+html body #root .pc-app:not([data-theme="dark-pro"]) .clp-tab{background:#fff!important;color:#475569!important;border-color:#d9dee7!important}
+html body #root .pc-app:not([data-theme="dark-pro"]) .clp-tab.active{background:#e6f6fa!important;color:#08657a!important;border-color:#3c9aab!important}
+html body #root .pc-app:not([data-theme="dark-pro"]) .clp-table tbody tr{background:#fff!important}
+html body #root .pc-app:not([data-theme="dark-pro"]) .clp-table tbody tr:hover{background:#f1f5f9!important}
+html body #root .pc-app:not([data-theme="dark-pro"]) .clp-table td{border-color:#e2e8f0!important;color:#334155!important}
+html body #root .pc-app:not([data-theme="dark-pro"]) .clp-office-section{position:relative!important}
+html body #root .pc-app:not([data-theme="dark-pro"]) .clp-office-section .clp-section-title{position:static!important;display:flex!important;min-width:0!important;width:auto!important;height:auto!important;padding:0!important;background:transparent!important;border:0!important}
+html body #root .pc-app:not([data-theme="dark-pro"]) .clp-office-section .clp-section-title::after{content:none!important;display:none!important}
+html body #root .pc-app:not([data-theme="dark-pro"]) .clp-office-section .clp-section-title h2{color:#334155!important}
+@media(max-width:1150px){html body #root .pc-app:not([data-theme="dark-pro"]) .clp-summary-row{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(max-width:650px){html body #root .pc-app:not([data-theme="dark-pro"]) .clp-summary-row{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+}
