@@ -55,7 +55,9 @@ export function useSlidingSearchPlaceholders() {
         entries.set(input, { hint, original, terms: [...new Set(termsFor(original))], index: 0 });
         // Keep the real hint in our accessible label, but prevent the browser's
         // native placeholder from painting underneath the animated overlay.
-        // A single blank space retains placeholder-dependent layout selectors.\n        input.setAttribute('placeholder', ' ');\n        input.classList.add('pc-has-sliding-placeholder');
+        // A single blank space retains placeholder-dependent layout selectors.
+        input.setAttribute('placeholder', ' ');
+        input.classList.add('pc-has-sliding-placeholder');
         position(input, hint);
       });
       for (const [input, entry] of entries) {
@@ -106,7 +108,10 @@ export function useSlidingSearchPlaceholders() {
       window.removeEventListener('scroll', schedule, true);
       window.removeEventListener('resize', schedule);
       for (const [input, entry] of entries) {
-        if (input.isConnected) {\n          input.setAttribute('placeholder', entry.original);\n          input.classList.remove('pc-has-sliding-placeholder');\n        }
+        if (input.isConnected) {
+          input.setAttribute('placeholder', entry.original);
+          input.classList.remove('pc-has-sliding-placeholder');
+        }
         entry.hint.remove();
       }
       entries.clear();
