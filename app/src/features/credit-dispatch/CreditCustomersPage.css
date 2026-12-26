@@ -8,3 +8,26 @@
 .customer-ledger-list .customer-ledger-heading-icon{color:#087d89!important;stroke:#087d89!important;opacity:1!important}
 .customer-ledger-list{display:flex!important;flex-direction:column!important;min-height:calc(100dvh - 190px)!important}
 .customer-ledger-list .customer-ledger-pagination{margin-top:auto!important;flex-shrink:0!important}
+
+
+/* The rotating placeholder is attached to the input's relative wrapper.
+   It keeps the original rise animation but no longer tracks viewport scroll. */
+.customer-ledger-list .customer-ledger-search .pc-search-autocomplete > .pc-sliding-placeholder-ledger{
+  position:absolute!important;
+  z-index:2;
+}
+/* Global light-theme input rules can reintroduce the second yellow border.
+   Scope the stronger override to the actual nested search input only. */
+html body #root .pc-app:not([data-theme='dark-pro']) .pc-content .customer-ledger-list .customer-ledger-search .pc-search-autocomplete > input,
+html body #root .pc-app:not([data-theme='dark-pro']) .pc-content .customer-ledger-list .customer-ledger-search .pc-search-autocomplete > input:hover,
+html body #root .pc-app:not([data-theme='dark-pro']) .pc-content .customer-ledger-list .customer-ledger-search .pc-search-autocomplete > input:focus,
+html body #root .pc-app:not([data-theme='dark-pro']) .pc-content .customer-ledger-list .customer-ledger-search .pc-search-autocomplete > input:focus-visible{
+  border:0!important;
+  border-width:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+  border-radius:0!important;
+  -webkit-appearance:none!important;
+  appearance:none!important;
+}

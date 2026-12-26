@@ -31,10 +31,14 @@ export function useSlidingSearchPlaceholders() {
     function position(input: HTMLInputElement, hint: HTMLSpanElement) {
       const rect = input.getBoundingClientRect();
       const style = window.getComputedStyle(input);
+      // Customer Ledger: anchor the rotating hint to the search input itself,
+      // not the viewport, so scrolling cannot detach it from the field.
+      const ledgerRoot = input.closest('.customer-ledger-search .pc-search-autocomplete');
+      const anchorRect = ledgerRoot?.getBoundingClientRect();
       const leftPad = Number.parseFloat(style.paddingLeft) || 10;
       const rightPad = Number.parseFloat(style.paddingRight) || 10;
-      hint.style.left = (rect.left + leftPad) + 'px';
-      hint.style.top = rect.top + 'px';
+      hint.style.left = (anchorRect ? rect.left - anchorRect.left + leftPad : rect.left + leftPad) + 'px';
+      hint.style.top = (anchorRect ? rect.top - anchorRect.top : rect.top) + 'px';
       hint.style.width = Math.max(0, rect.width - leftPad - rightPad) + 'px';
       hint.style.height = rect.height + 'px';
       hint.style.font = style.font;
@@ -51,7 +55,13 @@ export function useSlidingSearchPlaceholders() {
         hint.className = 'pc-sliding-placeholder';
         hint.setAttribute('aria-hidden', 'true');
         hint.textContent = original;
-        document.body.appendChild(hint);
+        const ledgerRoot = input.closest('.customer-ledger-search .pc-search-autocomplete');
+        if (ledgerRoot) {
+          hint.classList.add('pc-sliding-placeholder-ledger');
+          ledgerRoot.appendChild(hint);
+        } else {
+          document.body.appendChild(hint);
+        }
         entries.set(input, { hint, original, terms: [...new Set(termsFor(original))], index: 0 });
         input.classList.add('pc-has-sliding-placeholder');
         position(input, hint);
