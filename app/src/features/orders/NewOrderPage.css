@@ -1378,3 +1378,11 @@ html body #root .pc-app[data-theme] [data-page-title="New Order"] form.new-order
     margin:10px 0 0!important;
   }
 }
+
+
+/* New Order only: remove the horizontal line below the page header.
+   Preserve the header artwork, sizing, title, and all section-card borders. */
+html body #root .pc-app[data-theme][data-theme] .pc-content section.pc-page-card[data-page-title="New Order"] > header.pc-page-heading {
+  border-bottom:0!important;
+  box-shadow:none!important;
+}
