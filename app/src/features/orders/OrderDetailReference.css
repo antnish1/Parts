@@ -1140,3 +1140,14 @@ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-
     background:linear-gradient(180deg,#fff 0%,#e8f5ff 48%,#c8e9ff 100%)!important;
   }
 }
+
+/* Light-theme specificity fix: keep teal KPI pills and white readable labels/values. */
+@media screen {
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-totals span {
+    background:linear-gradient(180deg,#129ca4 0%,#087f88 44%,#05626b 100%)!important;
+    color:#fff!important;-webkit-text-fill-color:#fff!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-totals strong {
+    color:#fff!important;-webkit-text-fill-color:#fff!important;
+  }
+}
