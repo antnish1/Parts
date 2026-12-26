@@ -29,10 +29,10 @@ html body #root .pc-app[data-theme="light-pro"][data-theme] .pc-sidebar :is(.pc-
    on their native theme backgrounds. The sidebar texture is unaffected. */
 @media screen {
   html body #root .pc-app[data-theme="light-pro"] {
-    --pc-summary-texture: linear-gradient(rgb(255 255 255 / 35%), rgb(255 255 255 / 35%)), url('/textures/sidebar-light.jpeg');
+    --pc-summary-texture: linear-gradient(rgb(255 255 255 / 48%), rgb(255 255 255 / 48%)), url('/textures/sidebar-light.jpeg');
   }
   html body #root .pc-app[data-theme="dark-pro"] {
-    --pc-summary-texture: linear-gradient(rgb(11 17 27 / 35%), rgb(11 17 27 / 35%)), url('/WhatsApp%20Image%202026-12-18%20at%2013.10.31.jpeg');
+    --pc-summary-texture: linear-gradient(rgb(11 17 27 / 48%), rgb(11 17 27 / 48%)), url('/WhatsApp%20Image%202026-12-18%20at%2013.10.31.jpeg');
   }
   html body #root .pc-app[data-theme][data-theme] .pc-content :is(
     .pc-page-heading, .pd-page-heading, .cd-hero, .cd-pro-hero, .clp-hero
