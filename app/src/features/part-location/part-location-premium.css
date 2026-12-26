@@ -592,3 +592,64 @@ html body #root .pc-app[data-theme] .pc-content .pc-locator-reference .pc-locato
 html body #root .pc-app[data-theme] .pc-content .pc-locator-reference .pc-locator-input-row {
   margin:0!important;
 }
+
+
+/* Light-mode finder: override legacy dark-only search rules without affecting dark-pro. */
+html body #root .pc-app:not([data-theme="dark-pro"]) .pc-content .pc-locator-reference {
+  background:#fff!important;
+  color:#263746!important;
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) .pc-content .pc-locator-reference .pc-locator-search {
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  padding:0!important;
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) .pc-content .pc-locator-reference .pc-locator-input-row .pc-locator-input {
+  background:#fff!important;
+  background-image:none!important;
+  border:1px solid #cbd5e1!important;
+  color:#1f2937!important;
+  -webkit-text-fill-color:#1f2937!important;
+  box-shadow:none!important;
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) .pc-content .pc-locator-reference .pc-locator-input-row .pc-locator-input::placeholder {
+  color:#64748b!important;
+  -webkit-text-fill-color:#64748b!important;
+  opacity:1!important;
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) .pc-content .pc-locator-reference .pc-locator-input-row .pc-locator-input:focus {
+  border-color:#eab308!important;
+  outline:0!important;
+  box-shadow:0 0 0 1px #eab308!important;
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) .pc-content .pc-locator-reference .pc-locator-input-row .pc-locator-scan {
+  background:#fff!important;
+  border:1px solid #cbd5e1!important;
+  color:#475569!important;
+  box-shadow:none!important;
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) .pc-content .pc-locator-reference .pc-locator-input-row .pc-locator-scan:hover {
+  background:#f1f5f9!important;
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) .pc-content .pc-locator-reference .pc-locator-input-row .pc-locator-submit {
+  background:#0e7490!important;
+  border-color:#0e7490!important;
+  color:#fff!important;
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) .pc-content .pc-locator-reference #part-location-suggestions {
+  background:#fff!important;
+  border-color:#d9e2ec!important;
+  color:#1f2937!important;
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) .pc-content .pc-locator-reference #part-location-suggestions button span:first-child {
+  color:#0f172a!important;
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) .pc-content .pc-locator-reference #part-location-suggestions button span:last-child,
+html body #root .pc-app:not([data-theme="dark-pro"]) .pc-content .pc-locator-reference #part-location-suggestions > div {
+  color:#64748b!important;
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) .pc-content .pc-locator-reference #part-location-suggestions button:hover,
+html body #root .pc-app:not([data-theme="dark-pro"]) .pc-content .pc-locator-reference #part-location-suggestions button:focus-visible {
+  background:#eef8ff!important;
+}
