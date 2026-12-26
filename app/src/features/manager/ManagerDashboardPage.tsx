@@ -79,7 +79,7 @@ export function ManagerDashboardPage() {
     <PageCard eyebrow="" title="Inventory" description="Search inventory position by part number."
       headerLeadingAction={<div className="inventory-header-search"><input aria-label="Search inventory part number" className="rounded-md border border-[#504527] bg-[#111111] px-3 py-2 text-xs text-white outline-none focus:border-[#ffd229]" placeholder="Enter part no to view inventory position" value={inventorySearch} onChange={(event) => setInventorySearch(event.target.value)} /></div>}
       >
-      <div className="inventory-unified-content min-h-[calc(100dvh-190px)] bg-black px-0 py-3 text-white">
+      <div className="inventory-unified-content manager-dashboard-inventory min-h-[calc(100dvh-190px)] bg-black px-0 py-3 text-white">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <p className="text-xs font-black uppercase tracking-[0.12em] text-[#ffd229]">Inventory Position • {effectiveInventoryDate || 'Latest date not found'}</p>
           <div className="flex gap-3">
