@@ -71,7 +71,7 @@ export function InstallationDetailPage() {
         <span className="installation-equipment-badge">{entry.equipment_no || entry.entry_no}</span>
       </div>
       <div className="installation-header-actions">
-{isAcceptanceStage?<button type="button" onClick={handleReport} disabled={reportBusy} className="installation-report-button"><FileText className="h-4 w-4"/>{reportBusy?'Preparing…':'Download Report'}</button>:null}
+{isAcceptanceStage?<button type="button" onClick={handleReport} disabled={reportBusy} className="installation-report-button"><FileText className="h-4 w-4"/>{reportBusy?'Preparing…':'Download'}</button>:null}
         <button type="button" onClick={()=>navigate('/installations')} className="installation-back-button">Back</button>
       </div>
     </header>
