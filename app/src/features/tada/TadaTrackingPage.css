@@ -280,3 +280,19 @@
 .pc-app:not([data-theme="dark-pro"]) [data-page-title="TA/DA Bill Tracking"] .tada-header-new-dispatch button:disabled {
   opacity:.55!important;box-shadow:none!important;
 }
+
+
+/* TA/DA tracking: New Dispatch action 25% more compact; preserve glossy teal styling. */
+.pc-app [data-page-title="TA/DA Bill Tracking"] .tada-header-new-dispatch button {
+  min-height:27px!important;
+  height:32px!important;
+  padding:0 10px!important;
+  gap:5px!important;
+  font-size:11px!important;
+  line-height:1!important;
+}
+.pc-app [data-page-title="TA/DA Bill Tracking"] .tada-header-new-dispatch button svg {
+  width:13px!important;
+  height:13px!important;
+  flex-shrink:0;
+}
