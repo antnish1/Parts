@@ -1,5 +1,5 @@
 import './UploadsDarkTheme.css';
-import { CloudUpload, Boxes, FileSpreadsheet, FileUp, Check, Download, Trash2, Upload } from 'lucide-react';
+import { CloudUpload, Boxes, FileSpreadsheet, Check, Download, Trash2, Upload } from 'lucide-react';
 import { TablePagination } from '../../components/tables/TablePagination';
 import { useRef, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
@@ -170,8 +170,8 @@ export function UploadsPage() {
   const canDownloadStatusReport = !!statusResult?.reportRows?.length && !isStatusUploading;
 
   return (
-    <PageCard description="" eyebrow="Uploads" title="Uploads" >
-      <div className="pc-contrast-dark mb-2 flex min-h-11 items-center gap-3 rounded-lg px-5 py-2 text-xs font-medium"><FileUp className="h-5 w-5" />Inventory and order documents</div><div className="uploads-reference grid gap-2 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+    <PageCard description="" eyebrow="" title="Uploads" headerAction={<span className="text-xs font-medium text-slate-500">Inventory and order documents</span>}>
+      <div className="uploads-reference grid gap-2 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
         <section className="flex h-full min-w-0 flex-col rounded-lg border border-[#dbe4ee] bg-white p-3 shadow-sm">
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
             <div>
