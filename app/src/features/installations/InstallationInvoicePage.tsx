@@ -237,6 +237,67 @@ export function InstallationInvoicePage() {
       align-items:center!important;
       justify-content:flex-end!important;
     }
+
+    /* Light theme only: the original invoice styles above are dark-mode defaults. */
+    .pc-app:not([data-theme="dark-pro"]) .invoice-page-header-fix .pc-page-card[data-page-title="Invoice"] {
+      background:#fff!important;border-color:#d8e0ea!important;
+    }
+    .pc-app:not([data-theme="dark-pro"]) .invoice-page-header-fix .pc-page-card[data-page-title="Invoice"] > .pc-page-body,
+    .pc-app:not([data-theme="dark-pro"]) .invoice-page-header-fix .invoice-table-section,
+    .pc-app:not([data-theme="dark-pro"]) .invoice-page-header-fix .invoice-table-section > .overflow-x-auto {
+      background:#fff!important;color:#253746!important;
+    }
+    .pc-app:not([data-theme="dark-pro"]) .invoice-page-header-fix .invoice-table-section table,
+    .pc-app:not([data-theme="dark-pro"]) .invoice-page-header-fix .invoice-table-section tbody,
+    .pc-app:not([data-theme="dark-pro"]) .invoice-page-header-fix .invoice-table-section tbody td {
+      background:transparent!important;color:#334155!important;
+    }
+    .pc-app:not([data-theme="dark-pro"]) .invoice-page-header-fix .invoice-table-section tbody tr {
+      background:#fff!important;border-bottom:1px solid #e2e8f0!important;
+    }
+    .pc-app:not([data-theme="dark-pro"]) .invoice-page-header-fix .invoice-table-section tbody tr:nth-child(even) {
+      background:#f8fafc!important;
+    }
+    .pc-app:not([data-theme="dark-pro"]) .invoice-page-header-fix .invoice-table-section tbody tr:hover {
+      background:#eef6fc!important;
+    }
+    .pc-app:not([data-theme="dark-pro"]) .invoice-page-header-fix .invoice-table-section thead {
+      background:#eaf0f6!important;color:#334155!important;
+    }
+    .pc-app:not([data-theme="dark-pro"]) .invoice-page-header-fix .invoice-table-section tbody td button:not(.rounded-full) {
+      color:#075fb8;
+    }
+    .pc-app:not([data-theme="dark-pro"]) .invoice-page-header-fix .invoice-table-section tbody td button:where(.bg-\\[\\#222222\\]) {
+      background:#fff!important;color:#946200!important;border-color:#d9a900!important;
+    }
+    .pc-app:not([data-theme="dark-pro"]) .invoice-page-header-fix .invoice-pagination-row {
+      background:#fff!important;color:#475569!important;border-top:1px solid #e2e8f0!important;
+    }
+    .pc-app:not([data-theme="dark-pro"]) .invoice-page-header-fix .invoice-pagination-count {
+      color:#475569!important;
+    }
+    .pc-app:not([data-theme="dark-pro"]) .invoice-page-header-fix .invoice-pagination-controls button:not([aria-current="page"]) {
+      background:#fff!important;color:#334155!important;border-color:#cbd5e1!important;
+    }
+    .pc-app:not([data-theme="dark-pro"]) .invoice-page-header-fix .pc-page-heading input[aria-label="Search invoices"] {
+      background:#fff!important;color:#1f2937!important;-webkit-text-fill-color:#1f2937!important;
+      border-color:#cbd5e1!important;box-shadow:none!important;
+    }
+    .pc-app:not([data-theme="dark-pro"]) .invoice-page-header-fix .pc-page-heading input[aria-label="Search invoices"]::placeholder {
+      color:#64748b!important;-webkit-text-fill-color:#64748b!important;opacity:1!important;
+    }
+    .pc-app:not([data-theme="dark-pro"]) .invoice-page-header-fix .pc-page-heading input[aria-label="Search invoices"]:focus {
+      border-color:#eab308!important;box-shadow:0 0 0 1px #eab308!important;
+    }
+    .pc-app:not([data-theme="dark-pro"]) .invoice-page-header-fix .pc-page-heading label > svg {
+      color:#64748b!important;
+    }
+    .pc-app:not([data-theme="dark-pro"]) .invoice-page-header-fix .pc-page-heading nav[aria-label="Invoice filters"] button:not([aria-current="true"]) {
+      color:#475569!important;
+    }
+    .pc-app:not([data-theme="dark-pro"]) .invoice-page-header-fix .pc-page-heading nav[aria-label="Invoice filters"] button[aria-current="true"] {
+      color:#9a7400!important;
+    }
   `}</style><PageCard eyebrow="" title="Invoice" description=""
     headerLeadingAction={<label className="relative block w-full min-w-0 max-w-[340px] lg:w-[340px]">
       <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#facc15]" />
