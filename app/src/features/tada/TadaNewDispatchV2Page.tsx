@@ -1,7 +1,7 @@
 import { FormEvent, useEffect, useMemo, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
-import { CalendarDays, ClipboardList, Plus, Send, Trash2 } from 'lucide-react';
+import { CalendarDays, ClipboardList, Plus, Send, Trash2, X } from 'lucide-react';
 import { useAuth } from '../../auth/useAuth';
 import { Button } from '../../components/ui/Button';
 import { PageCard } from '../../components/ui/PageCard';
@@ -9,6 +9,7 @@ import { getTestBranches } from '../../services/testBranch.service';
 import { supabase } from '../../lib/supabase';
 import { createTadaDispatch, getTadaEngineers, type TadaCreateItem } from '../../services/tada.service';
 import { TadaMiniBadge } from './tadaUi';
+import './TadaNewDispatchV2Page.css';
 
 const inputClass = 'w-full rounded-md border border-[#d7dee8] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#172033] outline-none focus:border-[#2563eb] disabled:bg-[#f1f5f9] disabled:text-[#475569] sm:py-2';
 const labelClass = 'mb-0.5 block text-[9px] font-black uppercase tracking-[0.08em] text-[#64748b] sm:mb-1 sm:text-[10px]';
@@ -47,6 +48,7 @@ export function TadaNewDispatchV2Page() {
   const [engineerName, setEngineerName] = useState('');
   const [dateFrom, setDateFrom] = useState('');
   const [dateTo, setDateTo] = useState('');
+  const [dateRangeOpen, setDateRangeOpen] = useState(false);
   const [days, setDays] = useState(1);
   const [machineNo, setMachineNo] = useState('');
   const [customerName, setCustomerName] = useState('');
@@ -114,7 +116,7 @@ export function TadaNewDispatchV2Page() {
       machine_no: machineNo.trim().toUpperCase(),
       customer_name: customerName.trim(),
     }]);
-    setSvrNo(''); setEngineerName(''); setDateFrom(''); setDateTo(''); setDays(1); setMachineNo(''); setCustomerName('');
+    setSvrNo(''); setEngineerName(''); setDateFrom(''); setDateTo(''); setDays(1); setMachineNo(''); setCustomerName(''); setDateRangeOpen(false);
   }
 
   function submit() {
@@ -131,23 +133,19 @@ export function TadaNewDispatchV2Page() {
 
   return <PageCard eyebrow="TA/DA Bills" title="New TA/DA Dispatch" description="Prepare the SVR list and dispatch details for Head Office.">
     <div className="space-y-2">
-      <section className="rounded-xl border border-sky-200 bg-sky-50/60 p-2.5 sm:p-3">
-        <div className="flex items-center justify-between gap-2"><div><p className="text-xs font-black text-[#172033]">Office</p><p className="text-[10px] text-[#64748b]">{isBranchUser ? 'Locked to your branch' : 'Select the dispatching office'}</p></div><TadaMiniBadge className="border-sky-200 bg-white text-sky-800">Step 1</TadaMiniBadge></div>
-        <div className="mt-1.5 sm:max-w-md"><select className={inputClass} value={office} disabled={isBranchUser} onChange={(event) => setOffice(event.target.value)}><option value="">Select Office</option>{branches.map((branch) => <option key={branch.id} value={branch.id}>{branch.display_name ?? branch.branch_name}</option>)}</select></div>
-      </section>
-
-      <section className="rounded-xl border border-[#dbe3ec] bg-white p-2.5 sm:p-3">
-        <div className="mb-2 flex items-center justify-between gap-2"><div className="flex items-center gap-1.5"><ClipboardList className="h-4 w-4 text-[#475569]"/><div><p className="text-xs font-black text-[#172033]">SVR Details</p><p className="text-[10px] text-[#64748b]">Add each physical SVR in the packet</p></div></div><span className="rounded-full bg-[#e8f1ff] px-2 py-1 text-[10px] font-black text-[#1d4ed8]">{items.length} added</span></div>
-
-        <form onSubmit={addSvr} className="grid grid-cols-2 gap-1.5 sm:gap-2 md:grid-cols-4 xl:grid-cols-7">
-          <div><label className={labelClass}>SVR No.</label><input className={inputClass} value={svrNo} onChange={(event) => setSvrNo(event.target.value)} /></div>
-          <div><label className={labelClass}>No. of Days</label><input type="number" min={1} max={60} className={inputClass} value={days} onChange={(event) => changeDays(Number(event.target.value))} /></div>
-          <div className="col-span-2 md:col-span-2 xl:col-span-2"><label className={labelClass}>Service Engineer</label><input list="tada-engineers" className={inputClass} value={engineerName} onChange={(event) => setEngineerName(event.target.value)} placeholder="Start typing engineer name" /><datalist id="tada-engineers">{officeEngineers.map((engineer) => <option key={engineer.id} value={engineer.engineer_name}>{engineer.branch_key}</option>)}</datalist></div>
-          <div><label className={labelClass}>Date From</label><input type="date" className={inputClass} value={dateFrom} onChange={(event) => changeFrom(event.target.value)} /></div>
-          <div><label className={labelClass}>Date To</label><input type="date" min={dateFrom || undefined} className={inputClass} value={dateTo} onChange={(event) => changeTo(event.target.value)} /></div>
-          <div className="col-span-1 md:col-span-2 xl:col-span-2"><label className={labelClass}>Machine No.</label><input className={inputClass} value={machineNo} onChange={(event) => setMachineNo(event.target.value)} /></div>
-          <div className="col-span-1 md:col-span-2 xl:col-span-3"><label className={labelClass}>Customer</label><input className={inputClass} value={customerName} onChange={(event) => setCustomerName(event.target.value)} /></div>
-          <div className="col-span-2 flex items-end md:col-span-4 xl:col-span-2"><Button type="submit" className="w-full"><Plus className="h-4 w-4" />Add SVR</Button></div>
+      <section className="rounded-xl border border-[#dbe3ec] bg-white p-2.5 sm:p-3 tada-new-dispatch-svr">
+        <div className="mb-2 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-1.5"><ClipboardList className="h-4 w-4 text-[#475569]" /><p className="text-xs font-black text-[#172033]">SVR Details</p></div>
+          <Button type="submit" form="tada-svr-entry" className="tada-glossy-button tada-glossy-add text-xs"><Plus className="h-4 w-4" />Add SVR</Button>
+        </div>
+        <form id="tada-svr-entry" onSubmit={addSvr} className="tada-svr-entry-grid">
+          <div className="tada-svr-office"><label className={labelClass}>Office</label><select className={inputClass} value={office} disabled={isBranchUser} onChange={(event) => setOffice(event.target.value)}><option value="">Select Office</option>{branches.map((branch) => <option key={branch.id} value={branch.id}>{branch.display_name ?? branch.branch_name}</option>)}</select></div>
+          <div className="tada-svr-number"><label className={labelClass}>SVR No.</label><input className={inputClass} value={svrNo} onChange={(event) => setSvrNo(event.target.value)} /></div>
+          <div className="tada-svr-days"><label className={labelClass}>No. of Days</label><input type="number" min={1} max={60} className={inputClass} value={days} onChange={(event) => changeDays(Number(event.target.value))} /></div>
+          <div className="tada-svr-engineer"><label className={labelClass}>Service Engineer</label><input list="tada-engineers" className={inputClass} value={engineerName} onChange={(event) => setEngineerName(event.target.value)} placeholder="Start typing engineer name" /><datalist id="tada-engineers">{officeEngineers.map((engineer) => <option key={engineer.id} value={engineer.engineer_name}>{engineer.branch_key}</option>)}</datalist></div>
+          <div className="tada-svr-range"><label className={labelClass}>Date Range</label><div className="relative"><button type="button" aria-expanded={dateRangeOpen} aria-label="Choose visit date range" onClick={() => setDateRangeOpen((open) => !open)} className={`${inputClass} tada-date-range-trigger flex items-center justify-between gap-2 text-left`}><span>{dateFrom ? `${dateFrom.split('-').reverse().join('-')} — ${dateTo ? dateTo.split('-').reverse().join('-') : 'Select end date'}` : 'Select date range'}</span><CalendarDays className="h-4 w-4 shrink-0" /></button>{dateRangeOpen ? <div className="tada-date-range-popover"><div><label className={labelClass}>From</label><input type="date" aria-label="Date range from" className={inputClass} value={dateFrom} onChange={(event) => changeFrom(event.target.value)} /></div><div><label className={labelClass}>To</label><input type="date" aria-label="Date range to" min={dateFrom || undefined} className={inputClass} value={dateTo} onChange={(event) => changeTo(event.target.value)} /></div><button type="button" className="tada-date-range-done" onClick={() => setDateRangeOpen(false)}>Done</button></div> : null}</div></div>
+          <div className="tada-svr-machine"><label className={labelClass}>Machine No.</label><input className={inputClass} value={machineNo} onChange={(event) => setMachineNo(event.target.value)} /></div>
+          <div className="tada-svr-customer"><label className={labelClass}>Customer</label><input className={inputClass} value={customerName} onChange={(event) => setCustomerName(event.target.value)} /></div>
         </form>
 
         {items.length ? <>
@@ -159,8 +157,8 @@ export function TadaNewDispatchV2Page() {
         </> : null}
       </section>
 
-      <section className="rounded-xl border border-emerald-200 bg-emerald-50/50 p-2.5 sm:p-3">
-        <div className="flex items-center justify-between gap-2"><div><p className="text-xs font-black text-[#172033]">Finalize Dispatch</p><p className="text-[10px] text-[#64748b]">Confirm the packet and dispatch reference</p></div><TadaMiniBadge className="border-emerald-200 bg-white text-emerald-800">Step 3</TadaMiniBadge></div>
+      <section className="tada-finalize-card rounded-xl border border-emerald-200 bg-white p-2.5 sm:p-3">
+        <div className="flex items-center justify-between gap-2"><div><p className="text-xs font-black text-[#172033]">Finalize Dispatch</p></div><TadaMiniBadge className="border-emerald-200 bg-white text-emerald-800">Step 3</TadaMiniBadge></div>
         <div className="mt-2 grid grid-cols-3 gap-1.5 text-center"><div className="rounded-lg bg-white/80 px-2 py-1.5"><p className="text-[9px] font-black uppercase text-[#64748b]">Office</p><p className="truncate text-[10px] font-black text-[#172033]">{officeLabel}</p></div><div className="rounded-lg bg-white/80 px-2 py-1.5"><p className="text-[9px] font-black uppercase text-[#64748b]">SVRs</p><p className="text-sm font-black text-[#172033]">{items.length}</p></div><div className="rounded-lg bg-white/80 px-2 py-1.5"><p className="text-[9px] font-black uppercase text-[#64748b]">Engineers</p><p className="text-sm font-black text-[#172033]">{engineerCount}</p></div></div>
         <div className="mt-2 grid grid-cols-2 gap-1.5 sm:gap-2 xl:grid-cols-4">
           <div><label className={labelClass}>Dispatch Date</label><div className="relative"><CalendarDays className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-[#64748b] sm:top-2.5" /><input type="date" className={`${inputClass} pl-8`} value={dispatchDate} onChange={(event) => setDispatchDate(event.target.value)} /></div></div>
@@ -169,7 +167,7 @@ export function TadaNewDispatchV2Page() {
           <div><label className={labelClass}>Ref. No.</label><input className={inputClass} value={referenceNo} onChange={(event) => setReferenceNo(event.target.value)} placeholder="Bus / bilty / vehicle / other" /></div>
         </div>
         {message ? <p className="mt-2 rounded-md bg-white/80 px-2.5 py-1.5 text-[11px] font-bold text-[#9a3412]">{message}</p> : null}
-        <div className="sticky bottom-1 z-10 mt-2 rounded-lg border border-white/70 bg-white/95 p-1.5 shadow-lg backdrop-blur sm:static sm:border-0 sm:bg-transparent sm:p-0 sm:shadow-none"><Button className="w-full sm:w-auto sm:float-right" disabled={mutation.isPending || !items.length} onClick={submit}><Send className="h-4 w-4" />{mutation.isPending ? 'Submitting…' : `Submit ${items.length || ''} SVR${items.length === 1 ? '' : 's'}`}</Button><div className="clear-both" /></div>
+        <div className="mt-2 flex flex-wrap items-center justify-end gap-2"><Button type="button" variant="secondary" className="tada-glossy-button tada-glossy-cancel" onClick={() => navigate("/ta-da")} disabled={mutation.isPending}><X className="h-4 w-4" />Cancel</Button><Button className="tada-glossy-button tada-glossy-submit" disabled={mutation.isPending || !items.length} onClick={submit}><Send className="h-4 w-4" />{mutation.isPending ? 'Submitting…' : `Submit ${items.length || ''} SVR${items.length === 1 ? '' : 's'}`}</Button></div>
       </section>
     </div>
   </PageCard>;
