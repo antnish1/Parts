@@ -1,7 +1,7 @@
 import './OrderDetailReference.css';
 import { ChangeEvent, Fragment, FormEvent, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { ChevronDown, ChevronRight, ClipboardList, Pencil, Paperclip, X } from 'lucide-react';
+import { CalendarDays, Check, ChevronDown, ChevronRight, ClipboardList, Link2, Package, Pencil, Paperclip, X } from 'lucide-react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import * as XLSX from 'xlsx-js-style';
 import { PageCard } from '../../components/ui/PageCard';
@@ -546,11 +546,11 @@ export function OrderDetailPage() {
   }
 
   return (
-    <PageCard eyebrow="" title="Order Detail" description="Shared order review workspace." headerSubtitle={formatDate(order.created_at)} headerLeadingAction={<div className="order-detail-hero-meta"><span className="order-detail-hero-number">{order.final_order_no || order.order_no}</span></div>} headerAction={<div className="order-detail-header-utilities no-print">
-      {canApprove ? <button type="button" className="order-detail-approve" disabled={isBlockingAction} onClick={() => void runApprovalAction('approve')}>Approve</button> : null}
+    <PageCard eyebrow="" title="Order Detail" description="Shared order review workspace." headerTitleIcon={<Package size={19} strokeWidth={2.2} />} headerLeadingAction={<div className="order-detail-hero-meta"><span className="order-detail-hero-date"><CalendarDays size={17} />{formatDate(order.created_at)}</span><span className="order-detail-hero-number"><Link2 size={17} />{order.final_order_no || order.order_no}</span></div>} headerAction={<div className="order-detail-header-utilities no-print">
+      {canApprove ? <button type="button" className="order-detail-approve" disabled={isBlockingAction} onClick={() => void runApprovalAction('approve')}><Check size={16} /> Approve</button> : null}
       {canProcess ? <input aria-label="DBMS Order No." className="order-detail-process-reference" placeholder="DBMS Order No." value={processReference} onChange={(event) => setProcessReference(event.target.value)} disabled={isBlockingAction} /> : null}
       {canProcess ? <button type="button" className="order-detail-process" disabled={isBlockingAction} onClick={() => void runProcessAction()}>{busyAction === 'process' ? 'Processing' : 'Process'}</button> : null}
-      {canApprove ? <button type="button" className="order-detail-reject" disabled={isBlockingAction} onClick={() => void runApprovalAction('reject')}>Reject</button> : null}
+      {canApprove ? <button type="button" className="order-detail-reject" disabled={isBlockingAction} onClick={() => void runApprovalAction('reject')}><X size={16} /> Reject</button> : null}
       {(role === 'manager' || role === 'director' || role === 'developer') ? <button type="button" className="order-detail-correct" disabled={isBlockingAction} onClick={() => navigate(`/orders/${orderId}/correct`)}><Pencil className="h-4 w-4" /> Correct Data</button> : null}
       <button type="button" disabled={isBlockingAction} className="order-detail-download" onClick={downloadOrderWorkbook}>Download</button>
       <button type="button" disabled={isBlockingAction} className="order-detail-print" onClick={() => window.print()}>Print</button>
