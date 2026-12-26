@@ -1,7 +1,7 @@
 import './OrderDetailReference.css';
 import { ChangeEvent, Fragment, FormEvent, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { ChevronDown, ChevronRight, Pencil, Paperclip, X } from 'lucide-react';
+import { ChevronDown, ChevronRight, PackageCheck, Pencil, Paperclip, X } from 'lucide-react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import * as XLSX from 'xlsx-js-style';
 import { PageCard } from '../../components/ui/PageCard';
@@ -546,7 +546,7 @@ export function OrderDetailPage() {
   }
 
   return (
-    <PageCard eyebrow="" title="Order Detail" description="Shared order review workspace." headerLeadingAction={<div className="order-detail-hero-meta"><span className="order-detail-hero-number">{order.final_order_no || order.order_no}</span><span className="order-detail-hero-date">{formatDate(order.created_at)}</span></div>} headerAction={<div className="order-detail-header-utilities no-print">
+    <PageCard eyebrow="" title="Order Detail" description="Shared order review workspace." headerLeadingAction={<div className="order-detail-hero-meta"><span className="order-detail-hero-number">{order.final_order_no || order.order_no}</span></div>} headerAction={<div className="order-detail-header-utilities no-print">
       {canApprove ? <button type="button" className="order-detail-approve" disabled={isBlockingAction} onClick={() => void runApprovalAction('approve')}>Approve</button> : null}
       {canProcess ? <input aria-label="DBMS Order No." className="order-detail-process-reference" placeholder="DBMS Order No." value={processReference} onChange={(event) => setProcessReference(event.target.value)} disabled={isBlockingAction} /> : null}
       {canProcess ? <button type="button" className="order-detail-process" disabled={isBlockingAction} onClick={() => void runProcessAction()}>{busyAction === 'process' ? 'Processing' : 'Process'}</button> : null}
@@ -649,7 +649,7 @@ export function OrderDetailPage() {
       <div className="order-detail-reference-layout order-detail-ref-redesign">
         <section className="order-detail-summary order-detail-information order-detail-stepped-card">
           <svg className="order-detail-card-outline" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1000 200"><path d="M 10 1 H 205 L 229 23 H 990 Q 999 23 999 32 V 190 Q 999 199 990 199 H 10 Q 1 199 1 190 V 10 Q 1 1 10 1 Z" /></svg>
-          <div className="order-detail-stepped-heading"><span className="order-detail-heading-icon" aria-hidden="true">▣</span><h2 className="order-detail-info-title">Order Summary</h2></div>
+          <div className="order-detail-stepped-heading"><span className="order-detail-summary-dot" aria-hidden="true" /><h2 className="order-detail-info-title">Order Summary</h2></div>
           <div className="order-detail-summary-totals"><span>Total Ordered Qty: <strong>{totalQty}</strong></span><span>Total Value: <strong>{formatMoney(totalValue)}</strong></span></div>
           <div className="order-detail-info-grid order-detail-summary-grid">
             {summaryRows.map((row) => (
