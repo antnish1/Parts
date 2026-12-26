@@ -8,7 +8,6 @@ import { PageCard } from '../../components/ui/PageCard';
 import { getTestBranches } from '../../services/testBranch.service';
 import { supabase } from '../../lib/supabase';
 import { createTadaDispatch, getTadaEngineers, type TadaCreateItem } from '../../services/tada.service';
-import { TadaMiniBadge } from './tadaUi';
 import './TadaNewDispatchV2Page.css';
 
 const inputClass = 'w-full rounded-md border border-[#d7dee8] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#172033] outline-none focus:border-[#2563eb] disabled:bg-[#f1f5f9] disabled:text-[#475569] sm:py-2';
@@ -158,8 +157,10 @@ export function TadaNewDispatchV2Page() {
       </section>
 
       <section className="tada-finalize-card rounded-xl border border-emerald-200 bg-white p-2.5 sm:p-3">
-        <div className="flex items-center justify-between gap-2"><div><p className="text-xs font-black text-[#172033]">Finalize Dispatch</p></div><TadaMiniBadge className="border-emerald-200 bg-white text-emerald-800">Step 3</TadaMiniBadge></div>
-        <div className="mt-2 grid grid-cols-3 gap-1.5 text-center"><div className="rounded-lg bg-white/80 px-2 py-1.5"><p className="text-[9px] font-black uppercase text-[#64748b]">Office</p><p className="truncate text-[10px] font-black text-[#172033]">{officeLabel}</p></div><div className="rounded-lg bg-white/80 px-2 py-1.5"><p className="text-[9px] font-black uppercase text-[#64748b]">SVRs</p><p className="text-sm font-black text-[#172033]">{items.length}</p></div><div className="rounded-lg bg-white/80 px-2 py-1.5"><p className="text-[9px] font-black uppercase text-[#64748b]">Engineers</p><p className="text-sm font-black text-[#172033]">{engineerCount}</p></div></div>
+        <div className="tada-finalize-header">
+          <div className="tada-finalize-heading"><p className="text-xs font-black text-[#172033]">Finalize Dispatch</p><span className="tada-finalize-badge tada-finalize-office" title={officeLabel}>{officeLabel}</span></div>
+          <div className="tada-finalize-counts"><span className="tada-finalize-badge tada-finalize-count">SVRs: {items.length}</span><span className="tada-finalize-badge tada-finalize-count">Engineers: {engineerCount}</span></div>
+        </div>
         <div className="mt-2 grid grid-cols-2 gap-1.5 sm:gap-2 xl:grid-cols-4">
           <div><label className={labelClass}>Dispatch Date</label><div className="relative"><CalendarDays className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-[#64748b] sm:top-2.5" /><input type="date" className={`${inputClass} pl-8`} value={dispatchDate} onChange={(event) => setDispatchDate(event.target.value)} /></div></div>
           <div><label className={labelClass}>Dispatch Mode</label><select className={inputClass} value={dispatchMode} onChange={(event) => setDispatchMode(event.target.value as typeof dispatchMode)}><option value="Bus">Bus</option><option value="Transport">Transport</option><option value="By Hand">By Hand</option></select></div>
@@ -167,8 +168,8 @@ export function TadaNewDispatchV2Page() {
           <div><label className={labelClass}>Ref. No.</label><input className={inputClass} value={referenceNo} onChange={(event) => setReferenceNo(event.target.value)} placeholder="Bus / bilty / vehicle / other" /></div>
         </div>
         {message ? <p className="mt-2 rounded-md bg-white/80 px-2.5 py-1.5 text-[11px] font-bold text-[#9a3412]">{message}</p> : null}
-        <div className="mt-2 flex flex-wrap items-center justify-end gap-2"><Button type="button" variant="secondary" className="tada-glossy-button tada-glossy-cancel" onClick={() => navigate("/ta-da")} disabled={mutation.isPending}><X className="h-4 w-4" />Cancel</Button><Button className="tada-glossy-button tada-glossy-submit" disabled={mutation.isPending || !items.length} onClick={submit}><Send className="h-4 w-4" />{mutation.isPending ? 'Submitting…' : `Submit ${items.length || ''} SVR${items.length === 1 ? '' : 's'}`}</Button></div>
       </section>
+      <div className="tada-finalize-actions" aria-label="Dispatch actions"><Button type="button" variant="secondary" className="tada-glossy-button tada-glossy-cancel" onClick={() => navigate("/ta-da")} disabled={mutation.isPending}><X className="h-3.5 w-3.5" />Cancel</Button><Button className="tada-glossy-button tada-glossy-submit" disabled={mutation.isPending || !items.length} onClick={submit}><Send className="h-3.5 w-3.5" />{mutation.isPending ? 'Submitting…' : `Submit ${items.length || ''} SVR${items.length === 1 ? '' : 's'}`}</Button></div>
     </div>
   </PageCard>;
 }
