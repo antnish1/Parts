@@ -1677,3 +1677,15 @@ html body #root .pc-app[data-theme="light-pro"] section[data-page-title="Track O
   opacity:1!important;
   cursor:not-allowed;
 }
+
+
+/* Track Orders: reduce mechanical header texture contrast by 20% without fading controls. */
+@media screen {
+ html body #root .pc-app:not([data-theme="dark-pro"]) section[data-page-title="Track Orders"] > .pc-page-heading {
+  background-image:linear-gradient(rgb(255 255 255 / 20%),rgb(255 255 255 / 20%)),var(--pc-summary-texture)!important;
+  background-color:#fff!important;
+  background-size:cover!important;
+  background-position:center!important;
+  background-repeat:no-repeat!important;
+ }
+}
