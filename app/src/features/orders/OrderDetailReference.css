@@ -769,3 +769,72 @@ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-
     .order-activity-date{grid-column:2;grid-row:1}
   }
 }
+
+
+/* Order Details light palette. Keep the dark-pro presentation untouched. */
+@media screen {
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"],
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] .order-detail-reference-layout,
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign {
+    background:#f5f6f8!important;color:#1f2937!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-stepped-card {
+    background:#fff!important;color:#1f2937!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-card-outline {
+    stroke:#cbd5e1!important;filter:none!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-stepped-heading,
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-stepped-heading .order-detail-info-title,
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-comments .order-detail-stepped-heading > p,
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts .order-detail-stepped-heading > h2,
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts .order-detail-stepped-heading > p {
+    color:#1f2937!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-heading-icon {color:#64748b!important;}
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-grid {
+    background:#f8fafc!important;border-color:#d9dee7!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-grid > .order-detail-summary-field {
+    background:transparent!important;color:#1f2937!important;border-color:#d9dee7!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-grid > .order-detail-summary-field p:first-child {color:#64748b!important;}
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-grid > .order-detail-summary-field p:last-child {color:#1f2937!important;}
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-totals span {
+    background:#fff!important;color:#475569!important;border-color:#cbd5e1!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-totals strong {color:#92400e!important;}
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts > div:has(> table) {
+    background:#fff!important;border-color:#d9dee7!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts table {
+    background:#fff!important;color:#1f2937!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts table thead {background:#eaf0f8!important;color:#334155!important;}
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts table tbody,
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts table tbody tr,
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts table tbody td {
+    background:#fff!important;color:#1f2937!important;border-color:#e2e8f0!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts table tbody tr:hover td {background:#f1f5f9!important;}
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-comments {background:#fff!important;}
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-comments .order-detail-comment-composer > input:not([type=file]),
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-comments form input:not([type=file]) {
+    background:#fff!important;color:#1f2937!important;border-color:#cbd5e1!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-comments input::placeholder {color:#94a3b8!important;}
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-comments .order-detail-comment-composer > label,
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-comments form label {
+    background:#f8fafc!important;color:#334155!important;border-color:#cbd5e1!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] .order-activity-panel,
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] .order-activity-record {
+    background:#fff!important;color:#1f2937!important;border-color:#e2e8f0!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] .order-activity-status {color:#1f2937!important;}
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] .order-activity-notes,
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] .order-activity-date {color:#64748b!important;}
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] .order-detail-actions button:not(.order-detail-correct-data) {
+    background:#fff!important;color:#1f2937!important;border-color:#cbd5e1!important;
+  }
+}
