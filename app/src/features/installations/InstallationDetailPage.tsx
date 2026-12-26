@@ -100,7 +100,7 @@ export function InstallationDetailPage() {
               <span className="installation-document-meta">{doc?sizeLabel(doc.file_size):'—'}</span>
               <span className="installation-document-meta">{doc?new Date(doc.uploaded_at).toLocaleDateString('en-IN'):'—'}</span>
               <div className="installation-document-actions">
-                {doc?<><button type="button" onClick={()=>openDocument(doc.storage_path)} className="installation-preview-button"><Eye className="h-3 w-3"/>Preview</button><button type="button" onClick={()=>openDocument(doc.storage_path,true)} className="installation-download-button"><Download className="h-3 w-3"/>Download</button></>:null}
+                {doc?<><button type="button" onClick={()=>openDocument(doc.storage_path)} className="installation-preview-button" aria-label={`Preview ${type.replace(/_/g,' ')}`} title="Preview"><Eye className="h-4 w-4"/></button><button type="button" onClick={()=>openDocument(doc.storage_path,true)} className="installation-download-button" aria-label={`Download ${type.replace(/_/g,' ')}`} title="Download"><Download className="h-4 w-4"/></button></>:null}
                 {entry.status==='PENDING'&&canComplete?<label className="installation-upload-button"><FileUp className="h-3 w-3"/>{uploading===type?'Uploading…':doc?'Replace File':'Upload File'}<input type="file" accept="application/pdf,image/jpeg,image/png,image/webp" className="hidden" disabled={Boolean(uploading)} onChange={e=>handleUpload(type,e.target.files?.[0])}/></label>:null}
               </div>
             </div>;
