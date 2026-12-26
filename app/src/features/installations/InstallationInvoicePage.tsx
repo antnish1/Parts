@@ -367,6 +367,47 @@ export function InstallationInvoicePage() {
     .pc-app:not([data-theme="dark-pro"]) .invoice-page-header-fix .pc-page-heading nav[aria-label="Invoice filters"] button[aria-current="true"] {
       color:#9a7400!important;
     }
+
+    /* Light Invoice List: white record rows, retain pale-blue header and hover. */
+    .pc-app:not([data-theme="dark-pro"]) .invoice-page-header-fix .invoice-table-section tbody tr,
+    .pc-app:not([data-theme="dark-pro"]) .invoice-page-header-fix .invoice-table-section tbody tr:nth-child(even) {
+      background:#fff!important;
+    }
+    .pc-app:not([data-theme="dark-pro"]) .invoice-page-header-fix .invoice-table-section tbody tr:hover {
+      background:#eef6fc!important;
+    }
+    /* Light header: white overlay softens the existing machinery texture by 20%. */
+    .pc-app:not([data-theme="dark-pro"]) .invoice-page-header-fix .pc-page-card[data-page-title="Invoice"] > .pc-page-heading {
+      background-image:linear-gradient(rgba(255,255,255,.20),rgba(255,255,255,.20)),var(--pc-summary-texture)!important;
+      background-size:cover!important;
+      background-position:center!important;
+    }
+    /* Compact 32px glossy 3D Add button; preserve its existing yellow. */
+    .invoice-page-header-fix .pc-page-heading .invoice-add-glossy {
+      position:relative!important;isolation:isolate;overflow:hidden;
+      height:32px!important;min-height:32px!important;padding:0 12px!important;
+      font-size:12px!important;border-radius:8px!important;
+      background:#facc15!important;color:#111111!important;
+      border:1px solid #d4a900!important;
+      box-shadow:inset 0 2px 1px #ffffffb8,inset 0 -3px 3px #00000029,0 3px 7px #0000002e!important;
+      transition:transform .16s ease,box-shadow .16s ease;
+    }
+    .invoice-page-header-fix .pc-page-heading .invoice-add-glossy::before {
+      content:"";position:absolute;pointer-events:none;inset:2px 5px auto;height:42%;
+      border-radius:7px 7px 50% 50%;background:linear-gradient(180deg,#ffffff9c,#ffffff09);
+    }
+    .invoice-page-header-fix .pc-page-heading .invoice-add-glossy:hover {
+      transform:translateY(-1px);
+      box-shadow:inset 0 2px 1px #ffffffc7,inset 0 -3px 3px #00000024,0 5px 10px #00000035!important;
+    }
+    .invoice-page-header-fix .pc-page-heading .invoice-add-glossy:active {
+      transform:translateY(1px);
+      box-shadow:inset 0 2px 4px #00000032,0 1px 2px #00000020!important;
+    }
+    .invoice-page-header-fix .pc-page-heading .invoice-add-glossy svg {width:14px!important;height:14px!important}
+    @media(prefers-reduced-motion:reduce) {
+      .invoice-page-header-fix .pc-page-heading .invoice-add-glossy {transition:none!important}
+    }
   `}</style><PageCard eyebrow="" title="Invoice" description=""
     headerLeadingAction={<label className="relative block w-full min-w-0 max-w-[340px] lg:w-[340px]">
       <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#facc15]" />
@@ -386,7 +427,7 @@ export function InstallationInvoicePage() {
           </button>
         ))}
       </nav>
-      <button type="button" onClick={() => { setMessage(''); setExpanded(true); }} className="inline-flex h-9 shrink-0 items-center gap-2 rounded-md bg-[#facc15] px-4 text-xs font-semibold text-[#111111] hover:bg-[#eab308]"><Plus aria-hidden="true" className="h-4 w-4 shrink-0 !text-[#111111]" color="#111111" strokeWidth={2.75} />Add</button>
+      <button type="button" onClick={() => { setMessage(''); setExpanded(true); }} className="invoice-add-glossy inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md bg-[#facc15] px-3 text-xs font-semibold text-[#111111] hover:bg-[#eab308]"><Plus aria-hidden="true" className="h-4 w-4 shrink-0 !text-[#111111]" color="#111111" strokeWidth={2.75} />Add</button>
     </>}>
     {expanded ? createPortal(<div className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/75 p-4" onMouseDown={(event) => { if (event.target === event.currentTarget && !saveMutation.isPending) setExpanded(false); }}>
       <section role="dialog" aria-modal="true" aria-labelledby="invoice-dialog-title" className="installation-invoice-dialog max-h-[90vh] w-full max-w-[750px] overflow-y-auto rounded-xl border border-[#3f3f46] bg-[#000000] p-5 text-white shadow-2xl">
