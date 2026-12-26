@@ -290,3 +290,47 @@ html body #root .pc-app .pc-content [data-page-title="Pending Issue Orders"] [da
   text-overflow:ellipsis;
   max-width:190px;
 }
+
+/* Keep search directly beside the page title, with filters/actions at the far right. */
+.pc-app [data-page-title="Pending Issue Orders"] .pending-issue-page-header h2 {
+  margin-right:8px!important;
+}
+.pc-app [data-page-title="Pending Issue Orders"] .pending-issue-page-header label {
+  margin-left:0!important;
+}
+@media(min-width:1200px) {
+  .pc-app [data-page-title="Pending Issue Orders"] .pending-issue-page-header > select:first-of-type {
+    margin-left:auto;
+  }
+}
+/* Raised glossy 3D exports: keep the original navy and yellow colours. */
+.pc-app [data-page-title="Pending Issue Orders"] .pending-issue-export-button {
+  position:relative!important;
+  isolation:isolate;
+  overflow:hidden;
+  border-radius:9px!important;
+  box-shadow:inset 0 2px 1px #ffffff91,inset 0 -3px 3px #0000002e,0 3px 7px #00000030!important;
+  transition:transform .16s ease,box-shadow .16s ease,filter .16s ease;
+}
+.pc-app [data-page-title="Pending Issue Orders"] .pending-issue-export-button::before {
+  content:"";
+  pointer-events:none;
+  position:absolute;
+  inset:2px 5px auto;
+  height:42%;
+  border-radius:7px 7px 50% 50%;
+  background:linear-gradient(180deg,#ffffff8a,#ffffff09);
+}
+.pc-app [data-page-title="Pending Issue Orders"] .pending-issue-export-button:hover:not(:disabled) {
+  transform:translateY(-1px);
+  box-shadow:inset 0 2px 1px #ffffffa3,inset 0 -3px 3px #00000028,0 5px 10px #00000035!important;
+}
+.pc-app [data-page-title="Pending Issue Orders"] .pending-issue-export-button:active:not(:disabled) {
+  transform:translateY(1px);
+  box-shadow:inset 0 2px 4px #00000032,0 1px 2px #00000020!important;
+}
+.pc-app [data-page-title="Pending Issue Orders"] .pending-issue-export-orders {background:#263545!important;color:#fff!important}
+.pc-app [data-page-title="Pending Issue Orders"] .pending-issue-export-parts {background:#facc15!important;color:#111827!important}
+@media(prefers-reduced-motion:reduce) {
+  .pc-app [data-page-title="Pending Issue Orders"] .pending-issue-export-button {transition:none!important}
+}
