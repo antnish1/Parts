@@ -12,9 +12,6 @@ function readableEventType(value: string) {
 export function OrderActivityPanel({ events }: { events: TestOrderEvent[] }) {
   return (
     <div className="order-activity-panel rounded-lg border border-[#34383d] bg-[#101317] p-3">
-      <div className="mb-2 flex items-center justify-between gap-2">
-        <p className="text-xs font-black uppercase tracking-[0.12em] text-[#d4af37]">Order Activity ({events.length})</p>
-      </div>
       <div className="order-activity-scroll">
         {events.map((event) => (
           <div key={event.id} className="order-activity-record" title={`${readableEventType(event.event_type)} — ${event.notes || '-'} — ${formatDate(event.created_at)}`}>
