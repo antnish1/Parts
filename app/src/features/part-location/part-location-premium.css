@@ -653,3 +653,31 @@ html body #root .pc-app:not([data-theme="dark-pro"]) .pc-content .pc-locator-ref
 html body #root .pc-app:not([data-theme="dark-pro"]) .pc-content .pc-locator-reference #part-location-suggestions button:focus-visible {
   background:#eef8ff!important;
 }
+
+
+/* Light theme only: compact machinery-textured finder heading with grey rules. */
+html body #root .pc-app:not([data-theme="dark-pro"]) .pc-content [data-page-title="Part Location Finder"]:has(.pc-locator-reference) {
+  border-color:#d1d5db!important;
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) .pc-content [data-page-title="Part Location Finder"]:has(.pc-locator-reference) .pc-page-heading {
+  display:flex!important;
+  align-items:center!important;
+  min-height:52px!important;
+  padding:10px 16px!important;
+  margin:0 0 8px!important;
+  border:1px solid #d1d5db!important;
+  border-bottom:1px solid #d1d5db!important;
+  border-radius:11px 11px 0 0!important;
+  background:linear-gradient(90deg,rgba(255,255,255,.83),rgba(255,255,255,.66)),
+    url('../../../WhatsApp Image 2026-12-18 at 15.33.24.jpeg') center/cover no-repeat,#fff!important;
+  box-shadow:none!important;
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) .pc-content [data-page-title="Part Location Finder"]:has(.pc-locator-reference) .pc-page-title {
+  color:#1f2937!important;
+  font-size:17px!important;
+  font-weight:800!important;
+  letter-spacing:0!important;
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) .pc-content .pc-locator-reference {
+  border-color:#d1d5db!important;
+}
