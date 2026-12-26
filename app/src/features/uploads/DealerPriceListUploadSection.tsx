@@ -239,7 +239,7 @@ export function DealerPriceListUploadSection() {
   return (
     <section className="rounded-lg border border-[#dbe4ee] bg-white p-3 shadow-sm lg:col-span-2">
       <div className="mb-2 flex flex-wrap items-start justify-between gap-2">
-        <div><p className="text-sm font-bold uppercase text-[#102b4c]"><Tag className="mr-1 inline h-4 w-4" />Dealer Price List</p></div>
+        <div className="flex flex-wrap items-center gap-3"><p className="text-sm font-bold uppercase text-[#102b4c]"><Tag className="mr-1 inline h-4 w-4" />Dealer Price List</p><details className="text-[11px] text-slate-600"><summary className="cursor-pointer">Required columns</summary><div className="mt-1 max-w-[620px]">Material, Description, DNP, RTL, MRP, HSN, GST, Cat 1, Cat 2.</div></details></div>
         {currentPublished ? <span className="rounded-full border border-green-200 bg-green-50 px-2.5 py-1 text-[11px] font-black text-green-800">Last published: {currentPublished.priceListMonth} • {currentPublished.validRows.toLocaleString('en-IN')} parts</span> : null}
       </div>
 
@@ -249,7 +249,6 @@ export function DealerPriceListUploadSection() {
         <button className="uploads-action rounded-md border border-[#a9c5e1] bg-[#eef6fd] px-4 py-1.5 text-xs font-semibold text-[#124780] hover:bg-[#dcecfb] disabled:opacity-40" disabled={!file || !month || inputLocked} onClick={() => void handlePreview()}>{step === 'reading' || step === 'staging' ? 'Preparing...' : 'Preview Price List'}</button>
       </div>
 
-      <details className="mt-1 text-[11px] text-slate-600"><summary className="cursor-pointer">Required columns</summary>Material, Description, DNP, RTL, MRP, HSN, GST, Cat 1, Cat 2.</details>
       <div className="mt-1 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-[#166534]" aria-live="polite">
         <span>{step === 'reading' ? 'Reading and validating Excel file...' : step === 'staging' ? `Uploading validated parts: ${completedRows.toLocaleString('en-IN')} / ${totalRows.toLocaleString('en-IN')}` : step === 'publishing' ? 'Database publication in progress (awaiting confirmation)' : step === 'complete' ? 'Published successfully' : preview ? 'Upload and comparison complete' : step === 'failed' ? 'Operation failed' : 'Ready to upload'}</span>
         <span className="tabular-nums">{step === 'staging' ? `${progress}% uploaded` : step === 'publishing' ? `Elapsed: ${Math.floor(publishingSeconds / 60)}m ${String(publishingSeconds % 60).padStart(2, '0')}s` : (preview || step === 'complete') ? '100% staged' : ''}</span>
