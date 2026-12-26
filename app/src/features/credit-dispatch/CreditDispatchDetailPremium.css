@@ -232,3 +232,64 @@
   .pc-app .cdd-bottom-approved .cdd-approved-value{font-size:12px;color:#ddd}
   .pc-app .cdd-bottom-signatures .cdd-signature-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
+
+
+/* Credit Dispatch detail light palette. Keep warehouse header and print styling. */
+@media screen {
+  html body #root .pc-app:not([data-theme="dark-pro"]) .cdd-shell {
+    background:#f5f6f8!important;color:#1f2937!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .cdd-shell > .cdd-document {
+    background:#fff!important;color:#1f2937!important;border:1px solid #d9dee7!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .cdd-info-grid {
+    border-color:#d9dee7!important;background:#d9dee7!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .cdd-info-grid .cdd-info {
+    background:#f8fafc!important;color:#1f2937!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .cdd-label {color:#64748b!important;}
+  html body #root .pc-app:not([data-theme="dark-pro"]) .cdd-value {color:#1f2937!important;}
+  html body #root .pc-app:not([data-theme="dark-pro"]) .cdd-financial .cdd-info {
+    background:#f1f5f9!important;border-color:#d9dee7!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .cdd-financial .cdd-info:first-child {
+    background:#fff7e0!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .cdd-financial .cdd-info:first-child .cdd-value {
+    color:#92400e!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .cdd-financial .cdd-info:nth-child(2) {
+    background:#eaf8f1!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .cdd-financial .cdd-info:nth-child(2) .cdd-value {
+    color:#047857!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .cdd-remarks {
+    background:#fff!important;border-color:#d9dee7!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .cdd-remarks p:last-child {color:#334155!important;}
+  html body #root .pc-app:not([data-theme="dark-pro"]) .cdd-bottom-grid {
+    background:#fff!important;border-top-color:#d9dee7!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .cdd-bottom-signatures,
+  html body #root .pc-app:not([data-theme="dark-pro"]) .cdd-bottom-activity,
+  html body #root .pc-app:not([data-theme="dark-pro"]) .cdd-bottom-approved {
+    background:#fff!important;color:#1f2937!important;
+    border-color:#d9dee7!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .cdd-section-title {
+    color:#1f2937!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .cdd-signature {
+    background:#fff!important;border-color:#d9dee7!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .cdd-bottom-approved .cdd-approved-value,
+  html body #root .pc-app:not([data-theme="dark-pro"]) .cdd-bottom-activity p {
+    color:#64748b!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .cdd-shell .cdd-activity-item,
+  html body #root .pc-app:not([data-theme="dark-pro"]) .cdd-shell .cdd-comment {
+    background:#f8fafc!important;color:#1f2937!important;border-color:#e2e8f0!important;
+  }
+}
