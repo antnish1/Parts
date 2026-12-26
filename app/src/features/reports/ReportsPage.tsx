@@ -54,8 +54,7 @@ export function ReportsPage() {
   const kpis = [
     { onClick: () => { setBranchFilter("all"); setStatusFilter("all"); setOrderDetail("all"); }, label: 'Total orders', value: orders.length, Icon: Package, color: '#173c70', background: '#eff6ff' },
     { onClick: () => setOrderDetail("filtered"), label: 'Filtered orders', value: filteredOrders.length, Icon: Filter, color: '#b45309', background: '#fffbeb' },
-    { onClick: () => { setOrderDetail(null); document.querySelector<HTMLSelectElement>('select[aria-label="All Branches"]')?.focus(); }, label: 'Branches', value: branchRows.length, Icon: Building2, color: '#0f766e', background: '#f0fdfa' },
-    { onClick: () => { setOrderDetail(null); document.querySelector<HTMLSelectElement>('select[aria-label="All Statuses"]')?.focus(); }, label: 'Statuses', value: statusRows.length, Icon: Layers3, color: '#6d28d9', background: '#f5f3ff' },
+
   ];
   return <PageCard eyebrow="" title="Reports & Analytics" description="Order volume and branch performance tracking" headerAction={<div className="flex items-center gap-2">
           <div className="relative">
