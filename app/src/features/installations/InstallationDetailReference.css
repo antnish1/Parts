@@ -210,3 +210,9 @@ html body #root .pc-app[data-theme="light-pro"] .installation-detail-reference >
   color:#172033!important;
   border-color:#cbd5e1!important;
 }
+
+/* Official Installation File: teal section ribbons only in light theme. */
+html body #root .pc-app[data-theme="light-pro"] .installation-detail-reference .installation-section-label {
+  background:#008d83!important;
+  color:#fff!important;
+}
