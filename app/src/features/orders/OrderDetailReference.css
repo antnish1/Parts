@@ -1126,3 +1126,17 @@ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-
     color:#fff!important;-webkit-text-fill-color:#fff!important;font-weight:750!important;
   }
 }
+
+/* Light-theme Order Details canvas only; preserve card borders and dark theme. */
+@media screen {
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"],
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] > .pc-page-body,
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] .order-detail-reference-layout,
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign {
+    background:#fff!important;
+  }
+  /* Default-state fill only. Do not alter borders, text, hover or pressed rules. */
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities button:not(:hover):not(:active) {
+    background:linear-gradient(180deg,#fff 0%,#e8f5ff 48%,#c8e9ff 100%)!important;
+  }
+}
