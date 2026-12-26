@@ -1,4 +1,3 @@
-import { useSlidingSearchPlaceholders } from '../components/ui/useSlidingSearchPlaceholders';
 import { useEffect, useMemo, useState } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { RouteLoadRecovery } from '../components/ui/ChunkLoadRecovery';
@@ -77,7 +76,6 @@ function getDesktopPageTitle(pathname: string, items: NavItem[]) {
 }
 
 export function AppLayout() {
-  useSlidingSearchPlaceholders();
   const navigate = useNavigate();
   const location = useLocation();
   const { profile } = useAuth();
