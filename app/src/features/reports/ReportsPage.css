@@ -541,3 +541,38 @@ html body #root .pc-app[data-theme="light-pro"] .pc-page-card[data-page-title="R
 html body #root .pc-app[data-theme="light-pro"] .pc-page-card[data-page-title="Reports & Analytics"] > .pc-page-heading button.reports-export-water-button[aria-expanded]:active:not(:disabled) {
   box-shadow:inset 0 3px 5px #00566a66,0 1px 2px #00485833!important;
 }
+
+
+/* Light theme: equal-height 36px glossy teal KPI pills and cyan export action. */
+html body #root .pc-app[data-theme="light-pro"] .pc-page-card[data-page-title="Reports & Analytics"] > .pc-page-heading .reports-header-count {
+  box-sizing:border-box;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  height:36px!important;
+  min-height:36px!important;
+  padding:0 14px!important;
+  border:1px solid #087c87!important;
+  border-radius:999px!important;
+  color:#fff!important;
+  background:linear-gradient(180deg,#8ae6e9 0%,#36b9c2 20%,#159eaa 45%,#087e8a 72%,#00606c 100%)!important;
+  box-shadow:inset 0 2px 1px #ffffffbd,inset 0 -2px 2px #00434d66,0 2px 0 #00606c,0 4px 7px #003c4855!important;
+  text-shadow:0 1px 1px #00434d99;
+  font-size:11px;
+  font-weight:700;
+  white-space:nowrap;
+}
+html body #root .pc-app[data-theme="light-pro"] .pc-page-card[data-page-title="Reports & Analytics"] > .pc-page-heading .reports-header-count strong {
+  color:#fff!important;
+  font-size:12px;
+  font-weight:800;
+  text-shadow:0 1px 1px #00434d99;
+}
+html body #root .pc-app[data-theme="light-pro"] .pc-page-card[data-page-title="Reports & Analytics"] > .pc-page-heading button.reports-export-water-button[aria-expanded] {
+  box-sizing:border-box;
+  height:36px!important;
+  min-height:36px!important;
+  max-height:36px!important;
+  padding:0 16px!important;
+}
