@@ -1,0 +1,10 @@
+/* Customer Ledger list only: a single search border and stable placeholder. */
+.customer-ledger-list .customer-ledger-search{border:1px solid #d6a526!important;background:#fff!important;box-shadow:none!important}
+.customer-ledger-list .customer-ledger-search:focus-within{border-color:#d6a526!important;box-shadow:0 0 0 1px #d6a526!important}
+.customer-ledger-list .customer-ledger-search .pc-search-autocomplete,
+.customer-ledger-list .customer-ledger-search .pc-search-autocomplete input{min-width:0!important;width:100%!important;height:100%!important;border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important}
+.customer-ledger-list .customer-ledger-search .pc-search-autocomplete input{padding-block:0!important;line-height:normal!important;transform:none!important}
+.customer-ledger-list .customer-ledger-search .pc-search-autocomplete input::placeholder{line-height:normal!important}
+.customer-ledger-list .customer-ledger-heading-icon{color:#087d89!important;stroke:#087d89!important;opacity:1!important}
+.customer-ledger-list{display:flex!important;flex-direction:column!important;min-height:calc(100dvh - 190px)!important}
+.customer-ledger-list .customer-ledger-pagination{margin-top:auto!important;flex-shrink:0!important}
