@@ -1442,3 +1442,18 @@ html body #root .pc-app[data-theme="light-pro"] .pc-content section.pc-page-card
 html body #root .pc-app[data-theme="light-pro"] [data-page-title="New Order"] form.new-order-form > section.new-order-panel:not(.new-order-builder) {
   border-left:3px solid #12b8cf!important;
 }
+
+
+/* Compact only the two Parts Builder header buttons by approximately 20%. */
+html body #root .pc-app[data-theme] [data-page-title="New Order"] form.new-order-form .new-order-builder-head :is(.new-order-secondary.new-order-pulse-upload,.new-order-primary.new-order-pulse) {
+  min-height:27px!important;
+  height:27px!important;
+  padding:4px 10px!important;
+  font-size:10px!important;
+  line-height:15px!important;
+  gap:5px!important;
+}
+html body #root .pc-app[data-theme] [data-page-title="New Order"] form.new-order-form .new-order-builder-head :is(.new-order-secondary.new-order-pulse-upload,.new-order-primary.new-order-pulse) svg {
+  width:11px!important;
+  height:11px!important;
+}
