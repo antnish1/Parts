@@ -114,3 +114,99 @@
     grid-template-columns:repeat(3,minmax(0,1fr));
   }
 }
+
+
+/* Installation detail: light theme only. Keep dark-pro styling and layout intact. */
+html body #root .pc-app[data-theme="light-pro"] .installation-detail-reference {
+  color:#1f2937!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .installation-detail-reference .installation-unified-card,
+html body #root .pc-app[data-theme="light-pro"] .installation-detail-reference .installation-file-panel {
+  background:#fff!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .installation-detail-reference .installation-detail-header {
+  background:linear-gradient(90deg,rgba(255,255,255,.90),rgba(255,255,255,.84)),url('/WhatsApp Image 2026-12-18 at 13.10.31.jpeg') center/cover,#f8fafc!important;
+  color:#172033!important;
+  border-bottom-color:#cbd5e1!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .installation-detail-reference .installation-header-title h1 {
+  color:#172033!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .installation-detail-reference .installation-header-icon {
+  background:#f1f5f9!important;
+  border-color:#cbd5e1!important;
+  color:#334155!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .installation-detail-reference .installation-equipment-badge {
+  background:#fef3c7!important;
+  border-color:#d4a017!important;
+  color:#854d0e!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .installation-detail-reference .installation-back-button {
+  background:#f1f5f9!important;
+  border-color:#cbd5e1!important;
+  color:#334155!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .installation-detail-reference .installation-back-button:hover {
+  background:#e2e8f0!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .installation-detail-reference .installation-file-section {
+  background:#fff!important;
+  border-bottom-color:#cbd5e1!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .installation-detail-reference .installation-info-label,
+html body #root .pc-app[data-theme="light-pro"] .installation-detail-reference .installation-document-kind span,
+html body #root .pc-app[data-theme="light-pro"] .installation-detail-reference .installation-document-meta {
+  color:#64748b!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .installation-detail-reference .installation-info-value,
+html body #root .pc-app[data-theme="light-pro"] .installation-detail-reference .installation-document-kind strong,
+html body #root .pc-app[data-theme="light-pro"] .installation-detail-reference .installation-document-name,
+html body #root .pc-app[data-theme="light-pro"] .installation-detail-reference .installation-additional-parts {
+  color:#243244!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .installation-detail-reference .installation-document-row {
+  background:#fff!important;
+  border-bottom-color:#dce3eb!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .installation-detail-reference .installation-document-row:hover {
+  background:#f8fafc!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .installation-detail-reference .installation-preview-button {
+  background:#fff!important;
+  color:#a16207!important;
+  border-color:#d4a017!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .installation-detail-reference .installation-preview-button:hover,
+html body #root .pc-app[data-theme="light-pro"] .installation-detail-reference .installation-preview-button:focus-visible {
+  background:#fef3c7!important;
+  color:#854d0e!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .installation-detail-reference .installation-download-button {
+  background:#fff!important;
+  color:#15803d!important;
+  border-color:#16a34a!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .installation-detail-reference .installation-download-button:hover,
+html body #root .pc-app[data-theme="light-pro"] .installation-detail-reference .installation-download-button:focus-visible {
+  background:#dcfce7!important;
+  color:#166534!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .installation-detail-reference .installation-upload-button {
+  background:#f8fafc!important;
+  color:#334155!important;
+  border-color:#cbd5e1!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .installation-detail-reference > div.mt-3 {
+  background:#fff!important;
+  border-color:#cbd5e1!important;
+  color:#243244!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .installation-detail-reference > div.mt-3 p {
+  color:#64748b!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .installation-detail-reference > div.mt-3 input {
+  background:#fff!important;
+  color:#172033!important;
+  border-color:#cbd5e1!important;
+}
