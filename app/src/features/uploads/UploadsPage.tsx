@@ -14,6 +14,8 @@ export function UploadsPage() {
   const inventoryInputRef = useRef<HTMLInputElement>(null);
   const statusInputRef = useRef<HTMLInputElement>(null);
   const [inventoryReportDate, setInventoryReportDate] = useState('');
+  const [inventoryRequiredOpen, setInventoryRequiredOpen] = useState(false);
+  const [statusRequiredOpen, setStatusRequiredOpen] = useState(false);
   const [inventoryFile, setInventoryFile] = useState<File | null>(null);
   const [inventoryMessage, setInventoryMessage] = useState('');
   const [inventoryStep, setInventoryStep] = useState('idle');
@@ -173,11 +175,12 @@ export function UploadsPage() {
         <section className="rounded-lg border border-[#dbe4ee] bg-white p-3 shadow-sm">
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <div className="flex flex-wrap items-center gap-3"><p className="text-sm font-bold uppercase text-[#102b4c]"><Boxes className="mr-1 inline h-4 w-4" />Inventory Upload</p><details className="text-[11px] text-slate-600"><summary className="cursor-pointer">Required columns</summary><div className="mt-1 max-w-[520px]">Branch/Br Code, Item Code, Item Name, Item Group, UOM, DNP, Closing Balance, Closing Inv Val.</div></details></div>
+              <div className="flex flex-wrap items-center gap-3"><p className="text-sm font-bold uppercase text-[#102b4c]"><Boxes className="mr-1 inline h-4 w-4" />Inventory Upload</p><button type="button" aria-expanded={inventoryRequiredOpen} onClick={() => setInventoryRequiredOpen((open) => !open)} className="shrink-0 text-[11px] text-slate-600 hover:underline">{inventoryRequiredOpen ? "▾" : "▸"} Required columns</button></div>
 
             </div>
             {inventoryMeta ? <span className="rounded-full border border-[#d9dee7] px-2.5 py-1 text-[11px] font-black text-[#475569]">Last: {inventoryMeta.reportDate} • {inventoryMeta.validRows ?? 0} valid</span> : null}
           </div>
+          {inventoryRequiredOpen ? <div className="mb-2 text-[11px] text-slate-600">Branch/Br Code, Item Code, Item Name, Item Group, UOM, DNP, Closing Balance, Closing Inv Val.</div> : null}
           <label onDragOver={(event) => event.preventDefault()} onDrop={(event) => { event.preventDefault(); if (!isInventoryUploading) { const file = event.dataTransfer.files[0]; if (file && /\.xlsx?$/i.test(file.name)) setInventoryFile(file); else setInventoryMessage("Select an Excel (.xlsx or .xls) file."); } }} htmlFor="inventory-upload-file" className="mb-2 flex cursor-pointer flex-col items-center rounded-lg border border-[#cbd8e6] bg-[#f1f7fc] min-h-16 justify-center p-2 text-center text-xs font-semibold text-[#0b4c96]"><CloudUpload className="h-7 w-7" />{inventoryFile?.name || "Drop Excel files or browse"}</label><div className="grid gap-2 sm:grid-cols-[138px_minmax(0,1fr)]">
             <input type="date" className="rounded-md border border-[#cbd5e1] bg-white px-2.5 py-1.5 text-xs text-[#0f172a] outline-none focus:border-[#82C8E5]" value={inventoryReportDate} onChange={(event) => setInventoryReportDate(event.target.value)} disabled={isInventoryUploading} />
             <input ref={inventoryInputRef} id="inventory-upload-file" type="file" accept=".xlsx,.xls" className="rounded-md border border-[#cbd5e1] bg-white px-2.5 py-1.5 text-xs text-[#0f172a] outline-none focus:border-[#82C8E5]" onChange={(event) => setInventoryFile(event.target.files?.[0] ?? null)} disabled={isInventoryUploading} />
@@ -193,17 +196,18 @@ export function UploadsPage() {
         <section className="rounded-lg border border-[#dbe4ee] bg-white p-3 shadow-sm">
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <p className="text-sm font-bold uppercase text-[#102b4c]"><FileSpreadsheet className="mr-1 inline h-4 w-4" />Order Status Upload</p>
+              <div className="flex flex-wrap items-center gap-3"><p className="text-sm font-bold uppercase text-[#102b4c]"><FileSpreadsheet className="mr-1 inline h-4 w-4" />Order Status Upload</p><button type="button" aria-expanded={statusRequiredOpen} onClick={() => setStatusRequiredOpen((open) => !open)} className="shrink-0 text-[11px] text-slate-600 hover:underline">{statusRequiredOpen ? "▾" : "▸"} Required columns</button></div>
 
             </div>
             <div className="flex flex-wrap items-center gap-2">
               {statusMeta ? <span className="rounded-full border border-[#d9dee7] px-2.5 py-1 text-[11px] font-black text-[#475569]">Last: {statusMeta.updatedRows ?? 0} updated • {statusMeta.failedRows} failed</span> : null}
               <div className="flex flex-wrap items-center gap-2">
-            <details className="text-[11px] text-slate-600"><summary className="cursor-pointer">Required columns</summary><div className="mt-1 max-w-[520px]">Order No, Material No, Billed Qty, Billing Dt, Bill No, Docket, Transport, Delivery No</div></details><button type="button" aria-label="Download report" title="Download report" className="uploads-action rounded-md border border-[#a9c5e1] bg-[#eef6fd] p-2 text-[#124780] disabled:opacity-40" disabled={!canDownloadStatusReport} onClick={handleDownloadStatusReport}><Download className="h-4 w-4" /></button>
-            <button type="button" aria-label="Clear order status upload" title="Clear" className="uploads-action rounded-md border border-red-200 bg-red-50 p-2 text-red-700 hover:bg-red-100 disabled:opacity-40" disabled={isStatusUploading || (!statusRows.length && !statusResult && !statusFileName)} onClick={clearStatusPreview}><Trash2 className="h-4 w-4" /></button>
+            <button type="button" aria-label="Download report" title="Download report" className="uploads-action rounded-md border border-[#a9c5e1] bg-[#eef6fd] p-2 text-[#124780] disabled:opacity-40" disabled={!canDownloadStatusReport} onClick={handleDownloadStatusReport}><Download className="h-4 w-4" /></button>
+            <button type="button" aria-label="Clear order status upload" title="Clear" className="uploads-clear-red rounded-md border border-red-200 bg-red-50 p-2 text-red-700 hover:bg-red-100 disabled:opacity-40" disabled={isStatusUploading || (!statusRows.length && !statusResult && !statusFileName)} onClick={clearStatusPreview}><Trash2 className="h-4 w-4" /></button>
               </div>
             </div>
           </div>
+          {statusRequiredOpen ? <div className="mb-2 text-[11px] text-slate-600">Order No, Material No, Billed Qty, Billing Dt, Bill No, Docket, Transport, Delivery No</div> : null}
           <div className="flex items-center gap-2">
             <input ref={statusInputRef} type="file" accept=".xlsx,.xls" className="w-full min-w-0 rounded-md border border-[#cbd5e1] bg-white px-2.5 py-1.5 text-xs text-[#0f172a] outline-none focus:border-[#82C8E5] sm:w-1/2" disabled={isStatusUploading} onChange={(event) => void handleStatusPreview(event.target.files?.[0])} />
             <button className="uploads-action inline-flex items-center justify-center gap-1.5 rounded-md border border-[#a9c5e1] bg-[#eef6fd] px-3 py-1.5 text-xs font-semibold text-[#124780] disabled:opacity-40" disabled={!canApplyStatus} onClick={() => void handleStatusApply()}><Check className="h-4 w-4" />Apply Previewed Rows</button>

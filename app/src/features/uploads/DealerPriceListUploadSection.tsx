@@ -239,7 +239,7 @@ export function DealerPriceListUploadSection() {
   return (
     <section className="rounded-lg border border-[#dbe4ee] bg-white p-3 shadow-sm lg:col-span-2">
       <div className="mb-2 flex flex-wrap items-start justify-between gap-2">
-        <div className="flex flex-wrap items-center gap-3"><p className="text-sm font-bold uppercase text-[#102b4c]"><Tag className="mr-1 inline h-4 w-4" />Dealer Price List</p><details className="text-[11px] text-slate-600"><summary className="cursor-pointer">Required columns</summary><div className="mt-1 max-w-[620px]">Material, Description, DNP, RTL, MRP, HSN, GST, Cat 1, Cat 2.</div></details></div>
+        <div className="flex flex-wrap items-center gap-3"><p className="text-sm font-bold uppercase text-[#102b4c]"><Tag className="mr-1 inline h-4 w-4" />Dealer Price List</p><details className="flex min-w-0 items-center gap-2 text-[11px] text-slate-600 [&[open]]:flex"><summary className="shrink-0 cursor-pointer">Required columns</summary><span className="min-w-0 text-[11px]">Material, Description, DNP, RTL, MRP, HSN, GST, Cat 1, Cat 2.</span></details></div>
         {currentPublished ? <span className="rounded-full border border-green-200 bg-green-50 px-2.5 py-1 text-[11px] font-black text-green-800">Last published: {currentPublished.priceListMonth} • {currentPublished.validRows.toLocaleString('en-IN')} parts</span> : null}
       </div>
 

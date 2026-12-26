@@ -160,3 +160,17 @@ html body #root .pc-app[data-theme='dark-pro'] .pc-content .uploads-reference > 
     min-height:calc(100dvh - 200px);
   }
 }
+
+
+/* Keep the order-status clear icon red even in dark theme, where the shared
+   uploads-action buttons are otherwise styled yellow. */
+html body #root .pc-app[data-theme='dark-pro'] .pc-content .uploads-reference .uploads-clear-red {
+  background:#321318 !important;
+  border-color:#a43a47 !important;
+  color:#ff6678 !important;
+  -webkit-text-fill-color:#ff6678 !important;
+}
+html body #root .pc-app[data-theme='dark-pro'] .pc-content .uploads-reference .uploads-clear-red svg {
+  color:#ff6678 !important;
+  stroke:#ff6678 !important;
+}
