@@ -164,3 +164,98 @@ html body #root .pc-page-card[data-page-title="Inventory"]>.pc-page-heading .pc-
     color:#64748b;
   }
 }
+
+
+/* Inventory light-pro hardening: override legacy unconditional black rules on
+   the shared /inventory and /manager/dashboard lookup without changing logic. */
+html body #root .pc-app[data-theme="light-pro"] .pc-page-card[data-page-title="Inventory"]:has(.manager-dashboard-inventory),
+html body #root .pc-app[data-theme="light-pro"] .pc-page-card[data-page-title="Inventory"]:has(.manager-dashboard-inventory) > .pc-page-body,
+html body #root .pc-app[data-theme="light-pro"] .pc-page-card[data-page-title="Inventory"] .manager-dashboard-inventory {
+  background:#fff!important;
+  background-color:#fff!important;
+  color:#243244!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .pc-page-card[data-page-title="Inventory"] > .pc-page-heading {
+  background:linear-gradient(90deg,rgba(255,255,255,.9),rgba(255,255,255,.83)),url('/WhatsApp Image 2026-12-18 at 13.10.31.jpeg') center/cover,#f8fafc!important;
+  border-color:#d8dee8!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .pc-page-card[data-page-title="Inventory"] .pc-page-title {
+  color:#243244!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .pc-page-card[data-page-title="Inventory"] > .pc-page-heading .inventory-header-search input,
+html body #root .pc-app[data-theme="light-pro"] .pc-page-card[data-page-title="Inventory"] > .pc-page-heading .inventory-header-search input:is(:hover,:focus,:focus-visible) {
+  background:#fff!important;
+  color:#172033!important;
+  -webkit-text-fill-color:#172033!important;
+  caret-color:#172033!important;
+  border:1px solid #eab308!important;
+  box-shadow:none!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .pc-page-card[data-page-title="Inventory"] > .pc-page-heading .inventory-header-search input::placeholder {
+  color:#64748b!important;
+  -webkit-text-fill-color:#64748b!important;
+  opacity:1!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .pc-page-card[data-page-title="Inventory"] .manager-dashboard-inventory > div:first-child > p {
+  color:#334155!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .pc-page-card[data-page-title="Inventory"] .manager-dashboard-inventory > div:first-child button {
+  display:inline-flex!important;
+  align-items:center!important;
+  padding:7px 11px!important;
+  background:#fef3c7!important;
+  color:#854d0e!important;
+  border:1px solid #d4a017!important;
+  border-radius:6px!important;
+  text-decoration:none!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .pc-page-card[data-page-title="Inventory"] .manager-dashboard-inventory > div:first-child button:not(:disabled):hover {
+  background:#fde68a!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .pc-page-card[data-page-title="Inventory"] .manager-dashboard-inventory > div:first-child button:disabled {
+  opacity:.5!important;
+  cursor:not-allowed!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .pc-page-card[data-page-title="Inventory"] .manager-dashboard-inventory .overflow-hidden.rounded-md,
+html body #root .pc-app[data-theme="light-pro"] .pc-page-card[data-page-title="Inventory"] .manager-dashboard-inventory table,
+html body #root .pc-app[data-theme="light-pro"] .pc-page-card[data-page-title="Inventory"] .manager-dashboard-inventory table tbody,
+html body #root .pc-app[data-theme="light-pro"] .pc-page-card[data-page-title="Inventory"] .manager-dashboard-inventory table tbody tr,
+html body #root .pc-app[data-theme="light-pro"] .pc-page-card[data-page-title="Inventory"] .manager-dashboard-inventory table tbody td {
+  background:#fff!important;
+  color:#243244!important;
+  border-color:#e2e8f0!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .pc-page-card[data-page-title="Inventory"] .manager-dashboard-inventory table thead,
+html body #root .pc-app[data-theme="light-pro"] .pc-page-card[data-page-title="Inventory"] .manager-dashboard-inventory table thead tr,
+html body #root .pc-app[data-theme="light-pro"] .pc-page-card[data-page-title="Inventory"] .manager-dashboard-inventory table th {
+  background:#eaf0f8!important;
+  color:#334155!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .pc-page-card[data-page-title="Inventory"] .manager-dashboard-inventory table tbody tr:hover,
+html body #root .pc-app[data-theme="light-pro"] .pc-page-card[data-page-title="Inventory"] .manager-dashboard-inventory table tbody tr:hover td {
+  background:#f1f5f9!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .pc-page-card[data-page-title="Inventory"] > .pc-page-body > .mt-3.rounded-lg {
+  background:#fff!important;
+  color:#243244!important;
+  border-color:#d9dee7!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .pc-page-card[data-page-title="Inventory"] > .pc-page-body > .mt-3.rounded-lg p {
+  color:#334155!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .pc-page-card[data-page-title="Inventory"] > .pc-page-body > .mt-3.rounded-lg .overflow-hidden.rounded-md {
+  background:#fff!important;
+  border-color:#d9dee7!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .pc-page-card[data-page-title="Inventory"] > .pc-page-body > .mt-3.rounded-lg table,
+html body #root .pc-app[data-theme="light-pro"] .pc-page-card[data-page-title="Inventory"] > .pc-page-body > .mt-3.rounded-lg tbody tr,
+html body #root .pc-app[data-theme="light-pro"] .pc-page-card[data-page-title="Inventory"] > .pc-page-body > .mt-3.rounded-lg tbody td {
+  background:#fff!important;
+  color:#243244!important;
+  border-color:#e2e8f0!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .pc-page-card[data-page-title="Inventory"] > .pc-page-body > .mt-3.rounded-lg thead,
+html body #root .pc-app[data-theme="light-pro"] .pc-page-card[data-page-title="Inventory"] > .pc-page-body > .mt-3.rounded-lg th {
+  background:#eaf0f8!important;
+  color:#334155!important;
+}
