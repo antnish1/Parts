@@ -1677,3 +1677,19 @@ html body #root .pc-app[data-theme="light-pro"] section[data-page-title="Track O
   opacity:1!important;
   cursor:not-allowed;
 }
+
+/* Compact the three-option date filter menu without shrinking the custom calendar. */
+.track-date-popup:has(> .track-date-options) {
+  width:150px;
+  padding:6px;
+  border-radius:8px;
+}
+.track-date-popup > .track-date-options {
+  gap:1px;
+}
+.track-date-popup > .track-date-options > button {
+  padding:6px 8px;
+  min-height:30px;
+  font-size:12px;
+  line-height:18px;
+}
