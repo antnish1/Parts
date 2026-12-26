@@ -140,97 +140,53 @@
 }
 
 
-/* Keep the scrolling table content-sized instead of inheriting full-height table styles.
-   The viewport cap still enables scrolling for long pages; pagination stays outside. */
-.pc-app [data-page-title="Pending Issue Orders"] [data-testid="unified-issue-table"] > div:first-child {
-  height: auto !important;
-  min-height: 0 !important;
-  max-height: calc(100dvh - 350px);
-  overflow: auto;
+/* One scroll viewport and one in-table footer. Do not force the table itself
+   to 100% height: that previously pushed pagination below the screen. */
+html body #root .pc-app[data-theme] .pc-content [data-page-title="Pending Issue Orders"] [data-testid="unified-issue-table"] {
+  display:flex!important;
+  flex-direction:column!important;
+  flex:1 1 auto!important;
+  height:auto!important;
+  min-height:0!important;
+  overflow:hidden!important;
 }
-.pc-app [data-page-title="Pending Issue Orders"] [data-testid="unified-issue-table"] table.pending-issue-records {
-  height: auto !important;
-  min-height: 0 !important;
+html body #root .pc-app[data-theme] .pc-content [data-page-title="Pending Issue Orders"] [data-testid="unified-issue-table"] > div:first-child {
+  flex:1 1 auto!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:calc(100dvh - 310px)!important;
+  overflow:auto!important;
+  overscroll-behavior:contain!important;
 }
-.pc-app [data-page-title="Pending Issue Orders"] [data-testid="unified-issue-table"] table.pending-issue-records tbody {
-  height: auto !important;
+html body #root .pc-app[data-theme] .pc-content [data-page-title="Pending Issue Orders"] table.pending-issue-records {
+  display:table!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
 }
-
-
-/* Pending Issue exception to full-height-pages.css: that shared stylesheet forces
-   paginated table shells and viewports to flex:1, creating the empty blue area.
-   Keep this table content-sized; cap only its scroll viewport. */
-@media screen and (min-width:1024px) {
-  html body #root .pc-app[data-theme] .pc-content [data-testid="unified-issue-table"] {
-    flex:0 0 auto !important;
-    height:auto !important;
-    min-height:0 !important;
-    display:flex;
-    flex-direction:column;
-  }
-  html body #root .pc-app[data-theme] .pc-content [data-testid="unified-issue-table"] > div:first-child {
-    flex:0 1 auto !important;
-    height:auto !important;
-    min-height:0 !important;
-    max-height:calc(100dvh - 350px) !important;
-    overflow:auto !important;
-  }
-  html body #root .pc-app[data-theme] .pc-content [data-testid="unified-issue-table"] > [data-page-pagination] {
-    flex:0 0 auto !important;
-    margin-top:0 !important;
-  }
+html body #root .pc-app[data-theme] .pc-content [data-page-title="Pending Issue Orders"] table.pending-issue-records tbody {
+  height:auto!important;
 }
-
-
-/* The shared full-height pagination selectors match [data-page-pagination] and
-   stretch this page's table shell. Use a page-specific pagination marker so
-   this table remains content-sized and its pager follows the scroll viewport. */
-.pc-app [data-page-title="Pending Issue Orders"] [data-pending-issue-pagination] {
-  flex:0 0 auto !important;
-  margin-top:0 !important;
-  min-height:32px;
-  background:#111111 !important;
-  border-top-color:#404040 !important;
-  color:#d1d5db !important;
+html body #root .pc-app[data-theme] .pc-content [data-page-title="Pending Issue Orders"] table.pending-issue-records tbody tr {
+  height:auto!important;
 }
-.pc-app [data-page-title="Pending Issue Orders"] [data-pending-issue-pagination] button {
-  min-height:26px;
+html body #root .pc-app[data-theme] .pc-content [data-page-title="Pending Issue Orders"] [data-pending-issue-pagination] {
+  flex:0 0 auto!important;
+  align-self:stretch!important;
+  margin-top:auto!important;
+  min-height:40px!important;
+  position:relative;
+  z-index:2;
 }
-
-/* Pending Issue: use the available card height for records, not blank space below
-   pagination. Keep the records as the only scroll viewport. */
-@media screen and (min-width:1024px) {
-  html body #root .pc-app[data-theme] .pc-content [data-page-title="Pending Issue Orders"] [data-testid="unified-issue-table"] {
-    flex:1 1 auto!important;
-    display:grid!important;
-    grid-template-rows:minmax(0, 1fr) auto!important;
-    height:100%!important;
-    min-height:0!important;
-    overflow:hidden!important;
-  }
+.pc-app[data-theme="dark-pro"] [data-page-title="Pending Issue Orders"] [data-pending-issue-pagination] {
+  background:#111!important;border-top-color:#404040!important;color:#d1d5db!important;
+}
+.pc-app:not([data-theme="dark-pro"]) [data-page-title="Pending Issue Orders"] [data-pending-issue-pagination] {
+  background:#f8fafc!important;border-top-color:#d8e1ea!important;color:#475569!important;
+}
+@media(max-width:767px) {
   html body #root .pc-app[data-theme] .pc-content [data-page-title="Pending Issue Orders"] [data-testid="unified-issue-table"] > div:first-child {
-    display:block!important;
-    flex:none!important;
-    height:100%!important;
-    min-height:0!important;
-    max-height:none!important;
-    overflow-x:auto!important;
-    overflow-y:auto!important;
-    overscroll-behavior:auto!important;
-  }
-  html body #root .pc-app[data-theme] .pc-content [data-page-title="Pending Issue Orders"] table.pending-issue-records {
-    display:table!important;
-    height:100%!important;
-    min-height:0!important;
-    width:100%;
-  }
-  html body #root .pc-app[data-theme] .pc-content [data-page-title="Pending Issue Orders"] table.pending-issue-records tbody tr {
-    height:max(52px, calc((100dvh - 345px) / 15));
-  }
-  html body #root .pc-app[data-theme] .pc-content [data-page-title="Pending Issue Orders"] [data-pending-issue-pagination] {
-    flex:none!important;
-    margin-top:0!important;
-    align-self:end;
+    max-height:calc(100dvh - 290px)!important;
   }
 }
 
@@ -257,4 +213,23 @@
 }
 .pc-app [data-page-title="Pending Issue Orders"] [data-pending-issue-pagination] {
   position:relative;z-index:2;
+}
+
+/* Explicit light-theme search colors: override dark global input rules. */
+html body #root .pc-app:not([data-theme="dark-pro"]) [data-page-title="Pending Issue Orders"] .pending-issue-page-header label input {
+  background:#fff!important;
+  background-image:none!important;
+  color:#1f2937!important;
+  -webkit-text-fill-color:#1f2937!important;
+  border:1px solid #cbd5e1!important;
+  box-shadow:none!important;
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) [data-page-title="Pending Issue Orders"] .pending-issue-page-header label input::placeholder {
+  color:#64748b!important;-webkit-text-fill-color:#64748b!important;opacity:1!important;
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) [data-page-title="Pending Issue Orders"] .pending-issue-page-header label input:focus {
+  border-color:#eab308!important;outline:0!important;box-shadow:0 0 0 1px #eab308!important;
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) [data-page-title="Pending Issue Orders"] .pending-issue-page-header label svg {
+  color:#64748b!important;
 }
