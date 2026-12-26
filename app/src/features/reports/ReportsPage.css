@@ -576,3 +576,12 @@ html body #root .pc-app[data-theme="light-pro"] .pc-page-card[data-page-title="R
   max-height:36px!important;
   padding:0 16px!important;
 }
+
+
+/* Ensure badge labels and values stay pure white despite inherited text utilities. */
+html body #root .pc-app[data-theme="light-pro"] .pc-page-card[data-page-title="Reports & Analytics"] > .pc-page-heading .reports-header-count,
+html body #root .pc-app[data-theme="light-pro"] .pc-page-card[data-page-title="Reports & Analytics"] > .pc-page-heading .reports-header-count span,
+html body #root .pc-app[data-theme="light-pro"] .pc-page-card[data-page-title="Reports & Analytics"] > .pc-page-heading .reports-header-count strong {
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+}
