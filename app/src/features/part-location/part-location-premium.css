@@ -681,3 +681,49 @@ html body #root .pc-app:not([data-theme="dark-pro"]) .pc-content [data-page-titl
 html body #root .pc-app:not([data-theme="dark-pro"]) .pc-content .pc-locator-reference {
   border-color:#d1d5db!important;
 }
+
+/* Part Location Finder: raised glossy 3D actions; keep existing teal/white colours. */
+html body #root .pc-app:not([data-theme="dark-pro"]) .pc-content .pc-locator-reference .pc-locator-input-row .pc-locator-submit {
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(180deg,#34a6b9 0%,#168aa3 24%,#0e7490 55%,#096078 100%)!important;
+  border:1px solid #0b647e!important;
+  border-radius:10px!important;
+  box-shadow:inset 0 2px 1px #ffffff70,inset 0 -2px 2px #063e514d,0 3px 0 #07566d,0 6px 9px #083b5038!important;
+  text-shadow:0 1px 1px #083b5066;
+  transition:transform .15s ease,filter .15s ease,box-shadow .15s ease;
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) .pc-content .pc-locator-reference .pc-locator-input-row .pc-locator-scan {
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(180deg,#fff 0%,#fff 25%,#f1f5f9 60%,#e2e8f0 100%)!important;
+  border:1px solid #cbd5e1!important;
+  border-radius:10px!important;
+  box-shadow:inset 0 2px 1px #fff,inset 0 -2px 2px #94a3b833,0 3px 0 #b8c4d1,0 6px 9px #33415524!important;
+  transition:transform .15s ease,filter .15s ease,box-shadow .15s ease;
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) .pc-content .pc-locator-reference .pc-locator-input-row .pc-locator-submit::before,
+html body #root .pc-app:not([data-theme="dark-pro"]) .pc-content .pc-locator-reference .pc-locator-input-row .pc-locator-scan::before {
+  content:"";position:absolute;top:2px;left:5px;right:5px;height:43%;
+  border-radius:8px 8px 50% 50%;
+  background:linear-gradient(180deg,#ffffff9c,#ffffff08);
+  pointer-events:none;
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) .pc-content .pc-locator-reference .pc-locator-input-row .pc-locator-scan svg {position:relative;z-index:1}
+html body #root .pc-app:not([data-theme="dark-pro"]) .pc-content .pc-locator-reference .pc-locator-input-row .pc-locator-submit:not(:disabled):hover,
+html body #root .pc-app:not([data-theme="dark-pro"]) .pc-content .pc-locator-reference .pc-locator-input-row .pc-locator-scan:not(:disabled):hover {
+  transform:translateY(-1px);filter:brightness(1.06);
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) .pc-content .pc-locator-reference .pc-locator-input-row .pc-locator-submit:not(:disabled):active,
+html body #root .pc-app:not([data-theme="dark-pro"]) .pc-content .pc-locator-reference .pc-locator-input-row .pc-locator-scan:not(:disabled):active {
+  transform:translateY(2px);
+  box-shadow:inset 0 2px 5px #00000030,0 1px 2px #00000024!important;
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) .pc-content .pc-locator-reference .pc-locator-input-row .pc-locator-submit:disabled,
+html body #root .pc-app:not([data-theme="dark-pro"]) .pc-content .pc-locator-reference .pc-locator-input-row .pc-locator-scan:disabled {
+  opacity:.55;filter:saturate(.65);box-shadow:none!important;transform:none;
+}
+@media(prefers-reduced-motion:reduce) {
+  .pc-locator-reference .pc-locator-input-row .pc-locator-submit,
+  .pc-locator-reference .pc-locator-input-row .pc-locator-scan {transition:none!important}
+}
