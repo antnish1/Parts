@@ -1332,3 +1332,49 @@ html body #root .pc-app[data-theme] [data-page-title="New Order"] form.new-order
   filter:saturate(.65)!important;
   transform:none!important;
 }
+
+
+/* Footer action card matches the Parts Builder section, instead of the old
+   industrial strip. Scoped to the New Order footer only in both themes. */
+html body #root .pc-app[data-theme="light-pro"] [data-page-title="New Order"] form.new-order-form > .new-order-footer,
+html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form > .new-order-footer {
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  flex-wrap:wrap!important;
+  gap:12px!important;
+  width:100%!important;
+  box-sizing:border-box!important;
+  margin:10px 0 0!important;
+  padding:12px 14px!important;
+  min-height:unset!important;
+  border-radius:16px!important;
+  overflow:visible!important;
+  box-shadow:0 5px 16px rgba(0,0,0,.08)!important;
+}
+html body #root .pc-app[data-theme="light-pro"] [data-page-title="New Order"] form.new-order-form > .new-order-footer {
+  background:#e8f4fa!important;
+  border:1px solid #b8dfe8!important;
+}
+html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form > .new-order-footer {
+  background:#0b1020!important;
+  border:1px solid #6b5b15!important;
+}
+html body #root .pc-app[data-theme] [data-page-title="New Order"] form.new-order-form > .new-order-footer::before,
+html body #root .pc-app[data-theme] [data-page-title="New Order"] form.new-order-form > .new-order-footer::after {
+  content:none!important;
+  display:none!important;
+}
+html body #root .pc-app[data-theme] [data-page-title="New Order"] form.new-order-form > .new-order-footer .new-order-footer-actions {
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  gap:10px!important;
+  margin-left:auto!important;
+}
+@media(max-width:639px) {
+  html body #root .pc-app[data-theme] [data-page-title="New Order"] form.new-order-form > .new-order-footer {
+    padding:10px!important;
+    margin:10px 0 0!important;
+  }
+}
