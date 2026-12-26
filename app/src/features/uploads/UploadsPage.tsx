@@ -172,20 +172,22 @@ export function UploadsPage() {
   return (
     <PageCard description="" eyebrow="Uploads" title="Uploads" >
       <div className="pc-contrast-dark mb-2 flex min-h-11 items-center gap-3 rounded-lg px-5 py-2 text-xs font-medium"><FileUp className="h-5 w-5" />Inventory and order documents</div><div className="uploads-reference grid gap-2 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-        <section className="rounded-lg border border-[#dbe4ee] bg-white p-3 shadow-sm">
+        <section className="flex h-full min-w-0 flex-col rounded-lg border border-[#dbe4ee] bg-white p-3 shadow-sm">
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
             <div>
               <div className="flex flex-wrap items-center gap-3"><p className="text-sm font-bold uppercase text-[#102b4c]"><Boxes className="mr-1 inline h-4 w-4" />Inventory Upload</p><button type="button" aria-expanded={inventoryRequiredOpen} onClick={() => setInventoryRequiredOpen((open) => !open)} className="shrink-0 text-[11px] text-slate-600 hover:underline">{inventoryRequiredOpen ? "▾" : "▸"} Required columns</button></div>
 
             </div>
-            <div className="flex flex-wrap items-center gap-2">{inventoryMeta ? <span className="rounded-full border border-[#d9dee7] px-2.5 py-1 text-[11px] font-black text-[#475569]">Last: {inventoryMeta.reportDate} • {inventoryMeta.validRows ?? 0} valid</span> : null}<button className="uploads-primary inline-flex items-center justify-center gap-1 rounded-md bg-[#0866c6] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#0f5ed7] disabled:opacity-40" disabled={isInventoryUploading} onClick={() => void handleInventoryUpload()}><Upload className="h-4 w-4" />{isInventoryUploading ? 'Uploading' : 'Upload'}</button></div>
+            <div className="flex flex-wrap items-center gap-2">{inventoryMeta ? <span className="rounded-full border border-[#d9dee7] px-2.5 py-1 text-[11px] font-black text-[#475569]">Last: {inventoryMeta.reportDate} • {inventoryMeta.validRows ?? 0} valid</span> : null}</div>
           </div>
           {inventoryRequiredOpen ? <div className="mb-2 text-[11px] text-slate-600">Branch/Br Code, Item Code, Item Name, Item Group, UOM, DNP, Closing Balance, Closing Inv Val.</div> : null}
-          <div className="grid items-stretch gap-2 sm:grid-cols-[138px_minmax(0,1fr)]">
-            <input type="date" aria-label="Inventory report date" className="min-w-0 rounded-md border border-[#cbd5e1] bg-white px-2.5 py-1.5 text-xs text-[#0f172a] outline-none focus:border-[#82C8E5]" value={inventoryReportDate} onChange={(event) => setInventoryReportDate(event.target.value)} disabled={isInventoryUploading} />
-            <div onDragOver={(event) => event.preventDefault()} onDrop={(event) => { event.preventDefault(); if (!isInventoryUploading) { const file = event.dataTransfer.files[0]; if (file && /\\.xlsx?$/i.test(file.name)) setInventoryFile(file); else setInventoryMessage("Select an Excel (.xlsx or .xls) file."); } }} className="relative flex min-h-16 min-w-0 items-center justify-center rounded-lg border border-[#cbd8e6] bg-[#f1f7fc] p-2 text-center text-xs font-semibold text-[#0b4c96]">
+          <div className="grid grid-cols-[minmax(0,138px)_minmax(0,1fr)] items-center gap-2">
+            <input type="date" aria-label="Inventory report date" className="h-[38px] w-full min-w-0 rounded-md border border-[#cbd5e1] bg-white px-2 text-xs text-[#0f172a] outline-none focus:border-[#82C8E5]" value={inventoryReportDate} onChange={(event) => setInventoryReportDate(event.target.value)} disabled={isInventoryUploading} />
+            <div onDragOver={(event) => event.preventDefault()} onDrop={(event) => { event.preventDefault(); if (!isInventoryUploading) { const file = event.dataTransfer.files[0]; if (file && /\\.xlsx?$/i.test(file.name)) setInventoryFile(file); else setInventoryMessage("Select an Excel (.xlsx or .xls) file."); } }} className="relative flex h-[38px] min-w-0 items-center gap-1.5 rounded-md border border-[#cbd8e6] bg-[#f1f7fc] px-2 text-xs font-semibold text-[#0b4c96]">
               <input ref={inventoryInputRef} id="inventory-upload-file" type="file" accept=".xlsx,.xls" aria-label="Choose inventory Excel file" className="absolute inset-0 h-full w-full cursor-pointer opacity-0 disabled:cursor-not-allowed" onChange={(event) => setInventoryFile(event.target.files?.[0] ?? null)} disabled={isInventoryUploading} />
-              <div className="pointer-events-none flex min-w-0 flex-col items-center gap-1"><CloudUpload className="h-6 w-6" /><span className="break-all">{inventoryFile?.name || 'Choose File or Drop Excel Here'}</span></div>
+              <CloudUpload className="pointer-events-none h-4 w-4 shrink-0" />
+              <span className="pointer-events-none min-w-0 flex-1 truncate">{inventoryFile?.name || 'Choose File or Drop Excel Here'}</span>
+              {inventoryFile ? <button type="button" className="uploads-primary relative z-10 inline-flex h-[28px] shrink-0 items-center gap-1 rounded bg-[#0866c6] px-2 text-[11px] text-white disabled:opacity-40" disabled={isInventoryUploading} onClick={() => void handleInventoryUpload()}><Upload className="h-3.5 w-3.5" />{isInventoryUploading ? 'Uploading' : 'Upload'}</button> : null}
             </div>
           </div>
           {inventoryFile && !isInventoryUploading ? <button type="button" aria-label="Remove selected inventory file" className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-red-700 hover:underline" onClick={() => { setInventoryFile(null); if (inventoryInputRef.current) inventoryInputRef.current.value = ''; }}><Trash2 className="h-3.5 w-3.5" />Remove selected file</button> : null}
@@ -211,9 +213,9 @@ export function UploadsPage() {
             </div>
           </div>
           {statusRequiredOpen ? <div className="mb-2 text-[11px] text-slate-600">Order No, Material No, Billed Qty, Billing Dt, Bill No, Docket, Transport, Delivery No</div> : null}
-          <div className="flex items-center gap-2">
-            <input ref={statusInputRef} type="file" accept=".xlsx,.xls" className="w-full min-w-0 rounded-md border border-[#cbd5e1] bg-white px-2.5 py-1.5 text-xs text-[#0f172a] outline-none focus:border-[#82C8E5] sm:w-1/2" disabled={isStatusUploading} onChange={(event) => void handleStatusPreview(event.target.files?.[0])} />
-            <button className="uploads-action inline-flex items-center justify-center gap-1.5 rounded-md border border-[#a9c5e1] bg-[#eef6fd] px-3 py-1.5 text-xs font-semibold text-[#124780] disabled:opacity-40" disabled={!canApplyStatus} onClick={() => void handleStatusApply()}><Check className="h-4 w-4" />Apply Previewed Rows</button>
+          <div className="flex min-w-0 items-center gap-2">
+            <input ref={statusInputRef} type="file" accept=".xlsx,.xls" className="h-[38px] w-1/2 min-w-0 flex-1 rounded-md border border-[#cbd5e1] bg-white px-2 text-xs text-[#0f172a] outline-none focus:border-[#82C8E5]" disabled={isStatusUploading} onChange={(event) => void handleStatusPreview(event.target.files?.[0])} />
+            <button className="uploads-action inline-flex h-[38px] shrink-0 items-center justify-center gap-1 rounded-md border border-[#a9c5e1] bg-[#eef6fd] px-2 text-[11px] font-semibold text-[#124780] disabled:opacity-40" disabled={!canApplyStatus} onClick={() => void handleStatusApply()}><Check className="h-4 w-4" />Apply Previewed Rows</button>
           </div>
           {isStatusUploading ? <p className="mt-1 text-xs text-slate-600">{statusStep}</p> : null}
           {isStatusUploading ? <div className="mt-2 h-1 overflow-hidden rounded-full bg-[#eef2f6]"><div className="h-full bg-[#1677ff] transition-all" style={{ width: `${statusProgress}%` }} /></div> : null}
