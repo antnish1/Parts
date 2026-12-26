@@ -1,7 +1,7 @@
 import './UploadsDarkTheme.css';
 import { CloudUpload, Boxes, FileSpreadsheet, FileUp, Check, Download, Trash2, Clock, Upload } from 'lucide-react';
 import { TablePagination } from '../../components/tables/TablePagination';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { PageCard } from '../../components/ui/PageCard';
 import { uploadInventoryExcel } from '../../services/inventoryUploadWriter';
@@ -11,6 +11,8 @@ import { DealerPriceListUploadSection } from './DealerPriceListUploadSection';
 
 export function UploadsPage() {
   const queryClient = useQueryClient();
+  const inventoryInputRef = useRef<HTMLInputElement>(null);
+  const statusInputRef = useRef<HTMLInputElement>(null);
   const [inventoryReportDate, setInventoryReportDate] = useState('');
   const [inventoryFile, setInventoryFile] = useState<File | null>(null);
   const [inventoryMessage, setInventoryMessage] = useState('');
@@ -59,6 +61,7 @@ export function UploadsPage() {
       setInventoryMeta(meta);
       saveUploadMeta('partsConnectInventoryUploadMeta', meta);
       setInventoryFile(null);
+      if (inventoryInputRef.current) inventoryInputRef.current.value = '';
       await queryClient.invalidateQueries({ queryKey: ['test-inventory'] });
       setInventoryStep('complete');
       setInventoryMessage(`Inventory upload complete. Total ${result.totalRows}, valid ${result.validRows}, failed ${result.failedRows}, excluded ${result.excludedRows}, staged ${result.stagedRows ?? 0}, changed ${result.changedRows ?? 0}${result.batchId ? `, batch ${result.batchId}` : ''}.`);
@@ -148,6 +151,7 @@ export function UploadsPage() {
   }
 
   function clearStatusPreview() {
+    if (statusInputRef.current) statusInputRef.current.value = '';
     setStatusRows([]);
     setStatusParsedCount(0);
     setStatusResult(null);
@@ -170,15 +174,16 @@ export function UploadsPage() {
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
             <div>
               <p className="text-sm font-bold uppercase text-[#102b4c]"><Boxes className="mr-1 inline h-4 w-4" />Inventory Upload</p>
-              <p className="mt-1 text-[11px] text-[#6D8196]">Upload stock report</p>
+
             </div>
             {inventoryMeta ? <span className="rounded-full border border-[#d9dee7] px-2.5 py-1 text-[11px] font-black text-[#475569]">Last: {inventoryMeta.reportDate} • {inventoryMeta.validRows ?? 0} valid</span> : null}
           </div>
           <label onDragOver={(event) => event.preventDefault()} onDrop={(event) => { event.preventDefault(); if (!isInventoryUploading) { const file = event.dataTransfer.files[0]; if (file && /\.xlsx?$/i.test(file.name)) setInventoryFile(file); else setInventoryMessage("Select an Excel (.xlsx or .xls) file."); } }} htmlFor="inventory-upload-file" className="mb-2 flex cursor-pointer flex-col items-center rounded-lg border border-[#cbd8e6] bg-[#f1f7fc] min-h-16 justify-center p-2 text-center text-xs font-semibold text-[#0b4c96]"><CloudUpload className="h-7 w-7" />{inventoryFile?.name || "Drop Excel files or browse"}</label><div className="grid gap-2 sm:grid-cols-[138px_minmax(0,1fr)_auto]">
             <input type="date" className="rounded-md border border-[#cbd5e1] bg-white px-2.5 py-1.5 text-xs text-[#0f172a] outline-none focus:border-[#82C8E5]" value={inventoryReportDate} onChange={(event) => setInventoryReportDate(event.target.value)} disabled={isInventoryUploading} />
-            <input id="inventory-upload-file" type="file" accept=".xlsx,.xls" className="rounded-md border border-[#cbd5e1] bg-white px-2.5 py-1.5 text-xs text-[#0f172a] outline-none focus:border-[#82C8E5]" onChange={(event) => setInventoryFile(event.target.files?.[0] ?? null)} disabled={isInventoryUploading} />
+            <input ref={inventoryInputRef} id="inventory-upload-file" type="file" accept=".xlsx,.xls" className="rounded-md border border-[#cbd5e1] bg-white px-2.5 py-1.5 text-xs text-[#0f172a] outline-none focus:border-[#82C8E5]" onChange={(event) => setInventoryFile(event.target.files?.[0] ?? null)} disabled={isInventoryUploading} />
             <button className="uploads-primary inline-flex items-center justify-center gap-1 rounded-md bg-[#0866c6] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#0f5ed7] disabled:opacity-40" disabled={isInventoryUploading} onClick={() => void handleInventoryUpload()}><Upload className="h-4 w-4" />{isInventoryUploading ? 'Uploading' : 'Upload'}</button>
           </div>
+          {inventoryFile && !isInventoryUploading ? <button type="button" aria-label="Remove selected inventory file" className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-red-700 hover:underline" onClick={() => { setInventoryFile(null); if (inventoryInputRef.current) inventoryInputRef.current.value = ''; }}><Trash2 className="h-3.5 w-3.5" />Remove selected file</button> : null}
           {isInventoryUploading ? <p className="mt-1 text-xs text-slate-600">{inventoryStep}</p> : null}
           {isInventoryUploading ? <div className="mt-2 h-1 overflow-hidden rounded-full bg-[#eef2f6]"><div className="h-full bg-[#1677ff] transition-all" style={{ width: `${inventoryProgress}%` }} /></div> : null}
           {inventoryMessage ? <p className="mt-2 whitespace-pre-wrap text-xs font-semibold text-[#101827]">{inventoryMessage}</p> : null}
@@ -190,15 +195,20 @@ export function UploadsPage() {
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
             <div>
               <p className="text-sm font-bold uppercase text-[#102b4c]"><FileSpreadsheet className="mr-1 inline h-4 w-4" />Order Status Upload</p>
-              <p className="mt-1 text-[11px] text-[#6D8196]">Provide order status file(s)</p>
+
             </div>
-            {statusMeta ? <span className="rounded-full border border-[#d9dee7] px-2.5 py-1 text-[11px] font-black text-[#475569]">Last: {statusMeta.updatedRows ?? 0} updated • {statusMeta.failedRows} failed</span> : null}
-          </div>
-          <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_auto_auto_auto]">
-            <input type="file" accept=".xlsx,.xls" className="rounded-md border border-[#cbd5e1] bg-white px-2.5 py-1.5 text-xs text-[#0f172a] outline-none focus:border-[#82C8E5]" disabled={isStatusUploading} onChange={(event) => void handleStatusPreview(event.target.files?.[0])} />
+            <div className="flex flex-wrap items-center gap-2">
+              {statusMeta ? <span className="rounded-full border border-[#d9dee7] px-2.5 py-1 text-[11px] font-black text-[#475569]">Last: {statusMeta.updatedRows ?? 0} updated • {statusMeta.failedRows} failed</span> : null}
+              <div className="flex flex-wrap items-center gap-2">
             <button className="uploads-action inline-flex items-center justify-center gap-1.5 rounded-md border border-[#a9c5e1] bg-[#eef6fd] px-3 py-1.5 text-xs font-semibold text-[#124780] disabled:opacity-40" disabled={!canApplyStatus} onClick={() => void handleStatusApply()}><Check className="h-4 w-4" />Apply Previewed Rows</button>
             <button className="uploads-action inline-flex items-center justify-center gap-1.5 rounded-md border border-[#a9c5e1] bg-[#eef6fd] px-3 py-1.5 text-xs font-semibold text-[#124780] disabled:opacity-40" disabled={!canDownloadStatusReport} onClick={handleDownloadStatusReport}><Download className="h-4 w-4" />Download Report</button>
             <button className="uploads-action inline-flex items-center justify-center gap-1.5 rounded-md border border-[#a9c5e1] bg-[#eef6fd] px-3 py-1.5 text-xs font-semibold text-[#124780] disabled:opacity-40" disabled={isStatusUploading || (!statusRows.length && !statusResult && !statusFileName)} onClick={clearStatusPreview}><Trash2 className="h-4 w-4" />Clear</button>
+              </div>
+            </div>
+          </div>
+          <div className="flex items-center gap-2">
+            <input ref={statusInputRef} type="file" accept=".xlsx,.xls" className="min-w-0 flex-1 rounded-md border border-[#cbd5e1] bg-white px-2.5 py-1.5 text-xs text-[#0f172a] outline-none focus:border-[#82C8E5]" disabled={isStatusUploading} onChange={(event) => void handleStatusPreview(event.target.files?.[0])} />
+            {statusFileName && !isStatusUploading ? <button type="button" aria-label="Remove selected order status file" title="Remove selected file" className="rounded-md border border-red-200 p-2 text-red-700 hover:bg-red-50" onClick={clearStatusPreview}><Trash2 className="h-4 w-4" /></button> : null}
           </div>
           {isStatusUploading ? <p className="mt-1 text-xs text-slate-600">{statusStep}</p> : null}<details className="mt-1 text-[11px] text-slate-600"><summary className="cursor-pointer">Required columns</summary>Order No, Material No, Billed Qty, Billing Dt, Bill No, Docket, Transport, Delivery No</details>
           {isStatusUploading ? <div className="mt-2 h-1 overflow-hidden rounded-full bg-[#eef2f6]"><div className="h-full bg-[#1677ff] transition-all" style={{ width: `${statusProgress}%` }} /></div> : null}

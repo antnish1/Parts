@@ -207,7 +207,7 @@ html body #root .pc-app[data-theme] .pc-content [data-page-title="Pending Issue 
     min-height:52px!important;padding:8px 12px!important;
   }
 }
-/* Keep the 15-record pager inside the table, visible beneath its scrolling rows. */
+/* Keep the 10-record pager inside the table, visible beneath its scrolling rows. */
 .pc-app [data-page-title="Pending Issue Orders"] [data-testid="unified-issue-table"] {
   min-height:0!important;
 }
@@ -282,4 +282,30 @@ html body #root .pc-app:not([data-theme="dark-pro"]) [data-page-title="Pending I
 html body #root .pc-app:not([data-theme="dark-pro"]) [data-page-title="Pending Issue Orders"] .pending-issue-page-header label input::placeholder {
   color:#94a3b8!important;
   -webkit-text-fill-color:#94a3b8!important;
+}
+
+/* Ten-row Pending Issue view: content-sized card and no reserved blank footer.
+   Pagination stays directly beneath the final visible row. */
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] {
+  margin-bottom:0!important;
+  padding-bottom:2px!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] > .pc-page-body {
+  margin-bottom:0!important;
+  padding-bottom:0!important;
+}
+html body #root .pc-app .pc-content [data-page-title="Pending Issue Orders"] [data-testid="unified-issue-table"] {
+  height:fit-content!important;
+  min-height:0!important;
+  flex:none!important;
+  margin-bottom:0!important;
+}
+html body #root .pc-app .pc-content [data-page-title="Pending Issue Orders"] [data-testid="unified-issue-table"] > div:first-child {
+  flex:none!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:calc(100dvh - 310px)!important;
+}
+html body #root .pc-app .pc-content [data-page-title="Pending Issue Orders"] [data-pending-issue-pagination] {
+  margin-top:0!important;
 }

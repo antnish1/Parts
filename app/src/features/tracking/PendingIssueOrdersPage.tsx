@@ -34,7 +34,7 @@ type IssueView = 'pending' | 'partially_issued';
 type ExportMode = 'orders' | 'parts' | null;
 
 export function PendingIssueOrdersPage() {
-  const PAGE_SIZE = 15;
+  const PAGE_SIZE = 10;
   const navigate = useNavigate();
   const { role } = useAuth();
   const [params, setParams] = useSearchParams();
