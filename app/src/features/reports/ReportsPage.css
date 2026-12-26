@@ -378,3 +378,64 @@ html body #root .pc-app[data-theme] .reports-reference-layout > .flex.items-cent
     font-size:10px!important;
   }
 }
+
+
+/* Reports light theme. Earlier reference-layout rules apply to every theme;
+   override their hardcoded dark surfaces without changing the compact layout. */
+@media screen {
+html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Reports & Analytics"]{
+ background:#f5f6f8!important;border-color:#d9dee7!important;color:#1f2937!important;
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Reports & Analytics"]>.pc-page-heading{
+ background:linear-gradient(90deg,rgba(255,255,255,.82),rgba(255,255,255,.7)),url('/PART.jpeg') center/cover no-repeat!important;
+ border-bottom-color:#d9dee7!important;color:#1f2937!important;
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Reports & Analytics"]>.pc-page-heading :is(h1,h2,span){
+ color:#1f2937!important;
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Reports & Analytics"]>.pc-page-heading button[aria-expanded]{
+ background:#fff!important;color:#334155!important;border:1px solid #cbd5e1!important;
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Reports & Analytics"]>.pc-page-heading button[aria-expanded] :is(span,svg){color:#334155!important}
+html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Reports & Analytics"]>.pc-page-heading button[aria-expanded]:hover{background:#f1f5f9!important}
+html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Reports & Analytics"]>.pc-page-body{
+ background:#f5f6f8!important;color:#1f2937!important;
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) .reports-reference-layout{
+ --report-card:#fff;--report-edge:#d9dee7;--report-ink:#1f2937;--report-muted:#64748b;
+ --report-track:#e5e7eb;--report-accent:#a16207;color:#1f2937!important;
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) .reports-reference-layout .reports-kpis{
+ background:#fff!important;border-bottom-color:#d9dee7!important;
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) .reports-reference-layout .reports-kpi,
+html body #root .pc-app:not([data-theme="dark-pro"]) .reports-reference-layout .reports-kpi:is(:hover,:active){
+ background:#fff!important;color:#1f2937!important;border-right-color:#d9dee7!important;
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) .reports-reference-layout .reports-kpi:hover{background:#f1f5f9!important}
+html body #root .pc-app:not([data-theme="dark-pro"]) .reports-reference-layout .reports-kpi-label,
+html body #root .pc-app:not([data-theme="dark-pro"]) .reports-reference-layout .reports-kpi-number{
+ color:#1f2937!important;
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) .reports-reference-layout .reports-panel{
+ background:#fff!important;background-image:none!important;border:1px solid #d9dee7!important;color:#1f2937!important;
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) .reports-reference-layout .reports-panel h2{color:#1f2937!important}
+html body #root .pc-app:not([data-theme="dark-pro"]) .reports-reference-layout .reports-row span{color:#334155!important}
+html body #root .pc-app:not([data-theme="dark-pro"]) .reports-reference-layout .reports-row span span{color:#64748b!important}
+html body #root .pc-app:not([data-theme="dark-pro"]) .reports-reference-layout .reports-track{background:#e5e7eb!important}
+html body #root .pc-app:not([data-theme="dark-pro"]) .reports-reference-layout .reports-panel select{
+ background:#fff!important;color:#334155!important;border:1px solid #cbd5e1!important;color-scheme:light!important;
+ box-shadow:none!important;outline-offset:2px;
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) .reports-reference-layout .reports-panel select option{background:#fff!important;color:#334155!important}
+html body #root .pc-app:not([data-theme="dark-pro"]) .reports-reference-layout .reports-show-all{color:#a16207!important;border-top-color:#d9dee7!important}
+html body #root .pc-app:not([data-theme="dark-pro"]) .reports-reference-layout .reports-show-all:hover{color:#854d0e!important}
+html body #root .pc-app:not([data-theme="dark-pro"]) .reports-reference-layout .reports-row:hover{background:#f8fafc!important}
+html body #root .pc-app:not([data-theme="dark-pro"]) .reports-reference-layout .reports-row[aria-pressed="true"]{outline-color:#eab308!important}
+@media(max-width:800px){
+ html body #root .pc-app:not([data-theme="dark-pro"]) .reports-reference-layout .reports-kpi:nth-child(-n+2){
+ border-bottom-color:#d9dee7!important;
+ }
+}
+}
