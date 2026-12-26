@@ -1281,3 +1281,54 @@ html body #root .pc-app[data-theme] [data-page-title="New Order"] form.new-order
   color:#fff !important;
   stroke:#fff !important;
 }
+
+
+/* New Order action palette: ruby Cancel, gold Upload/Add, teal Submit unchanged.
+   Both themes use the same raised glossy pill language. */
+html body #root .pc-app[data-theme] [data-page-title="New Order"] form.new-order-form .new-order-cancel {
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:8px!important;
+  border:1px solid #a50025!important;
+  border-radius:999px!important;
+  background:linear-gradient(180deg,#ff777b 0%,#f21b3a 42%,#ae0026 100%)!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  text-shadow:0 1px 1px rgba(80,0,20,.4)!important;
+  box-shadow:inset 0 2px 1px rgba(255,255,255,.4),inset 0 -2px 2px rgba(100,0,24,.3),0 3px 0 #86001d,0 5px 10px rgba(125,0,35,.23)!important;
+  transition:filter .16s ease,transform .16s ease,box-shadow .16s ease!important;
+}
+html body #root .pc-app[data-theme] [data-page-title="New Order"] form.new-order-form .new-order-builder-head :is(.new-order-secondary.new-order-pulse-upload,.new-order-primary.new-order-pulse) {
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:8px!important;
+  border:1px solid #b98400!important;
+  border-radius:999px!important;
+  background:linear-gradient(180deg,#fff49a 0%,#ffd52e 38%,#e5a900 100%)!important;
+  color:#332500!important;
+  -webkit-text-fill-color:#332500!important;
+  text-shadow:0 1px 0 rgba(255,255,255,.4)!important;
+  box-shadow:inset 0 2px 1px rgba(255,255,255,.72),inset 0 -2px 2px rgba(130,85,0,.22),0 3px 0 #a87900,0 5px 10px rgba(140,97,0,.2)!important;
+  transition:filter .16s ease,transform .16s ease,box-shadow .16s ease!important;
+}
+html body #root .pc-app[data-theme] [data-page-title="New Order"] form.new-order-form :is(.new-order-cancel,.new-order-builder-head .new-order-pulse-upload,.new-order-builder-head .new-order-primary.new-order-pulse) svg {
+  color:inherit!important;
+  stroke:currentColor!important;
+}
+html body #root .pc-app[data-theme] [data-page-title="New Order"] form.new-order-form :is(.new-order-cancel,.new-order-builder-head .new-order-pulse-upload,.new-order-builder-head .new-order-primary.new-order-pulse):hover:not(:disabled):not(:has(input:disabled)) {
+  filter:brightness(1.07)!important;
+  transform:translateY(-1px)!important;
+}
+html body #root .pc-app[data-theme] [data-page-title="New Order"] form.new-order-form :is(.new-order-cancel,.new-order-builder-head .new-order-pulse-upload,.new-order-builder-head .new-order-primary.new-order-pulse):active:not(:disabled):not(:has(input:disabled)) {
+  transform:translateY(2px)!important;
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.22),0 1px 0 rgba(0,0,0,.22)!important;
+}
+html body #root .pc-app[data-theme] [data-page-title="New Order"] form.new-order-form :is(.new-order-cancel,.new-order-builder-head .new-order-primary.new-order-pulse):disabled,
+html body #root .pc-app[data-theme] [data-page-title="New Order"] form.new-order-form .new-order-builder-head .new-order-pulse-upload:has(input:disabled) {
+  opacity:.58!important;
+  cursor:not-allowed!important;
+  filter:saturate(.65)!important;
+  transform:none!important;
+}
