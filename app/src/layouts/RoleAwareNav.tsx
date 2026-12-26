@@ -42,6 +42,9 @@ function shouldShowNavItem(role: UserRole | undefined, item: NavItem) {
 }
 
 function isChildRouteActive(to: string, pathname: string) {
+  // Order details and correction are reached from Track Orders, but use /orders/:id.
+  // Keep Track Orders selected instead of leaving the sidebar without an active item.
+  if (to === '/orders/track' && /^\/orders\/(?!new(?:\/|$)|track(?:\/|$))[^/]+(?:\/.*)?$/.test(pathname)) return true;
   if (to === '/installations') {
     return pathname === '/installations' || (pathname.startsWith('/installations/') && !pathname.startsWith('/installations/invoices'));
   }
