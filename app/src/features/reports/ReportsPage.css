@@ -489,3 +489,27 @@ html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Reports & Ana
 html body #root .pc-app[data-theme="dark-pro"] .pc-page-card[data-page-title="Reports & Analytics"] > .pc-page-heading .reports-header-count {background:#171c24;color:#e5e7eb;border-color:#475569;}
 html body #root .pc-app[data-theme="dark-pro"] .pc-page-card[data-page-title="Reports & Analytics"] > .pc-page-heading .reports-header-count strong {color:#5eead4;}
 @media(max-width:700px){html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Reports & Analytics"] > .pc-page-heading .reports-header-counts{flex-wrap:wrap;}}
+
+/* Export Report: clean emerald-green pill matching the supplied reference. */
+html body #root .pc-app[data-theme] button.reports-export-water-button[aria-expanded] {
+  background:#009879!important;
+  background-image:linear-gradient(180deg,#00a687 0%,#009b7c 48%,#008d70 100%)!important;
+  border:1px solid #00896d!important;
+  border-radius:999px!important;
+  color:#fff!important;
+  box-shadow:0 2px 5px #004e3e24!important;
+  text-shadow:none!important;
+  min-height:42px;
+  padding:0 17px!important;
+}
+html body #root .pc-app[data-theme] button.reports-export-water-button[aria-expanded]::before {
+  display:none!important;
+}
+html body #root .pc-app[data-theme] button.reports-export-water-button[aria-expanded]:hover:not(:disabled) {
+  background-image:linear-gradient(180deg,#00b18f,#009576)!important;
+  box-shadow:0 3px 7px #004e3e30!important;
+}
+html body #root .pc-app[data-theme] button.reports-export-water-button[aria-expanded] :is(span,svg) {
+  color:#fff!important;
+  stroke:#fff!important;
+}
