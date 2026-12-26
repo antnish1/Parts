@@ -20,3 +20,106 @@
 .aging-report-page .aging-reminder-button:hover{background:#22c55e!important;color:#000!important}
 @media(max-width:780px){.aging-report-page .aging-report-header{gap:10px}.aging-report-search{order:3;flex:1 1 100%;max-width:none}.aging-summary-item{padding:10px 8px;flex-wrap:wrap;white-space:normal;font-size:11px}}
 @media(max-width:480px){.aging-summary-strip{grid-template-columns:1fr}.aging-summary-item{border-right:0;border-bottom:1px solid #34383d}.aging-summary-item:last-child{border-bottom:0}}
+
+
+/* Light theme only: neutral aging report surfaces and accessible controls. */
+.pc-app:not([data-theme="dark-pro"]) .aging-report-page {
+  background:#fff!important;
+  border-color:#d1d5db!important;
+  color:#334155;
+}
+.pc-app:not([data-theme="dark-pro"]) .aging-report-page .aging-report-header {
+  border-bottom-color:#d1d5db!important;
+  background:linear-gradient(90deg,rgba(255,255,255,.76),rgba(255,255,255,.87)),url('/WhatsApp Image 2026-12-18 at 13.10.31.jpeg') center/cover,#f8fafc!important;
+}
+.pc-app:not([data-theme="dark-pro"]) .aging-report-page .aging-report-title {
+  color:#0f172a!important;
+}
+.pc-app:not([data-theme="dark-pro"]) .aging-report-page .aging-report-search {
+  background:#fff!important;
+  color:#64748b!important;
+  border:1px solid #cbd5e1!important;
+  box-shadow:none!important;
+}
+.pc-app:not([data-theme="dark-pro"]) .aging-report-page .aging-report-search:focus-within {
+  border-color:#eab308!important;
+  box-shadow:0 0 0 1px #eab308!important;
+}
+.pc-app:not([data-theme="dark-pro"]) .aging-report-page .aging-report-search input {
+  background:transparent!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  color:#0f172a!important;
+  -webkit-text-fill-color:#0f172a!important;
+}
+.pc-app:not([data-theme="dark-pro"]) .aging-report-page .aging-report-search input::placeholder {
+  color:#64748b!important;
+  -webkit-text-fill-color:#64748b!important;
+}
+.pc-app:not([data-theme="dark-pro"]) .aging-report-page .aging-report-filter,
+.pc-app:not([data-theme="dark-pro"]) .aging-report-page .aging-report-back {
+  background:#fff!important;
+  color:#334155!important;
+  border-color:#cbd5e1!important;
+  box-shadow:none!important;
+}
+.pc-app:not([data-theme="dark-pro"]) .aging-report-page .aging-report-filter:hover,
+.pc-app:not([data-theme="dark-pro"]) .aging-report-page .aging-report-back:hover {
+  background:#f1f5f9!important;
+}
+.pc-app:not([data-theme="dark-pro"]) .aging-report-page .aging-report-filter:focus-visible {
+  border-color:#eab308!important;
+  outline:none!important;
+  box-shadow:0 0 0 1px #eab308!important;
+}
+.pc-app:not([data-theme="dark-pro"]) .aging-report-page .aging-summary-strip {
+  background:#f8fafc!important;
+  color:#475569!important;
+  border-bottom-color:#d1d5db!important;
+}
+.pc-app:not([data-theme="dark-pro"]) .aging-report-page .aging-summary-item {
+  border-right-color:#e2e8f0!important;
+  border-bottom-color:#e2e8f0!important;
+}
+.pc-app:not([data-theme="dark-pro"]) .aging-report-page .aging-summary-item strong {
+  color:#0f172a!important;
+}
+.pc-app:not([data-theme="dark-pro"]) .aging-report-page table {
+  background:#fff!important;
+  color:#334155!important;
+}
+.pc-app:not([data-theme="dark-pro"]) .aging-report-page table thead {
+  background:#f1f5f9!important;
+  color:#475569!important;
+}
+.pc-app:not([data-theme="dark-pro"]) .aging-report-page table tbody,
+.pc-app:not([data-theme="dark-pro"]) .aging-report-page table tbody tr {
+  border-color:#e2e8f0!important;
+}
+.pc-app:not([data-theme="dark-pro"]) .aging-report-page table tbody tr:hover {
+  background:#f8fafc!important;
+}
+.pc-app:not([data-theme="dark-pro"]) .aging-report-page .aging-ledger-button {
+  border-color:#bfdbfe!important;
+  background:#eff6ff!important;
+  color:#1d4ed8!important;
+}
+.pc-app:not([data-theme="dark-pro"]) .aging-report-page .aging-ledger-button:hover {
+  background:#dbeafe!important;
+  color:#1e40af!important;
+}
+.pc-app:not([data-theme="dark-pro"]) .aging-report-page .aging-reminder-button {
+  border-color:#16a34a!important;
+  background:#fff!important;
+  color:#15803d!important;
+}
+.pc-app:not([data-theme="dark-pro"]) .aging-report-page .aging-reminder-button:hover {
+  background:#f0fdf4!important;
+  color:#166534!important;
+}
+.pc-app:not([data-theme="dark-pro"]) .aging-report-page .aging-ledger-button,
+.pc-app:not([data-theme="dark-pro"]) .aging-report-page .aging-reminder-button {
+  min-height:34px;
+  border-radius:7px;
+}
