@@ -309,3 +309,62 @@ html body #root .pc-app .pc-content [data-page-title="Pending Issue Orders"] [da
 html body #root .pc-app .pc-content [data-page-title="Pending Issue Orders"] [data-pending-issue-pagination] {
   margin-top:0!important;
 }
+
+
+/* Fill the viewport with the ten visible records; footer remains inside the card.
+   Overrides earlier content-height patches above without stretching the whole page. */
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] {
+  display:flex!important;
+  flex-direction:column!important;
+  min-height:calc(100dvh - 176px)!important;
+  height:auto!important;
+  flex:1 0 auto!important;
+  box-sizing:border-box!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] > .pc-page-body {
+  display:flex!important;
+  flex-direction:column!important;
+  flex:1 1 auto!important;
+  min-height:0!important;
+}
+html body #root .pc-app .pc-content [data-page-title="Pending Issue Orders"] [data-testid="unified-issue-table"] {
+  display:flex!important;
+  flex-direction:column!important;
+  flex:1 1 auto!important;
+  height:auto!important;
+  min-height:0!important;
+}
+html body #root .pc-app .pc-content [data-page-title="Pending Issue Orders"] [data-testid="unified-issue-table"] > div:first-child {
+  display:flex!important;
+  flex-direction:column!important;
+  flex:1 1 auto!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow-x:auto!important;
+  overflow-y:auto!important;
+}
+html body #root .pc-app .pc-content [data-page-title="Pending Issue Orders"] table.pending-issue-records {
+  flex:1 0 auto!important;
+  height:100%!important;
+  min-height:440px!important;
+  table-layout:auto;
+}
+html body #root .pc-app .pc-content [data-page-title="Pending Issue Orders"] table.pending-issue-records tbody {
+  height:100%!important;
+}
+html body #root .pc-app .pc-content [data-page-title="Pending Issue Orders"] table.pending-issue-records tbody tr {
+  height:auto!important;
+}
+html body #root .pc-app .pc-content [data-page-title="Pending Issue Orders"] [data-pending-issue-pagination] {
+  flex:0 0 auto!important;
+  margin-top:0!important;
+}
+@media(max-width:767px) {
+  html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] {
+    min-height:calc(100dvh - 150px)!important;
+  }
+  html body #root .pc-app .pc-content [data-page-title="Pending Issue Orders"] table.pending-issue-records {
+    min-height:440px!important;
+  }
+}
