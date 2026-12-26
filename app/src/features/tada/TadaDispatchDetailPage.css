@@ -153,3 +153,92 @@
     grid-template-columns:repeat(2,minmax(0,1fr)) !important;
   }
 }
+
+
+/* Light-pro TA/DA dispatch detail. Scoped to this dossier; dark-pro unchanged. */
+html body #root .pc-app[data-theme="light-pro"] .tada-dossier {
+  background:#f8fafc!important;color:#243244!important;border-color:#d8dee8!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-detail-header {
+  background-image:linear-gradient(90deg,rgba(255,255,255,.90),rgba(255,255,255,.82)),url('/WhatsApp%20Image%202026-12-18%20at%2013.10.31.jpeg')!important;
+  background-color:#f8fafc!important;
+  color:#1e293b!important;border-color:#cbd5e1!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-detail-header h1 {
+  color:#172033!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-detail-summary {
+  color:#475569!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-detail-id {
+  background:#fef3c7!important;color:#92400e!important;border-color:#f5d575!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-detail-meta-section,
+html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-dossier-main > .tada-receipt-section,
+html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-dossier-main > .tada-movement-section,
+html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-dossier-main > .tada-dossier-timeline {
+  background:#fff!important;color:#243244!important;border-color:#d6dee8!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-detail-meta-section .tada-dossier-meta,
+html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-detail-meta-section .tada-dossier-meta > div {
+  background:transparent!important;border-color:transparent!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-dossier-meta span {
+  color:#64748b!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-dossier-meta strong {
+  color:#172033!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-dossier-main > section p,
+html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-dossier-main > details p {
+  color:#334155!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-dossier-main > section p.text-\[\#475569\],
+html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-dossier-main > section p.text-\[\#64748b\],
+html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-dossier-main > details p.text-\[\#64748b\] {
+  color:#64748b!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-receipt-section .rounded-lg.border.bg-white {
+  background:#fff!important;color:#243244!important;border-color:#dbe3ec!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-receipt-section .rounded-lg.border.bg-white:hover {
+  background:#f1f6fb!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-receipt-section .rounded-lg.border.bg-white p {
+  color:#243244!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-receipt-section .rounded-lg.border.bg-white:has(input[type="checkbox"]:not(:checked)) {
+  background:#fff5f5!important;border-color:#fecaca!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-receipt-section input:not([type="checkbox"]),
+html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-receipt-section select {
+  background:#fff!important;color:#172033!important;border-color:#cbd5e1!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-movement-section > div:first-child p {
+  color:#172033!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-movement-section table,
+html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-movement-section tbody,
+html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-movement-section tbody tr {
+  background:#fff!important;color:#243244!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-movement-section thead,
+html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-movement-section th {
+  background:#eaf0f8!important;color:#334155!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-movement-section tbody tr:hover {
+  background:#f1f6fb!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-movement-section tbody tr:hover td {
+  background:#f1f6fb!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-movement-pagination {
+  background:#fff!important;color:#475569!important;border-top-color:#d6dee8!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-movement-pagination-actions button {
+  background:#f8fafc!important;color:#334155!important;border-color:#cbd5e1!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-dossier-main > .tada-dossier-timeline summary,
+html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-dossier-main > .tada-dossier-timeline summary p {
+  color:#172033!important;
+}
