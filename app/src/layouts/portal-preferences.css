@@ -293,3 +293,36 @@ html body #root .pc-app .pc-header-water-controls .pc-water-btn:focus-visible {
 @media(prefers-reduced-motion:reduce) {
   html body #root .pc-app .pc-header-water-controls .pc-water-btn {transition:none!important;}
 }
+
+
+/* Compact the five glossy header controls without losing their water-glass finish. */
+html body #root .pc-app .pc-header-water-controls {
+  gap:6px!important;
+}
+html body #root .pc-app .pc-header-water-controls [role="group"][aria-label="Theme selection"] {
+  gap:5px!important;
+}
+html body #root .pc-app .pc-header-water-controls .pc-water-btn {
+  height:32px!important;
+  min-height:32px!important;
+  border-radius:10px!important;
+}
+html body #root .pc-app .pc-header-water-controls :is(.pc-water-light,.pc-water-dark,.pc-water-bell) {
+  width:32px!important;
+}
+html body #root .pc-app .pc-header-water-controls .pc-water-fullscreen {
+  padding:0 10px!important;
+  gap:6px!important;
+  font-size:11px!important;
+}
+html body #root .pc-app .pc-header-water-controls .pc-water-profile {
+  width:32px!important;
+  font-size:12px!important;
+}
+html body #root .pc-app .pc-header-water-controls .pc-water-btn > svg {
+  width:15px!important;
+  height:15px!important;
+}
+html body #root .pc-app .pc-header-water-controls .pc-water-btn::before {
+  height:40%;
+}
