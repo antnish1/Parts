@@ -87,3 +87,36 @@
     }
   }
 }
+
+/* Light theme only: Delayed VOR-style white search surfaces site-wide.
+   Override the shared dark search paint without creating additional controls. */
+@media screen {
+  html body #root .pc-app[data-theme="light-pro"][data-theme][data-theme] :is(
+    .pd-search,.new-order-search,.dvor-search,.cd-pro-search,[role="search"],
+    .pc-search,.search-input-wrapper,.search-wrapper,.search-field
+  ):has(input),
+  html body #root .pc-app[data-theme="light-pro"][data-theme][data-theme] :is(div,label):has(> svg):has(> input:is([type="search"],[placeholder*="search" i],[aria-label*="search" i])),
+  html body #root .pc-app[data-theme="light-pro"][data-theme][data-theme] :is(div,label):has(> svg):has(> div > input:is([type="search"],[placeholder*="search" i],[aria-label*="search" i])) {
+    background-color: #fff !important;
+    color: #1f2937 !important;
+  }
+  html body #root .pc-app[data-theme="light-pro"][data-theme][data-theme] :is(
+    .pd-search,.new-order-search,.dvor-search,.cd-pro-search,[role="search"],
+    .pc-search,.search-input-wrapper,.search-wrapper,.search-field
+  ) input,
+  html body #root .pc-app[data-theme="light-pro"][data-theme][data-theme] :is(div,label):has(> svg) > input:is([type="search"],[placeholder*="search" i],[aria-label*="search" i]),
+  html body #root .pc-app[data-theme="light-pro"][data-theme][data-theme] :is(div,label):has(> svg) > div > input:is([type="search"],[placeholder*="search" i],[aria-label*="search" i]) {
+    background: transparent !important;
+    color: #1f2937 !important;
+  }
+  html body #root .pc-app[data-theme="light-pro"][data-theme][data-theme] input:is(
+    [type="search"],[placeholder^="search" i],[placeholder^="find" i],
+    [placeholder^="lookup" i],[aria-label*="search" i]
+  ):not(:is(.pd-search,.new-order-search,.dvor-search,.cd-pro-search,[role="search"],.pc-search,.search-input-wrapper,.search-wrapper,.search-field) input):not(:is(div,label):has(> svg) > input) {
+    background-color: #fff !important;
+    color: #1f2937 !important;
+  }
+  html body #root .pc-app[data-theme="light-pro"] input:is([type="search"],[placeholder^="search" i],[placeholder^="find" i],[placeholder^="lookup" i])::placeholder {
+    color: #64748b !important;
+  }
+}
