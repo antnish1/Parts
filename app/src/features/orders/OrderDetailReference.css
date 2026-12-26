@@ -1437,3 +1437,16 @@ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-
   grid-template-columns:170px minmax(0,1fr)!important;
  }
 }
+
+
+/* Keep the Back action's dark grey hover fill visible at rest, too. */
+@media screen {
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities button.order-detail-back:not(:disabled),
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities button.order-detail-back:not(:disabled):hover {
+    background:#71717a!important;
+    background-image:none!important;
+    border-color:#71717a!important;
+    color:#fff!important;
+    -webkit-text-fill-color:#fff!important;
+  }
+}
