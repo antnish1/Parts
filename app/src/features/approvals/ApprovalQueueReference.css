@@ -244,3 +244,55 @@ html body #root .approval-unified-panel > .mb-2 {
     }
   }
 }
+
+
+/* Approval Queue light theme: replace the legacy dark hero and search surfaces.
+   Keep the same header layout, icon, textured artwork, and dark-pro palette. */
+html body #root .pc-app:not([data-theme="dark-pro"]) .approval-unified-panel > header.approval-unified-header {
+  background-color:#f8fafc!important;
+  background-image:linear-gradient(rgba(255,255,255,.88),rgba(255,255,255,.88)),url('/WhatsApp Image 2026-12-18 at 13.10.31.jpeg')!important;
+  background-position:center!important;
+  background-size:cover!important;
+  color:#1f2937!important;
+  border-bottom:1px solid #cbd5e1!important;
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) .approval-unified-panel > header.approval-unified-header h1 {
+  color:#1f2937!important;
+  -webkit-text-fill-color:#1f2937!important;
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) .approval-unified-panel > header.approval-unified-header .approval-unified-header-icon {
+  background:#ffd229!important;
+  color:#111827!important;
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) .approval-unified-panel > header.approval-unified-header .approval-group-tabs {
+  background:transparent!important;
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) .approval-unified-panel > header.approval-unified-header .approval-group-tabs button {
+  background:transparent!important;
+  color:#334155!important;
+  -webkit-text-fill-color:#334155!important;
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) .approval-unified-panel > header.approval-unified-header .approval-group-tabs button[aria-pressed="true"] {
+  background:#e0f7fa!important;
+  color:#075985!important;
+  -webkit-text-fill-color:#075985!important;
+  border-bottom-color:#0891b2!important;
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) .approval-unified-panel > header.approval-unified-header .approval-group-tabs button:hover {
+  background:#eaf3f8!important;
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) .approval-unified-panel > .mb-2 > input,
+html body #root .pc-app:not([data-theme="dark-pro"]) .approval-unified-panel > .mb-2 > input:is(:hover,:focus,:focus-visible) {
+  background:#fff!important;
+  background-image:none!important;
+  color:#1f2937!important;
+  -webkit-text-fill-color:#1f2937!important;
+  caret-color:#1f2937!important;
+  border:1px solid #eab308!important;
+  box-shadow:none!important;
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) .approval-unified-panel > .mb-2 > input::placeholder {
+  color:#64748b!important;
+  -webkit-text-fill-color:#64748b!important;
+  opacity:1!important;
+}
