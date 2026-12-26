@@ -250,7 +250,7 @@ html body #root .approval-unified-panel > .mb-2 {
    Keep the same header layout, icon, textured artwork, and dark-pro palette. */
 html body #root .pc-app:not([data-theme="dark-pro"]) .approval-unified-panel > header.approval-unified-header {
   background-color:#f8fafc!important;
-  background-image:linear-gradient(rgba(255,255,255,.88),rgba(255,255,255,.88)),url('/WhatsApp Image 2026-12-18 at 13.10.31.jpeg')!important;
+  background-image:linear-gradient(rgba(255,255,255,.80),rgba(255,255,255,.80)),url('/textures/sidebar-light.jpeg')!important;
   background-position:center!important;
   background-size:cover!important;
   color:#1f2937!important;
@@ -295,4 +295,24 @@ html body #root .pc-app:not([data-theme="dark-pro"]) .approval-unified-panel > .
   color:#64748b!important;
   -webkit-text-fill-color:#64748b!important;
   opacity:1!important;
+}
+
+/* Approval Queue light theme: use the existing animated search hint only.
+   The animation hook adds pc-has-sliding-placeholder to the real input. */
+html body #root .pc-app[data-theme="light-pro"] .approval-unified-panel > .mb-2 > input,
+html body #root .pc-app[data-theme="light-pro"] .approval-unified-panel > .mb-2 > input:is(:hover,:focus,:focus-visible) {
+  background:#fff!important;
+  color:#1f2937!important;
+  -webkit-text-fill-color:#1f2937!important;
+  border:1px solid #008d83!important;
+  outline:none!important;
+  box-shadow:none!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .approval-unified-panel > .mb-2 > input:focus {
+  box-shadow:0 0 0 1px rgba(0,141,131,.18)!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .approval-unified-panel > .mb-2 > input.pc-has-sliding-placeholder::placeholder {
+  color:transparent!important;
+  -webkit-text-fill-color:transparent!important;
+  opacity:0!important;
 }
