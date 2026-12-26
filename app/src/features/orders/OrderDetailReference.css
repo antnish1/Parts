@@ -1071,3 +1071,30 @@ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-
     grid-column:1/-1;
   }
 }
+
+/* Comments / Activity Logs are navigation tabs, not glossy action buttons. */
+@media screen {
+  html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign button.order-detail-history-tab,
+  html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign button.order-detail-history-tab:is(:hover,:active,:focus-visible,.is-active) {
+    background:transparent!important;
+    background-image:none!important;
+    box-shadow:none!important;
+    filter:none!important;
+    transform:none!important;
+    border-radius:0!important;
+    border-top:0!important;
+    border-left:0!important;
+    border-right:0!important;
+  }
+  html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign button.order-detail-history-tab::before,
+  html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign button.order-detail-history-tab::after {
+    content:none!important;
+    display:none!important;
+  }
+  html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign button.order-detail-history-tab.is-active {
+    border-bottom:2px solid #eab308!important;
+  }
+  html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign button.order-detail-history-tab:not(.is-active) {
+    border-bottom:2px solid transparent!important;
+  }
+}
