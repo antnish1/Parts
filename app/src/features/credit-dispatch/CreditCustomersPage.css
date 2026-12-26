@@ -31,3 +31,46 @@ html body #root .pc-app:not([data-theme='dark-pro']) .pc-content .customer-ledge
   -webkit-appearance:none!important;
   appearance:none!important;
 }
+
+
+/* Customer Ledger: the autocomplete field owns the sole visible yellow border.
+   The existing search icon sits visually inside that same field. */
+html body #root .pc-app:not([data-theme='dark-pro']) .customer-ledger-list label.customer-ledger-search {
+  position:relative!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+  padding:0!important;
+  gap:0!important;
+}
+html body #root .pc-app:not([data-theme='dark-pro']) .customer-ledger-list .customer-ledger-search > svg {
+  position:absolute!important;
+  left:12px!important;
+  top:50%!important;
+  transform:translateY(-50%)!important;
+  z-index:3!important;
+  pointer-events:none!important;
+  flex-shrink:0!important;
+}
+html body #root .pc-app:not([data-theme='dark-pro']) .customer-ledger-list .customer-ledger-search > .pc-search-autocomplete {
+  position:relative!important;
+  flex:1 1 auto!important;
+  height:100%!important;
+  min-width:0!important;
+  border:1px solid #d6a526!important;
+  border-radius:6px!important;
+  background:#fff!important;
+  box-shadow:none!important;
+}
+html body #root .pc-app:not([data-theme='dark-pro']) .customer-ledger-list .customer-ledger-search > .pc-search-autocomplete:focus-within {
+  border-color:#d6a526!important;
+  box-shadow:0 0 0 1px #d6a526!important;
+}
+html body #root .pc-app:not([data-theme='dark-pro']) .customer-ledger-list .customer-ledger-search > .pc-search-autocomplete > input {
+  padding-left:35px!important;
+  padding-right:10px!important;
+}
+html body #root .pc-app:not([data-theme='dark-pro']) .customer-ledger-list .customer-ledger-search > .pc-search-autocomplete > .pc-sliding-placeholder-ledger {
+  left:35px!important;
+}
