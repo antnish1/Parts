@@ -190,7 +190,6 @@ export function DocketScannerPage() {
   return (
     <section data-page-title="Docket Scanner" className="ds-page" aria-label="Docket Scanner">
       <div className="ds-reference">
-        <header className="ds-hero"><h1>DOCKET SCANNER</h1></header>
         <div className="ds-grid">
         <section className="ds-card ds-control">
           <h2>Scanner Control</h2>
