@@ -1450,3 +1450,15 @@ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-
     -webkit-text-fill-color:#fff!important;
   }
 }
+
+/* Show Correct Data's existing amber hover fill in its default state. */
+@media screen {
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities button.order-detail-correct:not(:disabled),
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities button.order-detail-correct:not(:disabled):hover {
+    background:#f59e0b!important;
+    background-image:none!important;
+    border-color:#f59e0b!important;
+    color:#111!important;
+    -webkit-text-fill-color:#111!important;
+  }
+}
