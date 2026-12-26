@@ -32,3 +32,70 @@
 .new-installation-error{margin:0 15px 10px;padding:8px 10px;border:1px solid #a33;border-radius:5px;color:#fca5a5;font-size:12px}
 @media(max-width:950px){.new-installation-invoice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.new-installation-header{flex-wrap:wrap}.new-installation-type-tabs{width:100%;justify-content:flex-end}.new-installation-invoice-grid,.new-installation-parts-grid{grid-template-columns:1fr}.new-installation-footer{flex-wrap:wrap}.new-installation-footer>div{margin-left:auto}}
+
+
+/* Light theme: preserve the existing form layout and dark-pro presentation. */
+.pc-app:not([data-theme="dark-pro"]) .new-installation-reference {
+  background:#f8fafc;color:#263746;border-color:#d6dfe8;
+}
+.pc-app:not([data-theme="dark-pro"]) .new-installation-header {
+  border-bottom-color:#cbd5e1;
+  background:linear-gradient(90deg,rgba(255,255,255,.88),rgba(255,255,255,.86)),
+    url('/WhatsApp Image 2026-12-18 at 13.10.31.jpeg') center/cover,#f8fafc;
+}
+.pc-app:not([data-theme="dark-pro"]) .new-installation-header h1 {
+  color:#20384c;-webkit-text-fill-color:#20384c;
+}
+.pc-app:not([data-theme="dark-pro"]) .new-installation-type-tabs button:not(.active) {
+  background:#fff;border-color:#cbd5e1;color:#334155;
+}
+.pc-app:not([data-theme="dark-pro"]) .new-installation-type-tabs button.active {
+  background:#d7f6f8;border-color:#55aeb6;color:#075365;
+}
+.pc-app:not([data-theme="dark-pro"]) .new-installation-panel {
+  background:#fff;border-color:#d8e0e8;
+}
+.pc-app:not([data-theme="dark-pro"]) .new-installation-invoice-grid label,
+.pc-app:not([data-theme="dark-pro"]) .new-installation-parts-grid label {
+  color:#334155;
+}
+.pc-app:not([data-theme="dark-pro"]) .new-installation-invoice-grid input,
+.pc-app:not([data-theme="dark-pro"]) .new-installation-invoice-grid select,
+.pc-app:not([data-theme="dark-pro"]) .new-installation-parts-grid input {
+  background:#fff;color:#1f2937;-webkit-text-fill-color:#1f2937;
+  border-color:#cbd5e1;opacity:1;
+}
+.pc-app:not([data-theme="dark-pro"]) .new-installation-invoice-grid input::placeholder,
+.pc-app:not([data-theme="dark-pro"]) .new-installation-parts-grid input::placeholder {
+  color:#94a3b8;-webkit-text-fill-color:#94a3b8;
+}
+.pc-app:not([data-theme="dark-pro"]) .new-installation-invoice-grid input:read-only,
+.pc-app:not([data-theme="dark-pro"]) .new-installation-invoice-grid input:disabled,
+.pc-app:not([data-theme="dark-pro"]) .new-installation-parts-grid input:read-only {
+  background:#f1f5f9;color:#334155;-webkit-text-fill-color:#334155;
+}
+.pc-app:not([data-theme="dark-pro"]) .new-installation-invoice-grid input:focus,
+.pc-app:not([data-theme="dark-pro"]) .new-installation-invoice-grid select:focus,
+.pc-app:not([data-theme="dark-pro"]) .new-installation-parts-grid input:focus {
+  border-color:#eab308;box-shadow:0 0 0 1px #eab308;
+}
+.pc-app:not([data-theme="dark-pro"]) .new-installation-parts-grid,
+.pc-app:not([data-theme="dark-pro"]) .new-installation-footer {
+  border-top-color:#e2e8f0;
+}
+.pc-app:not([data-theme="dark-pro"]) .new-installation-part-search svg {
+  color:#64748b;
+}
+.pc-app:not([data-theme="dark-pro"]) .new-installation-cancel {
+  background:#fff;color:#334155;border-color:#cbd5e1;
+}
+.pc-app:not([data-theme="dark-pro"]) .new-installation-import-tools button,
+.pc-app:not([data-theme="dark-pro"]) .new-installation-import-tools label {
+  background:#fff;color:#334155;border-color:#cbd5e1;
+}
+.pc-app:not([data-theme="dark-pro"]) .new-installation-notice {
+  background:#fffbeb;color:#92400e;border-color:#fcd34d;
+}
+.pc-app:not([data-theme="dark-pro"]) .new-installation-error {
+  background:#fef2f2;color:#b91c1c;border-color:#fecaca;
+}
