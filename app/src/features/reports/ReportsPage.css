@@ -439,3 +439,53 @@ html body #root .pc-app:not([data-theme="dark-pro"]) .reports-reference-layout .
  }
 }
 }
+
+/* Reports export: glossy water-green pill matching the supplied reference.
+   Keep the existing export dropdown and click behavior unchanged. */
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Reports & Analytics"] > .pc-page-heading .reports-export-water-button {
+  position:relative!important;isolation:isolate;overflow:hidden;
+  min-height:34px;border-radius:999px!important;
+  border:1px solid #047a67!important;
+  background:linear-gradient(180deg,#d6fff0 0%,#63f0c0 12%,#17c995 39%,#009c76 53%,#007e62 78%,#00664f 100%)!important;
+  box-shadow:inset 0 2px 1px #ffffffdc,inset 0 -3px 5px #003e3180,0 2px 4px #003e3240,0 0 0 1px #ffffff80!important;
+  color:#fff!important;text-shadow:0 1px 2px #004a39!important;
+  transition:filter .18s ease,transform .18s ease,box-shadow .18s ease;
+}
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Reports & Analytics"] > .pc-page-heading .reports-export-water-button::before {
+  content:"";position:absolute;pointer-events:none;inset:2px 5px auto;
+  height:43%;border-radius:999px 999px 60% 60%;
+  background:linear-gradient(180deg,#ffffffa8,#ffffff10);z-index:-1;
+}
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Reports & Analytics"] > .pc-page-heading .reports-export-water-button :is(span,svg) {
+  color:#fff!important;stroke:#fff!important;position:relative;
+}
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Reports & Analytics"] > .pc-page-heading .reports-export-water-button:hover:not(:disabled) {
+  filter:brightness(1.08);transform:translateY(-1px);
+}
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Reports & Analytics"] > .pc-page-heading .reports-export-water-button:active:not(:disabled) {
+  transform:translateY(1px);filter:brightness(.96);
+}
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Reports & Analytics"] > .pc-page-heading .reports-export-water-button:focus-visible {
+  outline:2px solid #00b98e!important;outline-offset:3px!important;
+}
+@media(prefers-reduced-motion:reduce) {
+  html body #root .pc-app[data-theme] .reports-export-water-button {transition:none!important}
+}
+
+/* Two remaining report KPI tiles share the entire available row. */
+html body #root .pc-app[data-theme] .reports-reference-layout .reports-kpis {
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+}
+@media(max-width:400px) {
+  html body #root .pc-app[data-theme] .reports-reference-layout .reports-kpis {
+    grid-template-columns:1fr!important;
+  }
+}
+
+/* Compact inline header totals, immediately before the Export Report action. */
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Reports & Analytics"] > .pc-page-heading .reports-header-counts {gap:12px;}
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Reports & Analytics"] > .pc-page-heading .reports-header-count {display:flex;align-items:center;gap:5px;white-space:nowrap;padding:5px 10px;border:1px solid #d9dee7;border-radius:8px;background:#ffffffdf;color:#334155;font-size:11px;}
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Reports & Analytics"] > .pc-page-heading .reports-header-count strong {font-size:14px;font-weight:800;color:#0f766e;font-variant-numeric:tabular-nums;}
+html body #root .pc-app[data-theme="dark-pro"] .pc-page-card[data-page-title="Reports & Analytics"] > .pc-page-heading .reports-header-count {background:#171c24;color:#e5e7eb;border-color:#475569;}
+html body #root .pc-app[data-theme="dark-pro"] .pc-page-card[data-page-title="Reports & Analytics"] > .pc-page-heading .reports-header-count strong {color:#5eead4;}
+@media(max-width:700px){html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Reports & Analytics"] > .pc-page-heading .reports-header-counts{flex-wrap:wrap;}}

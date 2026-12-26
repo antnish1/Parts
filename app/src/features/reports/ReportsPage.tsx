@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import './ReportsPage.css';
 import { useQuery } from '@tanstack/react-query';
-import { Building2, ChevronDown, Download, FileSpreadsheet, FileText, Filter, Layers3, Package } from 'lucide-react';
+import { ChevronDown, Download, FileSpreadsheet, FileText } from 'lucide-react';
 import { PageCard } from '../../components/ui/PageCard';
 import { PageSkeleton } from '../../components/ui/PageSkeleton';
 import { getOrderList } from '../../services/orderList.service';
@@ -49,17 +49,10 @@ export function ReportsPage() {
   const filteredOrders = useMemo(() => orders.filter((order) => (branchFilter === 'all' || order.branch === branchFilter) && (statusFilter === 'all' || order.status === statusFilter)), [orders, branchFilter, statusFilter]);
   const branchRows = useMemo(() => summarizeByBranch(filteredOrders), [filteredOrders]);
   const statusRows = useMemo(() => summarizeByStatus(filteredOrders), [filteredOrders]);
-  const activeFilters = branchFilter !== 'all' || statusFilter !== 'all';
   const [orderDetail, setOrderDetail] = useState<"all" | "filtered" | null>(null);
-  const kpis = [
-    { onClick: () => { setBranchFilter("all"); setStatusFilter("all"); setOrderDetail("all"); }, label: 'Total orders', value: orders.length, Icon: Package, color: '#173c70', background: '#eff6ff' },
-    { onClick: () => setOrderDetail("filtered"), label: 'Filtered orders', value: filteredOrders.length, Icon: Filter, color: '#b45309', background: '#fffbeb' },
-    { onClick: () => { setOrderDetail(null); document.querySelector<HTMLSelectElement>('select[aria-label="All Branches"]')?.focus(); }, label: 'Branches', value: branchRows.length, Icon: Building2, color: '#0f766e', background: '#f0fdfa' },
-    { onClick: () => { setOrderDetail(null); document.querySelector<HTMLSelectElement>('select[aria-label="All Statuses"]')?.focus(); }, label: 'Statuses', value: statusRows.length, Icon: Layers3, color: '#6d28d9', background: '#f5f3ff' },
-  ];
-  return <PageCard eyebrow="" title="Reports & Analytics" description="Order volume and branch performance tracking" headerAction={<div className="flex items-center gap-2">
+  return <PageCard eyebrow="" title="Reports & Analytics" description="Order volume and branch performance tracking" headerAction={<div className="flex items-center gap-3 flex-wrap justify-end"><div className="reports-header-counts flex items-center gap-3"><div className="reports-header-count"><span>Total Orders</span><strong>{compactNumber(orders.length)}</strong></div><div className="reports-header-count"><span>Filtered Orders</span><strong>{compactNumber(filteredOrders.length)}</strong></div></div>
           <div className="relative">
-            <button type="button" aria-expanded={exportOpen} onClick={() => setExportOpen(!exportOpen)} disabled={!filteredOrders.length} className="inline-flex items-center gap-1.5 rounded-lg bg-[#1765c1] px-3 py-2 text-[11px] font-semibold !text-white hover:bg-[#24558e] disabled:opacity-40"><Download className="h-3.5 w-3.5" style={{ color: "#fff" }} /> <span style={{ color: "#fff" }}>Export Report</span> <ChevronDown className="h-3 w-3" style={{ color: "#fff" }} /></button>
+            <button type="button" aria-expanded={exportOpen} onClick={() => setExportOpen(!exportOpen)} disabled={!filteredOrders.length} className="reports-export-water-button inline-flex items-center gap-1.5 px-3 py-2 text-[11px] font-semibold disabled:opacity-40"><Download className="h-3.5 w-3.5" style={{ color: "#fff" }} /> <span style={{ color: "#fff" }}>Export Report</span> </button>
             {exportOpen && <div className="absolute right-0 top-full z-20 mt-1 w-36 rounded-lg border border-slate-200 bg-white p-1 shadow-lg">
               <button type="button" onClick={() => { downloadOrdersCsv(filteredOrders); setExportOpen(false); }} className="flex w-full items-center gap-2 rounded-md px-2 py-2 text-left text-xs hover:bg-slate-50"><FileText className="h-4 w-4 text-slate-500" /> CSV</button>
               <button type="button" onClick={() => { downloadOrdersExcel(filteredOrders, 'filtered-orders'); setExportOpen(false); }} className="flex w-full items-center gap-2 rounded-md px-2 py-2 text-left text-xs hover:bg-slate-50"><FileSpreadsheet className="h-4 w-4 text-emerald-600" /> Excel</button>
@@ -67,7 +60,7 @@ export function ReportsPage() {
           </div>
         </div>}>
     <div className="reports-dashboard reports-reference-layout">
-      <div className="reports-kpis">{kpis.map(({ label, value, onClick }) => <button type="button" onClick={onClick} key={label} className="reports-kpi"><span className="reports-kpi-copy"><span className="reports-kpi-label">{label}:</span><span className="reports-kpi-number">{compactNumber(value)}</span></span></button>)}</div>
+      
       {orderDetail && <div className="flex items-center justify-between rounded-lg border border-blue-200 bg-blue-50 p-2 text-xs text-slate-800"><span>{orderDetail === "all" ? "Total orders" : "Filtered orders"}: {compactNumber(orderDetail === "all" ? orders.length : filteredOrders.length)} · Use Export to download these records.</span><button type="button" onClick={() => setOrderDetail(null)} className="rounded-md px-2 py-1 text-blue-700">Close</button></div>}
       {isLoading ? <PageSkeleton variant="dashboard" /> : isError ? <p role="alert" className="rounded-lg border border-rose-200 bg-rose-50 p-3 text-xs text-rose-700">Unable to load reports. Please retry.</p> : <div className="reports-panels">
         <SummaryPanel title="Branch Performance" options={branches} allLabel="All Branches" rows={branchRows} total={filteredOrders.length} active={branchFilter} onSelect={setBranchFilter} accent="#2563eb" />
