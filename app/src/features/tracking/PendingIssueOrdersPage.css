@@ -233,3 +233,53 @@ html body #root .pc-app:not([data-theme="dark-pro"]) [data-page-title="Pending I
 html body #root .pc-app:not([data-theme="dark-pro"]) [data-page-title="Pending Issue Orders"] .pending-issue-page-header label svg {
   color:#64748b!important;
 }
+
+
+/* Pending Issue: let the page end just below the in-table pagination.
+   Scope to this page so other full-height tables are not affected. */
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] {
+  height:auto!important;
+  min-height:0!important;
+  flex:0 0 auto!important;
+  padding-bottom:10px!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] > .pc-page-body {
+  height:auto!important;
+  min-height:0!important;
+  flex:0 0 auto!important;
+  padding-bottom:0!important;
+  margin-bottom:0!important;
+}
+html body #root .pc-app .pc-content [data-page-title="Pending Issue Orders"] [data-testid="unified-issue-table"] {
+  flex:0 0 auto!important;
+  margin-bottom:0!important;
+}
+html body #root .pc-app .pc-content [data-page-title="Pending Issue Orders"] [data-pending-issue-pagination] {
+  margin-top:0!important;
+}
+/* White search control in light mode, including its label wrapper;
+   retain one yellow outer border and no inner focus ring. */
+html body #root .pc-app:not([data-theme="dark-pro"]) [data-page-title="Pending Issue Orders"] .pending-issue-page-header label {
+  background:#fff!important;
+  border:1px solid #eab308!important;
+  border-radius:7px!important;
+  box-shadow:none!important;
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) [data-page-title="Pending Issue Orders"] .pending-issue-page-header label:focus-within {
+  border-color:#ca8a04!important;
+  box-shadow:0 0 0 1px #eab308!important;
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) [data-page-title="Pending Issue Orders"] .pending-issue-page-header label input,
+html body #root .pc-app:not([data-theme="dark-pro"]) [data-page-title="Pending Issue Orders"] .pending-issue-page-header label input:focus {
+  background:#fff!important;
+  background-image:none!important;
+  color:#1f2937!important;
+  -webkit-text-fill-color:#1f2937!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) [data-page-title="Pending Issue Orders"] .pending-issue-page-header label input::placeholder {
+  color:#94a3b8!important;
+  -webkit-text-fill-color:#94a3b8!important;
+}
