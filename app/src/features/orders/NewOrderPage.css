@@ -1230,3 +1230,54 @@ html body #root .pc-app[data-theme][data-theme] .pc-content section.pc-page-card
 html body #root .pc-app[data-theme][data-theme] .pc-content section.pc-page-card[data-page-title="New Order"] form.new-order-form .new-order-comment-label {
   font-weight:700 !important;
 }
+
+
+/* New Order only: glossy teal pill matching the requested raised 3D reference.
+   Override legacy yellow hexagon and dark-mode yellow styles without touching submit logic. */
+html body #root .pc-app[data-theme="light-pro"] [data-page-title="New Order"] form.new-order-form .new-order-industrial-submit,
+html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form .new-order-industrial-submit {
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:8px !important;
+  position:relative !important;
+  isolation:isolate;
+  min-height:42px !important;
+  padding:9px 22px !important;
+  clip-path:none !important;
+  border-radius:999px !important;
+  border:1px solid #00616c !important;
+  background:linear-gradient(180deg,#65e6e0 0%,#10b5b4 28%,#008d96 60%,#005c6b 100%) !important;
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+  text-shadow:0 1px 1px rgba(0,54,63,.35) !important;
+  box-shadow:inset 0 2px 1px rgba(255,255,255,.58),inset 0 -2px 2px rgba(0,46,55,.3),0 3px 0 #004d58,0 5px 10px rgba(0,76,86,.24) !important;
+  font-weight:750 !important;
+  transition:filter .16s ease,transform .16s ease,box-shadow .16s ease !important;
+}
+html body #root .pc-app[data-theme="light-pro"] [data-page-title="New Order"] form.new-order-form .new-order-industrial-submit::before,
+html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form .new-order-industrial-submit::before {
+  content:none !important;
+  display:none !important;
+}
+html body #root .pc-app[data-theme="light-pro"] [data-page-title="New Order"] form.new-order-form .new-order-industrial-submit:hover:not(:disabled),
+html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form .new-order-industrial-submit:hover:not(:disabled) {
+  filter:brightness(1.09) !important;
+  transform:translateY(-1px) !important;
+}
+html body #root .pc-app[data-theme="light-pro"] [data-page-title="New Order"] form.new-order-form .new-order-industrial-submit:active:not(:disabled),
+html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form .new-order-industrial-submit:active:not(:disabled) {
+  transform:translateY(2px) !important;
+  box-shadow:inset 0 2px 5px rgba(0,49,58,.4),0 1px 0 #004d58 !important;
+}
+html body #root .pc-app[data-theme="light-pro"] [data-page-title="New Order"] form.new-order-form .new-order-industrial-submit:disabled,
+html body #root .pc-app[data-theme="dark-pro"] [data-page-title="New Order"] form.new-order-form .new-order-industrial-submit:disabled {
+  opacity:.58 !important;
+  cursor:not-allowed !important;
+  filter:saturate(.65) !important;
+  transform:none !important;
+}
+html body #root .pc-app[data-theme] [data-page-title="New Order"] form.new-order-form .new-order-industrial-submit svg {
+  color:#fff !important;
+  stroke:#fff !important;
+}
