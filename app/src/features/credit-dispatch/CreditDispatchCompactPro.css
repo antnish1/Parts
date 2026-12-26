@@ -686,3 +686,39 @@ html body #root .pc-app .cd-pro[data-cd-theme="tracker"] .cd-pro-hero .cd-pro-he
   outline:2px solid #ffd000;
   outline-offset:2px;
 }
+
+
+/* Credit Dispatch: white branch/sort dropdowns only in light theme.
+   Keep the existing controls and remove the nested focus border. */
+html body #root .pc-app[data-theme="light-pro"] .cd-pro[data-cd-theme="tracker"] .cd-pro-hero .cd-pro-header-filters > .cd-pro-filter-select {
+  background:#fff!important;
+  color:#1f2937!important;
+  border:1px solid #cbd5e1!important;
+  box-shadow:none!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .cd-pro[data-cd-theme="tracker"] .cd-pro-hero .cd-pro-header-filters > .cd-pro-filter-select > svg {
+  color:#475569!important;
+  stroke:#475569!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .cd-pro[data-cd-theme="tracker"] .cd-pro-hero .cd-pro-header-filters .cd-pro-filter-select select {
+  background:transparent!important;
+  color:#1f2937!important;
+  -webkit-text-fill-color:#1f2937!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  color-scheme:light;
+}
+html body #root .pc-app[data-theme="light-pro"] .cd-pro[data-cd-theme="tracker"] .cd-pro-hero .cd-pro-header-filters .cd-pro-filter-select select option {
+  background:#fff;
+  color:#1f2937;
+}
+html body #root .pc-app[data-theme="light-pro"] .cd-pro[data-cd-theme="tracker"] .cd-pro-hero .cd-pro-header-filters > .cd-pro-filter-select:hover {
+  background:#e6f5f3!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .cd-pro[data-cd-theme="tracker"] .cd-pro-hero .cd-pro-header-filters > .cd-pro-filter-select:focus-within {
+  background:#fff!important;
+  border-color:#008d83!important;
+  outline:0!important;
+  box-shadow:0 0 0 1px rgba(0,141,131,.18)!important;
+}
