@@ -183,10 +183,20 @@
     padding-right:4px;
   }
   html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-activity-record {
-    box-sizing:border-box;min-height:64px;max-height:64px;overflow:hidden;
-    display:flex;flex-direction:column;justify-content:center;
+    box-sizing:border-box;min-height:0;max-height:none;overflow:visible;
+    display:grid!important;grid-template-columns:140px minmax(0,1fr) max-content!important;
+    align-items:center;justify-content:normal;column-gap:8px!important;
+    padding:7px 8px!important;
   }
   html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-activity-record p {
     overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+}
+
+/* On narrow screens, keep the timestamp beside the title and let notes wrap below. */
+@media screen and (max-width:750px) {
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-activity-record {
+    grid-template-columns:minmax(0,1fr) auto!important;
+    row-gap:4px!important;
   }
 }
