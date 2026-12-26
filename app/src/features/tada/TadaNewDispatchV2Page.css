@@ -17,3 +17,17 @@
 .tada-glossy-button:disabled{transform:none}
 @media(max-width:850px){.tada-svr-entry-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tada-svr-range,.tada-svr-machine,.tada-svr-customer{grid-column:auto}}
 @media(max-width:480px){.tada-svr-entry-grid{grid-template-columns:1fr}.tada-date-range-popover{grid-template-columns:1fr}.tada-date-range-done{grid-column:1}}
+
+/* Compact finalize heading and dedicated footer actions. */
+.tada-finalize-header,.tada-finalize-heading,.tada-finalize-counts{display:flex;align-items:center;gap:8px;min-width:0}
+.tada-finalize-header{justify-content:space-between;flex-wrap:wrap}
+.tada-finalize-heading{flex-wrap:wrap}
+.tada-finalize-counts{margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+.tada-finalize-badge{display:inline-flex;align-items:center;justify-content:center;min-height:23px;max-width:240px;padding:3px 10px;border-radius:999px;color:#fff!important;font-size:11px;font-weight:800;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tada-finalize-office{background:#b69b72!important}
+.tada-finalize-count{background:#089bc1!important}
+.tada-finalize-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;padding:10px 12px;border:1px solid #dbe3ec;border-radius:10px;background:#fff}
+.tada-finalize-actions .tada-glossy-button{box-sizing:border-box!important;display:inline-flex!important;align-items:center;justify-content:center;gap:5px!important;width:auto!important;min-width:0!important;height:32px!important;min-height:32px!important;padding:0 12px!important;font-size:12px!important;font-weight:800!important;border-radius:8px!important}
+.tada-finalize-actions .tada-glossy-cancel{background:#dc2626!important;background-image:linear-gradient(180deg,#f04444,#dc2626)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border-color:#b91c1c!important}
+.tada-finalize-actions .tada-glossy-submit{background:#008c95!important;background-image:linear-gradient(180deg,#19b7b9,#008c95)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border-color:#00757d!important}
+@media(max-width:480px){.tada-finalize-counts{margin-left:0;justify-content:flex-start}.tada-finalize-badge{max-width:190px}}
