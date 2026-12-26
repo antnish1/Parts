@@ -427,3 +427,16 @@ html body #root .pc-app .pc-header-water-controls .pc-water-btn {
 html body #root .pc-app .pc-header-water-controls :is(.pc-water-light,.pc-water-dark,.pc-water-bell,.pc-water-profile) {width:29px!important;}
 html body #root .pc-app .pc-header-water-controls .pc-water-fullscreen {padding:0 8px!important;gap:5px!important;font-size:10.5px!important;}
 html body #root .pc-app .pc-header-water-controls .pc-water-btn > svg {width:14px!important;height:14px!important;}
+
+
+/* Reference: selected breadcrumb uses pale aqua water-glass, not solid teal. */
+html body #root .pc-app .pc-water-breadcrumb .pc-water-crumb-current {
+  border:1px solid #15979c!important;
+  background:linear-gradient(180deg,#faffff 0%,#edfafa 27%,#e4f5f4 68%,#d8eeec 100%)!important;
+  box-shadow:inset 0 2px 1px #fff,inset 0 -2px 2px #b4dedb,0 2px 0 #269ca0,0 3px 6px #087e8338!important;
+  color:#08777c!important;
+  -webkit-text-fill-color:#08777c!important;
+}
+html body #root .pc-app .pc-water-breadcrumb .pc-water-crumb-current::before {
+  background:linear-gradient(180deg,#ffffffed,#ffffff00)!important;
+}
