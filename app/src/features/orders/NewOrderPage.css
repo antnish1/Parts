@@ -1395,7 +1395,7 @@ html body #root .pc-app[data-theme="light-pro"] .pc-content section.pc-page-card
   overflow:hidden!important;
   min-height:76px;
   background:linear-gradient(90deg,#ffffff 0%,rgba(255,255,255,.97) 26%,rgba(255,255,255,.72) 49%,rgba(255,255,255,.04) 80%),
-    url("/JCV.jpeg") right center / cover no-repeat!important;
+    url("/JCV.jpeg") right center / auto 150% no-repeat!important;
 }
 html body #root .pc-app[data-theme="light-pro"] .pc-content section.pc-page-card[data-page-title="New Order"] > header.pc-page-heading .pc-page-title {
   color:#10263a!important;
