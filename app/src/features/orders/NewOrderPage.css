@@ -1403,3 +1403,20 @@ html body #root .pc-app[data-theme="light-pro"] .pc-content section.pc-page-card
   position:relative;
   z-index:1;
 }
+
+/* New Order: compact the four primary actions without changing glossy palettes. */
+html body #root .pc-app[data-theme] [data-page-title="New Order"] form.new-order-form .new-order-builder-head :is(.new-order-secondary.new-order-pulse-upload,.new-order-primary.new-order-pulse),
+html body #root .pc-app[data-theme] [data-page-title="New Order"] form.new-order-form .new-order-footer-actions :is(button,.new-order-cancel) {
+  min-height:34px!important;
+  height:34px!important;
+  padding:5px 13px!important;
+  font-size:12px!important;
+  line-height:18px!important;
+  gap:6px!important;
+  white-space:nowrap;
+}
+html body #root .pc-app[data-theme] [data-page-title="New Order"] form.new-order-form .new-order-builder-head :is(.new-order-secondary.new-order-pulse-upload,.new-order-primary.new-order-pulse) svg,
+html body #root .pc-app[data-theme] [data-page-title="New Order"] form.new-order-form .new-order-footer-actions button svg {
+  width:14px!important;
+  height:14px!important;
+}
