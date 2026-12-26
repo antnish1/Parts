@@ -57,11 +57,11 @@ export function PortalHeader({ crumbs, name, role, branch, alerts, onSignOut, th
   }
   const initial = (name.trim().charAt(0) || 'U').toUpperCase();
   return <div ref={rootRef} className="relative flex w-full min-w-0 items-center justify-between gap-2">
-    <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-1.5 overflow-hidden text-xs font-semibold text-slate-500 sm:gap-2">
-      <Link to="/" className="flex shrink-0 items-center gap-1.5 hover:text-[#173c70]" aria-label="Home"><Home className="h-4 w-4" /><span className="hidden sm:inline">Home</span></Link>
+    <nav aria-label="Breadcrumb" className="pc-water-breadcrumb flex min-w-0 items-center gap-1.5 overflow-hidden text-xs font-semibold text-slate-500 sm:gap-2">
+      <Link to="/" className="pc-water-crumb pc-water-crumb-link flex shrink-0 items-center gap-1.5 hover:text-[#173c70]" aria-label="Home"><Home className="h-4 w-4" /><span className="hidden sm:inline">Home</span></Link>
       {crumbs.map((crumb, index) => <span key={index} className="flex min-w-0 items-center gap-1.5 sm:gap-2">
         <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-400" />
-        {crumb.to ? <Link to={crumb.to} className="truncate hover:text-[#173c70]">{crumb.label}</Link> : <span aria-current="page" className="truncate font-bold text-[#173c70]">{crumb.label}</span>}
+        {crumb.to ? <Link to={crumb.to} className="pc-water-crumb pc-water-crumb-link truncate hover:text-[#173c70]">{crumb.label}</Link> : <span aria-current="page" className="pc-water-crumb pc-water-crumb-current truncate font-bold text-[#173c70]">{crumb.label}</span>}
       </span>)}
     </nav>
     <div className="pc-header-water-controls flex shrink-0 items-center gap-2">

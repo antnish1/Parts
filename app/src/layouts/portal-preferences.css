@@ -326,3 +326,81 @@ html body #root .pc-app .pc-header-water-controls .pc-water-btn > svg {
 html body #root .pc-app .pc-header-water-controls .pc-water-btn::before {
   height:40%;
 }
+
+/* Compact reference-style glossy water breadcrumbs; preserve routing and truncation. */
+html body #root .pc-app .pc-water-breadcrumb {
+  gap:5px!important;
+  min-height:31px;
+  align-items:center;
+}
+html body #root .pc-app .pc-water-breadcrumb > span {
+  gap:5px!important;
+  min-width:0;
+}
+html body #root .pc-app .pc-water-breadcrumb .pc-water-crumb {
+  position:relative;
+  isolation:isolate;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  min-width:0;
+  max-width:clamp(85px,18vw,230px);
+  height:29px;
+  padding:0 10px;
+  border:1px solid #c6dbe2;
+  border-radius:10px;
+  background:linear-gradient(180deg,#fff 0%,#f7fbfd 35%,#e7f1f6 78%,#d7e7ef 100%);
+  box-shadow:inset 0 2px 1px #fff,inset 0 -2px 2px #c3d7e2,0 2px 0 #b3cedb,0 3px 6px #1e54602b;
+  color:#1681bc!important;
+  -webkit-text-fill-color:#1681bc!important;
+  font-size:11px!important;
+  font-weight:700!important;
+  text-decoration:none!important;
+  white-space:nowrap;
+}
+html body #root .pc-app .pc-water-breadcrumb .pc-water-crumb::before {
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  inset:2px 4px auto;
+  height:39%;
+  border-radius:8px 8px 55% 55%;
+  background:linear-gradient(180deg,#ffffffdc,#ffffff00);
+}
+html body #root .pc-app .pc-water-breadcrumb .pc-water-crumb > svg,
+html body #root .pc-app .pc-water-breadcrumb .pc-water-crumb > span {
+  position:relative;
+  z-index:1;
+}
+html body #root .pc-app .pc-water-breadcrumb .pc-water-crumb > svg {
+  width:14px!important;
+  height:14px!important;
+}
+html body #root .pc-app .pc-water-breadcrumb .pc-water-crumb-current {
+  max-width:clamp(105px,22vw,260px);
+  border-color:#007e83!important;
+  background:linear-gradient(180deg,#a1f6ee 0%,#31d0cb 18%,#00aaa9 52%,#007c87 100%)!important;
+  box-shadow:inset 0 2px 1px #d6fffb,inset 0 -2px 3px #005b67,0 2px 0 #006b74,0 4px 8px #006d7955!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+html body #root .pc-app .pc-water-breadcrumb .pc-water-crumb-link:hover {
+  filter:brightness(1.035);
+  transform:translateY(-1px);
+}
+html body #root .pc-app .pc-water-breadcrumb .pc-water-crumb-link:active {
+  transform:translateY(1px);
+}
+html body #root .pc-app .pc-water-breadcrumb .pc-water-crumb-link:focus-visible {
+  outline:2px solid #009da9;
+  outline-offset:3px;
+}
+html body #root .pc-app .pc-water-breadcrumb .pc-water-crumb-link {transition:transform .15s ease,filter .15s ease;}
+@media(max-width:640px) {
+  html body #root .pc-app .pc-water-breadcrumb .pc-water-crumb {padding:0 7px;max-width:90px;font-size:10px!important;}
+  html body #root .pc-app .pc-water-breadcrumb .pc-water-crumb-current {max-width:125px;}
+}
+@media(prefers-reduced-motion:reduce) {
+  html body #root .pc-app .pc-water-breadcrumb .pc-water-crumb-link {transition:none;}
+}
