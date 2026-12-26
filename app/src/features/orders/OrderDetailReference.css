@@ -1151,3 +1151,26 @@ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-
     color:#fff!important;-webkit-text-fill-color:#fff!important;
   }
 }
+
+/* Light theme: readable header action labels/icons on icy-blue default fills.
+   Hover colours follow the existing accent-based rules; no background/border changes. */
+@media screen {
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities button:not(:hover):not(:active) {
+    color:#20384c!important;
+    -webkit-text-fill-color:#20384c!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities button:not(:hover):not(:active) svg {
+    color:#20384c!important;
+    stroke:currentColor;
+  }
+  /* Match existing hover text conventions: dark on bright accents, white on dark accents. */
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities button:hover:not(:disabled) {
+    color:#111!important;-webkit-text-fill-color:#111!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities :is(.order-detail-process,.order-detail-download,.order-detail-back,.order-detail-reject):hover:not(:disabled) {
+    color:#fff!important;-webkit-text-fill-color:#fff!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities button:hover:not(:disabled) svg {
+    color:inherit!important;stroke:currentColor;
+  }
+}
