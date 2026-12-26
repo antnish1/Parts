@@ -524,10 +524,10 @@ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-
   box-shadow:none!important;
 }
 html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-grid > .order-detail-summary-field:not(:nth-child(5n)) {
-  border-right:1px solid #494949!important;
+  border-right:0!important;
 }
 html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-grid > .order-detail-summary-field:nth-child(-n+5) {
-  border-bottom:1px solid #494949!important;
+  border-bottom:0!important;
 }
 @media(max-width:1050px) {
   html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-grid {
@@ -535,10 +535,10 @@ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-
   }
   html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-grid > .order-detail-summary-field {
     border-right:0!important;
-    border-bottom:1px solid #494949!important;
+    border-bottom:0!important;
   }
   html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-grid > .order-detail-summary-field:not(:nth-child(3n)) {
-    border-right:1px solid #494949!important;
+    border-right:0!important;
   }
   html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-grid > .order-detail-summary-field:nth-last-child(-n+1) {
     border-bottom:0!important;
@@ -550,10 +550,10 @@ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-
   }
   html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-grid > .order-detail-summary-field {
     border-right:0!important;
-    border-bottom:1px solid #494949!important;
+    border-bottom:0!important;
   }
   html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-grid > .order-detail-summary-field:nth-child(odd) {
-    border-right:1px solid #494949!important;
+    border-right:0!important;
   }
   html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-grid > .order-detail-summary-field:nth-last-child(-n+2) {
     border-bottom:0!important;
