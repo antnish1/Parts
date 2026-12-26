@@ -571,12 +571,13 @@ html body #root .pc-app[data-theme="light-pro"] .pc-page-card[data-page-title="R
 }
 html body #root .pc-app[data-theme="light-pro"] .pc-page-card[data-page-title="Reports & Analytics"] > .pc-page-heading button.reports-export-water-button[aria-expanded] {
   box-sizing:border-box;
-  height:32px!important;
-  min-height:32px!important;
-  max-height:32px!important;
+  height:28px!important;
+  min-height:28px!important;
+  max-height:28px!important;
   width:max-content;
-  padding:0 10px!important;
-  gap:5px!important;
+  padding:0 8px!important;
+  gap:4px!important;
+  font-size:10px!important;
 }
 
 
@@ -586,4 +587,13 @@ html body #root .pc-app[data-theme="light-pro"] .pc-page-card[data-page-title="R
 html body #root .pc-app[data-theme="light-pro"] .pc-page-card[data-page-title="Reports & Analytics"] > .pc-page-heading .reports-header-count strong {
   color:#ffffff!important;
   -webkit-text-fill-color:#ffffff!important;
+}
+
+/* Keep the compact Export Report icon and label proportional in light theme. */
+html body #root .pc-app[data-theme="light-pro"] .pc-page-card[data-page-title="Reports & Analytics"] > .pc-page-heading button.reports-export-water-button[aria-expanded] svg {
+  width:12px!important;
+  height:12px!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .pc-page-card[data-page-title="Reports & Analytics"] > .pc-page-heading button.reports-export-water-button[aria-expanded] span {
+  font-size:10px!important;
 }
