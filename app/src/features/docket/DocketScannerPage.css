@@ -247,3 +247,10 @@
 @media(max-width:600px) {
   .pc-app[data-theme='dark-pro'] .ds-page .ds-reference .ds-grid { padding:10px; }
 }
+
+/* Let the existing docket artwork fill the complete hero instead of sitting at the right. */
+.pc-app[data-theme] [data-page-title="Docket Scanner"] .ds-reference .ds-hero {
+  background-size:cover!important;
+  background-position:center center!important;
+  background-repeat:no-repeat!important;
+}
