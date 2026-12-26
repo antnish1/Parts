@@ -1319,3 +1319,17 @@ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-
  }
 }
 }
+
+
+/* Prevent the decorative summary outline from painting over the details grid. */
+@media screen {
+  html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary > .order-detail-card-outline,
+  html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary > .order-detail-card-outline path {
+    fill:none!important;
+  }
+  html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-grid {
+    position:relative!important;
+    z-index:2!important;
+    visibility:visible!important;
+  }
+}
