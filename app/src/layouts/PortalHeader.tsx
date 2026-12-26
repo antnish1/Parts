@@ -64,21 +64,21 @@ export function PortalHeader({ crumbs, name, role, branch, alerts, onSignOut, th
         {crumb.to ? <Link to={crumb.to} className="truncate hover:text-[#173c70]">{crumb.label}</Link> : <span aria-current="page" className="truncate font-bold text-[#173c70]">{crumb.label}</span>}
       </span>)}
     </nav>
-    <div className="flex shrink-0 items-center gap-2">
+    <div className="pc-header-water-controls flex shrink-0 items-center gap-2">
       <div role="group" aria-label="Theme selection" className="flex shrink-0 items-center gap-1">
-        <button type="button" aria-label="Light theme" title="Light theme" aria-pressed={theme === 'light'} onClick={() => onThemeChange('light')} className={`inline-flex h-9 w-9 items-center justify-center rounded-lg border transition-colors ${theme === 'light' ? 'border-amber-400 bg-amber-100 text-amber-800 shadow-sm' : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-100'}`}>
+        <button type="button" aria-label="Light theme" title="Light theme" aria-pressed={theme === 'light'} onClick={() => onThemeChange('light')} className={`pc-water-btn pc-water-light inline-flex h-9 w-9 items-center justify-center rounded-lg border transition-colors ${theme === 'light' ? 'border-amber-400 bg-amber-100 text-amber-800 shadow-sm' : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-100'}`}>
           <Sun className="h-4 w-4" aria-hidden="true" />
         </button>
-        <button type="button" aria-label="Dark theme" title="Dark theme" aria-pressed={theme === 'dark'} onClick={() => onThemeChange('dark')} className={`inline-flex h-9 w-9 items-center justify-center rounded-lg border transition-colors ${theme === 'dark' ? 'border-slate-500 bg-slate-800 text-white shadow-sm' : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-100'}`}>
+        <button type="button" aria-label="Dark theme" title="Dark theme" aria-pressed={theme === 'dark'} onClick={() => onThemeChange('dark')} className={`pc-water-btn pc-water-dark inline-flex h-9 w-9 items-center justify-center rounded-lg border transition-colors ${theme === 'dark' ? 'border-slate-500 bg-slate-800 text-white shadow-sm' : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-100'}`}>
           <Moon className="h-4 w-4" aria-hidden="true" />
         </button>
       </div>
-      <button type="button" onClick={toggleFullscreen} className="hidden items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 sm:inline-flex" title={fullscreen ? 'Exit fullscreen' : 'Fullscreen'}>
+      <button type="button" onClick={toggleFullscreen} className="pc-water-btn pc-water-fullscreen hidden items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 sm:inline-flex" title={fullscreen ? 'Exit fullscreen' : 'Fullscreen'}>
         {fullscreen ? <Minimize className="h-3.5 w-3.5" /> : <Expand className="h-3.5 w-3.5" />}
         {fullscreen ? 'Exit fullscreen' : 'Fullscreen'}
       </button>
       <div className="relative">
-        <button type="button" aria-label="Notifications" aria-expanded={menu === 'notifications'} onClick={() => setMenu(menu === 'notifications' ? null : 'notifications')} className="relative rounded-lg p-2 text-slate-700 hover:bg-slate-100">
+        <button type="button" aria-label="Notifications" aria-expanded={menu === 'notifications'} onClick={() => setMenu(menu === 'notifications' ? null : 'notifications')} className="pc-water-btn pc-water-bell relative rounded-lg p-2 text-slate-700 hover:bg-slate-100">
           <Bell className="h-5 w-5" />{count > 0 && <span className="absolute right-1 top-1 h-2 w-2 rounded-full bg-rose-500" />}
         </button>
         {menu === 'notifications' && <div className="absolute right-0 top-full z-50 mt-3 w-[min(340px,calc(100vw-24px))] rounded-2xl border border-slate-200 bg-white p-3 text-slate-800 shadow-xl">
@@ -89,7 +89,7 @@ export function PortalHeader({ crumbs, name, role, branch, alerts, onSignOut, th
       </div>
       <div className="h-6 w-px bg-slate-200" />
       <div ref={profileMenuRef} className="relative">
-        <button type="button" aria-label="Open profile menu" aria-expanded={menu === 'profile'} onClick={() => { setShowDetails(false); setMenu((current) => current === 'profile' ? null : 'profile'); }} className="flex h-9 w-9 items-center justify-center rounded-full bg-[#facc15] text-sm font-bold text-[#111827] shadow-sm ring-2 ring-white">{initial}</button>
+        <button type="button" aria-label="Open profile menu" aria-expanded={menu === 'profile'} onClick={() => { setShowDetails(false); setMenu((current) => current === 'profile' ? null : 'profile'); }} className="pc-water-btn pc-water-profile flex h-9 w-9 items-center justify-center rounded-full bg-[#facc15] text-sm font-bold text-[#111827] shadow-sm ring-2 ring-white">{initial}</button>
         {menu === 'profile' && <div className="absolute right-0 top-full z-50 mt-3 w-[min(350px,calc(100vw-24px))] overflow-hidden rounded-2xl border border-slate-200 bg-white text-slate-800 shadow-xl">
           <div className="flex items-center gap-3 p-4"><div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#facc15] font-bold text-[#111827]">{initial}</div><div className="min-w-0"><p className="truncate text-sm font-bold">{name}</p><p className="truncate text-xs text-slate-500">{role} · {branch}</p><button type="button" className="mt-1 text-xs text-blue-600 hover:underline" onClick={() => setShowDetails(!showDetails)}>{showDetails ? 'Hide user details' : 'View user details'}</button></div></div>
           {showDetails && <div className="border-t border-slate-100 bg-slate-50 px-4 py-3 text-xs"><p><strong>Role:</strong> {role}</p><p className="mt-1"><strong>Office:</strong> {branch}</p></div>}
