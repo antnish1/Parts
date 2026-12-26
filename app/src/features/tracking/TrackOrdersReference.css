@@ -1554,3 +1554,66 @@ html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .tra
     flex-wrap:wrap !important;
   }
 }
+
+
+/* Track Orders light theme: override legacy unconditional black surfaces.
+   Dark theme remains unchanged. */
+html body #root .pc-app[data-theme="light-pro"] section[data-page-title="Track Orders"].pc-page-card,
+html body #root .pc-app[data-theme="light-pro"] section[data-page-title="Track Orders"] > .pc-page-body,
+html body #root .pc-app[data-theme="light-pro"] section[data-page-title="Track Orders"] .track-reference,
+html body #root .pc-app[data-theme="light-pro"] section[data-page-title="Track Orders"] .track-orders-table-frame,
+html body #root .pc-app[data-theme="light-pro"] section[data-page-title="Track Orders"] .track-orders-table-viewport {
+  background:#fff !important;
+  color:#17212f !important;
+}
+html body #root .pc-app[data-theme="light-pro"] section[data-page-title="Track Orders"] .track-orders-top-controls .track-orders-inline-search {
+  background:#fff !important;
+  color:#17212f !important;
+  caret-color:#17212f !important;
+}
+html body #root .pc-app[data-theme="light-pro"] section[data-page-title="Track Orders"] .track-orders-top-controls .track-orders-inline-search::placeholder {
+  color:#667085 !important;
+}
+html body #root .pc-app[data-theme="light-pro"] section[data-page-title="Track Orders"] .track-orders-table-viewport table thead {
+  background:#edf1f5 !important;
+  color:#263445 !important;
+}
+html body #root .pc-app[data-theme="light-pro"] section[data-page-title="Track Orders"] .track-orders-table-viewport table thead button,
+html body #root .pc-app[data-theme="light-pro"] section[data-page-title="Track Orders"] .track-orders-table-viewport table thead th {
+  color:#263445 !important;
+}
+html body #root .pc-app[data-theme="light-pro"] section[data-page-title="Track Orders"] .track-orders-table-viewport table tbody,
+html body #root .pc-app[data-theme="light-pro"] section[data-page-title="Track Orders"] .track-orders-table-viewport table tbody tr:nth-child(n),
+html body #root .pc-app[data-theme="light-pro"] section[data-page-title="Track Orders"] .track-orders-table-viewport table tbody tr:nth-child(n) > td {
+  background:#fff !important;
+  background-color:#fff !important;
+  color:#253244 !important;
+  border-color:#e1e5ea !important;
+}
+html body #root .pc-app[data-theme="light-pro"] section[data-page-title="Track Orders"] .track-orders-table-viewport table tbody tr:nth-child(n):hover,
+html body #root .pc-app[data-theme="light-pro"] section[data-page-title="Track Orders"] .track-orders-table-viewport table tbody tr:nth-child(n):hover > td {
+  background:#f3f7fb !important;
+  background-color:#f3f7fb !important;
+}
+html body #root .pc-app[data-theme="light-pro"] section[data-page-title="Track Orders"] .track-orders-table-viewport table tbody td .text-white {
+  color:#17212f !important;
+}
+html body #root .pc-app[data-theme="light-pro"] section[data-page-title="Track Orders"] .track-orders-table-viewport table tbody td .track-comment-count-badge,
+html body #root .pc-app[data-theme="light-pro"] section[data-page-title="Track Orders"] .track-orders-table-viewport table tbody td .track-comment-count-badge * {
+  color:#fff !important;
+}
+html body #root .pc-app[data-theme="light-pro"] section[data-page-title="Track Orders"] .track-orders-table-frame > .track-orders-pagination {
+  background:#fff !important;
+  color:#344054 !important;
+  border-top:1px solid #d5dbe3 !important;
+}
+html body #root .pc-app[data-theme="light-pro"] section[data-page-title="Track Orders"] .track-orders-table-frame > .track-orders-pagination button {
+  color:#1765a2 !important;
+}
+html body #root .pc-app[data-theme="light-pro"] section[data-page-title="Track Orders"] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card,
+html body #root .pc-app[data-theme="light-pro"] section[data-page-title="Track Orders"] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card:is(:hover,:focus,:active,:focus-visible) {
+  background:#fff !important;
+}
+html body #root .pc-app[data-theme="light-pro"] section[data-page-title="Track Orders"] .track-reference > div[aria-label="Order status cards"] {
+  background:#fff !important;
+}
