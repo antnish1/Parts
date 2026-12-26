@@ -1,5 +1,5 @@
-import { Tag } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { Tag, Trash2 } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useAuth } from '../../auth/useAuth';
 import {
@@ -75,6 +75,7 @@ function DuplicateRowCard({ row, selected, onSelect }: { row: ParsedPartPriceRow
 export function DealerPriceListUploadSection() {
   const { profile } = useAuth();
   const queryClient = useQueryClient();
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const canManage = profile?.role === 'admin' || profile?.role === 'developer' || profile?.role === 'manager' || profile?.role === 'director';
   const [month, setMonth] = useState('');
   const [file, setFile] = useState<File | null>(null);
@@ -238,13 +239,13 @@ export function DealerPriceListUploadSection() {
   return (
     <section className="rounded-lg border border-[#dbe4ee] bg-white p-3 shadow-sm lg:col-span-2">
       <div className="mb-2 flex flex-wrap items-start justify-between gap-2">
-        <div><p className="text-sm font-bold uppercase text-[#102b4c]"><Tag className="mr-1 inline h-4 w-4" />Dealer Price List</p><p className="mt-1 text-[11px] text-[#6D8196]">Preview and review dealer pricing.</p></div>
+        <div><p className="text-sm font-bold uppercase text-[#102b4c]"><Tag className="mr-1 inline h-4 w-4" />Dealer Price List</p></div>
         {currentPublished ? <span className="rounded-full border border-green-200 bg-green-50 px-2.5 py-1 text-[11px] font-black text-green-800">Last published: {currentPublished.priceListMonth} • {currentPublished.validRows.toLocaleString('en-IN')} parts</span> : null}
       </div>
 
       <div className="grid gap-2 md:grid-cols-[160px_1fr_auto]">
         <input type="month" className="rounded-md border border-[#cbd5e1] bg-white px-2.5 py-1.5 text-xs text-[#0f172a] outline-none focus:border-[#82C8E5]" value={month} onChange={(event) => setMonth(event.target.value)} disabled={inputLocked} />
-        <input type="file" accept=".xlsx,.xls" className="rounded-md border border-[#cbd5e1] bg-white px-2.5 py-1.5 text-xs text-[#0f172a] outline-none focus:border-[#82C8E5]" onChange={(event) => setFile(event.target.files?.[0] ?? null)} disabled={inputLocked} />
+        <div className="flex min-w-0 items-center gap-2"><input ref={fileInputRef} type="file" accept=".xlsx,.xls" className="min-w-0 flex-1 rounded-md border border-[#cbd5e1] bg-white px-2.5 py-1.5 text-xs text-[#0f172a] outline-none focus:border-[#82C8E5]" onChange={(event) => setFile(event.target.files?.[0] ?? null)} disabled={inputLocked} />{file && !inputLocked ? <button type="button" aria-label="Remove selected dealer price list file" title="Remove selected file" className="rounded-md border border-red-200 p-2 text-red-700 hover:bg-red-50" onClick={() => { setFile(null); if (fileInputRef.current) fileInputRef.current.value = ''; }}><Trash2 className="h-4 w-4" /></button> : null}</div>
         <button className="uploads-action rounded-md border border-[#a9c5e1] bg-[#eef6fd] px-4 py-1.5 text-xs font-semibold text-[#124780] hover:bg-[#dcecfb] disabled:opacity-40" disabled={!file || !month || inputLocked} onClick={() => void handlePreview()}>{step === 'reading' || step === 'staging' ? 'Preparing...' : 'Preview Price List'}</button>
       </div>
 
@@ -276,7 +277,20 @@ export function DealerPriceListUploadSection() {
 
       {confirmPublish && preview ? <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-4"><div className="w-full max-w-lg rounded-xl bg-white p-5 shadow-2xl"><p className="text-base font-black text-[#101827]">Publish {month || 'selected'} Dealer Price List?</p><p className="mt-2 text-sm text-[#475569]">This will make the staged list the active Parts Master used by part lookup. The previous published snapshot is retained in history and the publication runs inside one server transaction.</p><div className="mt-3 grid grid-cols-2 gap-2 text-xs"><p>Active after publish: <b>{preview.stagedParts.toLocaleString('en-IN')}</b></p><p>Changed: <b>{preview.changedParts.toLocaleString('en-IN')}</b></p><p>New: <b>{preview.newParts.toLocaleString('en-IN')}</b></p><p>Removed: <b>{preview.removedParts.toLocaleString('en-IN')}</b></p></div><div className="mt-5 flex justify-end gap-2"><button className="rounded-md border border-[#d9dee7] px-4 py-2 text-xs font-black text-[#475569]" onClick={() => setConfirmPublish(false)}>Cancel</button><button className="rounded-md bg-[#16a34a] px-4 py-2 text-xs font-black text-white" onClick={() => void handlePublish()}>Publish Price List</button></div></div></div> : null}
 
-      {historyQuery.data?.length ? <div className="mt-2 border-t border-slate-200 pt-2"><p className="text-[11px] font-black uppercase tracking-[0.08em] text-[#6D8196]">Recent price-list uploads</p><div className="mt-2 grid gap-2 md:grid-cols-2 xl:grid-cols-3">{historyQuery.data.map((row) => <div key={row.id} className="rounded-lg border border-[#dbe4ee] bg-[#f1f7fc] px-3 py-2 text-[11px] text-[#475569]"><p className="flex flex-wrap items-center gap-2 font-bold text-[#0f172a]">{row.priceListMonth}<span className={`rounded-full px-2 py-0.5 ${row.status === "published" ? "bg-green-100 text-green-800" : row.status === "previewed" ? "bg-amber-100 text-amber-800" : "bg-slate-100 text-slate-700"}`}>{row.status}</span></p><p className="truncate">{row.filename}</p><p>{row.validRows.toLocaleString('en-IN')} rows • {row.publishedAt ? new Date(row.publishedAt).toLocaleString('en-IN') : 'Not published'}</p>{row.status === 'previewed' ? <button type="button" className="mt-2 rounded-md border border-[#1677ff] bg-[#eef6ff] px-3 py-1.5 text-[11px] font-black text-[#0f5ed7] disabled:opacity-40" disabled={inputLocked} onClick={() => void handleResumePreview(row)}>Review &amp; Publish</button> : null}</div>)}</div></div> : null}
+      {historyQuery.data?.length ? <div className="mt-2 border-t border-slate-200 pt-2"><p className="text-[11px] font-black uppercase tracking-[0.08em] text-[#6D8196]">Recent price-list uploads</p><div className="mt-2 grid gap-2 md:grid-cols-2 xl:grid-cols-3">{historyQuery.data.map((row) => <div key={row.id} className="rounded-lg border border-[#dbe4ee] bg-[#f1f7fc] px-3 py-2 text-[11px] text-[#475569]">
+  <div className="flex items-start justify-between gap-3">
+    <div className="min-w-0 flex-1">
+      <p className="flex flex-wrap items-center gap-2 font-bold text-[#0f172a]"><span>{row.priceListMonth}</span><span className="font-medium text-[#64748b]">{row.validRows.toLocaleString('en-IN')} rows</span></p>
+      <p className="mt-1 truncate">{row.filename}</p>
+    </div>
+    <div className="flex shrink-0 flex-col items-end gap-1 text-right">
+      <span className={`rounded-full px-2 py-0.5 font-bold ${row.status === 'published' ? 'bg-green-100 text-green-800' : row.status === 'previewed' ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-700'}`}>{row.status}</span>
+      <span>{row.publishedAt ? new Date(row.publishedAt).toLocaleDateString('en-IN') : 'Not published'}</span>
+      {row.publishedAt ? <span>{new Date(row.publishedAt).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}</span> : null}
+    </div>
+  </div>
+  {row.status === 'previewed' ? <button type="button" className="mt-2 rounded-md border border-[#1677ff] bg-[#eef6ff] px-3 py-1.5 text-[11px] font-black text-[#0f5ed7] disabled:opacity-40" disabled={inputLocked} onClick={() => void handleResumePreview(row)}>Review &amp; Publish</button> : null}
+</div>)}</div></div> : null}
     </section>
   );
 }
