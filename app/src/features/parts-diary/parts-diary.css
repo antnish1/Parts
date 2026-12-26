@@ -550,3 +550,80 @@ html body #root .pc-app:not([data-theme="dark-pro"]) .pd-root .pd-empty-state h2
     overflow-x:auto!important;max-width:100%!important;
   }
 }
+
+
+/* Parts Diary header: keep title/search left and status tabs/filter on one right-aligned row.
+   Do not change record layout or the existing dark theme palette. */
+@media (min-width:921px) {
+  html body #root .pc-app[data-theme] .pd-root > header.pd-unified-heading {
+    display:flex!important;
+    flex-wrap:nowrap!important;
+    align-items:center!important;
+    gap:12px!important;
+    min-width:0!important;
+  }
+  html body #root .pc-app[data-theme] .pd-root > header.pd-unified-heading h1 {
+    flex:0 0 auto!important;
+    white-space:nowrap!important;
+  }
+  html body #root .pc-app[data-theme] .pd-root > header.pd-unified-heading .pd-header-search {
+    flex:0 1 220px!important;
+    width:220px!important;
+    min-width:120px!important;
+    max-width:220px!important;
+  }
+  html body #root .pc-app[data-theme] .pd-root > header.pd-unified-heading .pd-header-controls {
+    display:flex!important;
+    flex:1 1 auto!important;
+    flex-wrap:nowrap!important;
+    align-items:center!important;
+    justify-content:flex-end!important;
+    min-width:0!important;
+    margin-left:auto!important;
+    gap:8px!important;
+  }
+  html body #root .pc-app[data-theme] .pd-root .pd-header-controls .pd-header-status-tabs {
+    flex:0 1 auto!important;
+    display:flex!important;
+    flex-wrap:nowrap!important;
+    overflow-x:auto!important;
+    width:auto!important;
+    min-width:0!important;
+    max-width:100%!important;
+    scrollbar-width:thin;
+  }
+  html body #root .pc-app[data-theme] .pd-root .pd-header-controls .pd-header-status-tab {
+    flex:0 0 auto!important;
+  }
+  html body #root .pc-app[data-theme] .pd-root .pd-header-controls .pd-requirement-select {
+    flex:0 0 auto!important;
+    width:auto!important;
+    min-width:105px!important;
+    max-width:135px!important;
+    margin:0!important;
+  }
+}
+@media (max-width:920px) {
+  html body #root .pc-app[data-theme] .pd-root .pd-header-controls .pd-header-status-tabs {
+    overflow-x:auto!important;
+    flex-wrap:nowrap!important;
+  }
+}
+/* The light-theme search must stay white even if legacy shared dark input rules load. */
+html body #root .pc-app[data-theme="light-pro"] .pd-root > header.pd-unified-heading .pd-header-search,
+html body #root .pc-app[data-theme="light-pro"] .pd-root > header.pd-unified-heading .pd-header-search:is(:hover,:focus-within) {
+  background:#fff!important;
+  background-image:none!important;
+  border:1px solid #eab308!important;
+  color:#334155!important;
+  box-shadow:none!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .pd-root > header.pd-unified-heading .pd-header-search input {
+  background:transparent!important;
+  color:#1f2937!important;
+  caret-color:#1f2937!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .pd-root > header.pd-unified-heading .pd-header-search input::placeholder {
+  color:#64748b!important;
+  opacity:1!important;
+}
