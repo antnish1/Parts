@@ -490,20 +490,24 @@ html body #root .pc-app[data-theme="dark-pro"] .pc-page-card[data-page-title="Re
 html body #root .pc-app[data-theme="dark-pro"] .pc-page-card[data-page-title="Reports & Analytics"] > .pc-page-heading .reports-header-count strong {color:#5eead4;}
 @media(max-width:700px){html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Reports & Analytics"] > .pc-page-heading .reports-header-counts{flex-wrap:wrap;}}
 
-/* Export Report button: override generic light-theme aria-expanded button rules.
-   Target the button directly, independent of PageCard heading DOM nesting. */
-html body #root .pc-app[data-theme="light-pro"] button.reports-export-water-button[aria-expanded],
-html body #root .pc-app[data-theme="dark-pro"] button.reports-export-water-button[aria-expanded] {
-  background-color:#008b6c!important;
-  background-image:linear-gradient(180deg,#e3fff4 0%,#80f4cd 11%,#27dca6 31%,#00ae82 51%,#008566 73%,#00634d 100%)!important;
-  border:1px solid #00735b!important;
+/* Export Report: clean emerald-green pill matching the supplied reference. */
+html body #root .pc-app[data-theme] button.reports-export-water-button[aria-expanded] {
+  background:#009879!important;
+  background-image:linear-gradient(180deg,#00a687 0%,#009b7c 48%,#008d70 100%)!important;
+  border:1px solid #00896d!important;
   border-radius:999px!important;
   color:#fff!important;
-  box-shadow:inset 0 2px 2px #ffffffeb,inset 0 -3px 5px #004231a6,0 3px 6px #00473555!important;
-  text-shadow:0 1px 2px #004b3b!important;
+  box-shadow:0 2px 5px #004e3e24!important;
+  text-shadow:none!important;
+  min-height:42px;
+  padding:0 17px!important;
+}
+html body #root .pc-app[data-theme] button.reports-export-water-button[aria-expanded]::before {
+  display:none!important;
 }
 html body #root .pc-app[data-theme] button.reports-export-water-button[aria-expanded]:hover:not(:disabled) {
-  background-image:linear-gradient(180deg,#f1fff9 0%,#9cf9d9 11%,#35e6b4 31%,#00b88b 51%,#00916f 73%,#006b53 100%)!important;
+  background-image:linear-gradient(180deg,#00b18f,#009576)!important;
+  box-shadow:0 3px 7px #004e3e30!important;
 }
 html body #root .pc-app[data-theme] button.reports-export-water-button[aria-expanded] :is(span,svg) {
   color:#fff!important;
