@@ -123,3 +123,24 @@
   min-height:34px;
   border-radius:7px;
 }
+
+/* Keep search and its native placeholder anchored in the header while table rows scroll. */
+.aging-report-page{overflow:visible!important}
+.aging-report-page .aging-report-header{position:relative;z-index:2;flex-shrink:0}
+.aging-report-page .aging-report-search,
+.aging-report-page .aging-report-search input,
+.aging-report-page .aging-report-search input::placeholder{transform:none!important;animation:none!important;transition:none!important}
+.aging-report-page .aging-report-search input{position:static!important}
+.aging-report-page .aging-report-table-scroll{max-height:calc(100vh - 335px);min-height:300px;overflow:auto;overscroll-behavior:contain;border-radius:0}
+.aging-report-page .aging-report-table{width:100%;min-width:1220px;table-layout:auto;font-variant-numeric:tabular-nums}
+.aging-report-page .aging-report-table th,.aging-report-page .aging-report-table td{vertical-align:middle}
+.aging-report-page .aging-report-table thead th{position:sticky;top:0;z-index:1;white-space:nowrap}
+.aging-report-page .aging-report-table th:nth-child(n+4):nth-child(-n+9),
+.aging-report-page .aging-report-table td:nth-child(n+4):nth-child(-n+9){text-align:right;white-space:nowrap}
+.aging-report-page .aging-report-table th:nth-child(10),.aging-report-page .aging-report-table td:nth-child(10),
+.aging-report-page .aging-report-table th:nth-child(11),.aging-report-page .aging-report-table td:nth-child(11){text-align:center}
+.aging-report-page .aging-summary-item{flex-direction:column;justify-content:center;align-items:center;gap:5px;text-align:center;white-space:normal}
+.aging-report-page .aging-summary-item strong{font-size:20px;line-height:1.25;font-weight:800;letter-spacing:.01em}
+.aging-report-page .aging-reminder-button{width:35px;min-width:35px;height:35px;padding:7px!important;flex-shrink:0}
+.pc-app:not([data-theme="dark-pro"]) .aging-report-page .aging-summary-item strong{color:#087f88!important}
+@media(max-width:780px){.aging-report-page .aging-summary-item strong{font-size:15px}}
