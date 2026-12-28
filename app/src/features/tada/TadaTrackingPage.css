@@ -342,23 +342,22 @@
 }
 
 
-/* Soften only the TA/DA textured header by 15%; keep controls fully opaque. */
-.pc-app:not([data-theme="dark-pro"]) [data-page-title="TA/DA Bill Tracking"] > header.pc-page-heading {
-  position:relative!important;
-  isolation:isolate;
+/* Keep the light TA/DA header texture visible without a pseudo-element overlay.
+   The former ::after overlay inherited the global grey pseudo-element rule
+   and covered the title/texture with an opaque grey panel. */
+html body #root .pc-app:not([data-theme="dark-pro"]) [data-page-title="TA/DA Bill Tracking"] > header.pc-page-heading::after {
+  content:none!important;
+  display:none!important;
 }
-.pc-app:not([data-theme="dark-pro"]) [data-page-title="TA/DA Bill Tracking"] > header.pc-page-heading::after {
-  content:""!important;
-  position:absolute!important;
-  inset:0!important;
-  display:block!important;
-  background:rgba(255,255,255,.15)!important;
-  border:0!important;
-  box-shadow:none!important;
-  pointer-events:none!important;
-  z-index:0!important;
+html body #root .pc-app:not([data-theme="dark-pro"]) [data-page-title="TA/DA Bill Tracking"] > header.pc-page-heading {
+  isolation:auto!important;
+  background-color:#fff!important;
+  background-image:linear-gradient(rgba(255,255,255,.15),rgba(255,255,255,.15)),url("/PART.jpeg")!important;
+  background-size:cover!important;
+  background-position:center!important;
 }
-.pc-app:not([data-theme="dark-pro"]) [data-page-title="TA/DA Bill Tracking"] > header.pc-page-heading > * {
-  position:relative;
-  z-index:1;
+html body #root .pc-app:not([data-theme="dark-pro"]) [data-page-title="TA/DA Bill Tracking"] > header.pc-page-heading .pc-page-title {
+  color:#334155!important;
+  -webkit-text-fill-color:#334155!important;
+  opacity:1!important;
 }
