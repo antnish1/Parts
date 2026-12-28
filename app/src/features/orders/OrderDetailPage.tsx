@@ -684,7 +684,7 @@ export function OrderDetailPage() {
                     <tr className="hover:bg-[#f8fbff]">
                       <td className="px-2 py-2">
                         {chunkCount ? (
-                          <button type="button" className="inline-flex items-center gap-1 rounded-md border border-[#d9dee7] px-2 py-1 text-[11px] font-semibold text-[#0f4c81] hover:bg-[#eef8ff]" onClick={() => toggleItem(item.id)}>
+                          <button type="button" className="order-chunk-toggle inline-flex items-center gap-1 rounded-full border border-[#008f95] bg-white px-2 py-1 text-[11px] font-semibold text-[#087f91] hover:bg-[#eef8ff]" onClick={() => toggleItem(item.id)}>
                             {isExpanded ? <ChevronDown className="h-3.5 w-3.5" /> : <ChevronRight className="h-3.5 w-3.5" />}
                             {chunkCount}
                           </button>
@@ -709,7 +709,7 @@ export function OrderDetailPage() {
                     {isExpanded ? (
                       <tr>
                         <td colSpan={17} className="bg-[#f8fbff] px-4 py-3">
-                          <div className="rounded-lg border border-[#d9dee7] bg-white">
+                          <div className="order-billing-chunks rounded-lg border border-[#008f95] bg-white">
                             <div className="border-b border-[#eef2f6] px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0f4c81]">Billing / Docket Chunks</div>
                             <table className="w-full min-w-[980px] border-collapse text-left text-[11px]">
                               <thead className="bg-[#f8fafc] text-[10px] uppercase tracking-[0.1em] text-[#64748b]"><tr><th className="px-2 py-2">Invoice</th><th className="px-2 py-2">Billing Date</th><th className="px-2 py-2">Docket</th><th className="px-2 py-2">Transport</th><th className="px-2 py-2">Delivery</th><th className="px-2 py-2 text-right">Billed Qty</th><th className="px-2 py-2">Raw Status</th><th className="px-2 py-2">Uploaded</th></tr></thead>
@@ -761,7 +761,7 @@ export function OrderDetailPage() {
         {!showLogs ? <div id="order-comments-panel" role="tabpanel">
         <form onSubmit={handleCommentSubmit} className="order-detail-comment-composer no-print mb-2 flex flex-col gap-2 md:flex-row md:items-center">
           <input className="h-9 flex-1 rounded-md border border-[#d9dee7] bg-white px-3 text-xs text-[#0f172a] outline-none focus:border-[#82C8E5]" placeholder="Add comment for this order" value={commentText} onChange={(event) => setCommentText(event.target.value)} disabled={isBlockingAction} />
-          <label className="inline-flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-md border border-[#d9dee7] bg-white px-3 text-xs font-black text-[#0f4c81] hover:bg-[#f8fbff]">
+          <label className="order-comment-attach inline-flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-full border px-3 text-xs font-black">
             <Paperclip className="h-3.5 w-3.5" />
             Attach
             <input key={commentFileInputKey} type="file" className="hidden" disabled={isBlockingAction} onChange={handleCommentFileChange} />
@@ -771,7 +771,7 @@ export function OrderDetailPage() {
               <span className="max-w-[180px] truncate">{commentFile.name}</span><X className="h-3.5 w-3.5" />
             </button>
           ) : null}
-          <button type="submit" disabled={isBlockingAction} className="h-9 rounded-md border border-[#d9dee7] px-4 text-xs font-black text-[#0f172a] disabled:opacity-50">{commentMutation.isPending ? 'Posting' : 'Post'}</button>
+          <button type="submit" disabled={isBlockingAction} className="order-comment-post h-8 rounded-full border px-4 text-xs font-black disabled:opacity-50">{commentMutation.isPending ? 'Posting' : 'Post'}</button>
         </form>
 
         {commentMessage ? <p className="mb-2 text-xs text-[#667085]">{commentMessage}</p> : null}
