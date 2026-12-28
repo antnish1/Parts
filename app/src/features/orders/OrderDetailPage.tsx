@@ -647,6 +647,7 @@ export function OrderDetailPage() {
       </article>
 
       <div className="order-detail-reference-layout order-detail-ref-redesign">
+        <div className="order-detail-group order-detail-group-summary">
         <section className="order-detail-summary order-detail-information order-detail-stepped-card">
           <svg className="order-detail-card-outline" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1000 200"><path d="M 10 1 H 205 L 229 23 H 990 Q 999 23 999 32 V 190 Q 999 199 990 199 H 10 Q 1 199 1 190 V 10 Q 1 1 10 1 Z" /></svg>
           <div className="order-detail-stepped-heading"><ClipboardList className="order-detail-summary-title-icon" size={18} aria-hidden="true" /><h2 className="order-detail-info-title">Order Summary</h2></div>
@@ -660,6 +661,8 @@ export function OrderDetailPage() {
             ))}
           </div>
         </section>
+        </div>
+        <div className="order-detail-group order-detail-group-parts-comments">
       <section className="order-detail-parts order-detail-stepped-card">
           <svg className="order-detail-card-outline" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1000 200"><path d="M 10 1 H 178 L 199 20 H 990 Q 999 20 999 30 V 190 Q 999 199 990 199 H 10 Q 1 199 1 190 V 10 Q 1 1 10 1 Z" /></svg>
         <p className="order-detail-stepped-heading mb-2 text-xs font-black uppercase tracking-[0.16em] text-[#0f4c81]"><span className="order-detail-heading-icon" aria-hidden="true">🔧</span>Part Details · {displayItems.length} {displayItems.length === 1 ? "item" : "items"}</p>
@@ -800,6 +803,7 @@ export function OrderDetailPage() {
 
         {showLogs ? <div id="order-activity-panel" role="tabpanel" className="mt-3"><OrderActivityPanel events={events} /></div> : null}
       </section>
+        </div>
       </div>
 
       {selectedInTransit ? (
