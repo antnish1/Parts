@@ -76,7 +76,7 @@ export function getTadaStatusMeta(status: string) {
 
 export function TadaStatusBadge({ status, compact = false }: { status: string; compact?: boolean }) {
   const meta = getTadaStatusMeta(status);
-  return <span className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-black leading-4 ${meta.badgeClass}`}>{compact ? meta.shortLabel : meta.label}</span>;
+  return <span className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-black leading-4 ${meta.badgeClass} ${status === 'COMPLETED' ? 'tada-completed-water-badge' : ''}`}>{status === 'COMPLETED' ? <span className="tada-completed-water-dot" aria-hidden="true" /> : null}{compact ? meta.shortLabel : meta.label}</span>;
 }
 
 export function TadaMiniBadge({ className, children }: { className: string; children: ReactNode }) {
