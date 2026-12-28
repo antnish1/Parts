@@ -1,6 +1,6 @@
 import { Settings, Users, Wrench, Truck, UserRound, ShieldCheck, Phone, FileText, Calculator, X, Plus, ChevronUp, ChevronDown, Trash2, CloudUpload, Send } from 'lucide-react';
 import './NewOrderPage.css';
-import { ChangeEvent, FormEvent, useEffect, useMemo, useState } from 'react';
+import { ChangeEvent, FormEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import type { DiaryOrderDraft } from '../../services/partsDiary.service';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -76,6 +76,7 @@ export function NewOrderPage() {
   const [machineLookupLoading, setMachineLookupLoading] = useState(false);
   const [manualCustomerPrompt, setManualCustomerPrompt] = useState({ open: false, machineNo: '', customerName: '' });
   const [submitStarted, setSubmitStarted] = useState(false);
+  const submitLockRef = useRef(false);
   const [bulkHasHeader] = useState(true);
   const [orderSummary, setOrderSummary] = useState<OrderSummary | null>(null);
   const [partLookupLineId, setPartLookupLineId] = useState<number | null>(null);
@@ -109,6 +110,7 @@ export function NewOrderPage() {
     },
     onSuccess: (order) => {
       const approver = approvers.find((item) => item.id === form.approverId);
+      submitLockRef.current = false;
       setSubmitStarted(false);
       setOrderSummary({ orderNo: order.order_no, branch: form.branch, orderType: form.orderType, orderFor: form.orderFor, customerName: form.customerName, approverName: approver?.full_name ?? '', totalItems: items.length, totalValue, commentSaved: order.commentSaved, commentWarning: order.commentWarning, submittedComment: order.submittedComment });
       setMessage('');
@@ -129,6 +131,7 @@ export function NewOrderPage() {
       queryClient.invalidateQueries({ queryKey: ['order-list-paged'] });
     },
     onError: (error) => {
+      submitLockRef.current = false;
       setSubmitStarted(false);
       setMessage(error instanceof Error ? error.message : 'Order creation failed. Check write policies.');
     },
@@ -287,12 +290,15 @@ export function NewOrderPage() {
   }
 
   function stopWithMessage(text: string) {
+    submitLockRef.current = false;
     setSubmitStarted(false);
     setMessage(text);
   }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (submitLockRef.current || mutation.isPending || machineLookupLoading) return;
+    submitLockRef.current = true;
     setSubmitStarted(true);
     setMessage('');
     setOrderSummary(null);
@@ -316,7 +322,7 @@ export function NewOrderPage() {
         <span>Prepared from Parts Diary · {activeDiaryDraft.links.length} shortage(s). Review the quantities and complete all required order details.</span>
         <button type="button" className="rounded-lg border border-blue-200 bg-white px-3 py-2" onClick={() => navigate('/parts/diary')}>Back to Diary</button>
       </div>}
-      <form onSubmit={handleSubmit} className="new-order-form" aria-busy={isFormBusy}>
+      <form onSubmit={handleSubmit} className="new-order-form new-order-instant-actions" aria-busy={isFormBusy}>
         <div className="new-order-upper grid grid-cols-1 gap-2">
           <section className="new-order-panel rounded-xl border border-[#334155] bg-[#0b1020] p-3 shadow-sm shadow-black/10">
             <div className="new-order-section-head"><Settings aria-hidden="true" /><div><h2 className={sectionTitleClass}>Order Setup</h2></div></div>
