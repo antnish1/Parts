@@ -591,3 +591,20 @@ html body #root .pc-app [data-page-title="TA/DA Bill Tracking"] .tada-reference-
   color:#fff!important;
   -webkit-text-fill-color:#fff!important;
 }
+
+html body #root .pc-app [data-page-title="TA/DA Bill Tracking"] .tada-reference-table td .tada-tracking-status-badge > span,
+html body #root .pc-app [data-page-title="TA/DA Bill Tracking"] .tada-reference-table td .tada-tracking-status-badge > span:is(:hover,:active) {
+  display:inline-flex!important;
+  align-items:center!important;
+  gap:5px!important;
+  padding:0!important;
+  min-height:0!important;
+  height:auto!important;
+  background:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  box-shadow:none!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  text-shadow:0 1px 1px rgba(0,0,0,.35)!important;
+}
