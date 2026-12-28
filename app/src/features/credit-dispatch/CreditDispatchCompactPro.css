@@ -843,6 +843,25 @@ html body #root .pc-app .cd-pro .cd-pro-table tbody td.cd-pro-num .cd-money-wate
   transform:none!important;filter:none!important;
 }
 
+/* Compact Credit/Balance water pills without changing their existing palette or row density. */
+.cd-pro-table td.cd-pro-num .cd-money-water-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 20px;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
 /* Credit Dispatch modal: retain the underlying page and use light water-gloss styling. */
 .cd-credit-modal-overlay{background:rgba(232,241,249,.28);backdrop-filter:blur(2px)}
 .cd-credit-modal{background:#fff!important;border:1px solid #b6dbfa!important;box-shadow:0 12px 32px rgba(25,75,110,.2),inset 0 1px 0 #fff!important;color:#10243a}
