@@ -664,3 +664,95 @@ html body #root .pc-app .pending-issue-records .pi-gloss-badge.pi-pulse {
 @media (prefers-reduced-motion:reduce) {
   html body #root .pc-app .pending-issue-records .pi-gloss-badge {transition:none!important}
 }
+
+
+/* Pending Issue KPI cards — seven separate cards matching the supplied reference.
+   Visual-only: existing live totals and click filters remain unchanged. */
+@media screen {
+  html body #root .pc-app [data-testid="unified-issue-kpis"].pending-issue-summary-cards {
+    display:grid!important;
+    grid-template-columns:repeat(7,minmax(0,1fr))!important;
+    gap:9px!important;
+    padding:8px 3px 14px!important;
+    margin-top:6px!important;
+    overflow-x:auto!important;
+    overflow-y:hidden!important;
+  }
+  html body #root .pc-app [data-testid="unified-issue-kpis"] > button.pending-issue-summary-card {
+    box-sizing:border-box!important;
+    display:flex!important;
+    flex-direction:column!important;
+    justify-content:center!important;
+    align-items:stretch!important;
+    gap:9px!important;
+    height:102px!important;
+    min-height:102px!important;
+    min-width:0!important;
+    padding:12px 11px!important;
+    border:1.5px solid #94ddd8!important;
+    border-radius:24px!important;
+    background:#fff!important;
+    box-shadow:0 5px 10px #1b9e921c,0 0 3px #3ad5c733!important;
+    text-align:left!important;
+    transform:none!important;
+    filter:none!important;
+  }
+  html body #root .pc-app [data-testid="unified-issue-kpis"] > button.pending-issue-summary-card--all,
+  html body #root .pc-app [data-testid="unified-issue-kpis"] > button.pending-issue-summary-card--all.is-selected {
+    background:linear-gradient(180deg,#f2fffe 0%,#d7fffa 57%,#b0f8ef 100%)!important;
+    border-color:#64d8ce!important;
+    box-shadow:inset 0 1px 1px #fff,0 4px 9px #13b6a52e,0 0 4px #36cfc34d!important;
+  }
+  html body #root .pc-app [data-testid="unified-issue-kpis"] > button.pending-issue-summary-card:not(.pending-issue-summary-card--all).is-selected {
+    background:#fff!important;
+    border-color:#94ddd8!important;
+  }
+  html body #root .pc-app [data-testid="unified-issue-kpis"] > button.pending-issue-summary-card:hover,
+  html body #root .pc-app [data-testid="unified-issue-kpis"] > button.pending-issue-summary-card:focus-visible {
+    transform:none!important;
+    filter:none!important;
+  }
+  html body #root .pc-app [data-testid="unified-issue-kpis"] > button.pending-issue-summary-card .pending-issue-kpi-heading {
+    display:flex!important;
+    flex-direction:row!important;
+    justify-content:flex-start!important;
+    align-items:center!important;
+    flex-wrap:nowrap!important;
+    gap:8px!important;
+    width:100%!important;
+  }
+  html body #root .pc-app [data-testid="unified-issue-kpis"] > button.pending-issue-summary-card .pending-issue-kpi-icon {
+    display:inline-flex!important;
+    flex:0 0 29px!important;
+    width:29px!important;
+    height:29px!important;
+    border-radius:8px!important;
+    align-items:center!important;
+    justify-content:center!important;
+  }
+  html body #root .pc-app [data-testid="unified-issue-kpis"] > button.pending-issue-summary-card .pending-issue-kpi-icon svg {
+    width:18px!important;height:18px!important;
+  }
+  html body #root .pc-app [data-testid="unified-issue-kpis"] > button.pending-issue-summary-card .pending-issue-kpi-label,
+  html body #root .pc-app [data-testid="unified-issue-kpis"] > button.pending-issue-summary-card .pending-issue-kpi-label strong {
+    color:#111827!important;
+    -webkit-text-fill-color:#111827!important;
+    font-size:clamp(10px,.79vw,14px)!important;
+    font-weight:700!important;
+    letter-spacing:-.025em!important;
+    line-height:1.2!important;
+    white-space:nowrap!important;
+  }
+  html body #root .pc-app [data-testid="unified-issue-kpis"] > button.pending-issue-summary-card .pending-issue-kpi-amount {
+    display:block!important;
+    width:100%!important;
+    color:#05080c!important;
+    -webkit-text-fill-color:#05080c!important;
+    font-size:clamp(17px,1.45vw,27px)!important;
+    font-weight:800!important;
+    line-height:1.12!important;
+    letter-spacing:-.035em!important;
+    text-align:center!important;
+    white-space:nowrap!important;
+  }
+}
