@@ -879,3 +879,8 @@ html body #root .pc-app .cd-pro .cd-pro-table tbody td.cd-pro-num .cd-money-wate
 .cd-credit-payment-actions button:first-child{background:linear-gradient(#fff,#a7f1ff 50%,#42bff0);border-color:#38bfe9;color:#0b3347}
 .cd-credit-payment-actions button:last-child{background:linear-gradient(#e6ffff,#11c6c7 46%,#006b83);border-color:#079aa5;color:white}
 @media(max-width:480px){.cd-credit-modal{max-width:100%}.cd-credit-decision{font-size:11px;padding:6px 3px}}
+
+/* Credit Dispatch empty-state artwork: preserve full-height workspace and white theme. */
+.cd-pro .cd-pro-empty-artwork{display:block;width:clamp(140px,12vw,180px);height:auto;max-height:180px;object-fit:contain;margin:0 auto 12px;flex:0 0 auto}
+.cd-pro .cd-pro-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center}
+.cd-pro .cd-pro-empty button,.cd-pro .cd-pro-empty a{font:inherit}
