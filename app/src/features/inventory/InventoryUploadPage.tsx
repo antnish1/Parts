@@ -1,5 +1,6 @@
 import { useFullscreenPageSize } from '../../layouts/useFullscreenPageSize';
-import { Boxes, Building2, IndianRupee, Package, Search, X } from 'lucide-react';
+import { Boxes, Search, X } from 'lucide-react';
+import inventoryHeaderTexture from '../../../WhatsApp Image 2026-12-18 at 15.33.24.jpeg';
 import { TablePagination } from '../../components/tables/TablePagination';
 import { useEffect, useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
@@ -26,25 +27,23 @@ export function InventoryUploadPage() {
   useEffect(() => { setPage(1); }, [search]);
   return (
     <PageCard hideHeading eyebrow="Inventory" title="Inventory Lookup" description="Branch and item stock review workspace.">
-      <div className="pc-contrast-dark -mx-3 -mt-3 mb-3 flex flex-wrap items-center gap-3 rounded-t-xl bg-gradient-to-r from-[#092247] to-[#174e87] px-3 py-2.5 !text-white">
-        <span className="flex items-center gap-2 text-sm font-bold !text-white"><Boxes className="h-4 w-4" /> Inventory Lookup</span>
-      <div className="relative min-w-0 w-full sm:max-w-md sm:flex-1">
+      <div className="-mx-3 -mt-3 mb-3 flex flex-wrap items-center justify-start gap-3 rounded-t-xl border-b border-slate-200 bg-white bg-cover bg-center px-3 py-2.5 text-slate-800" style={{ backgroundImage: `url("${inventoryHeaderTexture}")` }}>
+        <span className="flex shrink-0 items-center gap-2 text-sm font-bold text-slate-800"><Boxes className="h-4 w-4" /> Inventory Lookup</span>
+      <div className="relative min-w-0 w-full sm:w-[390px] sm:max-w-md sm:flex-none">
         <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 !text-slate-500" />
-        <input aria-label="Search inventory" className="w-full rounded-lg border border-slate-200 !bg-white py-1.5 pl-9 pr-9 text-xs !text-slate-700 outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-100" placeholder="Search branch, part number, description or group..." value={search} onChange={(event) => setSearch(event.target.value)} />
+        <input aria-label="Search inventory" className="w-full rounded-lg border border-amber-400 !bg-white py-1.5 pl-9 pr-9 text-xs !text-slate-700 outline-none transition hover:!bg-white focus:!bg-white focus:border-amber-500 focus:ring-2 focus:ring-amber-100" placeholder="Search branch, part number, description or group..." value={search} onChange={(event) => setSearch(event.target.value)} />
         {search && <button type="button" aria-label="Clear search" onClick={() => setSearch('')} className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700"><X className="h-3.5 w-3.5" /></button>}
       </div>
-        <span className="ml-auto rounded-full bg-white/15 px-2 py-1 text-[10px] font-semibold !text-white">Stock overview</span>
       </div>
       <div className="mb-3 grid grid-cols-2 gap-2 lg:grid-cols-4">
         {[
-          { label: 'Inventory rows', value: rows.length.toLocaleString('en-IN'), Icon: Boxes, color: '#2563eb', bg: '#eff6ff' },
-          { label: 'Branches', value: branchCount.toLocaleString('en-IN'), Icon: Building2, color: '#0d9488', bg: '#f0fdfa' },
-          { label: 'Total quantity', value: totalQty.toLocaleString('en-IN'), Icon: Package, color: '#7c3aed', bg: '#f5f3ff' },
-          { label: 'Inventory value', value: '₹' + totalValue.toLocaleString('en-IN', { maximumFractionDigits: 0 }), Icon: IndianRupee, color: '#d97706', bg: '#fffbeb' },
-        ].map(({ label, value, Icon, color, bg }) => <div key={label} className="flex min-w-0 items-center justify-between gap-2 rounded-xl border border-slate-200 px-3 py-2.5 shadow-sm" style={{ background: `linear-gradient(110deg, #fff 45%, ${bg} 100%)` }}>
-          <span className="shrink-0 rounded-xl p-2 text-white shadow-sm" style={{ background: color }}><Icon className="h-4 w-4" /></span>
-          <p className="min-w-0 flex-1 text-[10px] font-medium text-slate-500">{label}</p>
-          <p className="shrink-0 text-right text-lg font-extrabold tabular-nums text-[#123153]" title={value}>{value}</p>
+          { label: 'Inventory rows', value: rows.length.toLocaleString('en-IN') },
+          { label: 'Branches', value: branchCount.toLocaleString('en-IN') },
+          { label: 'Total quantity', value: totalQty.toLocaleString('en-IN') },
+          { label: 'Inventory value', value: '₹' + totalValue.toLocaleString('en-IN', { maximumFractionDigits: 0 }) },
+        ].map(({ label, value }) => <div key={label} className="flex min-w-0 flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-center shadow-sm">
+          <p className="text-xs font-medium text-slate-600">{label}</p>
+          <p className="text-lg font-extrabold tabular-nums text-[#123153]" title={value}>{value}</p>
         </div>)}
       </div>
       {isLoading ? <p className="text-xs text-slate-500">Loading inventory...</p> : null}
