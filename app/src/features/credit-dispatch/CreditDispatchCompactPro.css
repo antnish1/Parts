@@ -754,3 +754,31 @@ html body #root .pc-app .cd-pro .cd-pro-table .cd-status--partial,
 html body #root .pc-app .cd-pro .cd-pro-table .cd-status--partial-overdue {--cd-gloss-top:#fffbea;--cd-gloss-bottom:#ffdb83;--cd-gloss-border:#e8b94a;--cd-gloss-text:#87450b;--cd-gloss-edge:#dca83b;}
 html body #root .pc-app .cd-pro .cd-pro-table .cd-status--closed {--cd-gloss-top:#f3fff7;--cd-gloss-bottom:#a3f0c4;--cd-gloss-border:#66d59b;--cd-gloss-text:#086a39;--cd-gloss-edge:#60c98c;}
 html body #root .pc-app .cd-pro .cd-pro-table .cd-status--neutral {--cd-gloss-top:#fff;--cd-gloss-bottom:#dce4ee;--cd-gloss-border:#bac7d8;--cd-gloss-text:#475569;}
+
+
+/* Credit Dispatch: heading left; all search/filter/action controls right. */
+html body #root .pc-app .cd-pro[data-cd-theme="tracker"] .cd-pro-hero {
+  display:flex!important;align-items:center!important;gap:10px!important;
+}
+html body #root .pc-app .cd-pro[data-cd-theme="tracker"] .cd-pro-hero-title {
+  flex:0 0 auto!important;margin-right:auto!important;
+}
+html body #root .pc-app .cd-pro[data-cd-theme="tracker"] .cd-pro-hero-right {
+  display:flex!important;align-items:center!important;justify-content:flex-end!important;
+  gap:8px!important;margin-left:auto!important;min-width:0!important;flex:1 1 auto!important;
+}
+html body #root .pc-app .cd-pro[data-cd-theme="tracker"] .cd-pro-hero-right > .cd-pro-search {
+  flex:0 1 275px!important;min-width:150px!important;
+}
+html body #root .pc-app .cd-pro[data-cd-theme="tracker"] .cd-pro-hero-right > .cd-pro-header-filters,
+html body #root .pc-app .cd-pro[data-cd-theme="tracker"] .cd-pro-hero-right > .cd-pro-top-actions {
+  display:flex!important;align-items:center!important;gap:7px!important;flex:0 0 auto!important;
+}
+html body #root .pc-app .cd-pro[data-cd-theme="tracker"] .cd-pro-kpi-heading .cd-pro-kpi-count {
+  font-size:14px!important;font-weight:800!important;line-height:1!important;
+  font-variant-numeric:tabular-nums!important;
+}
+@media(max-width:1100px) {
+ html body #root .pc-app .cd-pro[data-cd-theme="tracker"] .cd-pro-hero {flex-wrap:wrap!important;}
+ html body #root .pc-app .cd-pro[data-cd-theme="tracker"] .cd-pro-hero-right {flex-wrap:wrap!important;}
+}
