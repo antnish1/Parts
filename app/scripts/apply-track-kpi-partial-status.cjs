@@ -117,7 +117,7 @@ if (!source.includes(underlineMarker)) {
   const closing = '</button>';
   if (!tabMap.includes(closing)) throw new Error('Track KPI underline: tab button closing tag missing');
   const activeUnderline = '<span data-track-active-underline aria-hidden="true" style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 3, backgroundColor: statusFilter === String(key) ? "#0d9488" : "transparent", pointerEvents: "none", zIndex: 5 }} />';
-  source = source.slice(0, tabMapStart) + tabMap.replace(closing, activeUnderline + '\\n        ' + closing) + source.slice(tabMapEnd);
+  source = source.slice(0, tabMapStart) + tabMap.replace(closing, activeUnderline + '\n        ' + closing) + source.slice(tabMapEnd);
 }
 
 fs.writeFileSync(filePath, source);
