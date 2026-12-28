@@ -206,7 +206,7 @@ export function PartsDiaryPage() {
       {canEdit&&<button type="button" className="pd-primary pd-reference-action" onClick={()=>{setMessage('');setEntryError('');setShowAdd(true);}}><Plus className="h-4 w-4"/> Record Part Shortage</button>}
       {canViewAll&&<label className="pd-branch-wrap"><span className="sr-only">Branch view</span><select aria-label="Branch view" className="pd-field pd-branch-select" value={viewBranch} onChange={e=>setViewBranch(e.target.value)}><option value="">All branches</option>{[...new Set(entries.map(x=>diaryGroup(x.branch)))].sort().map(x=><option key={x} value={x}>{diaryLabel(x)}</option>)}</select></label>}
       <div className="pd-header-status-tabs" role="group" aria-label="Diary status">{tabs.map(x=><button key={x.id} type="button" className="pd-header-status-tab" aria-pressed={tab===x.id} onClick={()=>setTab(x.id)}><span>{x.id==='today'?'TODAY':x.id==='pending'?'PENDING':x.id==='ordered'?'ORDERED':'HISTORY'}</span><span className="pd-header-status-count">{x.count}</span></button>)}</div>
-      <select className="pd-filter pd-requirement-select" aria-label="Filter requirement type" value={requirementFilter} onChange={e=>setRequirementFilter(e.target.value)}><option value="">Filters: All</option><option value="Stock">Stock</option><option value="Customer">Customer</option></select>
+      <select className="pd-filter pd-requirement-select" aria-label="Filter requirement type" value={requirementFilter} onChange={e=>setRequirementFilter(e.target.value)}><option value="">All</option><option value="Stock">Stock</option><option value="Customer">Customer</option></select>
     </div>
   </header>
   <div className="pd-shell pd-records overflow-hidden rounded-2xl border border-[#d7e4f0] bg-white shadow-sm">
