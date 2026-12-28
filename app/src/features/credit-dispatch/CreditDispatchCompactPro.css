@@ -969,3 +969,27 @@ html body #root .pc-app .cd-pro[data-cd-theme="tracker"] .cd-pro-hero .cd-pro-to
 html body #root .pc-app .cd-pro[data-cd-theme="tracker"] .cd-pro-tab-filters > .cd-pro-filter-select:hover {
   filter:brightness(1.02)!important;
 }
+
+
+/* Reference-matched credit approval review only; other modals remain unchanged. */
+.cd-credit-modal-overlay:has(.cd-credit-review){background:rgba(23,47,57,.20)!important;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.cd-credit-modal:has(.cd-credit-review){width:min(94vw,640px)!important;max-width:640px!important;padding:0 12px 14px!important;border:1px solid #c6d9df!important;border-radius:18px!important;background:#fff!important;box-shadow:0 18px 45px #21465335!important;overflow-x:hidden}
+.cd-credit-modal:has(.cd-credit-review)>div:first-child{margin:0 -7px 8px!important;padding:15px 16px!important;align-items:center!important;border-radius:14px 14px 0 0;background:linear-gradient(175deg,#18c7c5 0%,#009a9e 47%,#006a74 100%)!important;box-shadow:inset 0 2px 1px #ffffff90,inset 0 -4px 5px #005b6280!important}
+.cd-credit-modal:has(.cd-credit-review)>div:first-child h2{font-size:22px!important;line-height:1.2!important;color:white!important;font-weight:800!important}
+.cd-credit-modal:has(.cd-credit-review)>div:first-child p{margin-top:12px!important;padding:7px 12px!important;border-radius:8px!important;background:#c8f5f6!important;color:#10272c!important;font-size:15px!important;font-weight:750!important}
+.cd-credit-modal:has(.cd-credit-review)>div:first-child button{width:38px!important;height:38px!important;border:1px solid #7de7e6!important;border-radius:11px!important;background:linear-gradient(#23c3c6,#007b84)!important;color:white!important;box-shadow:inset 0 2px 2px #ffffff75,0 3px 6px #004d5460!important}
+.cd-credit-modal .cd-credit-review{display:grid;gap:13px!important}
+.cd-credit-modal .cd-credit-review-details{border:1px solid #c4dce4!important;border-radius:13px!important;background:linear-gradient(#fbfeff,#e2f7ff)!important;box-shadow:inset 0 2px 1px #fff,0 2px 3px #719ca133!important}
+.cd-credit-modal .cd-credit-review-details>div{padding:11px 14px!important;border-color:#b9d5dc!important}
+.cd-credit-modal .cd-credit-review-details span:first-child{color:#17343b!important;font-size:11px!important;font-weight:800!important}
+.cd-credit-modal .cd-credit-review-details span:last-child{color:#101e24!important;font-size:14px!important;font-weight:750!important}
+.cd-credit-modal .cd-credit-decision,.cd-credit-modal .cd-credit-action{min-height:45px!important;border-radius:12px!important;border:1px solid #ffffffaa!important;font-size:15px!important;font-weight:800!important;color:white!important;text-shadow:0 1px 2px #0005!important;box-shadow:inset 0 3px 2px #ffffffb0,inset 0 -5px 3px #0003,0 4px 7px #194f5860!important;transition:filter .15s,transform .15s}
+.cd-credit-modal .cd-credit-decision--approve,.cd-credit-modal .cd-credit-action--approve{background:linear-gradient(#a4fa6b 0%,#4dc514 43%,#128600 90%,#087400)!important}
+.cd-credit-modal .cd-credit-decision--reject,.cd-credit-modal .cd-credit-action--reject{background:linear-gradient(#ff9aa2 0%,#fb334d 40%,#b90022 90%,#a5001b)!important}
+.cd-credit-modal .cd-credit-decision--correction,.cd-credit-modal .cd-credit-action--correction{background:linear-gradient(#72e8fa 0%,#0ab9d5 40%,#00809c 90%,#006e87)!important}
+.cd-credit-modal .cd-credit-action--cancel{background:linear-gradient(#fff,#e5f1fa 40%,#a9becd 95%)!important;color:#223743!important;text-shadow:none!important}
+.cd-credit-modal .cd-credit-decision.is-selected{outline:2px solid #008e95!important;outline-offset:2px}
+.cd-credit-modal .cd-credit-decision:hover:not(:disabled),.cd-credit-modal .cd-credit-action:hover:not(:disabled){filter:brightness(1.08);transform:translateY(-1px)}
+.cd-credit-modal .cd-credit-review label>span{color:#087b80!important;font-size:13px!important;font-weight:850!important}
+.cd-credit-modal .cd-credit-field{background:white!important;color:#172a30!important;border:1px solid #c6d0d6!important;box-shadow:inset 0 1px 3px #536a731b!important}
+@media(max-width:540px){.cd-credit-modal:has(.cd-credit-review)>div:first-child h2{font-size:17px!important}.cd-credit-modal .cd-credit-decision{font-size:12px!important;min-height:40px!important}.cd-credit-modal .cd-credit-review-details span:last-child{font-size:12px!important}}
