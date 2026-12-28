@@ -494,7 +494,7 @@ export function InstallationInvoicePage() {
         <label className="text-xs font-semibold text-[#d1d5db]">DBMS No.
           <input value={dbmsNo} onChange={(e) => setDbmsNo(e.target.value.toUpperCase())} className="mt-1 h-10 w-full rounded-md border border-[#52525b] bg-[#181818] px-3 text-sm text-white uppercase" />
         </label>
-        <div className="text-xs font-semibold text-[#d1d5db]">
+        <div className="text-xs font-semibold text-[#374151] dark:text-[#d1d5db]">
           <span className="block">JCB Invoice *</span>
           <label className="relative mt-1 block cursor-pointer">
             <input
