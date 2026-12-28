@@ -1,0 +1,17 @@
+/* Instant feedback without overriding portal button colors or glossy gradients. */
+@media (prefers-reduced-motion: no-preference) {
+  #root button:not(:disabled), #root [role="button"]:not([aria-disabled="true"]),
+  #root input:is([type="button"],[type="submit"],[type="reset"]):not(:disabled) {
+    transition: transform 110ms ease-out, filter 110ms ease-out, opacity 110ms ease-out, box-shadow 110ms ease-out;
+  }
+}
+#root :is(button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"]).pc-button-pressing:not(:disabled):not([aria-disabled="true"]) {
+  transform:translateY(1px) scale(.975)!important;
+  filter:brightness(.94)!important;
+}
+#root :is(button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"]).pc-button-acknowledged:not(:disabled):not([aria-disabled="true"]) {
+  filter:brightness(1.09)!important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #root .pc-button-pressing {transform:none!important}
+}
