@@ -288,10 +288,12 @@ export function NewInstallationPage() {
         {(['ENGINE','ROCK_BREAKER'] as EquipmentType[]).map(type=><button key={type} type="button" aria-pressed={equipmentType===type} aria-disabled={Boolean(sourceInvoiceId)} onClick={()=>{if(!sourceInvoiceId)setEquipmentType(type);}} className={equipmentType===type?'active':''}>{equipmentType===type?<Check className="h-3.5 w-3.5"/>:null}{type==='ENGINE'?'Engine':'Rock Breaker'}</button>)}
       </div>
     </header>
-    {!sourceInvoiceId?<div className="new-installation-import-tools"><button type="button" onClick={downloadTemplate}><Download className="h-4 w-4"/>Template</button><label><Upload className="h-4 w-4"/>Upload Excel<input type="file" accept=".xlsx,.xls" className="hidden" onChange={handleExcel}/></label></div>:null}
     {importMessage?<p className="new-installation-notice">{importMessage}</p>:null}
     <div className="new-installation-panel">
-      <h2 className="new-installation-section-label">Entry Information &amp; Part Details</h2>
+      <div className="new-installation-panel-heading">
+        <h2 className="new-installation-section-label">Entry Information &amp; Part Details</h2>
+        {!sourceInvoiceId?<div className="new-installation-import-tools"><button type="button" onClick={downloadTemplate}><Download className="h-4 w-4"/>Template</button><label><Upload className="h-4 w-4"/>Upload Excel<input type="file" accept=".xlsx,.xls" className="hidden" onChange={handleExcel}/></label></div>:null}
+      </div>
       <div className="new-installation-invoice-grid">
         <label>Invoice Date<input type="date" value={invoiceDate} onChange={e=>setInvoiceDate(e.target.value)} readOnly={Boolean(sourceInvoiceId)} disabled={Boolean(sourceInvoiceId)}/></label>
         <label>Invoice No.<input value={invoiceNo} onChange={e=>setInvoiceNo(e.target.value.toUpperCase())} readOnly={Boolean(sourceInvoiceId)}/></label>

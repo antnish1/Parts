@@ -148,3 +148,53 @@
 @media(prefers-reduced-motion:reduce) {
   .new-installation-type-tabs button,.new-installation-footer button {transition:none!important}
 }
+
+
+/* New entry: compact unified card header with glossy teal actions. */
+.new-installation-reference .new-installation-panel-heading {
+ display:flex;align-items:center;justify-content:space-between;gap:12px;
+ min-height:43px;padding:0 12px 0 0;border-bottom:1px solid #d1d5db;
+}
+.new-installation-reference .new-installation-panel-heading .new-installation-section-label {
+ margin:0;flex:0 1 auto;background:#008f91!important;color:#fff!important;
+}
+.new-installation-reference .new-installation-panel-heading .new-installation-import-tools {
+ display:flex;align-items:center;justify-content:flex-end;gap:8px;
+ padding:5px 0!important;margin-left:auto;
+}
+.new-installation-reference .new-installation-panel-heading .new-installation-import-tools :is(button,label),
+.new-installation-reference .new-installation-footer :is(.new-installation-cancel,.new-installation-submit) {
+ position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+ height:30px!important;min-height:30px!important;padding:0 12px!important;
+ border-radius:999px!important;border:1px solid #047b80!important;
+ background:linear-gradient(180deg,#8ae9e8 0%,#25bdba 28%,#009b9c 57%,#007578 100%)!important;
+ color:#fff!important;-webkit-text-fill-color:#fff!important;font-size:11px!important;
+ font-weight:700!important;white-space:nowrap;cursor:pointer;
+ box-shadow:inset 0 1px 1px #ffffffcc,inset 0 -2px 2px #004d5770,0 2px 4px #075e6240!important;
+ text-shadow:0 1px 1px #004f55a6!important;
+ transition:transform .12s ease,filter .12s ease,box-shadow .12s ease;
+}
+.new-installation-reference .new-installation-panel-heading .new-installation-import-tools :is(button,label)::before,
+.new-installation-reference .new-installation-footer :is(.new-installation-cancel,.new-installation-submit)::before {
+ content:"";position:absolute;left:7px;right:7px;top:2px;height:36%;
+ border-radius:999px;background:linear-gradient(180deg,#ffffff8a,#ffffff08);pointer-events:none;
+}
+.new-installation-reference .new-installation-panel-heading .new-installation-import-tools :is(button,label):hover,
+.new-installation-reference .new-installation-footer :is(.new-installation-cancel,.new-installation-submit):not(:disabled):hover {
+ filter:brightness(1.07);transform:translateY(-1px);
+}
+.new-installation-reference .new-installation-panel-heading .new-installation-import-tools :is(button,label):active,
+.new-installation-reference .new-installation-footer :is(.new-installation-cancel,.new-installation-submit):not(:disabled):active {
+ transform:translateY(1px);box-shadow:inset 0 2px 4px #004b5a8c!important;
+}
+.new-installation-reference .new-installation-footer .new-installation-submit:disabled {
+ opacity:.55;cursor:not-allowed;
+}
+@media(max-width:680px){
+ .new-installation-reference .new-installation-panel-heading{flex-wrap:wrap;padding-right:8px;}
+ .new-installation-reference .new-installation-panel-heading .new-installation-import-tools{flex-wrap:wrap;}
+}
+@media(prefers-reduced-motion:reduce){
+ .new-installation-reference .new-installation-panel-heading .new-installation-import-tools :is(button,label),
+ .new-installation-reference .new-installation-footer button{transition:none!important;}
+}
