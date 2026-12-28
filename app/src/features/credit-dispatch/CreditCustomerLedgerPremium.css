@@ -786,3 +786,26 @@ html body #root .pc-app[data-theme] .clp-shell .clp-hero-actions .clp-back-text:
   html body #root .pc-app[data-theme] .clp-shell .clp-hero-actions {justify-content:flex-start!important;}
   html body #root .pc-app[data-theme] .clp-shell .clp-inline-status {width:160px!important;min-width:160px!important;flex-basis:160px!important;}
 }
+
+
+/* Customer ledger: only the two filter shells draw a border.
+   Remove inner focus rings/borders without changing either dropdown's behavior. */
+html body #root .pc-app[data-theme] .clp-shell .clp-hero .clp-office-menu > summary.clp-office-trigger,
+html body #root .pc-app[data-theme] .clp-shell .clp-hero .clp-office-menu > summary.clp-office-trigger:is(:hover,:focus,:focus-visible,:active),
+html body #root .pc-app[data-theme] .clp-shell .clp-panel-head .clp-inline-status > select,
+html body #root .pc-app[data-theme] .clp-shell .clp-panel-head .clp-inline-status > select:is(:hover,:focus,:focus-visible,:active) {
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  background-image:none!important;
+}
+html body #root .pc-app[data-theme] .clp-shell .clp-hero .clp-office-menu,
+html body #root .pc-app[data-theme] .clp-shell .clp-panel-head .clp-inline-status {
+  outline:0!important;
+  background-clip:padding-box;
+}
+html body #root .pc-app[data-theme] .clp-shell .clp-hero .clp-office-menu:focus-within,
+html body #root .pc-app[data-theme] .clp-shell .clp-panel-head .clp-inline-status:focus-within {
+  outline:0!important;
+  box-shadow:none!important;
+}
