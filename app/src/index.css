@@ -1275,3 +1275,48 @@ html body #root .pc-page-card[data-page-title="Engine Installation Management"] 
 .pc-app[data-theme="light-pro"] .track-reference > div:first-child:has(> button:nth-child(5)) > button + button::before {
   background:rgba(71,85,105,.13);
 }
+
+
+/* Shared light-theme 3D water-gloss dropdown trigger styling.
+   Keep native option menus, validation, selection and custom popup behavior intact. */
+@media screen {
+  html body #root .pc-app[data-theme='light-pro'] select:not([multiple]):not([size]),
+  html body #root .pc-app[data-theme='light-pro'] button[role='combobox'],
+  html body #root .pc-app[data-theme='light-pro'] [role='combobox']:not(input):not(select) {
+    background-color:#fff!important;
+    background-image:linear-gradient(180deg,#fff 0%,#fbfdff 28%,#f0f6fb 65%,#e1ebf4 100%)!important;
+    border:1px solid #c5d4e2!important;
+    border-radius:12px!important;
+    color:#263548!important;
+    -webkit-text-fill-color:#263548!important;
+    box-shadow:inset 0 2px 1px #ffffffed,inset 0 -1px 1px #8ba9c333,0 2px 5px #33415524!important;
+    text-shadow:none!important;
+    font-weight:600!important;
+    transition:box-shadow .15s ease,border-color .15s ease,filter .15s ease!important;
+  }
+  html body #root .pc-app[data-theme='light-pro'] select:not([multiple]):not([size]):not(:disabled):hover,
+  html body #root .pc-app[data-theme='light-pro'] button[role='combobox']:not(:disabled):hover,
+  html body #root .pc-app[data-theme='light-pro'] [role='combobox']:not(input):not(select):not([aria-disabled='true']):hover {
+    filter:brightness(1.015)!important;
+  }
+  html body #root .pc-app[data-theme='light-pro'] select:not([multiple]):not([size]):focus-visible,
+  html body #root .pc-app[data-theme='light-pro'] select:not([multiple]):not([size]):focus,
+  html body #root .pc-app[data-theme='light-pro'] button[role='combobox']:focus-visible,
+  html body #root .pc-app[data-theme='light-pro'] [role='combobox']:not(input):not(select):focus-visible,
+  html body #root .pc-app[data-theme='light-pro'] [role='combobox'][aria-expanded='true']:not(input):not(select) {
+    border-color:#4c9ddc!important;
+    box-shadow:inset 0 2px 1px #ffffffed,0 0 0 3px #3b91dc30,0 2px 5px #33415524!important;
+    outline:none!important;
+  }
+  html body #root .pc-app[data-theme='light-pro'] select:not([multiple]):not([size]):disabled,
+  html body #root .pc-app[data-theme='light-pro'] [role='combobox'][aria-disabled='true'] {
+    opacity:.55!important;cursor:not-allowed!important;
+  }
+  html body #root .pc-app[data-theme='light-pro'] select:not([multiple]):not([size]) option {
+    background:#fff!important;color:#263548!important;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  html body #root .pc-app[data-theme='light-pro'] select:not([multiple]):not([size]),
+  html body #root .pc-app[data-theme='light-pro'] [role='combobox'] {transition:none!important}
+}
