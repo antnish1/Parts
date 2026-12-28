@@ -105,5 +105,20 @@ if (tabOrder.some((key) => !byKey.has(key))) throw new Error('Track KPI tabs: st
 const newArray = tabOrder.map((key) => byKey.get(key)).join(',\n        ') + ',\n      ';
 source = source.slice(0, tabArrayStart) + newArray + source.slice(tabArrayEnd);
 
+// PR #971's CSS-only underline can be hidden by legacy pseudo-element rules.
+// Render a real, absolutely positioned child for each tab so the active line
+// is reliable across all 12 statuses, hover states, and themes.
+const underlineMarker = 'data-track-active-underline';
+if (!source.includes(underlineMarker)) {
+  const tabMapStart = source.indexOf('].map(([key, label, count, value])');
+  const tabMapEnd = source.indexOf('))}', tabMapStart);
+  if (tabMapStart < 0 || tabMapEnd < 0) throw new Error('Track KPI underline: status tab map not found');
+  const tabMap = source.slice(tabMapStart, tabMapEnd);
+  const closing = '</button>';
+  if (!tabMap.includes(closing)) throw new Error('Track KPI underline: tab button closing tag missing');
+  const activeUnderline = '<span data-track-active-underline aria-hidden="true" style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 3, backgroundColor: statusFilter === String(key) ? "#0d9488" : "transparent", pointerEvents: "none", zIndex: 5 }} />';
+  source = source.slice(0, tabMapStart) + tabMap.replace(closing, activeUnderline + '\\n        ' + closing) + source.slice(tabMapEnd);
+}
+
 fs.writeFileSync(filePath, source);
 console.log('Track Orders partial-status KPI cards and horizontal scrolling applied.');
