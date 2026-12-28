@@ -413,3 +413,42 @@ html body #root .pc-app[data-theme="light-pro"] .pc-content > .pc-page-card[data
 html body #root [data-page-title="Delayed VOR"] .dvor-table:has(.dvor-empty-state) {flex:1 1 auto!important;min-height:280px!important;}
 html body #root [data-page-title="Delayed VOR"] .dvor-table:has(.dvor-empty-state) > .overflow-x-auto {flex:1 1 auto!important;display:flex;flex-direction:column;min-height:0;}
 html body #root [data-page-title="Delayed VOR"] .dvor-table .dvor-empty-state {flex:1 1 auto;min-height:220px;}
+
+
+/* Delayed VOR only: raised glossy status pills without altering shared StatusBadge. */
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Delayed VOR"] .dvor-table tbody td .pc-status-badge {
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-height:22px!important;padding:3px 10px!important;border-radius:999px!important;
+  border:1px solid #7c3aed!important;
+  background:#7c3aed linear-gradient(180deg,rgba(255,255,255,.46) 0%,rgba(255,255,255,.12) 42%,rgba(30,10,91,.24) 100%)!important;
+  box-shadow:inset 0 2px 1px rgba(255,255,255,.55),inset 0 -2px 2px rgba(39,15,92,.34),0 2px 4px rgba(45,23,93,.24)!important;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  font-size:10px!important;font-weight:800!important;line-height:1.2!important;
+  letter-spacing:.04em!important;white-space:nowrap!important;text-shadow:0 1px 1px rgba(32,12,75,.5)!important;
+}
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Delayed VOR"] .dvor-table tbody td .pc-status-badge[data-status="PROCESSED"] {
+  background-color:#7c3aed!important;border-color:#6d28d9!important;
+}
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Delayed VOR"] .dvor-table tbody td .pc-status-badge[data-status="PARTIALLY DISPATCHED"] {
+  background-color:#9333ea!important;border-color:#7e22ce!important;
+}
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Delayed VOR"] .dvor-table tbody td .pc-status-badge[data-status="DISPATCHED"],
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Delayed VOR"] .dvor-table tbody td .pc-status-badge[data-status="PARTIALLY RECEIVED"] {
+  background-color:#0891b2!important;border-color:#0e7490!important;
+}
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Delayed VOR"] .dvor-table tbody td .pc-status-badge[data-status="RECEIVED"],
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Delayed VOR"] .dvor-table tbody td .pc-status-badge[data-status="APPROVED"] {
+  background-color:#059669!important;border-color:#047857!important;
+}
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Delayed VOR"] .dvor-table tbody td .pc-status-badge[data-status="REJECTED"],
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Delayed VOR"] .dvor-table tbody td .pc-status-badge[data-status="PARTIALLY REJECTED"] {
+  background-color:#e11d48!important;border-color:#be123c!important;
+}
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Delayed VOR"] .dvor-table tbody td .pc-status-badge[data-status="PENDING APPROVAL"],
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Delayed VOR"] .dvor-table tbody td .pc-status-badge[data-status="PENDING MANAGER APPROVAL"] {
+  background-color:#2563eb!important;border-color:#1d4ed8!important;
+}
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Delayed VOR"] .dvor-table tbody td .pc-status-badge[data-status="ISSUED"],
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Delayed VOR"] .dvor-table tbody td .pc-status-badge[data-status="PARTIALLY ISSUED"] {
+  background-color:#d97706!important;border-color:#b45309!important;
+}
