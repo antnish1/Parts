@@ -79,7 +79,7 @@ export function TadaTrackingPage() {
   const pageRows = visible.slice((currentPage - 1) * fullscreenPageSize, currentPage * fullscreenPageSize);
   useEffect(() => { setPage(1); }, [search, statusFilter]);
   return (
-    <PageCard eyebrow="Operations" title="TA/DA Bill Tracking" description="Track SVR movement from branch dispatch through HQ and Accounts receipt."
+    <PageCard eyebrow="" title="TA/DA Bill Tracking" description="Track SVR movement from branch dispatch through HQ and Accounts receipt."
       headerLeadingAction={
         <div className="tada-header-search relative">
           <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#64748b]" />
