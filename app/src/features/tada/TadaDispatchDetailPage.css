@@ -287,3 +287,69 @@ html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-receipt-sect
   background:#ffffff!important;
   color:#172033!important;
 }
+
+
+/* TA/DA Dispatch light theme: source texture lives at app/ (Vite resolves
+   this relative CSS URL and includes the asset in the production bundle).
+   Dark theme retains its existing image and colors. */
+html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-detail-header {
+  background-color:#fff!important;
+  background-image:linear-gradient(90deg,rgba(255,255,255,.82),rgba(255,255,255,.82)),url('../../../WhatsApp Image 2026-12-18 at 15.33.24.jpeg')!important;
+  background-size:cover!important;
+  background-position:center!important;
+  background-repeat:no-repeat!important;
+  border-color:#cbd5e1!important;
+  color:#111827!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-detail-header h1 {
+  color:#111827!important;
+  opacity:1!important;
+  visibility:visible!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-detail-summary {
+  color:#334155!important;
+  opacity:1!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-detail-header .tada-detail-glossy-pill,
+html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-detail-header .tada-detail-glossy-status > * {
+  min-height:26px!important;
+  padding:4px 10px!important;
+  border-radius:999px!important;
+  box-shadow:inset 0 2px 2px #ffffffb8,inset 0 -2px 2px #0000001c,0 2px 5px #00000024!important;
+}
+/* Developer Controls is a <details> directly under the dossier main. */
+html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-dossier-main > details {
+  background:#fff!important;
+  color:#172033!important;
+  border:1px solid #d1d5db!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-dossier-main > details > summary,
+html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-dossier-main > details > summary p {
+  color:#172033!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-dossier-main > details > summary p.text-\\[\\#64748b\\] {
+  color:#64748b!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-dossier-main > details :is(input,select,textarea) {
+  background:#fff!important;
+  color:#172033!important;
+  border-color:#cbd5e1!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-dossier-main > details .bg-white {
+  background:#fff!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-receipt-section {
+  background:#fff!important;
+  border-color:#d1d5db!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-receipt-table-scroll {
+  background:#fff!important;
+  border-color:#d1d5db!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-receipt-table thead th {
+  background:#eaf0f8!important;
+  color:#334155!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-receipt-table input[type="checkbox"] {
+  accent-color:#008f91!important;
+}
