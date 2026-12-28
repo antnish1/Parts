@@ -520,3 +520,45 @@ html body #root .pc-app .pc-content [data-page-title="Pending Issue Orders"] [da
     box-shadow:inset 0 2px 1px #ffffffed,inset 0 -3px 3px #09a99c50,0 4px 0 #0dbfb78c,0 8px 14px #009f9640!important;
   }
 }
+
+
+/* Compact, lighter-weight KPI typography; retain the existing glossy selection. */
+@media screen {
+  html body #root .pc-app [data-testid="unified-issue-kpis"].pending-issue-summary-cards {
+    grid-template-columns:repeat(7,minmax(150px,1fr))!important;
+    gap:7px!important;
+    padding:2px 2px 10px!important;
+    margin-top:5px!important;
+  }
+  html body #root .pc-app [data-testid="unified-issue-kpis"] > button.pending-issue-summary-card {
+    height:76px!important;min-height:76px!important;
+    padding:8px!important;gap:6px!important;
+    border-radius:16px!important;
+    box-shadow:inset 0 2px 1px #ffffff,0 2px 0 #9bded77a,0 4px 8px #0c9b911f!important;
+  }
+  html body #root .pc-app [data-testid="unified-issue-kpis"] > button.pending-issue-summary-card.is-selected {
+    box-shadow:inset 0 2px 1px #ffffffed,inset 0 -2px 2px #09a99c50,0 3px 0 #0dbfb78c,0 5px 9px #009f9633!important;
+  }
+  html body #root .pc-app [data-testid="unified-issue-kpis"] > button.pending-issue-summary-card .pending-issue-kpi-heading {
+    gap:5px!important;
+  }
+  html body #root .pc-app [data-testid="unified-issue-kpis"] > button.pending-issue-summary-card .pending-issue-kpi-icon {
+    flex:0 0 24px!important;width:24px!important;height:24px!important;
+    border-radius:7px!important;
+  }
+  html body #root .pc-app [data-testid="unified-issue-kpis"] > button.pending-issue-summary-card .pending-issue-kpi-icon svg {
+    width:15px!important;height:15px!important;
+  }
+  html body #root .pc-app [data-testid="unified-issue-kpis"] > button.pending-issue-summary-card .pending-issue-kpi-label,
+  html body #root .pc-app [data-testid="unified-issue-kpis"] > button.pending-issue-summary-card .pending-issue-kpi-label strong {
+    font-size:clamp(10px,.72vw,12px)!important;
+    font-weight:500!important;
+    letter-spacing:normal!important;
+  }
+  html body #root .pc-app [data-testid="unified-issue-kpis"] > button.pending-issue-summary-card .pending-issue-kpi-amount {
+    font-size:clamp(16px,1.18vw,19px)!important;
+    font-weight:600!important;
+    letter-spacing:-.015em!important;
+    line-height:1.2!important;
+  }
+}
