@@ -1,0 +1,75 @@
+/* Installation list only: glossy record badges and flat status tabs. */
+.installation-header-tabs .installation-status-tab {
+  background:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  border-bottom:2px solid transparent!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  color:#475569!important;
+}
+.installation-header-tabs .installation-status-tab:hover { color:#008f91!important; }
+.installation-header-tabs .installation-status-tab--active {
+  color:#008f91!important;
+  border-bottom-color:#008f91!important;
+}
+.installation-header-tabs .installation-status-tab::after { display:none!important; }
+.installation-header-tabs .installation-status-count {
+  display:inline!important;
+  min-width:0!important;
+  width:auto!important;
+  height:auto!important;
+  margin-left:3px;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  color:inherit!important;
+  font-size:inherit!important;
+  font-weight:800;
+}
+.installation-records-table .installation-glossy-status,
+.installation-records-table .installation-glossy-action,
+.installation-records-table .installation-glossy-delete {
+  display:inline-flex!important;
+  align-items:center;
+  justify-content:center;
+  min-height:28px;
+  padding:4px 10px!important;
+  border:1px solid transparent!important;
+  border-radius:999px!important;
+  color:#fff!important;
+  font-size:10px!important;
+  font-weight:800!important;
+  line-height:1.1;
+  white-space:nowrap;
+  text-shadow:0 1px 1px #0005;
+  box-shadow:inset 0 2px 2px #ffffff8c,inset 0 -2px 2px #00000038,0 2px 4px #0000002b!important;
+}
+.installation-records-table .installation-glossy-status--accepted {
+  background:linear-gradient(180deg,#55e9b8 0%,#0ba879 48%,#047857 100%)!important;
+  border-color:#047857!important;
+}
+.installation-records-table .installation-glossy-status--acceptance {
+  background:linear-gradient(180deg,#93c5fd 0%,#2563eb 48%,#1d4ed8 100%)!important;
+  border-color:#1d4ed8!important;
+}
+.installation-records-table .installation-glossy-status--pending {
+  background:linear-gradient(180deg,#fbd977 0%,#d9960c 48%,#a16207 100%)!important;
+  border-color:#a16207!important;
+}
+.installation-records-table .installation-glossy-action {
+  background:linear-gradient(180deg,#ffe98b 0%,#dca716 48%,#a97505 100%)!important;
+  border-color:#a97505!important;
+}
+.installation-records-table .installation-glossy-delete {
+  gap:4px;
+  cursor:pointer;
+  background:linear-gradient(180deg,#fb8b8b 0%,#dc2626 48%,#991b1b 100%)!important;
+  border-color:#991b1b!important;
+}
+.installation-records-table .installation-glossy-delete:hover {
+  filter:brightness(1.08);
+}
