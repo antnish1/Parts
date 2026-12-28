@@ -863,3 +863,22 @@ html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue
  flex:1 1 100%!important;width:100%!important;
  }
 }
+
+/* Fill the entire Pending Issue panel with seven equal KPI columns.
+   Preserve existing card visuals and heights; scroll only on narrow screens. */
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-unified-container {
+  width:100%!important;min-width:0!important;max-width:100%!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-unified-container > [data-testid="unified-issue-kpis"].pending-issue-summary-cards {
+  display:grid!important;width:100%!important;min-width:0!important;max-width:100%!important;
+  box-sizing:border-box!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;
+  justify-content:stretch!important;align-content:stretch!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-unified-container > [data-testid="unified-issue-kpis"] > button.pending-issue-summary-card {
+  width:100%!important;min-width:0!important;max-width:none!important;justify-self:stretch!important;
+}
+@media(max-width:1150px){
+  html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-unified-container > [data-testid="unified-issue-kpis"].pending-issue-summary-cards {
+    grid-template-columns:repeat(7,minmax(155px,1fr))!important;
+  }
+}
