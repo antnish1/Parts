@@ -474,3 +474,49 @@ html body #root .pc-app .pc-content [data-page-title="Pending Issue Orders"] [da
 @media(prefers-reduced-motion:reduce) {
   [data-testid="unified-issue-kpis"] > button.pending-issue-summary-card {transition:none!important}
 }
+
+
+/* Reference polish: retain all seven KPI cards in one scrollable row,
+   with a glossy top sheen and a clear selected aqua state. */
+@media screen {
+  html body #root .pc-app [data-testid="unified-issue-kpis"].pending-issue-summary-cards {
+    display:grid!important;
+    grid-template-columns:repeat(7,minmax(165px,1fr))!important;
+    gap:8px!important;
+    overflow-x:auto!important;
+    overflow-y:hidden!important;
+    padding:3px 2px 14px!important;
+    scrollbar-width:thin;
+  }
+  html body #root .pc-app [data-testid="unified-issue-kpis"] > button.pending-issue-summary-card {
+    position:relative!important;
+    isolation:isolate;
+    overflow:hidden!important;
+    min-height:100px!important;
+    border-radius:22px!important;
+    border:1.5px solid #85dcd5!important;
+    background:linear-gradient(180deg,#fff 0%,#fff 65%,#effffc 100%)!important;
+    box-shadow:inset 0 2px 1px #ffffff,0 4px 0 #9bded77a,0 7px 12px #0c9b911f!important;
+  }
+  html body #root .pc-app [data-testid="unified-issue-kpis"] > button.pending-issue-summary-card::before {
+    content:"";
+    pointer-events:none;
+    position:absolute;
+    z-index:0;
+    left:7px;right:7px;top:3px;height:39%;
+    border-radius:18px 18px 45% 45%;
+    background:linear-gradient(180deg,#ffffffb8,#ffffff00);
+  }
+  html body #root .pc-app [data-testid="unified-issue-kpis"] > button.pending-issue-summary-card > * {
+    position:relative;z-index:1;
+  }
+  html body #root .pc-app [data-testid="unified-issue-kpis"] > button.pending-issue-summary-card.is-selected {
+    border:2px solid #00bfb3!important;
+    background:linear-gradient(180deg,#effffd 0%,#b2fff7 43%,#4fe5d8 100%)!important;
+    box-shadow:inset 0 2px 1px #ffffffed,inset 0 -3px 3px #09a99c50,0 4px 0 #0dbfb78c,0 8px 14px #009f9640!important;
+  }
+  html body #root .pc-app [data-testid="unified-issue-kpis"] > button.pending-issue-summary-card.is-selected:hover,
+  html body #root .pc-app [data-testid="unified-issue-kpis"] > button.pending-issue-summary-card.is-selected:focus-visible {
+    box-shadow:inset 0 2px 1px #ffffffed,inset 0 -3px 3px #09a99c50,0 4px 0 #0dbfb78c,0 8px 14px #009f9640!important;
+  }
+}
