@@ -97,7 +97,7 @@ export function DelayedVorPage() {
             {pageRows.map(({ order, days }) => <tr key={order.id} className="cursor-pointer bg-[#101010] text-[#e5e7eb] transition hover:bg-[#1c1c1c]" onClick={() => navigate(`/orders/${order.id}`)} title="Click to open order detail"><td className={`px-3 py-2 font-black ${days > 5 ? 'text-[#b42318]' : days >= 3 ? 'text-[#9a6700]' : 'text-[#0f4c81]'}`}>{ageLabel(days)}</td><td className="px-3 py-2 text-[#b5b5b5]">{formatDate(order.processed_date)}</td><td className="px-3 py-2 font-black text-[#0f172a]">{order.final_order_no || order.order_no}</td><td className="px-3 py-2 text-[#475569]">{order.branch}</td><td className="px-3 py-2 text-[#0f172a]">{order.customer_name || '-'}</td><td className="px-3 py-2 text-[#475569]">{order.machine_no || '-'}</td><td className="px-3 py-2"><StatusBadge status={order.status} /></td></tr>)}
           </tbody>
         </table>
-        {!isLoading && visibleOrders.length === 0 ? <p className="p-4 text-center text-xs font-semibold text-[#a3a3a3]">No VOR orders match the selected filter.</p> : null}
+        {!isLoading && !error && visibleOrders.length === 0 ? <div className="pc-table-empty-state dvor-empty-state" role="status"><img src="/Glossy%20Clipboard%20with%20Megaphone%20and%20Checkmark.png" alt="" loading="lazy" /><strong>No Delayed VOR Orders</strong><span>{search.trim() || ageTab !== "all" ? "No orders match the selected search or filter." : "There are no delayed VOR orders right now."}</span></div> : null}
         </div>
       <TablePagination page={currentPage} onPageChange={setPage} total={visibleOrders.length} />
       </div></div>
