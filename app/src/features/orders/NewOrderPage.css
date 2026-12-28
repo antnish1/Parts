@@ -1540,3 +1540,17 @@ html body #root .pc-app[data-theme] [data-page-title="New Order"] form.new-order
   border-top-left-radius:12px;
   border-bottom-left-radius:12px;
 }
+
+/* Immediate tactile feedback without changing compact glossy button dimensions. */
+.new-order-instant-actions button:not(:disabled) {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.new-order-instant-actions button:not(:disabled):active {
+  filter: brightness(.94) saturate(1.08);
+  transform: translateY(1px);
+  transition: filter 60ms ease-out, transform 60ms ease-out;
+}
+.new-order-instant-actions button:disabled {
+  cursor: not-allowed;
+}
