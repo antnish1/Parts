@@ -358,3 +358,20 @@ html body #root .pc-app[data-theme="dark-pro"][data-theme] aside.pc-sidebar {
   background-position:center,center top!important;
   background-repeat:no-repeat,repeat-y!important;
 }
+
+
+/* Installation invoice TYPE and installation list STATUS/ACTION pills:
+   keep existing glossy backgrounds and enforce pure-white labels in both themes. */
+html body #root .pc-app[data-theme] .invoice-page-header-fix .invoice-table-section td .invoice-type-badge,
+html body #root .pc-app[data-theme] .invoice-page-header-fix .invoice-table-section td .invoice-type-badge:hover,
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Engine Installation Management"] .installation-records-table td .installation-glossy-status,
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Engine Installation Management"] .installation-records-table td .installation-glossy-action,
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Engine Installation Management"] .installation-records-table td .installation-glossy-delete,
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Engine Installation Management"] .installation-records-table td .installation-glossy-delete:hover {
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+}
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Engine Installation Management"] .installation-records-table td .installation-glossy-delete svg {
+  color:#ffffff!important;
+  stroke:#ffffff!important;
+}
