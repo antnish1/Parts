@@ -74,3 +74,37 @@ html body #root .pc-app:not([data-theme='dark-pro']) .customer-ledger-list .cust
 html body #root .pc-app:not([data-theme='dark-pro']) .customer-ledger-list .customer-ledger-search > .pc-search-autocomplete > .pc-sliding-placeholder-ledger {
   left:35px!important;
 }
+
+
+/* Credit Customers: row navigation, compact glossy risk pills, and Back action. */
+.customer-ledger-list .credit-customer-clickable-row {cursor:pointer;}
+.customer-ledger-list .credit-customer-clickable-row:hover {background:#f0fdfa!important;}
+.customer-ledger-list .credit-customer-clickable-row:focus-visible {outline:2px solid #008f91!important;outline-offset:-2px;}
+.customer-ledger-list .credit-customer-risk-pill {
+  display:inline-flex!important;align-items:center;justify-content:center;
+  min-height:24px;padding:3px 10px!important;border-radius:999px!important;
+  border:1px solid #047857!important;
+  background:linear-gradient(180deg,#62e8a7 0%,#13a36e 48%,#047857 100%)!important;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  font-size:10px!important;font-weight:700!important;line-height:1.2;
+  text-shadow:0 1px 1px #0005!important;
+  box-shadow:inset 0 2px 2px #ffffff8c,inset 0 -2px 2px #00000038,0 2px 4px #0000002b!important;
+}
+.customer-ledger-list .credit-customer-risk-pill[data-risk="red"] {
+  border-color:#991b1b!important;
+  background:linear-gradient(180deg,#ff9191 0%,#e32636 48%,#991b1b 100%)!important;
+}
+.customer-ledger-list .credit-customer-risk-pill[data-risk="amber"] {
+  border-color:#a16207!important;
+  background:linear-gradient(180deg,#ffe38b 0%,#df9e12 48%,#a16207 100%)!important;
+}
+.customer-ledger-list .credit-customer-back-button {
+  display:inline-flex!important;align-items:center;justify-content:center;
+  height:32px;min-width:70px;padding:0 16px;border-radius:999px;
+  border:1px solid #8894a3!important;
+  background:linear-gradient(180deg,#fff 0%,#e5e7eb 30%,#aeb8c5 75%,#8793a2 100%)!important;
+  box-shadow:inset 0 2px 1px #ffffffed,inset 0 -2px 2px #3d485740,0 2px 3px #1e293b40!important;
+  color:#273444!important;-webkit-text-fill-color:#273444!important;
+  font-size:12px;font-weight:800;text-decoration:none!important;
+}
+.customer-ledger-list .credit-customer-back-button:hover {filter:brightness(1.05);}
