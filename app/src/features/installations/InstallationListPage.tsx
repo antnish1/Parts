@@ -81,7 +81,7 @@ export function InstallationListPage() {
   </label>;
   const headerTabs = <div role="tablist" aria-label="Installation status filters" className="installation-header-tabs flex min-w-0 items-center gap-1 overflow-x-auto text-white">{cards.map(([key, label, count]) => {
     const active = status === key;
-    return <button key={key} type="button" role="tab" aria-selected={active} onClick={() => update('status', key)} className={`installation-status-tab relative shrink-0 whitespace-nowrap rounded-md px-2 py-2 text-[11px] font-medium transition-colors hover:text-white ${active ? 'bg-[#252525] text-white after:absolute after:bottom-0 after:left-2 after:right-2 after:h-px after:bg-[#facc15]' : 'text-[#b7b7b7]'}`}>{label} <span className="text-[#facc15]">({count})</span></button>;
+    return <button key={key} type="button" role="tab" aria-selected={active} onClick={() => update('status', key)} className={`installation-status-tab relative shrink-0 whitespace-nowrap rounded-md px-2 py-2 text-[11px] font-medium transition-colors hover:text-white ${active ? 'bg-[#252525] text-white after:absolute after:bottom-0 after:left-2 after:right-2 after:h-px after:bg-[#facc15]' : 'text-[#b7b7b7]'}`}>{label} <span className="installation-status-count inline-flex min-w-[30px] h-[26px] items-center justify-center rounded-full px-2 text-xs font-extrabold tabular-nums">{count}</span></button>;
   })}</div>;
 
   return <PageCard eyebrow="" title="Engine Installation Management" description="Engine and Rock Breaker installation documentation workflow"
