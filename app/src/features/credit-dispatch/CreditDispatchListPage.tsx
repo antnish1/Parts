@@ -350,7 +350,7 @@ function DesktopTable({ rows, actionProps, density, creatorNames }: { rows: Cred
       <td><div className="cd-pro-cell-primary">{formatCompactDate(row.created_at)}</div><div className="cd-pro-cell-muted">{formatCreatedAt(row.created_at).time}</div></td><td><div className="cd-pro-cell-primary cd-pro-ellipsis" title={creatorNames[row.created_by ?? ''] ?? 'Unknown user'}>{creatorNames[row.created_by ?? ''] ?? 'Unknown user'}</div><div className="cd-pro-cell-muted cd-pro-ellipsis" title={row.branch}>{row.branch}</div></td>
       <td><div className="cd-pro-cell-primary cd-pro-ellipsis" title={row.customer_name}>{row.customer_id?<Link className="cd-pro-link" to={'/credit-dispatch/customers/ledger?id='+row.customer_id} onClick={event=>event.stopPropagation()}>{row.customer_name}</Link>:row.customer_name}</div><div className="cd-pro-cell-muted cd-pro-ellipsis">{row.mobile_no} · {row.customer_type}</div></td>
       <td><div className="cd-pro-cell-primary">{row.document_type}</div><div className="cd-pro-cell-muted">{row.document_no||'—'}</div></td>
-      <td className="cd-pro-num">{formatMoney(row.credit_amount)}</td><td className="cd-pro-num cd-pro-balance">{formatMoney(row.balance_amount)}</td>
+      <td className="cd-pro-num"><span className="cd-money-water-pill">{formatMoney(row.credit_amount)}</span></td><td className="cd-pro-num cd-pro-balance"><span className="cd-money-water-pill">{formatMoney(row.balance_amount)}</span></td>
       
       <td className="cd-pro-date">{formatCompactDate(row.due_date)}</td>
       <td><span className={`cd-pro-priority ${due.tone}`}>{due.label}</span></td>
