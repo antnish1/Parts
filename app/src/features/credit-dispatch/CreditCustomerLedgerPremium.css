@@ -668,3 +668,23 @@ html body #root .pc-app:not([data-theme="dark-pro"]) .clp-office-pagination{
  }
 }
 }
+
+/* Customer Ledger glossy compact controls and office header badges */
+html body #root .pc-app[data-theme] .clp-shell :is(.clp-back,.clp-export,.clp-tab,.clp-open,.clp-office-trigger){position:relative!important;height:30px!important;min-height:28px!important;border-radius:999px!important;box-shadow:inset 0 2px 1px #ffffffaa,inset 0 -2px 3px #00404c25,0 2px 4px #0c3b4529!important;background-image:linear-gradient(180deg,#ffffff88 0%,#ffffff22 48%,#004c5814 100%)!important}
+html body #root .pc-app[data-theme] .clp-shell :is(.clp-export,.clp-tab,.clp-office-trigger){padding:0 12px!important;gap:6px!important}
+html body #root .pc-app[data-theme] .clp-shell .clp-tab.active{background-color:#008f92!important;color:#fff!important;background-image:linear-gradient(180deg,#ffffff55,#ffffff0a 52%,#00374440)!important}
+html body #root .pc-app[data-theme] .clp-shell .clp-office-menu{width:auto!important;min-width:125px!important;max-width:160px!important}
+html body #root .pc-app[data-theme] .clp-shell .clp-office-trigger{justify-content:space-between!important;width:100%!important}
+html body #root .pc-app[data-theme] .clp-shell .clp-office-chevron{display:block!important;flex-shrink:0!important}
+html body #root .pc-app[data-theme] .clp-shell .clp-inline-status{position:relative!important;width:105px!important;min-width:105px!important;max-width:105px!important}
+html body #root .pc-app[data-theme] .clp-shell .clp-inline-status select{width:100%!important;padding-right:25px!important;appearance:none!important;background:transparent!important}
+html body #root .pc-app[data-theme] .clp-shell .clp-status-chevron{position:absolute;right:8px;top:50%;transform:translateY(-50%);pointer-events:none;color:#087d89;z-index:2}
+html body #root .pc-app[data-theme] .clp-shell .clp-panel-head .clp-inline-search{flex:0 1 270px!important;width:270px!important;max-width:270px!important}
+html body #root .pc-app[data-theme] .clp-shell :is(.clp-frame-heading,.clp-office-section .clp-section-title h2){color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body #root .pc-app[data-theme] .clp-shell .clp-office-section{padding-top:40px!important}
+html body #root .pc-app[data-theme] .clp-shell .clp-office-header{position:absolute;top:0;left:0;right:0;min-height:38px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:3px 10px 3px 0;border-bottom:1px solid #b9d9dc}
+html body #root .pc-app[data-theme] .clp-shell .clp-office-section .clp-section-title{position:relative!important;top:auto!important;left:auto!important;flex-shrink:0!important}
+html body #root .pc-app[data-theme] .clp-shell .clp-office-badges{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px;min-width:0}
+html body #root .pc-app[data-theme] .clp-shell .clp-office-badge{display:inline-flex;align-items:center;min-height:28px;padding:3px 11px;border:1px solid #39b8b8;border-radius:999px;background:linear-gradient(180deg,#5ed5d0,#098c90 48%,#046b77);box-shadow:inset 0 2px 1px #ffffff85,inset 0 -2px 3px #00313f59,0 2px 4px #003c442e;color:#fff!important;font-size:11px;font-weight:700;white-space:nowrap;text-shadow:0 1px 1px #00303b66}
+html body #root .pc-app[data-theme] .clp-shell .clp-status-label{border-radius:999px!important;box-shadow:inset 0 1px 1px #ffffff99,inset 0 -2px 3px #00000017,0 1px 3px #0000001f!important;background-image:linear-gradient(180deg,#ffffff70,transparent 55%,#00000010)!important}
+@media(max-width:650px){html body #root .pc-app[data-theme] .clp-shell .clp-office-header{position:relative;flex-wrap:wrap;padding-bottom:7px}html body #root .pc-app[data-theme] .clp-shell .clp-office-section{padding-top:0!important}html body #root .pc-app[data-theme] .clp-shell .clp-office-badges{justify-content:flex-start;padding:0 10px}html body #root .pc-app[data-theme] .clp-shell .clp-panel-head .clp-inline-search{flex:1 1 180px!important;width:auto!important;max-width:none!important}}
