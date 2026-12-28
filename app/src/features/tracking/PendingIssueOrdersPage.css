@@ -947,3 +947,93 @@ html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue
     flex:1 1 100%!important;
   }
 }
+
+
+/* Dec 28: legend sits in the KPI border itself; no badge or amount background. */
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-unified-container > [data-testid="unified-issue-kpis"] > button.pending-issue-summary-card {
+  overflow:visible!important;
+  border:0!important;
+  padding:0!important;
+  background-clip:padding-box!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-kpi-fieldset {
+  box-sizing:border-box;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  height:100%;
+  min-width:0;
+  padding:5px 5px 9px;
+  border:1.5px solid #86d8d1;
+  border-radius:22px;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-summary-card.is-selected .pending-issue-kpi-fieldset {
+  border-color:#0ac7bb;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-kpi-fieldset > legend.pending-issue-kpi-amount {
+  display:table!important;
+  width:auto!important;
+  max-width:calc(100% - 12px);
+  float:none!important;
+  margin:0 auto!important;
+  padding:0 3px!important;
+  background:none!important;
+  background-color:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  color:#123153!important;
+  -webkit-text-fill-color:#123153!important;
+  text-align:center!important;
+  white-space:nowrap;
+  font-size:clamp(12px,1vw,16px)!important;
+  font-weight:600!important;
+  line-height:1.2!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-kpi-fieldset > .pending-issue-kpi-heading {
+  width:100%!important;
+  justify-content:center!important;
+  align-items:center!important;
+  margin:auto 0!important;
+}
+
+/* Keep the search beside the heading; align compact filters and exports to the right. */
+@media(min-width:1200px) {
+  html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-unified-container > .pending-issue-page-header {
+    gap:6px!important;
+    padding-left:12px!important;
+    padding-right:8px!important;
+  }
+  html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-page-header > select:first-of-type {
+    margin-left:auto!important;
+  }
+  html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-page-header > div:last-child {
+    gap:6px!important;
+  }
+}
+
+/* One-record and short-page tables still reserve the available page height for the footer. */
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"],
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] > .pc-page-body,
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-unified-container {
+  display:flex!important;
+  flex-direction:column!important;
+  flex:1 1 auto!important;
+  min-height:0!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-unified-container > [data-testid="unified-issue-table"] {
+  display:flex!important;
+  flex-direction:column!important;
+  flex:1 1 auto!important;
+  min-height:240px!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] [data-testid="unified-issue-table"] > div:first-child {
+  flex:1 1 auto!important;
+  min-height:0!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] [data-pending-issue-pagination] {
+  margin-top:auto!important;
+  flex:0 0 auto!important;
+}
