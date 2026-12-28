@@ -882,3 +882,68 @@ html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue
     grid-template-columns:repeat(7,minmax(155px,1fr))!important;
   }
 }
+
+
+/* Pending Issue layout repair: keep every export visible and restore reachable rows.
+   Scoped to this route; no shared layout or KPI visual changes. */
+html body #root .pc-app .pc-content:has(.pc-page-card[data-page-title="Pending Issue Orders"]) {
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  min-height:0!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] {
+  min-width:0!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-unified-container > .pending-issue-page-header {
+  display:flex!important;
+  flex-wrap:wrap!important;
+  width:calc(100% + 24px)!important;
+  max-width:none!important;
+  box-sizing:border-box!important;
+  overflow:visible!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-page-header > label {
+  flex:0 1 300px!important;
+  min-width:160px!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-page-header > select:first-of-type {
+  margin-left:auto!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-page-header > div:last-child {
+  display:flex!important;
+  flex:0 0 auto!important;
+  flex-wrap:nowrap!important;
+  gap:8px!important;
+  min-width:max-content!important;
+  max-width:100%!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-page-header .pending-issue-export-button {
+  flex-shrink:0!important;
+  white-space:nowrap!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] [data-testid="unified-issue-table"] {
+  min-height:0!important;
+  max-height:none!important;
+  flex:0 0 auto!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] [data-testid="unified-issue-table"] > div:first-child {
+  min-height:0!important;
+  height:auto!important;
+  max-height:none!important;
+  flex:0 0 auto!important;
+  overflow-x:auto!important;
+  overflow-y:visible!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] [data-pending-issue-pagination] {
+  flex:0 0 auto!important;
+}
+@media(max-width:1200px) {
+  html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-page-header > select:first-of-type {
+    margin-left:0!important;
+  }
+}
+@media(max-width:700px) {
+  html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-page-header > label {
+    flex:1 1 100%!important;
+  }
+}
