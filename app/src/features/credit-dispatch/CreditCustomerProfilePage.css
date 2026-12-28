@@ -1,0 +1,19 @@
+/* Credit customer profile only: compact white surfaces and accessible focus states. */
+html body #root .pc-app [data-cd-theme="profile"].cd-shell {max-width:none!important;overflow:visible!important}
+html body #root .pc-app [data-cd-theme="profile"] .cd-profile-hero {padding:12px 16px!important}
+html body #root .pc-app [data-cd-theme="profile"] .cd-profile-back {margin-left:auto!important;background:#fff!important;color:#334155!important;border-color:#cbd5e1!important}
+html body #root .pc-app [data-cd-theme="profile"] .cd-profile-kpi {display:flex!important;align-items:center!important;justify-content:center!important;flex-wrap:wrap!important;gap:9px!important;min-height:54px!important;padding:9px 12px!important;text-align:center!important}
+html body #root .pc-app [data-cd-theme="profile"] .cd-profile-kpi p {margin:0!important;line-height:1.25!important}
+html body #root .pc-app [data-cd-theme="profile"] .cd-profile-kpi p:first-child {font-size:11px!important}
+html body #root .pc-app [data-cd-theme="profile"] .cd-profile-kpi p:last-child {font-size:17px!important}
+html body #root .pc-app [data-cd-theme="profile"] .cd-profile-form {padding:12px!important}
+html body #root .pc-app [data-cd-theme="profile"] .cd-profile-address {height:38px!important;min-height:38px!important;max-height:none!important;resize:vertical!important}
+html body #root .pc-app [data-cd-theme="profile"] .cd-profile-merge {background:#fff!important;background-image:none!important;border-color:#e2e8f0!important;padding:12px!important}
+html body #root .pc-app [data-cd-theme="profile"] .cd-profile-merge-fields {align-items:start!important}
+html body #root .pc-app [data-cd-theme="profile"] :is(input,textarea,select,.cd-profile-input) {background:#fff!important;background-image:none!important;color:#172033!important;-webkit-text-fill-color:#172033!important}
+html body #root .pc-app [data-cd-theme="profile"] :is(input,textarea,select,.cd-profile-input):is(:hover,:focus,:active,:disabled) {background:#fff!important;background-image:none!important;color:#172033!important;-webkit-text-fill-color:#172033!important}
+html body #root .pc-app [data-cd-theme="profile"] :is(input,textarea,select)::placeholder {color:#64748b!important;-webkit-text-fill-color:#64748b!important}
+html body #root .pc-app [data-cd-theme="profile"] select option {background:#fff!important;color:#172033!important}
+html body #root .pc-app [data-cd-theme="profile"] .cd-profile-merge-fields button:is(:hover,:focus) {background:#fff!important}
+@media(max-width:1100px){html body #root .pc-app [data-cd-theme="profile"] .cd-profile-form > div:first-child {grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:600px){html body #root .pc-app [data-cd-theme="profile"] .cd-profile-form > div:first-child {grid-template-columns:minmax(0,1fr)!important}}
