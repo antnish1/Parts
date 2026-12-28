@@ -1320,3 +1320,18 @@ html body #root .pc-page-card[data-page-title="Engine Installation Management"] 
   html body #root .pc-app[data-theme='light-pro'] select:not([multiple]):not([size]),
   html body #root .pc-app[data-theme='light-pro'] [role='combobox'] {transition:none!important}
 }
+
+
+/* Engine & Breaker status counts: glossy blue oval with pure white digits, all themes. */
+html body #root .pc-app .pc-page-card[data-page-title="Engine Installation Management"] .installation-status-tab .installation-status-count {
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-width:30px!important;height:26px!important;padding:0 9px!important;
+  border:1px solid #2468a8!important;border-radius:999px!important;
+  background:linear-gradient(180deg,#4c98df 0%,#2577bf 38%,#12538f 72%,#0b417d 100%)!important;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  box-shadow:inset 0 2px 1px rgba(255,255,255,.55),inset 0 -2px 2px rgba(4,36,77,.35),0 2px 4px rgba(14,64,112,.26)!important;
+  text-shadow:0 1px 1px rgba(0,24,60,.5)!important;
+  font-size:12px!important;font-weight:800!important;line-height:1!important;
+  letter-spacing:0!important;white-space:nowrap!important;
+  vertical-align:middle!important;
+}
