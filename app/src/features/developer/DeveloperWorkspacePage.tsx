@@ -1,5 +1,4 @@
 import './DeveloperWorkspacePage.css';
-import { useFullscreenPageSize } from '../../layouts/useFullscreenPageSize';
 import { FormEvent, useMemo, useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Activity, Building2, CheckCircle2, ClipboardList, Code2, FileText, MessageSquare, Package, Plus, RefreshCw, Search, ShieldCheck, Users, UserRoundPlus, Pencil, ChevronLeft, ChevronRight, Clock, Zap, X, UserRoundX, UserRoundCheck } from 'lucide-react';
@@ -37,7 +36,6 @@ export function DeveloperWorkspacePage() {
   const [profileBranchFilter, setProfileBranchFilter] = useState('all');
   const [profileRoleFilter, setProfileRoleFilter] = useState('all');
   const [profileActiveFilter, setProfileActiveFilter] = useState('all');
-  const [profilePageSize, setProfilePageSize] = useState('25');
   const [profilePage, setProfilePage] = useState(1);
 
   const { data: orders = [] } = useQuery({ queryKey: ['order-list-paged', 'developer-workspace'], queryFn: getOrderList });
@@ -102,8 +100,7 @@ export function DeveloperWorkspacePage() {
         .some((value) => String(value ?? '').toLowerCase().includes(term))),
     );
   }, [profiles, profileSearch, profileBranchFilter, profileRoleFilter, profileActiveFilter]);
-  const fullscreenProfileLimit = useFullscreenPageSize(Number(profilePageSize) || 25);
-  const profileLimit = profilePageSize === 'all' ? Math.max(1, matchingProfiles.length) : fullscreenProfileLimit;
+  const profileLimit = 20;
   const totalProfilePages = Math.max(1, Math.ceil(matchingProfiles.length / profileLimit));
   const visibleProfilePage = Math.min(profilePage, totalProfilePages);
   const visibleProfiles = matchingProfiles.slice(
@@ -126,9 +123,9 @@ export function DeveloperWorkspacePage() {
   ];
 
   return (
-    <PageCard description="" eyebrow="Developer" title="Developer Workspace" headerAction={<button type="button" onClick={() => { setCreateMessage(""); createDialog.current?.showModal(); }} className="developer-create-user-button inline-flex items-center gap-2 rounded-lg bg-[#0866c6] px-3 py-2 text-xs font-semibold !text-white"><UserRoundPlus className="h-4 w-4 !text-white" /> Create Portal User</button>}>
+    <PageCard description="" eyebrow="" title="Developer Workspace" headerAction={<button type="button" onClick={() => { setCreateMessage(""); createDialog.current?.showModal(); }} className="developer-create-user-button inline-flex items-center gap-2 rounded-lg bg-[#0866c6] px-3 py-2 text-xs font-semibold !text-white"><UserRoundPlus className="h-4 w-4 !text-white" /> Create Portal User</button>}>
       <div className="developer-kpis grid grid-cols-2 gap-2 sm:grid-cols-4">{checks.map(({ label, value, Icon, color, bg }) => <div key={label} className="developer-kpi-card relative flex min-w-0 items-center justify-between gap-2 overflow-hidden rounded-xl border border-slate-200 px-3 py-2 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md" ><span className="developer-kpi-icon shrink-0 rounded-full p-2" style={{ color, background: bg, "--pc-kpi-icon-bg": bg } as import("react").CSSProperties}><Icon className="h-4 w-4" /></span><p className="min-w-0 flex-1 text-xs font-medium text-[#102b4c]">{label}</p><p className="shrink-0 text-right text-2xl font-extrabold tabular-nums text-[#102b4c]">{value}</p></div>)}</div>
-      <div className="mt-2 rounded-xl border border-slate-200 bg-white p-3 shadow-sm"><p className="mb-2 text-xs font-bold text-slate-800">Quick navigation</p><div className="grid gap-2 text-xs sm:grid-cols-3 xl:grid-cols-7"><Link className="font-semibold text-blue-700 hover:underline" to="/orders/new">New Order</Link><Link className="font-semibold text-blue-700 hover:underline" to="/orders/track">Track Orders</Link><Link className="font-semibold text-blue-700 hover:underline" to="/approvals/pending">Approvals</Link><Link className="font-semibold text-blue-700 hover:underline" to="/admin/approved">Admin</Link><Link className="font-semibold text-blue-700 hover:underline" to="/inventory/upload">Inventory</Link><Link className="font-semibold text-blue-700 hover:underline" to="/docket-scanner">Docket</Link><Link className="font-semibold text-blue-700 hover:underline" to="/ta-da">TA/DA Bills</Link></div></div>
+      <div className="developer-quick-nav mt-2 rounded-xl border border-slate-200 bg-white p-3 shadow-sm"><p className="mb-2 text-xs font-bold text-slate-800">Quick navigation</p><div className="grid gap-2 text-xs sm:grid-cols-3 xl:grid-cols-7"><Link className="developer-quick-link" to="/orders/new">New Order</Link><Link className="developer-quick-link" to="/orders/track">Track Orders</Link><Link className="developer-quick-link" to="/approvals/pending">Approvals</Link><Link className="developer-quick-link" to="/admin/approved">Admin</Link><Link className="developer-quick-link" to="/inventory/upload">Inventory</Link><Link className="developer-quick-link" to="/docket-scanner">Docket</Link><Link className="developer-quick-link" to="/ta-da">TA/DA Bills</Link></div></div>
       <dialog ref={createDialog} onCancel={(event) => { event.preventDefault(); closeCreate(); }} className="developer-create-dialog m-auto w-[calc(100%-2rem)] max-w-lg rounded-xl border border-slate-200 bg-white p-0 text-slate-800 shadow-xl backdrop:bg-slate-950/50"><div className="developer-dialog-header flex items-center justify-between rounded-t-xl px-4 py-3 !text-white"><h2 className="flex items-center gap-2 text-sm font-bold !text-white"><UserRoundPlus className="h-5 w-5" /> Create Portal User</h2><button type="button" disabled={creating} onClick={closeCreate} aria-label="Close" className="!text-white"><X className="h-5 w-5" /></button></div><form onSubmit={addUser} className="grid gap-3 p-4 sm:grid-cols-2">
           <input className={inputClass} placeholder="User ID e.g. DAMOH01" value={loginId} onChange={(event) => setLoginId(event.target.value.toUpperCase())} />
           <input className={inputClass} placeholder="Email optional if User ID used" value={email} onChange={(event) => setEmail(event.target.value)} />
@@ -138,17 +135,15 @@ export function DeveloperWorkspacePage() {
           <select className={inputClass} value={role} onChange={(event) => setRole(event.target.value)}>{roles.map((item) => <option key={item} value={item}>{item}</option>)}</select>
           {createMessage && <p role="status" className="text-xs text-slate-700 sm:col-span-2">{createMessage}</p>}<div className="flex justify-end gap-2 sm:col-span-2"><button type="button" disabled={creating} onClick={closeCreate} className="rounded-md border border-slate-300 px-3 py-2 text-xs">Cancel</button><button type="submit" disabled={creating} className="developer-dialog-submit inline-flex items-center gap-1 rounded-md px-3 py-2 text-xs font-semibold"><Plus className="h-4 w-4" />{creating ? "Creating..." : "Create User"}</button></div></form></dialog>
       {message ? <p role="status" className="mb-2 text-xs text-slate-700">{message}</p> : null}
-      <div role="group" aria-label="Developer workspace view" className="mt-2 flex flex-wrap gap-1 rounded-lg border border-slate-200 bg-slate-50 p-1">
+      <div role="group" aria-label="Developer workspace view" className="developer-view-tabs mt-2 flex flex-wrap gap-1 rounded-lg border border-slate-200 bg-white p-1">
         <button type="button" aria-pressed={!showComments} style={{ color: !showComments ? "#ffffff" : "#334155" }} onClick={() => setShowComments(false)} className={`inline-flex items-center gap-2 rounded-md px-3 py-2 text-xs font-semibold ${!showComments ? "bg-[#123a68] !text-white" : "!text-slate-700 hover:bg-slate-100"}`}><Users className="h-4 w-4" style={{ color: !showComments ? "#ffffff" : "#334155" }} /> <span style={{ color: !showComments ? "#ffffff" : "#334155" }}>All User Profiles</span></button>
         <button type="button" aria-pressed={showComments} style={{ color: showComments ? "#ffffff" : "#334155" }} onClick={() => setShowComments(true)} className={`inline-flex items-center gap-2 rounded-md px-3 py-2 text-xs font-semibold ${showComments ? "bg-[#123a68] !text-white" : "!text-slate-700 hover:bg-slate-100"}`}><MessageSquare className="h-4 w-4" style={{ color: showComments ? "#ffffff" : "#334155" }} /> <span style={{ color: showComments ? "#ffffff" : "#334155" }}>Comments Inbox <span className="tabular-nums" style={{ color: "inherit" }}>({comments.length})</span></span></button>
       </div>
       {!showComments ? <div className="mt-2 rounded-lg border border-slate-200 bg-white p-2">
-        <div className="pc-contrast-dark -mx-2 -mt-2 mb-2 flex flex-wrap items-center justify-between gap-2 rounded-t-lg bg-gradient-to-r from-[#08234a] to-[#124780] px-3 py-2.5">
+        <div className="developer-users-toolbar -mx-2 -mt-2 mb-2 flex flex-wrap items-center justify-between gap-2 rounded-t-lg bg-white px-3 py-2.5">
           <h2 className="flex items-center gap-2 text-xs font-bold !text-white"><Users className="h-5 w-5 !text-white" /> Users ({profilesIsError ? "Error" : profiles.length} Users)</h2><div className="flex items-center gap-2"><input aria-label="Search users from header" className="developer-header-search rounded-md bg-white px-3 py-1.5 text-[11px] !text-slate-800" placeholder="Search ID, name, branch or role..." value={profileSearch} onChange={(event) => { setProfileSearch(event.target.value); resetProfilePage(); }} /><button type="button" aria-label="Refresh users" title="Refresh users" className="developer-refresh p-1 !text-white" onClick={() => void refetch()}><RefreshCw className="h-5 w-5 !text-white" /></button></div>
         </div>
-        <div className="mb-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-[minmax(180px,2fr)_repeat(3,minmax(110px,1fr))_100px]">
-          <input aria-label="Search all user profiles" className={inputClass} placeholder="Search ID, name, branch or role"
-            value={profileSearch} onChange={(event) => { setProfileSearch(event.target.value); resetProfilePage(); }} />
+        <div className="developer-profile-filters mb-2 flex flex-wrap items-center justify-end gap-2">
           <select aria-label="Filter users by branch" className={inputClass} value={profileBranchFilter}
             onChange={(event) => { setProfileBranchFilter(event.target.value); resetProfilePage(); }}>
             <option value="all">All Branches</option>
@@ -165,18 +160,12 @@ export function DeveloperWorkspacePage() {
             <option value="active">Active</option>
             <option value="inactive">Inactive</option>
           </select>
-          <select aria-label="Users per page" className={inputClass} value={profilePageSize}
-            onChange={(event) => { setProfilePageSize(event.target.value); resetProfilePage(); }}>
-            <option value="25">25 / page</option>
-            <option value="50">50 / page</option>
-            <option value="all">Show all</option>
-          </select>
         </div>
         {profilesLoading && <p className="mb-2 text-xs text-slate-600">Loading user profiles...</p>}
         {profilesIsError && <p role="alert" className="mb-2 rounded-md bg-red-950/40 p-3 text-xs text-[#fda4af]">
           Failed to load user profiles: {profilesError instanceof Error ? profilesError.message : 'Unknown error'}. Please retry.
         </p>}
-        <div className="overflow-x-auto rounded-lg border border-slate-200">
+        <div className="developer-profiles-table overflow-x-auto rounded-lg border border-slate-200">
           <table className="w-full min-w-[960px] border-collapse text-left text-[11px]">
             <thead className="bg-[#eaf2fa] text-[10px] uppercase tracking-[0.08em] text-[#173c70]"><tr><th className="px-2.5 py-2">User ID</th><th className="px-2.5 py-2">Name</th><th className="px-2.5 py-2">Branch</th><th className="px-2.5 py-2">Role</th><th className="px-2.5 py-2">Active</th><th className="px-2.5 py-1 text-right">Action</th></tr></thead>
             <tbody className="divide-y divide-slate-100">{visibleProfiles.map((profile) => {
@@ -193,7 +182,6 @@ export function DeveloperWorkspacePage() {
           </table>
           {!profilesLoading && !profilesIsError && matchingProfiles.length === 0 &&
             <p className="p-3 text-xs text-slate-600">No users match the current search or filters.</p>}
-        </div>
         {!profilesLoading && !profilesIsError && matchingProfiles.length > 0 && (
           <div data-page-pagination className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-2 text-[11px] text-slate-500">
             <span>
@@ -211,6 +199,7 @@ export function DeveloperWorkspacePage() {
             </div>
           </div>
         )}
+        </div>
       </div> : <div className="mt-2 rounded-lg border border-slate-200 bg-white p-2"><div className="pc-contrast-dark -mx-2 -mt-2 mb-2 rounded-t-lg bg-[#123a68] px-3 py-2.5 text-xs font-bold !text-white">Comments Inbox ({comments.length})</div><div>
         {commentsLoading ? <p className="text-xs text-slate-600">Loading comments...</p> : null}
         <div className="overflow-x-auto rounded-md border border-slate-200"><table className="w-full min-w-[900px] border-collapse text-left text-xs"><thead className="bg-[#eaf2fa] text-[10px] uppercase tracking-[0.12em] text-[#173c70]"><tr><th className="px-2.5 py-2">Order</th><th className="px-2.5 py-2">Branch</th><th className="px-2.5 py-2">Status</th><th className="px-2.5 py-2">Comment</th><th className="px-2.5 py-2">By</th><th className="px-2.5 py-1 text-right">Action</th></tr></thead><tbody className="divide-y divide-slate-100">{comments.map((item) => <tr key={item.id}><td className="px-2.5 py-1 font-semibold text-slate-800">{item.final_order_no || item.order_no}</td><td className="px-2.5 py-1 text-slate-600">{item.branch}</td><td className="px-2.5 py-2"><StatusBadge status={item.status} /></td><td className="px-2.5 py-1 text-slate-600">{item.comment}</td><td className="px-2.5 py-1 text-slate-600">{item.created_by || '-'} • {item.created_at.slice(0, 10)}</td><td className="px-2.5 py-1 text-right"><Link className="font-semibold text-blue-700 hover:underline" to={`/orders/${item.order_id}`}>Open</Link></td></tr>)}</tbody></table>{comments.length === 0 ? <p className="p-2.5 text-xs text-slate-600">No recent comments.</p> : null}</div>
