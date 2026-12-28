@@ -842,3 +842,21 @@ html body #root .pc-app .cd-pro .cd-pro-table tbody td.cd-pro-num .cd-money-wate
 html body #root .pc-app .cd-pro .cd-pro-table tbody td.cd-pro-num .cd-money-water-pill:hover {
   transform:none!important;filter:none!important;
 }
+
+/* Credit Dispatch modal: retain the underlying page and use light water-gloss styling. */
+.cd-credit-modal-overlay{background:rgba(232,241,249,.28);backdrop-filter:blur(2px)}
+.cd-credit-modal{background:#fff!important;border:1px solid #b6dbfa!important;box-shadow:0 12px 32px rgba(25,75,110,.2),inset 0 1px 0 #fff!important;color:#10243a}
+.cd-credit-modal button:not(:disabled){cursor:pointer}
+.cd-credit-modal .cd-credit-review-details{background:linear-gradient(180deg,#fff 0%,#e8f5ff 52%,#cde8ff 100%);box-shadow:inset 0 2px 2px #fff,0 3px 6px rgba(32,103,161,.14)}
+.cd-credit-modal .cd-credit-field{background:linear-gradient(180deg,#fff,#f5faff);border:1px solid #b6cee5;box-shadow:inset 0 1px 2px #fff,0 2px 4px rgba(24,81,129,.1);color:#10243a}
+.cd-credit-modal .cd-credit-field:focus{border-color:#16b5d1;box-shadow:0 0 0 3px rgba(21,185,218,.14)}
+.cd-credit-decision,.cd-credit-action,.cd-credit-payment-actions button{min-height:36px;border-radius:12px;border:1px solid transparent;font-weight:700;font-size:12px;box-shadow:inset 0 2px 2px rgba(255,255,255,.9),inset 0 -3px 2px rgba(0,0,0,.12),0 3px 7px rgba(27,76,108,.18);transition:box-shadow .15s ease}
+.cd-credit-decision:hover,.cd-credit-action:hover,.cd-credit-payment-actions button:hover{filter:none;transform:none}
+.cd-credit-decision--approve,.cd-credit-action--approve{background:linear-gradient(#f0ffe4,#9df95d 46%,#39c909);border-color:#56d622;color:#0d3116}
+.cd-credit-decision--reject,.cd-credit-action--reject{background:linear-gradient(#fff0f0,#ff7777 44%,#ef202b);border-color:#f3474b;color:#5d080c}
+.cd-credit-decision--correction,.cd-credit-action--correction{background:linear-gradient(#f3feff,#6cddff 45%,#00a7e5);border-color:#14b9ec;color:#073a59}
+.cd-credit-decision.is-selected{outline:2px solid rgba(21,117,173,.38);outline-offset:1px}
+.cd-credit-action--cancel{background:linear-gradient(#fff,#dceaf5 52%,#8ca9c4);border-color:#a6c4db;color:#142b42}
+.cd-credit-payment-actions button:first-child{background:linear-gradient(#fff,#a7f1ff 50%,#42bff0);border-color:#38bfe9;color:#0b3347}
+.cd-credit-payment-actions button:last-child{background:linear-gradient(#e6ffff,#11c6c7 46%,#006b83);border-color:#079aa5;color:white}
+@media(max-width:480px){.cd-credit-modal{max-width:100%}.cd-credit-decision{font-size:11px;padding:6px 3px}}
