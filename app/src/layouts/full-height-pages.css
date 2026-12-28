@@ -431,3 +431,10 @@ html body #root .pc-app[data-theme] .pc-content > .pc-page-card > .pc-page-headi
 .pc-app[data-theme="dark-pro"] .pc-table-empty-state {color:#f4f7fc;}
 .pc-app[data-theme="dark-pro"] .pc-table-empty-state span {color:#b9c3d3;}
 @media(max-width:640px){.pc-app .pc-table-empty-state{min-height:180px;padding:16px 10px}.pc-app .pc-table-empty-state img{width:120px;}}
+
+/* Consistent compact arrow-only pagination across portal table implementations. */
+.pc-app .pc-unified-pager,.pc-app .pc-integrated-pagination{min-height:40px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--pc-table-shell-bg,#fff);color:var(--pc-table-footer-ink,#475569);font-size:11px}
+.pc-app .pc-unified-pager [data-pagination-arrow],.pc-app .pc-integrated-pagination [data-pagination-arrow]{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 32px;width:32px;height:32px;padding:0!important;border:1px solid #008b8b!important;border-radius:7px!important;background:#fff!important;color:#008b8b!important;box-shadow:none!important;font-size:0!important;line-height:1!important}
+.pc-app .pc-unified-pager [data-pagination-arrow]:disabled,.pc-app .pc-integrated-pagination [data-pagination-arrow]:disabled{border-color:#d5dce5!important;background:#f5f7f9!important;color:#b7c2cd!important;cursor:not-allowed!important}
+.pc-app .pc-unified-pager [data-pagination-arrow] svg,.pc-app .pc-integrated-pagination [data-pagination-arrow] svg{display:block;width:14px;height:14px}
+.pc-app .pc-unified-pager .pc-compact-page-count,.pc-app .pc-integrated-pagination .pc-compact-page-count{font-size:12px;white-space:nowrap;color:inherit}
