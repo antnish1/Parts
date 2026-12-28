@@ -385,3 +385,30 @@ html body #root .approval-reference .approval-unified-table td.approval-status-c
  top:2px!important;left:7px!important;right:7px!important;height:38%!important;
  border-radius:999px!important;background:linear-gradient(180deg,#ffffffa8,#ffffff00)!important;
 }
+
+
+/* Approval Queue: opaque, readable status pills in both Customer and Stock.
+   Override faded/white inherited badge effects without changing the status text. */
+html body #root .pc-app .approval-reference .approval-unified-table td.approval-status-cell > span.pc-status-badge {
+ opacity:1!important;visibility:visible!important;filter:none!important;
+ color:#fff!important;-webkit-text-fill-color:#fff!important;
+ text-shadow:0 1px 1px rgba(0,0,0,.35)!important;
+ background-color:#6222a4!important;
+ background-image:linear-gradient(180deg,#ae65e0 0%,#7835b4 42%,#512084 100%)!important;
+ border:1px solid #7133ad!important;
+ font-size:11px!important;font-weight:800!important;letter-spacing:0!important;
+ min-width:max-content!important;width:auto!important;
+}
+html body #root .pc-app .approval-reference .approval-unified-table td.approval-status-cell > span.pc-status-badge:is(.pc-status-approved,.pc-status-received,.pc-status-partially-received) {
+ background-color:#087d4b!important;
+ background-image:linear-gradient(180deg,#34bf84,#087d4b)!important;
+ border-color:#087d4b!important;
+}
+html body #root .pc-app .approval-reference .approval-unified-table td.approval-status-cell > span.pc-status-badge:is(.pc-status-rejected,.pc-status-partially-rejected) {
+ background-color:#b91c1c!important;
+ background-image:linear-gradient(180deg,#ef4444,#991b1b)!important;
+ border-color:#b91c1c!important;
+}
+html body #root .pc-app .approval-reference .approval-unified-table td.approval-status-cell > span.pc-status-badge::after {
+ opacity:.25!important;
+}
