@@ -310,3 +310,27 @@
     width:16px!important;height:16px!important;stroke:currentColor!important;color:inherit!important;
   }
 }
+
+/* Match Approve, Reject and Correct Data to the Download utility button's compact footprint.
+   Keep the established green/red/gold glossy fills and existing action handlers. */
+@media screen {
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities :is(button.order-detail-approve,button.order-detail-reject,button.order-detail-correct) {
+    height:32px!important;
+    min-height:32px!important;
+    max-height:32px!important;
+    width:auto!important;
+    min-width:0!important;
+    padding:5px 10px!important;
+    gap:5px!important;
+    font-size:11px!important;
+    line-height:1!important;
+    white-space:nowrap!important;
+    box-sizing:border-box!important;
+    flex:0 0 auto!important;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities :is(button.order-detail-approve,button.order-detail-reject,button.order-detail-correct) svg {
+    width:14px!important;
+    height:14px!important;
+    flex-shrink:0!important;
+  }
+}
