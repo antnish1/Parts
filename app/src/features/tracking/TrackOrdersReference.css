@@ -1873,3 +1873,62 @@ html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .tra
 html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference [aria-label="Order status cards"] > div > button.pc-kpi-card[data-active="true"] :is(.pc-kpi-label,.pc-kpi-count) {
   color:#0d9488!important;
 }
+
+
+/* Track Orders: prevent status-filter hover from changing the strip geometry.
+   Keep each tab's intrinsic width, fixed height and reserved divider/bottom border.
+   Overflow scrolls instead of compressing tabs; hover only changes paint. */
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference [aria-label="Order status cards"] {
+  min-width:0 !important;
+  max-width:100% !important;
+  overflow-x:auto !important;
+  overflow-y:hidden !important;
+  scrollbar-width:thin;
+}
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference [aria-label="Order status cards"] > div {
+  display:flex !important;
+  flex-flow:row nowrap !important;
+  width:max-content !important;
+  min-width:100% !important;
+  max-width:none !important;
+  gap:0 !important;
+  justify-content:flex-start !important;
+  align-items:stretch !important;
+}
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference [aria-label="Order status cards"] > div > button.pc-kpi-card,
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference [aria-label="Order status cards"] > div > button.pc-kpi-card:first-child,
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference [aria-label="Order status cards"] > div > button.pc-kpi-card:is(:hover,:focus,:focus-visible,:active) {
+  flex:0 0 auto !important;
+  width:max-content !important;
+  min-width:max-content !important;
+  max-width:none !important;
+  height:44px !important;
+  min-height:44px !important;
+  max-height:44px !important;
+  margin:0 !important;
+  padding:8px 12px 10px !important;
+  border:0 !important;
+  border-right:1px solid #d1d5db !important;
+  border-bottom:3px solid #cbd5e1 !important;
+  border-radius:0 !important;
+  box-sizing:border-box !important;
+  transform:none !important;
+  scale:1 !important;
+  transition:color 120ms ease,background-color 120ms ease !important;
+  animation:none !important;
+  font-weight:400 !important;
+}
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference [aria-label="Order status cards"] > div > button.pc-kpi-card:last-child {
+  border-right:0 !important;
+}
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference [aria-label="Order status cards"] > div > button.pc-kpi-card[data-active="true"],
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference [aria-label="Order status cards"] > div > button.pc-kpi-card[data-active="true"]:is(:hover,:focus,:focus-visible,:active) {
+  border-bottom:3px solid #0d9488 !important;
+  box-shadow:inset 0 -2px 0 #0d9488 !important;
+}
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference [aria-label="Order status cards"] > div > button.pc-kpi-card :is(.pc-kpi-label,.pc-kpi-count) {
+  flex:0 0 auto !important;
+  font-weight:400 !important;
+  white-space:nowrap !important;
+  transition:color 120ms ease !important;
+}
