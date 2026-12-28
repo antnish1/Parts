@@ -988,3 +988,103 @@ html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue
     margin-left:auto!important;
   }
 }
+
+/* KPI reference: text is the native legend in the top border; icon left, amount right. */
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-unified-container > [data-testid="unified-issue-kpis"] > button.pending-issue-summary-card {
+  border:0!important;
+  padding:0!important;
+  overflow:visible!important;
+  height:70px!important;
+  min-height:70px!important;
+  max-height:70px!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-kpi-fieldset {
+  display:flex;
+  flex-direction:column;
+  box-sizing:border-box;
+  width:100%;
+  height:100%;
+  min-width:0;
+  margin:0;
+  padding:2px 8px 7px;
+  border:1.5px solid #0ba99d;
+  border-radius:19px;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-kpi-border-label {
+  display:table!important;
+  float:none!important;
+  width:auto!important;
+  max-width:calc(100% - 10px);
+  margin:0 auto!important;
+  padding:0 4px!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  color:#009f93!important;
+  -webkit-text-fill-color:#009f93!important;
+  font-size:clamp(10px,.86vw,13px)!important;
+  font-weight:650!important;
+  line-height:1.1!important;
+  white-space:nowrap;
+  text-align:center!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-kpi-border-label strong {
+  font-weight:inherit!important;
+  color:inherit!important;
+  -webkit-text-fill-color:inherit!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-kpi-content {
+  display:flex!important;
+  flex:1 1 auto;
+  align-items:center!important;
+  justify-content:space-between!important;
+  width:100%;
+  min-width:0;
+  gap:10px;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-kpi-content > .pending-issue-kpi-icon {
+  flex:0 0 27px!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-kpi-content > .pending-issue-kpi-amount {
+  display:block!important;
+  flex:0 1 auto;
+  width:auto!important;
+  min-width:0;
+  margin:0!important;
+  padding:0!important;
+  background:transparent!important;
+  color:#111827!important;
+  -webkit-text-fill-color:#111827!important;
+  text-align:right!important;
+  font-size:clamp(11px,.92vw,16px)!important;
+  font-weight:600!important;
+  font-variant-numeric:tabular-nums!important;
+  line-height:1.15!important;
+  white-space:nowrap;
+}
+
+
+/* Header alignment: eliminate the inherited 24px overhang and push filters to the far right. */
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-unified-container > .pending-issue-page-header {
+  width:100%!important;
+  max-width:100%!important;
+  margin:0!important;
+  padding:9px 8px 9px 12px!important;
+  column-gap:6px!important;
+  row-gap:6px!important;
+  box-sizing:border-box!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-page-header > select {
+  flex:0 0 auto!important;
+  margin-right:0!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-page-header > div:last-child {
+  flex:0 0 auto!important;
+  gap:6px!important;
+  margin-right:0!important;
+}
+@media(min-width:1200px) {
+  html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-page-header > select:first-of-type {
+    margin-left:auto!important;
+  }
+}
