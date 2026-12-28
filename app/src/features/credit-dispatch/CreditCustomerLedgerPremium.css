@@ -737,3 +737,52 @@ html body #root .pc-app:not([data-theme="dark-pro"]) .clp-shell .clp-office-opti
  html body #root .pc-app[data-theme] .clp-shell .clp-panel-head .clp-head-right {flex-wrap:wrap!important;}
  html body #root .pc-app[data-theme] .clp-shell .clp-header-office-badges {justify-content:flex-start!important;}
 }
+
+
+/* Customer ledger: full-width filter labels, white text on teal controls,
+   and a grey raised glossy text-only Back button at the header's far right. */
+html body #root .pc-app[data-theme] .clp-shell .clp-hero-actions {
+  display:flex!important;align-items:center!important;gap:8px!important;flex-wrap:wrap!important;
+}
+html body #root .pc-app[data-theme] .clp-shell .clp-hero-actions .clp-office-menu {
+  width:auto!important;min-width:165px!important;max-width:260px!important;flex:0 0 auto!important;
+}
+html body #root .pc-app[data-theme] .clp-shell .clp-hero-actions .clp-office-trigger {
+  width:100%!important;padding:0 12px!important;gap:8px!important;
+}
+html body #root .pc-app[data-theme] .clp-shell .clp-hero-actions .clp-office-trigger > span {
+  overflow:visible!important;text-overflow:clip!important;white-space:nowrap!important;
+}
+html body #root .pc-app[data-theme] .clp-shell .clp-inline-status {
+  width:175px!important;min-width:175px!important;max-width:210px!important;flex:0 0 175px!important;
+}
+html body #root .pc-app[data-theme] .clp-shell .clp-inline-status select {
+  width:100%!important;padding-left:10px!important;padding-right:26px!important;
+  text-overflow:clip!important;white-space:nowrap!important;
+}
+html body #root .pc-app[data-theme] .clp-shell .clp-inline-status .clp-status-chevron {right:8px!important;}
+html body #root .pc-app[data-theme] .clp-shell :is(.clp-tab.active,.clp-office-badge,.clp-frame-heading,.clp-section-title) ,
+html body #root .pc-app[data-theme] .clp-shell :is(.clp-tab.active,.clp-office-badge,.clp-frame-heading,.clp-section-title) :is(span,strong,svg,h2) {
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+html body #root .pc-app[data-theme] .clp-shell .clp-hero-actions > button.clp-export,
+html body #root .pc-app[data-theme] .clp-shell .clp-hero-actions > button.clp-export :is(span,svg) {
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+html body #root .pc-app[data-theme] .clp-shell .clp-hero-actions > button.clp-export svg {stroke:#fff!important;}
+html body #root .pc-app[data-theme] .clp-shell .clp-hero-actions .clp-back-text,
+html body #root .pc-app[data-theme] .clp-shell .clp-hero-actions .clp-back-text:hover {
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  position:relative!important;flex:0 0 auto!important;
+  width:auto!important;min-width:70px!important;height:32px!important;min-height:32px!important;
+  padding:0 17px!important;border:1px solid #8894a3!important;border-radius:999px!important;
+  background:linear-gradient(180deg,#fff 0%,#e5e7eb 30%,#aeb8c5 75%,#8793a2 100%)!important;
+  background-image:linear-gradient(180deg,#fff 0%,#e5e7eb 30%,#aeb8c5 75%,#8793a2 100%)!important;
+  box-shadow:inset 0 2px 1px rgba(255,255,255,.95),inset 0 -2px 2px rgba(61,72,87,.25),0 2px 3px rgba(30,41,59,.25)!important;
+  color:#273444!important;-webkit-text-fill-color:#273444!important;
+  font-size:12px!important;font-weight:800!important;text-decoration:none!important;white-space:nowrap!important;
+}
+@media(max-width:650px){
+  html body #root .pc-app[data-theme] .clp-shell .clp-hero-actions {justify-content:flex-start!important;}
+  html body #root .pc-app[data-theme] .clp-shell .clp-inline-status {width:160px!important;min-width:160px!important;flex-basis:160px!important;}
+}
