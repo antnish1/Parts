@@ -189,6 +189,7 @@ export function PendingIssueOrdersPage() {
 
   return (
     <PageCard eyebrow="Operations" title="Pending Issue Orders" description="" hideHeading>
+      <section className="pending-issue-unified-container">
       <header className="pending-issue-page-header flex flex-wrap items-center gap-2">
           <h2 className="flex shrink-0 items-center gap-2 text-sm font-bold uppercase text-[#15374a]"><ClipboardList className="h-5 w-5 text-teal-600" />{view === 'partially_issued' ? 'Partially Issued Orders' : 'Pending Issue Orders'}</h2>
           <label className="relative min-w-0 w-full sm:w-[280px] xl:w-[300px]"><Search className="absolute left-3 top-2.5 h-4 w-4 text-[#64748b]" /><input value={search} onChange={(event) => updateParam('q', event.target.value)} className="h-9 w-full rounded-md border border-[#cbd5e1] bg-white pl-9 pr-3 text-sm outline-none focus:border-teal-600" aria-label="Search order, customer, mobile, machine or call ID" placeholder="Search orders..." /></label>
@@ -275,6 +276,8 @@ export function PendingIssueOrdersPage() {
           <p className="p-10 text-center text-sm text-[#64748b]">No matching {view === 'partially_issued' ? 'partially issued' : 'pending issue'} orders.</p>
         )}
       </div>
+
+      </section>
 
       {selected && (
         <IssueOrderPartsDialog
