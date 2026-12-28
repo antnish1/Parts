@@ -722,3 +722,35 @@ html body #root .pc-app[data-theme="light-pro"] .cd-pro[data-cd-theme="tracker"]
   outline:0!important;
   box-shadow:0 0 0 1px rgba(0,141,131,.18)!important;
 }
+
+
+/* Compact 3D water-gloss status pills. Preserve existing font, padding and dimensions. */
+html body #root .pc-app .cd-pro[data-cd-theme="tracker"] .cd-pro-table .cd-status.cd-pro-status {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  border-style:solid!important;
+  border-width:1px!important;
+  border-radius:999px!important;
+  background-image:linear-gradient(180deg,rgba(255,255,255,.96) 0%,rgba(255,255,255,.48) 38%,rgba(255,255,255,0) 57%),linear-gradient(180deg,var(--cd-gloss-top,#f2f7ff),var(--cd-gloss-bottom,#c5d9fa))!important;
+  background-color:var(--cd-gloss-bottom,#c5d9fa)!important;
+  border-color:var(--cd-gloss-border,#8cb5eb)!important;
+  color:var(--cd-gloss-text,#174b9c)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 var(--cd-gloss-edge,rgba(55,108,185,.28)),0 2px 4px rgba(24,51,83,.16)!important;
+  text-shadow:0 1px 0 rgba(255,255,255,.55);
+  vertical-align:middle;
+}
+html body #root .pc-app .cd-pro[data-cd-theme="tracker"] .cd-pro-table .cd-status.cd-pro-status::before {
+  background:currentColor!important;
+  box-shadow:0 0 1px currentColor;
+}
+html body #root .pc-app .cd-pro .cd-pro-table .cd-status--pending-approval {--cd-gloss-top:#f2f9ff;--cd-gloss-bottom:#b7dcff;--cd-gloss-border:#79b7f2;--cd-gloss-text:#164baf;--cd-gloss-edge:#80b9ef;}
+html body #root .pc-app .cd-pro .cd-pro-table .cd-status--pending-manager {--cd-gloss-top:#fff9ec;--cd-gloss-bottom:#ffd89a;--cd-gloss-border:#e8b66a;--cd-gloss-text:#92400e;--cd-gloss-edge:#dfae64;}
+html body #root .pc-app .cd-pro .cd-pro-table .cd-status--correction {--cd-gloss-top:#fff8ed;--cd-gloss-bottom:#ffd8a8;--cd-gloss-border:#e8b06d;--cd-gloss-text:#9a3412;}
+html body #root .pc-app .cd-pro .cd-pro-table .cd-status--rejected,
+html body #root .pc-app .cd-pro .cd-pro-table .cd-status--overdue {--cd-gloss-top:#fff6f7;--cd-gloss-bottom:#ffb5bf;--cd-gloss-border:#ef8594;--cd-gloss-text:#a50922;--cd-gloss-edge:#eb8898;}
+html body #root .pc-app .cd-pro .cd-pro-table .cd-status--pending-payment {--cd-gloss-top:#faf5ff;--cd-gloss-bottom:#dbc4ff;--cd-gloss-border:#b99aee;--cd-gloss-text:#6625a2;}
+html body #root .pc-app .cd-pro .cd-pro-table .cd-status--partial,
+html body #root .pc-app .cd-pro .cd-pro-table .cd-status--partial-overdue {--cd-gloss-top:#fffbea;--cd-gloss-bottom:#ffdb83;--cd-gloss-border:#e8b94a;--cd-gloss-text:#87450b;--cd-gloss-edge:#dca83b;}
+html body #root .pc-app .cd-pro .cd-pro-table .cd-status--closed {--cd-gloss-top:#f3fff7;--cd-gloss-bottom:#a3f0c4;--cd-gloss-border:#66d59b;--cd-gloss-text:#086a39;--cd-gloss-edge:#60c98c;}
+html body #root .pc-app .cd-pro .cd-pro-table .cd-status--neutral {--cd-gloss-top:#fff;--cd-gloss-bottom:#dce4ee;--cd-gloss-border:#bac7d8;--cd-gloss-text:#475569;}
