@@ -1932,3 +1932,18 @@ html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .tra
   white-space:nowrap !important;
   transition:color 120ms ease !important;
 }
+
+/* Keep the active teal underline visible on every Track Orders status tab.
+   Draw it inside the button so horizontal scrolling/clipping cannot hide it.
+   No layout-affecting borders or sizing changes on selection or hover. */
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference [aria-label="Order status cards"] > div > button.pc-kpi-card {
+  position:relative!important;
+}
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference [aria-label="Order status cards"] > div > button.pc-kpi-card::after {
+  content:"";position:absolute;left:0;right:0;bottom:0;height:3px;
+  background:transparent;pointer-events:none;z-index:2;
+}
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference [aria-label="Order status cards"] > div > button.pc-kpi-card:is([data-active="true"],[aria-selected="true"],[aria-pressed="true"])::after,
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference [aria-label="Order status cards"] > div > button.pc-kpi-card:is([data-active="true"],[aria-selected="true"],[aria-pressed="true"]):is(:hover,:focus,:focus-visible,:active)::after {
+  background:#0d9488!important;
+}
