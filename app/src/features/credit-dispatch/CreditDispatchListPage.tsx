@@ -97,8 +97,8 @@ function DateRangeFilter({from,to,onChange}:{from:string;to:string;onChange:(fro
 }
 function Dialog({ title, description, children, onClose }: { title: string; description?: string; children: ReactNode; onClose: () => void }) {
   return (
-    <div className="fixed inset-0 z-[80] flex items-end bg-slate-950/55 p-3 backdrop-blur-sm sm:items-center sm:justify-center" onMouseDown={onClose}>
-      <section className="cd-pro-dialog w-full max-h-[90dvh] overflow-y-auto rounded-2xl border border-slate-200 bg-white p-3 shadow-2xl sm:max-w-lg sm:p-4" onMouseDown={(event) => event.stopPropagation()}>
+    <div className="cd-credit-modal-overlay fixed inset-0 z-[80] flex items-end p-3 sm:items-center sm:justify-center" onMouseDown={onClose}>
+      <section className="cd-pro-dialog cd-credit-modal w-full max-h-[90dvh] overflow-y-auto rounded-2xl border border-slate-200 bg-white p-3 shadow-2xl sm:max-w-lg sm:p-4" onMouseDown={(event) => event.stopPropagation()}>
         <div className="mb-3 flex items-start justify-between gap-3">
           <div>
             <h2 className="text-base font-bold text-slate-950">{title}</h2>
@@ -137,7 +137,7 @@ function ApprovalDialog({ row, action, isBusy, onClose, onSubmit }: { row: Credi
         <textarea className="min-h-28 w-full rounded-2xl border border-slate-200 px-4 py-3 text-sm font-bold outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100" value={note} onChange={(event) => setNote(event.target.value)} placeholder="Enter note" />
       </label>
       {error ? <p className="mt-2 rounded-2xl bg-red-50 p-3 text-xs font-bold text-red-700">{error}</p> : null}
-      <div className="mt-4 grid grid-cols-2 gap-2">
+      <div className="cd-credit-payment-actions mt-4 grid grid-cols-2 gap-2">
         <Button type="button" variant="secondary" onClick={onClose} disabled={isBusy}>Cancel</Button>
         <Button type="button" variant={action === 'Rejected' ? 'danger' : 'primary'} onClick={submit} disabled={isBusy}>{isBusy ? 'Saving...' : actionText}</Button>
       </div>
@@ -156,15 +156,15 @@ function ReviewApprovalDialog({ row, isBusy, onClose, onSubmit }: { row: CreditD
     onSubmit(action, note.trim());
   };
   return <Dialog title="Review Credit Approval" description={`${row.dispatch_no ?? row.customer_name} • ${formatMoney(row.credit_amount)}`} onClose={onClose}>
-    <div className="space-y-4 text-zinc-100">
-      <div className="grid grid-cols-1 gap-0 overflow-hidden rounded-xl border border-amber-500/60 bg-[#191713] shadow-[inset_0_0_24px_rgba(245,158,11,0.06)] sm:grid-cols-3">
+    <div className="cd-credit-review space-y-4 text-slate-900">
+      <div className="cd-credit-review-details grid grid-cols-1 gap-0 overflow-hidden rounded-xl border border-sky-200 sm:grid-cols-3">
         {([
           { label: 'Customer', value: row.customer_name },
           { label: 'Branch', value: row.branch },
           { label: 'Document', value: `${row.document_type} ${row.document_no || ''}` },
-        ]).map(({ label, value }) => <div key={label} className="min-w-0 border-b border-amber-500/20 px-3 py-3 last:border-b-0 sm:border-b-0 sm:border-r sm:last:border-r-0">
-          <span className="block text-[10px] font-semibold uppercase tracking-[0.12em] text-amber-400">{label}</span>
-          <span className="mt-1 block break-words text-xs font-semibold text-white">{value}</span>
+        ]).map(({ label, value }) => <div key={label} className="min-w-0 border-b border-sky-200 px-3 py-3 last:border-b-0 sm:border-b-0 sm:border-r sm:last:border-r-0">
+          <span className="block text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-600">{label}</span>
+          <span className="mt-1 block break-words text-xs font-semibold text-slate-950">{value}</span>
         </div>)}
       </div>
       <div className="grid grid-cols-3 gap-2" role="group" aria-label="Approval decision">
@@ -172,17 +172,17 @@ function ReviewApprovalDialog({ row, isBusy, onClose, onSubmit }: { row: CreditD
           const selected = action === value;
           const label = value === 'Approved' ? 'Approve' : value === 'Rejected' ? 'Reject' : 'Correction';
           return <button key={value} type="button" disabled={isBusy} aria-pressed={selected} onClick={() => choose(value)}
-            className={`min-h-11 rounded-xl border px-2 py-2 text-xs font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 disabled:opacity-50 ${selected ? value === 'Rejected' ? 'border-red-400 bg-red-600 text-white' : 'border-amber-300 bg-gradient-to-b from-amber-300 to-yellow-500 text-black shadow-[0_3px_16px_rgba(234,179,8,0.2)]' : 'border-zinc-600 bg-[#222326] text-zinc-100 hover:border-amber-500 hover:text-amber-300'}`}>{label}</button>;
+            className={`cd-credit-decision cd-credit-decision--${value === 'Approved' ? 'approve' : value === 'Rejected' ? 'reject' : 'correction'} ${selected ? 'is-selected' : ''}`}}>{label}</button>;
         })}
       </div>
       <label className="block">
-        <span className="mb-2 block text-xs font-bold uppercase tracking-[0.12em] text-amber-300">{action === 'Approved' ? 'Approval Note' : 'Note / Reason'}</span>
-        <textarea className="min-h-24 w-full resize-y rounded-xl border border-amber-500/70 bg-[#151617] px-3 py-3 text-sm text-white placeholder:text-zinc-500 outline-none focus:border-yellow-400 focus:ring-1 focus:ring-yellow-400" value={note} onChange={event => { setNote(event.target.value); setError(''); }} placeholder="Enter note" />
+        <span className="mb-2 block text-xs font-bold uppercase tracking-[0.12em] text-slate-800">{action === 'Approved' ? 'Approval Note' : 'Note / Reason'}</span>
+        <textarea className="cd-credit-field min-h-24 w-full resize-y rounded-xl px-3 py-3 text-sm outline-none" value={note} onChange={event => { setNote(event.target.value); setError(''); }} placeholder="Enter note" />
       </label>
       {error && <p role="alert" className="text-xs font-medium text-red-400">{error}</p>}
       <div className="grid grid-cols-2 gap-3">
-        <button type="button" disabled={isBusy} onClick={onClose} className="min-h-11 rounded-full border border-zinc-500 bg-gradient-to-b from-zinc-700/50 to-zinc-950 px-3 text-sm font-semibold text-white hover:border-amber-400 disabled:opacity-50">Cancel</button>
-        <button type="button" disabled={isBusy} onClick={submit} className={`min-h-11 rounded-full px-3 text-sm font-bold shadow-[0_3px_16px_rgba(234,179,8,0.2)] disabled:opacity-50 ${action === 'Rejected' ? 'bg-red-600 text-white hover:bg-red-500' : 'bg-gradient-to-b from-amber-300 to-yellow-500 text-black hover:from-yellow-300 hover:to-amber-400'}`}>{isBusy ? 'Saving...' : action === 'Approved' ? 'Approve Request' : action === 'Rejected' ? 'Reject Request' : 'Send for Correction'}</button>
+        <button type="button" disabled={isBusy} onClick={onClose} className="cd-credit-action cd-credit-action--cancel">Cancel</button>
+        <button type="button" disabled={isBusy} onClick={submit} className={`cd-credit-action cd-credit-action--${action === 'Approved' ? 'approve' : action === 'Rejected' ? 'reject' : 'correction'}`}}>{isBusy ? 'Saving...' : action === 'Approved' ? 'Approve Request' : action === 'Rejected' ? 'Reject Request' : 'Send for Correction'}</button>
       </div>
     </div>
   </Dialog>;
@@ -195,7 +195,7 @@ function PaymentDialog({ row, isBusy, onClose, onSubmit }: { row: CreditDispatch
   const [referenceNo, setReferenceNo] = useState('');
   const [remarks, setRemarks] = useState('');
   const [error, setError] = useState('');
-  const inputClass = 'w-full rounded-2xl border border-slate-200 px-4 py-3 text-sm font-bold text-slate-900 outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100';
+  const inputClass = 'cd-credit-field w-full rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-900 outline-none';
 
   function submit() {
     const amount = Number(receivedAmount);
