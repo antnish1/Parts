@@ -340,3 +340,21 @@ html body #root .pc-app[data-theme="light-pro"][data-theme] aside.pc-sidebar :is
 html body #root .pc-app[data-theme="light-pro"][data-theme] aside.pc-sidebar :is(.pc-nav-link,.pc-sidebar-tab,.pc-nav-submenu-link):is(.pc-sidebar-tab-selected,[aria-current="page"]) .pc-nav-badge {
   color:#fff!important;-webkit-text-fill-color:#fff!important;
 }
+
+
+/* Increase the existing mechanical sidebar artwork visibility by 30% relative
+   to its previous effective overlay: light 15% -> 19.5%, dark 72% -> 93.6%.
+   Apply to expanded/collapsed desktop and mobile without altering navigation. */
+html body #root .pc-app[data-theme="light-pro"][data-theme] aside.pc-sidebar {
+  background-color:#f7f8fa!important;
+  background-image:linear-gradient(rgba(255,255,255,.805),rgba(255,255,255,.805)),url('/textures/sidebar-light.jpeg')!important;
+  background-size:auto,560px auto!important;
+  background-position:center,center top!important;
+  background-repeat:no-repeat,repeat-y!important;
+}
+html body #root .pc-app[data-theme="dark-pro"][data-theme] aside.pc-sidebar {
+  background-image:linear-gradient(rgba(0,0,0,.064),rgba(0,0,0,.064)),url('/WhatsApp%20Image%202026-12-18%20at%2013.10.31.jpeg')!important;
+  background-size:auto,560px auto!important;
+  background-position:center,center top!important;
+  background-repeat:no-repeat,repeat-y!important;
+}
