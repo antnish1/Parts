@@ -477,8 +477,8 @@ export function CreditDispatchListPage() {
        {approvalMutation.error||paymentMutation.error?<div className="cd-pro-error" role="alert">{((approvalMutation.error||paymentMutation.error) as Error).message||'Could not complete action.'}</div>:null}
        {dispatchQuery.isLoading?<div className="cd-pro-loading" role="status">Loading credits…</div>:
         dispatchQuery.error?<div className="cd-pro-error" role="alert">Could not load Credit Dispatch records.</div>:
-        rows.length===0?<div className="cd-pro-empty">No credit dispatch records yet. {currentRole==='branch'&&<Link to="/credit-dispatch/new">Create a credit request</Link>}</div>:
-        filteredRows.length===0?<div className="cd-pro-empty">No matching credit records. <button type="button" onClick={()=>{setSearchText('');setBranchFilter('');setKpiFilter('All');setDateFrom('');setDateTo('');}}>Show all</button></div>:
+        rows.length===0?<div className="cd-pro-empty"><img className="cd-pro-empty-artwork" src="/Glossy%20Clipboard%20with%20Megaphone%20and%20Checkmark.png" alt="" aria-hidden="true" loading="lazy" /><span>No credit dispatch records yet.</span> {currentRole==='branch'&&<Link to="/credit-dispatch/new">Create a credit request</Link>}</div>:
+        filteredRows.length===0?<div className="cd-pro-empty"><img className="cd-pro-empty-artwork" src="/Glossy%20Clipboard%20with%20Megaphone%20and%20Checkmark.png" alt="" aria-hidden="true" loading="lazy" /><span>No matching credit records.</span> <button type="button" onClick={()=>{setSearchText('');setBranchFilter('');setKpiFilter('All');setDateFrom('');setDateTo('');}}>Show all</button></div>:
         <><DesktopTable rows={pageRows} actionProps={actionProps} density={density} creatorNames={creatorNamesQuery.data ?? {}} />
          <div className="cd-pro-mobile-list grid gap-2 md:grid-cols-2 xl:hidden">{pageRows.map(row=><DispatchCard key={row.id} row={row} {...actionProps}/>)}</div>
          <nav aria-label="Credit dispatch pagination" className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 px-3 py-1.5 text-[11px] text-slate-600">
