@@ -929,3 +929,8 @@ html body #root .pc-app .cd-pro[data-cd-theme="tracker"] .cd-pro-tab-filters .cd
  html body #root .pc-app .cd-pro[data-cd-theme="tracker"] .cd-pro-toolbar.cd-pro-single-row {flex-wrap:wrap!important}
  html body #root .pc-app .cd-pro[data-cd-theme="tracker"] .cd-pro-tab-filters {margin-left:auto}
 }
+
+/* Credit Dispatch empty-state artwork: preserve full-height workspace and white theme. */
+.cd-pro .cd-pro-empty-artwork{display:block;width:clamp(140px,12vw,180px);height:auto;max-height:180px;object-fit:contain;margin:0 auto 12px;flex:0 0 auto}
+.cd-pro .cd-pro-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center}
+.cd-pro .cd-pro-empty button,.cd-pro .cd-pro-empty a{font:inherit}
