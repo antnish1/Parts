@@ -7,6 +7,8 @@ import { App } from './App';
 import { AuthProvider } from './auth/useAuth';
 import { queryClient } from './lib/queryClient';
 import './index.css';
+import './global-empty-tables.css';
+import { installGlobalEmptyTables } from './lib/globalEmptyTables';
 import './order-detail-compact.css';
 import './mobile-parts-builder-fix.css';
 import './responsive-table-cards.css';
@@ -42,6 +44,7 @@ import './order-detail-action-footer.css';
 installChunkLoadRecovery();
 installAdaptiveForeground();
 installGlobalButtonFeedback();
+installGlobalEmptyTables();
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
