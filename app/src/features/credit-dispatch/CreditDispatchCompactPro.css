@@ -807,59 +807,40 @@ html body #root .pc-app .cd-pro[data-cd-theme="tracker"] .cd-pro-kpi-heading .cd
 }
 
 
-/* Compact water-gloss monetary pills: preserve existing table geometry. */
+/* Saturated water-gloss Credit/Balance pills, with white lettering and compact fixed height. */
 html body #root .pc-app .cd-pro .cd-pro-table tbody tr {
-  --cd-money-top:#f3ffff;
-  --cd-money-mid:#a9f3f1;
-  --cd-money-bottom:#54cbc9;
-  --cd-money-edge:#32b8b6;
+  --cd-money-top:#65e3cf;--cd-money-mid:#0aa78d;--cd-money-bottom:#008875;--cd-money-edge:#008b7c;
 }
 html body #root .pc-app .cd-pro .cd-pro-table tbody tr:nth-child(6n + 2) {
-  --cd-money-top:#f3faff;--cd-money-mid:#a5d9ff;--cd-money-bottom:#53aef4;--cd-money-edge:#338fda;
+  --cd-money-top:#7fd4ff;--cd-money-mid:#1686e6;--cd-money-bottom:#0859b9;--cd-money-edge:#126cce;
 }
 html body #root .pc-app .cd-pro .cd-pro-table tbody tr:nth-child(6n + 3) {
-  --cd-money-top:#f3fff8;--cd-money-mid:#b2f6d4;--cd-money-bottom:#60d994;--cd-money-edge:#36b96b;
+  --cd-money-top:#a5f58d;--cd-money-mid:#32c52b;--cd-money-bottom:#149b18;--cd-money-edge:#23b329;
 }
 html body #root .pc-app .cd-pro .cd-pro-table tbody tr:nth-child(6n + 4) {
-  --cd-money-top:#fffdf0;--cd-money-mid:#ffed9b;--cd-money-bottom:#f5c93e;--cd-money-edge:#dfab13;
+  --cd-money-top:#ffeb7a;--cd-money-mid:#f5bf06;--cd-money-bottom:#cf9200;--cd-money-edge:#dba400;
 }
 html body #root .pc-app .cd-pro .cd-pro-table tbody tr:nth-child(6n + 5) {
-  --cd-money-top:#fcf5ff;--cd-money-mid:#e1bbff;--cd-money-bottom:#b879f2;--cd-money-edge:#9653d9;
+  --cd-money-top:#e3a5ff;--cd-money-mid:#ae32df;--cd-money-bottom:#7b15b5;--cd-money-edge:#8e27ca;
 }
 html body #root .pc-app .cd-pro .cd-pro-table tbody tr:nth-child(6n + 6) {
-  --cd-money-top:#f2fdff;--cd-money-mid:#a5edff;--cd-money-bottom:#50c9eb;--cd-money-edge:#26a7cc;
+  --cd-money-top:#85edfc;--cd-money-mid:#12b9d2;--cd-money-bottom:#0096b4;--cd-money-edge:#0da7c4;
 }
 html body #root .pc-app .cd-pro .cd-pro-table tbody td.cd-pro-num .cd-money-water-pill {
   display:inline-flex!important;align-items:center!important;justify-content:center!important;
-  box-sizing:border-box!important;min-width:0!important;max-width:100%!important;
-  min-height:16px!important;height:16px!important;padding:0 5px!important;
+  box-sizing:border-box!important;width:auto!important;min-width:0!important;max-width:100%!important;
+  height:20px!important;min-height:20px!important;padding:0 7px!important;
   border:1px solid var(--cd-money-edge)!important;border-radius:999px!important;
-  background:linear-gradient(180deg,var(--cd-money-top) 0%,var(--cd-money-mid) 52%,var(--cd-money-bottom) 100%)!important;
-  color:#10202e!important;font:inherit!important;font-weight:800!important;white-space:nowrap!important;
-  box-shadow:inset 0 2px 1px rgba(255,255,255,.96),inset 0 -3px 2px rgba(0,77,92,.13),0 3px 5px rgba(16,79,99,.18)!important;
+  background:linear-gradient(180deg,var(--cd-money-top) 0%,var(--cd-money-mid) 48%,var(--cd-money-bottom) 100%)!important;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  font-size:11px!important;font-weight:700!important;line-height:18px!important;
+  white-space:nowrap!important;vertical-align:middle!important;
+  text-shadow:0 1px 1px rgba(0,0,0,.22)!important;
+  box-shadow:inset 0 2px 1px rgba(255,255,255,.7),inset 0 -2px 2px rgba(0,0,0,.13),0 3px 6px rgba(20,58,72,.22)!important;
   transform:none!important;transition:none!important;filter:none!important;
 }
 html body #root .pc-app .cd-pro .cd-pro-table tbody td.cd-pro-num .cd-money-water-pill:hover {
   transform:none!important;filter:none!important;
-}
-
-/* Compact Credit/Balance water pills without changing their existing palette or row density. */
-.cd-pro-table td.cd-pro-num .cd-money-water-pill {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: auto;
-  min-width: 0;
-  max-width: 100%;
-  min-height: 16px;
-  height: 16px;
-  padding: 0 5px;
-  border-radius: 999px;
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 14px;
-  white-space: nowrap;
-  vertical-align: middle;
 }
 
 /* Credit Dispatch modal: retain the underlying page and use light water-gloss styling. */
@@ -935,10 +916,7 @@ html body #root .pc-app .cd-pro[data-cd-theme="tracker"] .cd-pro-tab-filters .cd
 .cd-pro .cd-pro-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center}
 .cd-pro .cd-pro-empty button,.cd-pro .cd-pro-empty a{font:inherit}
 
-/* Credit and Balance amounts: white text only; retain all badge dimensions and effects. */
-html body #root .pc-app .cd-pro .cd-pro-table tbody td.cd-pro-num .cd-money-water-pill {
-  color: #ffffff !important;
-}
+
 
 /* Credit Dispatch toolbar water gloss: visual treatment only; retain existing control sizing. */
 html body #root .pc-app .cd-pro[data-cd-theme="tracker"] .cd-pro-hero .cd-pro-date-range-trigger,
