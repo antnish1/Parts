@@ -374,3 +374,31 @@ html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Engine Instal
   color:#ffffff!important;
   stroke:#ffffff!important;
 }
+
+/* Fit the full expanded desktop menu without a persistent vertical scrollbar
+   at standard laptop heights. Keep natural scrolling on shorter viewports. */
+@media screen and (min-width:1024px) and (min-height:760px) {
+  html body #root .pc-app[data-theme] aside.pc-sidebar[data-collapsed="false"] .pc-sidebar-nav-scroll .pc-nav {
+    gap:0!important;
+  }
+  html body #root .pc-app[data-theme] aside.pc-sidebar[data-collapsed="false"] .pc-nav .pc-nav-link.pc-sidebar-tab {
+    min-height:26px!important;
+    padding-top:2px!important;
+    padding-bottom:2px!important;
+    line-height:1.15!important;
+  }
+  html body #root .pc-app[data-theme] aside.pc-sidebar[data-collapsed="false"] .pc-nav .pc-nav-link.pc-sidebar-tab[aria-current="page"] {
+    min-height:29px!important;
+  }
+  html body #root .pc-app[data-theme] aside.pc-sidebar[data-collapsed="false"] .pc-nav .pc-nav-submenu-link {
+    min-height:21px!important;
+    padding-top:1px!important;
+    padding-bottom:1px!important;
+  }
+  html body #root .pc-app[data-theme] aside.pc-sidebar[data-collapsed="false"] .pc-sidebar-nav-scroll {
+    scrollbar-width:none;
+  }
+  html body #root .pc-app[data-theme] aside.pc-sidebar[data-collapsed="false"] .pc-sidebar-nav-scroll::-webkit-scrollbar {
+    display:none;
+  }
+}
