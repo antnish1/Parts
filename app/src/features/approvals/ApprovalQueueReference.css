@@ -353,3 +353,35 @@ html body #root .approval-reference .approval-unified-table .approval-review:act
  transform:translateY(1px)!important;animation:none!important;
  box-shadow:inset 0 2px 4px #991b1b40!important;
 }
+
+
+/* Approval Queue status badges: match the supplied deep purple / emerald
+   3D reference. Override StatusBadge's inline transparent background and the
+   older generic pale gloss without touching Type or Review styling. */
+html body #root .approval-reference .approval-unified-table td.approval-status-cell > .pc-status-badge {
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ position:relative!important;overflow:hidden!important;border-radius:999px!important;
+ padding:4px 11px!important;min-height:23px!important;
+ color:#fff!important;-webkit-text-fill-color:#fff!important;
+ font-size:10px!important;font-weight:800!important;letter-spacing:.015em!important;
+ line-height:1.2!important;text-shadow:0 1px 1px #00000055!important;
+ border:1px solid #7133ad!important;
+ background:linear-gradient(180deg,#d69cff 0%,#9b48db 34%,#6222a4 73%,#48117d 100%)!important;
+ box-shadow:inset 0 1px 1px #ffffffb8,inset 0 -2px 2px #2d0c5c88,0 2px 4px #3f176e55!important;
+}
+html body #root .approval-reference .approval-unified-table td.approval-status-cell > .pc-status-badge:is(.pc-status-approved,.pc-status-received,.pc-status-partially-received) {
+ border-color:#087d4b!important;
+ background:linear-gradient(180deg,#8de8c0 0%,#19a96c 39%,#087d4b 100%)!important;
+ box-shadow:inset 0 1px 1px #ffffffb8,inset 0 -2px 2px #064e3b88,0 2px 4px #065f4655!important;
+}
+/* Pending Approval and Pending Manager Approval share purple. All other
+   statuses retain their existing semantic background rather than purple. */
+html body #root .approval-reference .approval-unified-table td.approval-status-cell > .pc-status-badge:not(:is(.pc-status-pending-approval,.pc-status-pending-manager-approval,.pc-status-approved,.pc-status-received,.pc-status-partially-received)) {
+ background:var(--approval-other-status-bg,linear-gradient(180deg,#dce7f4,#64748b))!important;
+ border-color:#64748b!important;
+}
+html body #root .approval-reference .approval-unified-table td.approval-status-cell > .pc-status-badge::after {
+ content:""!important;position:absolute!important;pointer-events:none!important;
+ top:2px!important;left:7px!important;right:7px!important;height:38%!important;
+ border-radius:999px!important;background:linear-gradient(180deg,#ffffffa8,#ffffff00)!important;
+}
