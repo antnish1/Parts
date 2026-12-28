@@ -809,3 +809,39 @@ html body #root .pc-app[data-theme] .clp-shell .clp-panel-head .clp-inline-statu
   outline:0!important;
   box-shadow:none!important;
 }
+
+
+/* Customer ledger: keep export water gloss, with light teal normal and dark teal hover. */
+html body #root .pc-app .clp-shell .clp-hero-actions > button.clp-export-ledger {
+  background-color:#45c8c1!important;
+  background-image:linear-gradient(180deg,#ffffff80 0%,#ffffff1c 47%,#006e721c 100%)!important;
+  border-color:#21aaa5!important;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+html body #root .pc-app .clp-shell .clp-hero-actions > button.clp-export-ledger:is(:hover,:focus-visible,:active) {
+  background-color:#087f7c!important;
+  background-image:linear-gradient(180deg,#ffffff70 0%,#ffffff13 47%,#003f451e 100%)!important;
+  border-color:#066d6a!important;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+html body #root .pc-app .clp-shell .clp-hero-actions > button.clp-export-ledger svg {stroke:#fff!important}
+
+/* Single bordered ledger panel includes its bottom-anchored pagination. */
+html body #root .pc-app .clp-shell .clp-ledger-panel {
+  display:flex!important;
+  flex-direction:column!important;
+  min-height:calc(100vh - 395px)!important;
+  overflow:hidden!important;
+  border:1px solid #a7c9cb!important;
+  border-radius:12px!important;
+}
+html body #root .pc-app .clp-shell .clp-ledger-panel .clp-table-wrap {flex:1 1 auto!important;min-height:0!important;border:0!important;border-radius:0!important}
+html body #root .pc-app .clp-shell .clp-ledger-panel > .clp-pagination {
+  margin-top:auto!important;
+  border-top:1px solid #d9dee7!important;
+  border-radius:0!important;
+  width:100%!important;
+}
+html body #root .pc-app .clp-shell .clp-table tbody tr.clp-clickable-row {cursor:pointer!important}
+html body #root .pc-app .clp-shell .clp-table tbody tr.clp-clickable-row:hover {background-color:#eaf9f8!important}
+html body #root .pc-app .clp-shell .clp-table tbody tr.clp-clickable-row:focus-visible {outline:2px solid #008f92!important;outline-offset:-2px!important}
