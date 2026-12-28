@@ -763,3 +763,33 @@ html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue
    grid-template-columns:repeat(7,minmax(170px,1fr))!important;
  }
 }
+
+/* Reference icon palette: distinct glossy rounded-square backgrounds for all seven KPIs. */
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-unified-container [data-testid="unified-issue-kpis"] .pending-issue-summary-card--all .pending-issue-kpi-icon {
+  background:linear-gradient(180deg,#0aa99d 0%,#006f67 100%)!important;
+  box-shadow:inset 0 1px 2px #ffffffa6,inset 0 -2px 2px #00000024,0 2px 5px #00000024!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-unified-container [data-testid="unified-issue-kpis"] .pending-issue-summary-card--0-2 .pending-issue-kpi-icon {
+  background:linear-gradient(180deg,#19c7ef 0%,#078ac6 100%)!important;
+  box-shadow:inset 0 1px 2px #ffffffa6,inset 0 -2px 2px #00000024,0 2px 5px #00000024!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-unified-container [data-testid="unified-issue-kpis"] .pending-issue-summary-card--3-7 .pending-issue-kpi-icon {
+  background:linear-gradient(180deg,#ffc338 0%,#df9300 100%)!important;
+  box-shadow:inset 0 1px 2px #ffffffa6,inset 0 -2px 2px #00000024,0 2px 5px #00000024!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-unified-container [data-testid="unified-issue-kpis"] .pending-issue-summary-card--over-7 .pending-issue-kpi-icon {
+  background:linear-gradient(180deg,#ff6077 0%,#d92e52 100%)!important;
+  box-shadow:inset 0 1px 2px #ffffffa6,inset 0 -2px 2px #00000024,0 2px 5px #00000024!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-unified-container [data-testid="unified-issue-kpis"] .pending-issue-summary-card--vor .pending-issue-kpi-icon {
+  background:linear-gradient(180deg,#b15cff 0%,#752bd3 100%)!important;
+  box-shadow:inset 0 1px 2px #ffffffa6,inset 0 -2px 2px #00000024,0 2px 5px #00000024!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-unified-container [data-testid="unified-issue-kpis"] .pending-issue-summary-card--sop .pending-issue-kpi-icon {
+  background:linear-gradient(180deg,#299dff 0%,#0865d8 100%)!important;
+  box-shadow:inset 0 1px 2px #ffffffa6,inset 0 -2px 2px #00000024,0 2px 5px #00000024!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-unified-container [data-testid="unified-issue-kpis"] .pending-issue-summary-card--partial .pending-issue-kpi-icon {
+  background:linear-gradient(180deg,#6de72e 0%,#2ba817 100%)!important;
+  box-shadow:inset 0 1px 2px #ffffffa6,inset 0 -2px 2px #00000024,0 2px 5px #00000024!important;
+}
