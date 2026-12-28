@@ -206,11 +206,13 @@ export function PendingIssueOrdersPage() {
         {cards.map((card) => {
           const Icon = card.key === 'vor' || card.key === 'sop' ? Settings : card.key === 'partial' ? Package : card.key === 'over-7' ? Clock3 : CalendarDays;
           return <button key={card.key} type="button" onClick={card.onClick} aria-pressed={card.active} className={`pending-issue-summary-card pending-issue-summary-card--${card.key}${card.active ? ' is-selected' : ''}`}>
-            <span className="pending-issue-kpi-heading">
-              <span className="pending-issue-kpi-icon"><Icon aria-hidden="true" size={17} strokeWidth={2.5} /></span>
-              <span className="pending-issue-kpi-label">{card.key === '0-2' ? '0–2 Days' : card.key === '3-7' ? '3–7 Days' : card.key === 'over-7' ? 'Over 7 Days' : card.key === 'vor' ? 'VOR' : card.key === 'sop' ? 'SOP' : card.label} <strong>({card.data.count})</strong></span>
-            </span>
-            <span className="pending-issue-kpi-amount">{money(card.data.value)}</span>
+            <fieldset className="pending-issue-kpi-fieldset">
+              <legend className="pending-issue-kpi-amount">{money(card.data.value)}</legend>
+              <span className="pending-issue-kpi-heading">
+                <span className="pending-issue-kpi-icon"><Icon aria-hidden="true" size={17} strokeWidth={2.5} /></span>
+                <span className="pending-issue-kpi-label">{card.key === '0-2' ? '0–2 Days' : card.key === '3-7' ? '3–7 Days' : card.key === 'over-7' ? 'Over 7 Days' : card.key === 'vor' ? 'VOR' : card.key === 'sop' ? 'SOP' : card.label} <strong>({card.data.count})</strong></span>
+              </span>
+            </fieldset>
           </button>;
         })}
       </div>
