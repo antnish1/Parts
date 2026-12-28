@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useAuth } from '../../auth/useAuth';
 import { supabase } from '../../lib/supabase';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { MessageSquarePlus, Printer, X, FileText } from 'lucide-react';
+import { MessageSquarePlus, Printer, X, FileText, Building2 } from 'lucide-react';
 import { Button } from '../../components/ui/Button';
 import './CreditDispatchDetailPremium.css';
 import { formatMoney } from '../../services/creditDispatch.service';
@@ -77,7 +77,7 @@ export function CreditDispatchDetailPage() {
       <style>{'@media print { @page { size: A4; margin: 10mm; } html, body { background: white !important; } }'}</style>
       <section className="cdd-document print:border-none print:p-0 print:shadow-none">
         <div className="cdd-document-header print:pb-2">
-          <div className="cdd-document-identity"><div className="cdd-document-icon print:hidden"><FileText size={20}/></div><h1 className="cdd-heading print:text-lg">Credit Dispatch Slip</h1><span className="cdd-document-number">{dispatch.dispatch_no ?? 'Pending No.'}</span><span className="cdd-eyebrow print:text-[9px]">FRONTIER COMMERCIAL VEHICLE PVT. LTD.</span></div>
+          <div className="cdd-document-identity"><div className="cdd-document-icon print:hidden"><FileText size={20}/></div><h1 className="cdd-heading print:text-lg">Credit Dispatch Slip</h1><span className="cdd-document-number"><FileText className="cdd-pill-icon" size={16} aria-hidden="true"/>{dispatch.dispatch_no ?? 'Pending No.'}</span><span className="cdd-eyebrow print:text-[9px]"><Building2 className="cdd-pill-icon" size={16} aria-hidden="true"/>FRONTIER COMMERCIAL VEHICLE PVT. LTD.</span></div>
           <div className="cdd-toolbar-actions flex items-center gap-2 print:hidden">{canComment ? <Button type="button" variant="secondary" onClick={openComment}><MessageSquarePlus className="h-4 w-4"/>Add Comment</Button> : null}<Button type="button" onClick={() => window.print()}><Printer className="h-4 w-4"/>Print / PDF</Button></div>
         </div>
         <div className="cdd-info-grid grid gap-2 md:grid-cols-5 print:grid-cols-2 print:gap-1.5">
