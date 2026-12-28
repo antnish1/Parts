@@ -523,3 +523,36 @@
 [data-theme="light-pro"] .credit-dispatch-redesign .cd-footer .cd-total :is(svg,span) {color:#172b36!important}
 [data-theme="light-pro"] .credit-dispatch-redesign .cd-footer > div > div:nth-child(2) {color:#64748b!important}
 @media(max-width:640px){.credit-dispatch-redesign .cd-footer>div{flex-wrap:wrap;row-gap:6px}.credit-dispatch-redesign .cd-footer .cd-total{width:auto}}
+
+/* Compact New Credit Dispatch layout; retain angled section tabs and existing behavior. */
+.credit-dispatch-redesign .cd-unified > .cd-subsection {
+  padding:10px 12px!important;
+}
+.credit-dispatch-redesign .cd-unified .cd-panel-heading {
+  min-height:30px!important;
+  margin:-10px 0 9px -12px!important;
+  padding:5px 23px 5px 12px!important;
+  gap:7px!important;
+  background:linear-gradient(110deg,#009fa3 0%,#007b83 100%)!important;
+  color:#fff!important;
+  clip-path:polygon(0 0,100% 0,94% 100%,0 100%);
+}
+.credit-dispatch-redesign .cd-unified .cd-panel-heading h2,
+.credit-dispatch-redesign .cd-unified .cd-panel-heading :is(svg,span) {
+  color:#fff!important;
+}
+.credit-dispatch-redesign .cd-unified .cd-panel-heading h2 {
+  font-size:14px!important;
+  line-height:1.3!important;
+}
+.credit-dispatch-redesign .cd-unified .credit-dispatch-customer-grid {gap:9px!important}
+.credit-dispatch-redesign .cd-unified .cd-subsection .grid {row-gap:9px}
+.credit-dispatch-redesign .cd-unified textarea {min-height:52px!important}
+.credit-dispatch-redesign .cd-unified .cd-signatures > div:nth-child(2) > section {padding:9px!important}
+.credit-dispatch-redesign .cd-unified .cd-signatures .grid canvas {height:112px!important}
+.credit-dispatch-redesign .cd-footer {margin-top:8px!important;padding-top:6px!important;padding-bottom:6px!important}
+@media(max-width:639px){
+  .credit-dispatch-redesign .cd-unified > .cd-subsection {padding:10px!important}
+  .credit-dispatch-redesign .cd-unified .cd-panel-heading {margin-left:-10px!important}
+  .credit-dispatch-redesign .cd-unified .cd-signatures .grid canvas {height:120px!important}
+}
