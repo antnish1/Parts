@@ -1,5 +1,5 @@
 import './UploadsDarkTheme.css';
-import { CloudUpload, Boxes, FileSpreadsheet, Check, Download, Trash2, Upload } from 'lucide-react';
+import { Boxes, FileSpreadsheet, Check, Download, Trash2, Upload } from 'lucide-react';
 import { TablePagination } from '../../components/tables/TablePagination';
 import { useRef, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
@@ -185,8 +185,8 @@ export function UploadsPage() {
             <input type="date" aria-label="Inventory report date" className="h-[38px] w-full min-w-0 rounded-md border border-[#cbd5e1] bg-white px-2 text-xs text-[#0f172a] outline-none focus:border-[#82C8E5]" value={inventoryReportDate} onChange={(event) => setInventoryReportDate(event.target.value)} disabled={isInventoryUploading} />
             <div onDragOver={(event) => event.preventDefault()} onDrop={(event) => { event.preventDefault(); if (!isInventoryUploading) { const file = event.dataTransfer.files[0]; if (file && /\\.xlsx?$/i.test(file.name)) setInventoryFile(file); else setInventoryMessage("Select an Excel (.xlsx or .xls) file."); } }} className="uploads-aqua-file relative flex h-[38px] min-w-0 items-center gap-1.5 px-2 text-xs font-semibold">
               <input ref={inventoryInputRef} id="inventory-upload-file" type="file" accept=".xlsx,.xls" aria-label="Choose inventory Excel file" className="absolute inset-0 h-full w-full cursor-pointer opacity-0 disabled:cursor-not-allowed" onChange={(event) => setInventoryFile(event.target.files?.[0] ?? null)} disabled={isInventoryUploading} />
-              <CloudUpload className="pointer-events-none h-4 w-4 shrink-0" />
-              <span className="pointer-events-none min-w-0 flex-1 truncate">{inventoryFile?.name || 'Choose File or Drop Excel Here'}</span>
+              <span aria-hidden="true" className="uploads-aqua-file-button pointer-events-none shrink-0">Choose File</span>
+              <span className="pointer-events-none min-w-0 flex-1 truncate">{inventoryFile?.name || 'No file chosen'}</span>
               {inventoryFile ? <button type="button" className="uploads-primary relative z-10 inline-flex h-[28px] shrink-0 items-center gap-1 rounded bg-[#0866c6] px-2 text-[11px] text-white disabled:opacity-40" disabled={isInventoryUploading} onClick={() => void handleInventoryUpload()}><Upload className="h-3.5 w-3.5" />{isInventoryUploading ? 'Uploading' : 'Upload'}</button> : null}
             </div>
           </div>
