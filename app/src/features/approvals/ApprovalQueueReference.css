@@ -316,3 +316,40 @@ html body #root .pc-app[data-theme="light-pro"] .approval-unified-panel > .mb-2 
   -webkit-text-fill-color:transparent!important;
   opacity:0!important;
 }
+
+
+/* Approval Queue desktop table: glossy badges only in Type and Status cells. */
+html body #root .approval-reference .approval-unified-table td:is(.approval-type-cell,.approval-status-cell) :is(.pc-status-badge,span.inline-flex,span[class*="badge"]) {
+ position:relative!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ border-radius:999px!important;min-height:24px!important;padding:3px 10px!important;
+ background-image:linear-gradient(180deg,#ffffff80 0%,#ffffff24 36%,#00000012 100%)!important;
+ box-shadow:inset 0 1px 1px #ffffffdb,inset 0 -2px 2px #0000001c,0 2px 4px #00000023!important;
+ text-shadow:0 1px 0 #ffffff78!important;
+ white-space:nowrap!important;
+}
+html body #root .approval-reference .approval-unified-table td:is(.approval-type-cell,.approval-status-cell) :is(.pc-status-badge,span.inline-flex,span[class*="badge"])::after {
+ content:"";position:absolute;pointer-events:none;left:6px;right:6px;top:2px;height:35%;
+ border-radius:999px;background:linear-gradient(180deg,#ffffff9c,#ffffff00);
+}
+html body #root .approval-reference .approval-unified-table .approval-review {
+ position:relative!important;overflow:hidden!important;display:inline-flex!important;
+ align-items:center!important;justify-content:center!important;
+ height:28px!important;min-height:28px!important;padding:0 12px!important;
+ border:1px solid #dc4545!important;border-radius:999px!important;
+ background:linear-gradient(180deg,#fff 0%,#ffe7e7 38%,#ffc8c8 72%,#f4aaaa 100%)!important;
+ color:#c62828!important;-webkit-text-fill-color:#c62828!important;
+ font-size:11px!important;font-weight:800!important;
+ text-shadow:0 1px 0 #fff!important;
+ box-shadow:inset 0 1px 1px #fff,inset 0 -2px 2px #b91c1c24,0 2px 4px #991b1b30!important;
+}
+html body #root .approval-reference .approval-unified-table .approval-review::before {
+ content:"";position:absolute;pointer-events:none;top:2px;left:6px;right:6px;height:36%;
+ border-radius:999px;background:linear-gradient(180deg,#ffffffbd,#ffffff00);
+}
+html body #root .approval-reference .approval-unified-table .approval-review:hover:not(:disabled) {
+ filter:brightness(1.04);color:#c62828!important;-webkit-text-fill-color:#c62828!important;
+}
+html body #root .approval-reference .approval-unified-table .approval-review:active:not(:disabled) {
+ transform:translateY(1px)!important;animation:none!important;
+ box-shadow:inset 0 2px 4px #991b1b40!important;
+}
