@@ -149,9 +149,7 @@ export function DeveloperWorkspacePage() {
       <div role="group" aria-label="Developer workspace view" className="developer-view-tabs mt-2 flex flex-wrap gap-1 rounded-lg border border-slate-200 bg-white p-1">
         <button type="button" aria-pressed={!showComments} style={{ color: !showComments ? "#ffffff" : "#334155" }} onClick={() => setShowComments(false)} className={`inline-flex items-center gap-2 rounded-md px-3 py-2 text-xs font-semibold ${!showComments ? "bg-[#123a68] !text-white" : "!text-slate-700 hover:bg-slate-100"}`}><Users className="h-4 w-4" style={{ color: !showComments ? "#ffffff" : "#334155" }} /> <span style={{ color: !showComments ? "#ffffff" : "#334155" }}>All User Profiles</span></button>
         <button type="button" aria-pressed={showComments} style={{ color: showComments ? "#ffffff" : "#334155" }} onClick={() => setShowComments(true)} className={`inline-flex items-center gap-2 rounded-md px-3 py-2 text-xs font-semibold ${showComments ? "bg-[#123a68] !text-white" : "!text-slate-700 hover:bg-slate-100"}`}><MessageSquare className="h-4 w-4" style={{ color: showComments ? "#ffffff" : "#334155" }} /> <span style={{ color: showComments ? "#ffffff" : "#334155" }}>Comments Inbox <span className="tabular-nums" style={{ color: "inherit" }}>({comments.length})</span></span></button>
-      </div>
-      {!showComments ? <div className="mt-2 rounded-lg border border-slate-200 bg-white p-2">
-        <div className="developer-profile-filters mb-2 flex flex-wrap items-center justify-end gap-2"><div className="developer-profile-search"><input aria-label="Search users" className="developer-header-search rounded-md bg-white px-3 py-1.5 text-[11px] !text-slate-800" placeholder="Search ID, name, branch or role..." value={profileSearch} onChange={(event) => { setProfileSearch(event.target.value); resetProfilePage(); }} /><button type="button" aria-label="Refresh users" title="Refresh users" className="developer-refresh p-1" onClick={() => void refetch()}><RefreshCw className="h-4 w-4" /></button></div>
+        {!showComments && (<div className="developer-profile-filters flex flex-wrap items-center justify-end gap-2"><div className="developer-profile-search"><input aria-label="Search users" className="developer-header-search rounded-md bg-white px-3 py-1.5 text-[11px] !text-slate-800" placeholder="Search ID, name, branch or role..." value={profileSearch} onChange={(event) => { setProfileSearch(event.target.value); resetProfilePage(); }} /><button type="button" aria-label="Refresh users" title="Refresh users" className="developer-refresh p-1" onClick={() => void refetch()}><RefreshCw className="h-4 w-4" /></button></div>
           <select aria-label="Filter users by branch" className={inputClass} value={profileBranchFilter}
             onChange={(event) => { setProfileBranchFilter(event.target.value); resetProfilePage(); }}>
             <option value="all">All Branches</option>
@@ -168,26 +166,10 @@ export function DeveloperWorkspacePage() {
             <option value="active">Active</option>
             <option value="inactive">Inactive</option>
           </select>
-        </div>        {!showComments && <div className="developer-profile-filters flex flex-wrap items-center justify-end gap-2"><div className="developer-profile-search"><input aria-label="Search users" className="developer-header-search rounded-md bg-white px-3 py-1.5 text-[11px] !text-slate-800" placeholder="Search ID, name, branch or role..." value={profileSearch} onChange={(event) => { setProfileSearch(event.target.value); resetProfilePage(); }} /><button type="button" aria-label="Refresh users" title="Refresh users" className="developer-refresh p-1" onClick={() => void refetch()}><RefreshCw className="h-4 w-4" /></button></div>
-          <select aria-label="Filter users by branch" className={inputClass} value={profileBranchFilter}
-            onChange={(event) => { setProfileBranchFilter(event.target.value); resetProfilePage(); }}>
-            <option value="all">All Branches</option>
-            {profileBranchOptions.map((value) => <option key={value} value={value}>{value}</option>)}
-          </select>
-          <select aria-label="Filter users by role" className={inputClass} value={profileRoleFilter}
-            onChange={(event) => { setProfileRoleFilter(event.target.value); resetProfilePage(); }}>
-            <option value="all">All Roles</option>
-            {profileRoleOptions.map((value) => <option key={value} value={value}>{value}</option>)}
-          </select>
-          <select aria-label="Filter users by active status" className={inputClass} value={profileActiveFilter}
-            onChange={(event) => { setProfileActiveFilter(event.target.value); resetProfilePage(); }}>
-            <option value="all">All Status</option>
-            <option value="active">Active</option>
-            <option value="inactive">Inactive</option>
-          </select>
-        </div>}
+        </div>)}
       </div>
       {!showComments ? <div className="developer-profiles-panel rounded-lg border border-slate-200 bg-white p-2">
+
         {profilesLoading && <p className="mb-2 text-xs text-slate-600">Loading user profiles...</p>}
         {profilesIsError && <p role="alert" className="mb-2 rounded-md bg-red-950/40 p-3 text-xs text-[#fda4af]">
           Failed to load user profiles: {profilesError instanceof Error ? profilesError.message : 'Unknown error'}. Please retry.
