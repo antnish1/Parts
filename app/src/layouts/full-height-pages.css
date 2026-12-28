@@ -421,3 +421,13 @@ html body #root .pc-app[data-theme] .pc-content > .pc-page-card > .pc-page-headi
     z-index:2;
   }
 }
+
+/* Shared empty-table visual contract. Pages can use .pc-table-empty-state in any
+   empty results panel; the illustration is the existing public asset. */
+.pc-app .pc-table-empty-state {box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;min-height:220px;padding:24px 16px;text-align:center;background:transparent;color:#172b4d;}
+.pc-app .pc-table-empty-state img {display:block;width:clamp(116px,13vw,190px);height:auto;max-height:190px;object-fit:contain;}
+.pc-app .pc-table-empty-state strong {font-size:16px;line-height:1.35;font-weight:800;}
+.pc-app .pc-table-empty-state span {font-size:12px;line-height:1.5;color:#667085;}
+.pc-app[data-theme="dark-pro"] .pc-table-empty-state {color:#f4f7fc;}
+.pc-app[data-theme="dark-pro"] .pc-table-empty-state span {color:#b9c3d3;}
+@media(max-width:640px){.pc-app .pc-table-empty-state{min-height:180px;padding:16px 10px}.pc-app .pc-table-empty-state img{width:120px;}}
