@@ -311,3 +311,18 @@ html body #root .pc-app .developer-profiles-panel {margin-top:0!important;border
 @media(max-width:1000px){
  html body #root .pc-app .developer-view-tabs > .developer-profile-filters {flex:1 1 100%!important;justify-content:flex-start!important;margin-left:0!important}
 }
+
+
+/* Normal quick-navigation links are outline-only; fill only on hover/focus. */
+html body #root .pc-app .pc-page-card[data-page-title="Developer Workspace"] .developer-quick-nav .developer-quick-link:nth-child(n):not(:hover):not(:focus-visible):not(:active) {
+ background:#fff!important;background-image:none!important;
+ color:var(--quick-accent)!important;-webkit-text-fill-color:var(--quick-accent)!important;
+ border-color:var(--quick-accent)!important;
+}
+@media(hover:hover) {
+ html body #root .pc-app .pc-page-card[data-page-title="Developer Workspace"] .developer-quick-nav .developer-quick-link:nth-child(n):hover {
+  background:var(--quick-accent)!important;background-image:none!important;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  border-color:var(--quick-accent)!important;
+ }
+}
