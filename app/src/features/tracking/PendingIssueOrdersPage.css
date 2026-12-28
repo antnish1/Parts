@@ -816,3 +816,50 @@ html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue
 html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-unified-container [data-testid="unified-issue-kpis"] > button.pending-issue-summary-card .pending-issue-kpi-label,
 html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-unified-container [data-testid="unified-issue-kpis"] > button.pending-issue-summary-card .pending-issue-kpi-label strong{font-size:12px!important;font-weight:600!important}
 html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-unified-container [data-testid="unified-issue-kpis"] > button.pending-issue-summary-card .pending-issue-kpi-amount{font-size:20px!important;font-weight:600!important}
+
+
+/* Compact full-width KPI row and left-aligned header controls (Dec 2026). */
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-unified-container > .pending-issue-page-header {
+ justify-content:flex-start!important;column-gap:8px!important;row-gap:8px!important;padding:9px 12px!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-page-header > :is(label,select,div) {
+ margin-left:0!important;margin-right:0!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-unified-container > [data-testid="unified-issue-kpis"] {
+ display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;
+ gap:7px!important;margin:0!important;padding:8px 10px 10px!important;
+ overflow-x:auto!important;overflow-y:hidden!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-unified-container > [data-testid="unified-issue-kpis"] > button.pending-issue-summary-card {
+ width:100%!important;min-width:0!important;height:80px!important;min-height:80px!important;max-height:80px!important;
+ padding:8px 9px!important;gap:4px!important;justify-content:flex-start!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-unified-container > [data-testid="unified-issue-kpis"] > button.pending-issue-summary-card .pending-issue-kpi-heading {
+ display:flex!important;align-items:center!important;gap:6px!important;min-width:0!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-unified-container > [data-testid="unified-issue-kpis"] > button.pending-issue-summary-card .pending-issue-kpi-icon {
+ flex:0 0 27px!important;width:27px!important;height:27px!important;border-radius:8px!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-unified-container > [data-testid="unified-issue-kpis"] > button.pending-issue-summary-card .pending-issue-kpi-icon svg {
+ width:16px!important;height:16px!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-unified-container > [data-testid="unified-issue-kpis"] > button.pending-issue-summary-card .pending-issue-kpi-label,
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-unified-container > [data-testid="unified-issue-kpis"] > button.pending-issue-summary-card .pending-issue-kpi-label strong {
+ font-size:11px!important;font-weight:600!important;line-height:1.2!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-unified-container > [data-testid="unified-issue-kpis"] > button.pending-issue-summary-card .pending-issue-kpi-label strong {
+ font-size:10px!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-unified-container > [data-testid="unified-issue-kpis"] > button.pending-issue-summary-card .pending-issue-kpi-amount {
+ margin:2px 0 0!important;text-align:left!important;font-size:clamp(14px,1vw,16px)!important;font-weight:600!important;line-height:1.2!important;
+}
+@media(max-width:1150px){
+ html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-unified-container > [data-testid="unified-issue-kpis"] {
+ grid-template-columns:repeat(7,minmax(155px,1fr))!important;
+ }
+}
+@media(max-width:700px){
+ html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-page-header > label {
+ flex:1 1 100%!important;width:100%!important;
+ }
+}
