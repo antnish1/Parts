@@ -673,3 +673,42 @@ html body #root .pc-app[data-theme="light-pro"] .pd-root > header.pd-unified-hea
     margin-left:auto!important;
   }
 }
+
+
+/* Parts Diary header: right-align status tabs, compact filter and far-right action. */
+@media screen and (min-width:1024px) {
+  html body #root .pc-app .pd-root > header.pd-unified-heading .pd-header-controls {
+    margin-left:auto!important;flex:0 1 auto!important;
+    justify-content:flex-end!important;gap:8px!important;
+    min-width:0!important;
+  }
+  html body #root .pc-app .pd-root .pd-header-controls .pd-header-status-tabs {
+    order:1!important;width:auto!important;flex:0 0 auto!important;
+    margin-left:0!important;
+  }
+  html body #root .pc-app .pd-root .pd-header-controls .pd-branch-wrap {
+    order:0!important;
+  }
+  html body #root .pc-app .pd-root .pd-header-controls .pd-requirement-select {
+    order:2!important;flex:0 0 78px!important;
+    width:78px!important;min-width:78px!important;max-width:78px!important;
+  }
+  html body #root .pc-app .pd-root .pd-header-controls .pd-reference-action {
+    order:3!important;margin-left:0!important;
+  }
+}
+@media screen and (max-width:1023px) {
+  html body #root .pc-app .pd-root .pd-header-controls {
+    flex-wrap:wrap!important;justify-content:flex-end!important;
+    margin-left:auto!important;gap:8px!important;
+  }
+  html body #root .pc-app .pd-root .pd-header-controls .pd-header-status-tabs {
+    order:1!important;
+  }
+  html body #root .pc-app .pd-root .pd-header-controls .pd-requirement-select {
+    order:2!important;width:78px!important;min-width:78px!important;
+  }
+  html body #root .pc-app .pd-root .pd-header-controls .pd-reference-action {
+    order:3!important;
+  }
+}
