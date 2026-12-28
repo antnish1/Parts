@@ -139,32 +139,42 @@ export function TadaDispatchDetailPage() {
 
   return (
     <div className="tada-dossier">
-      <header className="tada-detail-header"><h1>TA/DA Dispatch</h1><span className="tada-detail-id">{dispatch.dispatch_no}</span><TadaStatusBadge status={dispatch.status}/><div className="tada-detail-summary">Sent: {allItems.length} claims · HQ Verified: {hqReceivedCount}/{allItems.length} · Accounts: {accountsReceivedCount}/{hqReceivedCount} · Exceptions: {missingCount}</div></header>
+      <header className="tada-detail-header"><h1>TA/DA Dispatch</h1><span className="tada-detail-id tada-detail-glossy-pill">{dispatch.dispatch_no}</span><span className="tada-detail-glossy-status"><TadaStatusBadge status={dispatch.status}/></span><div className="tada-detail-summary">Sent: {allItems.length} claims · HQ Verified: {hqReceivedCount}/{allItems.length} · Accounts: {accountsReceivedCount}/{hqReceivedCount} · Exceptions: {missingCount}</div></header>
       <section className="tada-detail-meta-section"><h2 className="tada-detail-ribbon">Dispatch Details</h2><div className="tada-dossier-meta"><div><span>Date</span><strong>{dispatch.dispatch_date}</strong></div><div><span>Mode</span><strong>{dispatch.dispatch_mode} (ref: {dispatch.reference_no ?? '-'})</strong></div><div><span>Dispatched by</span><strong>{dispatch.dispatched_by}</strong></div><div><span>Office</span><strong>{dispatch.branch_name_snapshot}</strong></div></div></section>
       <main className="tada-dossier-main">
       {['developer', 'director'].includes(profile?.role ?? '') ? <TadaDeveloperControls dispatch={dispatch} items={allItems} onChanged={async () => { await Promise.all([refetch(), queryClient.invalidateQueries({ queryKey: ['tada-dispatches'] })]); }} onDispatchDeleted={() => navigate('/ta-da', { replace: true })} /> : null}
 
       {receiptStage ? <section className={`tada-receipt-section mt-2 rounded-xl border p-2.5 sm:p-3 ${receiptStage === 'ACCOUNTS' ? 'border-blue-200 bg-blue-50/70' : 'border-amber-200 bg-amber-50/70'}`}>
-        <div className="flex items-start justify-between gap-2">
-          <div className="min-w-0"><div className="flex items-center gap-1.5"><PackageCheck className="h-4 w-4 shrink-0 text-[#1d4ed8]"/><p className="text-xs font-black text-[#172033]">{receiptStage === 'HQ' ? 'HQ Receipt' : 'Accounts Receipt'}</p></div></div>
+        <div className="tada-receipt-header flex items-center justify-between gap-2">
+          <div className="tada-receipt-heading-actions">
+            <PackageCheck className="h-4 w-4 shrink-0 text-[#1d4ed8]"/>
+            <p className="text-xs font-black text-[#172033]">{receiptStage === 'HQ' ? 'HQ Receipt' : 'Accounts Receipt'}</p>
+            <button type="button" className="tada-receipt-bulk-action" onClick={() => setAll(true)}>All Received</button>
+            <button type="button" className="tada-receipt-bulk-action" onClick={() => setAll(false)}>Clear All</button>
+          </div>
           <div className="tada-receipt-actions"><span className="shrink-0 rounded-full bg-white px-2 py-1 text-[10px] font-black text-[#172033]">{receiptItems.length} SVRs</span><Button className="tada-receipt-confirm" disabled={receiveMutation.isPending} onClick={submitReceipt}><CheckCheck className="h-4 w-4" />{receiveMutation.isPending ? 'Saving…' : `Confirm ${receiptStage === 'HQ' ? 'HQ' : 'Accounts'} Receipt`}</Button></div>
         </div>
-        <div className="mt-2 flex gap-3 border-y border-black/5 py-1.5 text-[10px] font-black"><button className="text-[#1d4ed8]" onClick={() => setAll(true)}>All Received</button><button className="text-[#475569]" onClick={() => setAll(false)}>Clear All</button></div>
-        <div className="mt-2 space-y-1.5">{receiptItems.map((item) => {
-          const state = receiptState[item.id] ?? { received: true, reason: '', remark: '' };
-          return <div key={item.id} className={`rounded-lg border bg-white p-2 ${state.received ? 'border-[#dbe3ec]' : 'border-red-200 bg-red-50/50'}`}>
-            <div className="flex items-start gap-2">
-              <input type="checkbox" className="mt-0.5 h-5 w-5 shrink-0 accent-[#2563eb]" checked={state.received} onChange={(event) => setReceiptState((current) => ({ ...current, [item.id]: { ...state, received: event.target.checked, reason: event.target.checked ? '' : state.reason } }))} />
-              <div className="min-w-0 flex-1">
-                <div className="flex items-center justify-between gap-2"><p className="text-[11px] font-black text-[#172033]">{item.svr_no}</p>{state.received ? <TadaMiniBadge className="border-emerald-200 bg-emerald-50 text-emerald-800">Received</TadaMiniBadge> : <TadaMiniBadge className="border-red-200 bg-red-50 text-red-800">Not Received</TadaMiniBadge>}</div>
-                <div className="mt-1 grid grid-cols-2 gap-x-2 gap-y-0.5 text-[10px] text-[#475569] sm:grid-cols-4"><p className="truncate"><b className="text-[#172033]">Engineer:</b> {item.engineer_name_snapshot}</p><p className="truncate"><b className="text-[#172033]">Machine:</b> {item.machine_no}</p><p className="col-span-2 truncate sm:col-span-2"><b className="text-[#172033]">Customer:</b> {item.customer_name}</p></div>
-                {!state.received ? <div className="mt-1.5 grid gap-1.5 sm:grid-cols-2"><select className="rounded-md border border-red-200 bg-white px-2 py-1.5 text-[11px]" value={state.reason} onChange={(event) => setReceiptState((current) => ({ ...current, [item.id]: { ...state, reason: event.target.value } }))}><option value="">Reason not received</option>{exceptionReasons.map((reason) => <option key={reason} value={reason}>{reason}</option>)}</select><input className="rounded-md border border-red-200 bg-white px-2 py-1.5 text-[11px]" value={state.remark} onChange={(event) => setReceiptState((current) => ({ ...current, [item.id]: { ...state, remark: event.target.value } }))} placeholder="Remark (optional)" /></div> : null}
-              </div>
-            </div>
-          </div>;
-        })}</div>
+        <div className="tada-receipt-table-scroll">
+          <table className="tada-receipt-table">
+            <thead><tr><th aria-label="Select SVR">✓</th><th>SVR NO.</th><th>ENGINEER</th><th>MACHINE</th><th>CUSTOMER</th><th>STATUS</th></tr></thead>
+            <tbody>{receiptItems.map((item) => {
+              const state = receiptState[item.id] ?? { received: true, reason: '', remark: '' };
+              return <tr key={item.id} className={state.received ? '' : 'tada-receipt-not-received'}>
+                <td><input type="checkbox" className="h-4 w-4 accent-[#2563eb]" aria-label={`Received SVR ${item.svr_no}`} checked={state.received} onChange={(event) => setReceiptState((current) => ({ ...current, [item.id]: { ...state, received: event.target.checked, reason: event.target.checked ? '' : state.reason } }))} /></td>
+                <td className="font-black">{item.svr_no}</td>
+                <td>{item.engineer_name_snapshot}</td>
+                <td>{item.machine_no}</td>
+                <td>{item.customer_name}</td>
+                <td>{state.received ? <TadaMiniBadge className="border-emerald-200 bg-emerald-50 text-emerald-800">Received</TadaMiniBadge> : <TadaMiniBadge className="border-red-200 bg-red-50 text-red-800">Not Received</TadaMiniBadge>}</td>
+              </tr>;
+            })}</tbody>
+          </table>
+        </div>
+        {receiptItems.some((item) => !(receiptState[item.id]?.received ?? true)) ? <div className="tada-receipt-exceptions">{receiptItems.filter((item) => !(receiptState[item.id]?.received ?? true)).map((item) => {
+          const state = receiptState[item.id] ?? { received: false, reason: '', remark: '' };
+          return <div key={item.id} className="tada-receipt-exception-row"><strong>SVR {item.svr_no} · Not Received</strong><select aria-label={`Reason not received for SVR ${item.svr_no}`} value={state.reason} onChange={(event) => setReceiptState((current) => ({ ...current, [item.id]: { ...state, reason: event.target.value } }))}><option value="">Reason not received</option>{exceptionReasons.map((reason) => <option key={reason} value={reason}>{reason}</option>)}</select><input aria-label={`Remark for SVR ${item.svr_no}`} value={state.remark} onChange={(event) => setReceiptState((current) => ({ ...current, [item.id]: { ...state, remark: event.target.value } }))} placeholder="Remark (optional)" /></div>;
+        })}</div> : null}
         {message ? <p className="mt-2 rounded-md bg-white/80 px-2 py-1.5 text-[11px] font-bold text-[#1e3a8a]">{message}</p> : null}
-
       </section> : null}
 
       {!receiptStage && message ? <p className="mt-2 rounded-md bg-[#ecfdf5] px-3 py-2 text-xs font-bold text-[#166534]">{message}</p> : null}
