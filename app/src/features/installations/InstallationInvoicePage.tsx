@@ -147,6 +147,28 @@ export function InstallationInvoicePage() {
     .invoice-page-header-fix .pc-page-card > header.pc-page-heading::after {
       border-bottom-color: #555555 !important;
     }
+    /* Selected invoice filter uses a teal underline in both themes. */
+    .invoice-page-header-fix .pc-page-heading .invoice-kpi-tab[aria-current="true"]::after {
+      background:#008e8d!important;
+      background-color:#008e8d!important;
+    }
+    /* Compact glossy TYPE pills: retain cyan for Engine, yellow for Rock Breaker. */
+    .invoice-page-header-fix .invoice-table-section .invoice-type-badge {
+      position:relative;display:inline-flex;align-items:center;justify-content:center;
+      min-height:23px;padding:3px 10px;border:1px solid transparent;border-radius:999px;
+      color:#fff!important;-webkit-text-fill-color:#fff!important;
+      font-size:10px;font-weight:800;line-height:1.2;white-space:nowrap;
+      text-shadow:0 1px 1px rgba(0,0,0,.35);
+      box-shadow:inset 0 2px 1px rgba(255,255,255,.55),inset 0 -2px 2px rgba(0,0,0,.18),0 2px 3px rgba(0,0,0,.18);
+    }
+    .invoice-page-header-fix .invoice-table-section .invoice-type-engine {
+      border-color:#0896a7;
+      background:linear-gradient(180deg,#a5f6f6 0%,#45dce5 28%,#12b7c7 65%,#078b9f 100%);
+    }
+    .invoice-page-header-fix .invoice-table-section .invoice-type-rock-breaker {
+      border-color:#cda10a;
+      background:linear-gradient(180deg,#fff3a6 0%,#f8d954 28%,#e6ba16 65%,#ca9600 100%);
+    }
     .invoice-page-header-fix .pc-page-heading .invoice-kpi-tabs {
       flex:0 1 auto!important; min-width:0!important; align-items:center!important;
       gap:6px 10px!important; padding:3px 0!important;
@@ -531,7 +553,7 @@ export function InstallationInvoicePage() {
           <td className="px-3 py-1.5">{new Date(row.invoice_date).toLocaleDateString('en-IN')}</td>
           <td className="px-3 py-1.5 font-semibold text-[#0f172a]">{row.jcb_invoice_no}</td>
           <td className="px-3 py-1.5 font-semibold text-[#075fb8]">{row.part_no}</td>
-          <td className="px-3 py-1.5"><span className={`rounded-full px-2 py-1 text-[10px] font-semibold ${row.equipment_type === 'ROCK_BREAKER' ? 'bg-amber-100 text-amber-900' : 'bg-cyan-100 text-cyan-900'}`}>{row.equipment_type === 'ROCK_BREAKER' ? 'Rock Breaker' : 'Engine'}</span></td>
+          <td className="px-3 py-1.5"><span className={`invoice-type-badge ${row.equipment_type === 'ROCK_BREAKER' ? 'invoice-type-rock-breaker' : 'invoice-type-engine'}`}>{row.equipment_type === 'ROCK_BREAKER' ? 'Rock Breaker' : 'Engine'}</span></td>
           <td className="px-3 py-1.5">{row.serial_no}</td>
           <td className="px-3 py-1.5">{row.dbms_no || '-'}</td>
           <td className="px-3 py-1.5"><button type="button" onClick={async () => window.open(await getInstallationInvoiceDocumentUrl(row.document_path), '_blank', 'noopener,noreferrer')} className="inline-flex items-center gap-1 rounded border border-slate-200 px-1.5 py-0.5 font-semibold text-[#075fb8]"><FileText className="h-3.5 w-3.5" />{row.document_name}</button></td>
