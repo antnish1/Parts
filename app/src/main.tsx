@@ -28,6 +28,8 @@ import './track-orders-kpi-desktop-active.css';
 import './global-interaction-contrast.css';
 import './layouts/full-height-pages.css';
 import './frontier-reference-palette.css';
+import './global-button-feedback.css';
+import { installGlobalButtonFeedback } from './lib/globalButtonFeedback';
 
 import { installAdaptiveForeground } from './lib/adaptiveForeground';
 import './adaptive-foreground.css';
@@ -39,6 +41,7 @@ import './order-detail-action-footer.css';
 
 installChunkLoadRecovery();
 installAdaptiveForeground();
+installGlobalButtonFeedback();
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
