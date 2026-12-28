@@ -1,3 +1,4 @@
+import './ApprovedOrdersPage.css';
 import { useFullscreenPageSize } from '../../layouts/useFullscreenPageSize';
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -110,19 +111,19 @@ export function AdminPage() {
 
   const SortHead = ({ label, column, align = 'left' }: { label: string; column: SortKey; align?: 'left' | 'right' }) => (
     <button type="button" className={`font-black hover:text-[#0f4c81] ${align === 'right' ? 'w-full text-right' : ''}`} onClick={() => toggleSort(column)}>
-      {label}{sortKey === column ? (sortDir === 'asc' ? ' ▲' : ' ▼') : ' ▼'}
+      {label}
     </button>
   );
 
   return (
     <PageCard eyebrow="Admin" title="Approved Orders" description="Approved orders ready for admin processing.">
       <div className="mb-2 flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between">
-        <input className="rounded-md border border-[#263244] bg-[#0b1020] px-2.5 py-1.5 text-xs text-white outline-none focus:border-[#82C8E5] lg:w-96" placeholder="Search order, branch, customer, machine" value={search} onChange={(event) => updateSearch(event.target.value)} />
+        <input className="rounded-md border border-[#263244] bg-[#0b1020] px-2.5 py-1.5 text-xs text-[#172033] outline-none focus:border-[#82C8E5] lg:w-96" placeholder="Search order, branch, customer, machine" value={search} onChange={(event) => updateSearch(event.target.value)} />
       </div>
 
       {isLoading || metaQuery.isLoading ? <p className="mb-2 text-xs text-[#c7d2df]">Loading approved orders...</p> : null}
 
-      <div className="overflow-hidden rounded-lg border border-[#263244]">
+      <div className="approved-orders-table overflow-x-auto">
         <table className="w-full min-w-[1080px] border-collapse text-left text-xs">
           <thead className="bg-[#0b1020] text-[10px] uppercase tracking-[0.12em] text-[#c7d2df]">
             <tr>
@@ -136,18 +137,18 @@ export function AdminPage() {
               <th className="px-2.5 py-2"><SortHead label="Status" column="status" /></th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#263244] bg-[#111827]">
+          <tbody className="divide-y divide-[#e2e8f0] bg-white">
             {visibleOrders.map((order) => {
               const totals = getOrderTotals(order, metaMap[order.id]);
               return (
-                <tr key={order.id} className={`${getStatusRowClasses(order.status)} cursor-pointer transition hover:brightness-110`} onClick={() => navigate(`/orders/${order.id}`)} title="Click to open order detail">
-                  <td className="px-2.5 py-2 text-[#d8e3ee]">{formatDate(order.created_at)}</td>
+                <tr key={order.id} className="approved-orders-row cursor-pointer transition" onClick={() => navigate(`/orders/${order.id}`)} title="Click to open order detail">
+                  <td className="px-2.5 py-2 text-[#334155]">{formatDate(order.created_at)}</td>
                   <td className="px-2.5 py-2"><OrderTypeBadge type={order.order_type} /></td>
-                  <td className="px-2.5 py-2 text-white">{order.order_for === 'Customer' ? order.customer_name || 'Customer' : 'Stock'}</td>
-                  <td className="px-2.5 py-2 text-[#d8e3ee]">{order.branch}</td>
-                  <td className="px-2.5 py-2 text-right font-black text-white">{totals.totalQty}</td>
-                  <td className="px-2.5 py-2 text-right font-black text-white">{formatMoney(totals.totalValue)}</td>
-                  <td className="px-2.5 py-2 font-black text-white">{order.final_order_no || order.order_no}</td>
+                  <td className="px-2.5 py-2 text-[#172033]">{order.order_for === 'Customer' ? order.customer_name || 'Customer' : 'Stock'}</td>
+                  <td className="px-2.5 py-2 text-[#334155]">{order.branch}</td>
+                  <td className="px-2.5 py-2 text-right font-black text-[#172033]">{totals.totalQty}</td>
+                  <td className="px-2.5 py-2 text-right font-black text-[#172033]">{formatMoney(totals.totalValue)}</td>
+                  <td className="px-2.5 py-2 font-black text-[#172033]">{order.final_order_no || order.order_no}</td>
                   <td className="px-2.5 py-2"><StatusBadge status={order.status} /></td>
                 </tr>
               );
