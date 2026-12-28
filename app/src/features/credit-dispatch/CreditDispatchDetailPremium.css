@@ -595,3 +595,27 @@
   html body #root .pc-app .cdd-shell .cdd-financial .cdd-label {font-size:9px!important;}
   html body #root .pc-app .cdd-shell .cdd-financial .cdd-value {font-size:13px!important;}
 }
+
+
+/* Credit Dispatch Slip: compact the two blue identity pills only.
+   Keep their existing glossy gradient and shadow untouched. */
+@media screen {
+  html body #root .pc-app .cdd-shell .cdd-document-header .cdd-document-identity .cdd-document-number,
+  html body #root .pc-app .cdd-shell .cdd-document-header .cdd-document-identity .cdd-eyebrow {
+    height:26px!important;
+    min-height:26px!important;
+    padding:3px 8px!important;
+    gap:5px!important;
+    font-size:10px!important;
+    line-height:1.1!important;
+    border-radius:999px!important;
+  }
+  html body #root .pc-app .cdd-shell .cdd-document-header .cdd-document-identity {
+    column-gap:6px!important;
+  }
+  html body #root .pc-app .cdd-shell .cdd-document-header .cdd-document-identity .cdd-pill-icon {
+    width:12px!important;
+    height:12px!important;
+    flex-shrink:0!important;
+  }
+}
