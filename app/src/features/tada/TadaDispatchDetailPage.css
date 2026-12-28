@@ -242,3 +242,31 @@ html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-dossier-main
 html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-dossier-main > .tada-dossier-timeline summary p {
   color:#172033!important;
 }
+
+
+/* One common heading row and one divided SVR table in HQ/Accounts receipt. */
+.tada-receipt-header{flex-wrap:wrap}
+.tada-receipt-heading-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-width:0}
+.tada-receipt-bulk-action{font-size:11px;font-weight:700;color:#0f766e;white-space:nowrap;background:transparent;border:0;padding:4px 0}
+.tada-receipt-bulk-action:hover{text-decoration:underline}
+.tada-receipt-table-scroll{margin-top:9px;overflow-x:auto;border:1px solid #d1d5db;border-radius:8px;background:#fff}
+.tada-receipt-table{width:100%;min-width:690px;border-collapse:collapse;table-layout:fixed;background:#fff;color:#172033}
+.tada-receipt-table th{background:#eaf0f8;color:#475569;font-size:10px;font-weight:800;letter-spacing:.035em;text-align:left;padding:9px 10px}
+.tada-receipt-table td{font-size:11px;padding:9px 10px;vertical-align:middle;border-top:1px solid #d1d5db;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tada-receipt-table th:first-child,.tada-receipt-table td:first-child{width:46px;text-align:center}
+.tada-receipt-table th:nth-child(2){width:90px}
+.tada-receipt-table th:nth-child(3){width:20%}
+.tada-receipt-table th:nth-child(4){width:16%}
+.tada-receipt-table th:nth-child(6){width:118px}
+.tada-receipt-table tr.tada-receipt-not-received{background:#fff5f5}
+.tada-receipt-exceptions{display:grid;gap:7px;margin-top:9px}
+.tada-receipt-exception-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:8px;background:#fff5f5;border:1px solid #fecaca;border-radius:7px}
+.tada-receipt-exception-row strong{font-size:11px;color:#991b1b}
+.tada-receipt-exception-row :is(select,input){min-height:30px;flex:1 1 180px;min-width:140px;border:1px solid #fecaca;border-radius:5px;background:#fff;color:#172033;padding:4px 8px;font-size:11px}
+.tada-detail-header .tada-detail-glossy-pill,.tada-detail-header .tada-detail-glossy-status > *{
+ display:inline-flex!important;align-items:center!important;border-radius:999px!important;
+ box-shadow:inset 0 2px 2px #ffffffa6,inset 0 -2px 2px #00000025,0 2px 5px #00000029!important;
+ background-image:linear-gradient(180deg,#ffffff60 0%,#ffffff10 45%,#0000000c 100%)!important;
+ font-weight:800!important;
+}
+@media(max-width:720px){.tada-receipt-header{align-items:flex-start}.tada-receipt-heading-actions{gap:8px}}
