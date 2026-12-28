@@ -30,6 +30,8 @@ import './layouts/full-height-pages.css';
 import './frontier-reference-palette.css';
 import './global-button-feedback.css';
 import { installGlobalButtonFeedback } from './lib/globalButtonFeedback';
+import { installCompactPagination } from './lib/compactPagination';
+import './compact-pagination.css';
 
 import { installAdaptiveForeground } from './lib/adaptiveForeground';
 import './adaptive-foreground.css';
@@ -42,6 +44,7 @@ import './order-detail-action-footer.css';
 installChunkLoadRecovery();
 installAdaptiveForeground();
 installGlobalButtonFeedback();
+installCompactPagination();
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

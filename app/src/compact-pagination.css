@@ -1,0 +1,10 @@
+.pc-app button[data-pagination-arrow]{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:29px!important;min-width:29px!important;max-width:29px!important;height:29px!important;min-height:29px!important;max-height:29px!important;padding:0!important;overflow:hidden!important;position:relative!important;border:1px solid #d8dee5!important;border-radius:8px!important;background:linear-gradient(180deg,#fff,#f0f2f5)!important;box-shadow:inset 0 1px 0 #fff,0 2px 5px rgba(25,42,60,.13)!important;color:#475569!important;font-size:0!important;line-height:0!important;transform:none!important}
+.pc-app button[data-pagination-arrow]::after{content:""!important;display:block!important;position:absolute!important;width:7px;height:7px;top:50%;left:50%;border-top:1.7px solid currentColor;border-right:1.7px solid currentColor}
+.pc-app button[data-pagination-arrow="previous"]::after{transform:translate(-35%,-50%) rotate(-135deg)}
+.pc-app button[data-pagination-arrow="next"]::after{transform:translate(-65%,-50%) rotate(45deg)}
+.pc-app button[data-pagination-arrow] svg{visibility:hidden!important}
+.pc-app button[data-pagination-arrow]:disabled{opacity:.45!important;cursor:not-allowed!important}
+.pc-app button[data-pagination-arrow]:focus-visible{outline:2px solid #0d9488!important;outline-offset:2px!important}
+.pc-app .pc-compact-page-count{min-width:48px;text-align:center;font-size:12px;color:#475569;font-weight:500;white-space:nowrap}
+.pc-app[data-theme="dark-pro"] button[data-pagination-arrow]{background:linear-gradient(180deg,#2c3139,#161b22)!important;border-color:#4b5563!important;color:#e2e8f0!important}
+.pc-app[data-theme="dark-pro"] .pc-compact-page-count{color:#e2e8f0}
