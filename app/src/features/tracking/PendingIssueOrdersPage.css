@@ -917,3 +917,21 @@ html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue
   flex:1 1 calc(25% - 7px)!important;width:auto!important;min-width:135px!important;
  }
 }
+
+
+/* Header controls: use available space after search and align exports to right edge. */
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-unified-container > .pending-issue-page-header {
+ display:flex!important;align-items:center!important;justify-content:flex-start!important;
+ gap:7px!important;padding-right:12px!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-unified-container > .pending-issue-page-header > label {
+ margin-left:0!important;margin-right:auto!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-unified-container > .pending-issue-page-header > div:last-child {
+ margin-left:0!important;margin-right:0!important;gap:7px!important;
+}
+@media(max-width:900px){
+ html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-unified-container > .pending-issue-page-header > label {
+  margin-right:0!important;
+ }
+}
