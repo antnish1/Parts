@@ -462,7 +462,7 @@ export function InstallationInvoicePage() {
         ] as const).map(([value, label, count]) => (
           <button key={value} type="button" onClick={() => { setInvoiceFilter(value); setPage(1); }} aria-current={invoiceFilter === value ? 'true' : undefined}
             className={'invoice-kpi-tab relative inline-flex min-h-9 items-center justify-center gap-1.5 whitespace-nowrap border-0 bg-transparent px-2 py-2 text-[12px] font-bold uppercase tracking-normal shadow-none hover:text-[#facc15] ' + (invoiceFilter === value ? 'text-[#facc15] after:absolute after:inset-x-2 after:bottom-[3px] after:h-[2px] after:rounded-full after:bg-[#facc15]' : 'text-[#e5e5e5]')}>
-            {label} <span className="text-[#facc15]">{invoices.isError ? '—' : count ?? '—'}</span>
+            {label} <span className="invoice-kpi-count-glossy inline-flex h-[27px] min-w-[30px] shrink-0 items-center justify-center rounded-full border-2 border-[#80c4ff] px-2 text-[12px] font-extrabold leading-none !text-white" style={{ background: 'linear-gradient(180deg, #a5dfff 0%, #388edc 20%, #0755a8 53%, #002e77 100%)', boxShadow: 'inset 0 2px 1px rgba(255,255,255,.9), inset 0 -2px 3px rgba(0,24,76,.65), 0 1px 4px rgba(25,108,206,.4)', textShadow: '0 1px 1px rgba(0,27,78,.85)' }}>{invoices.isError ? '—' : count ?? '—'}</span>
           </button>
         ))}
       </nav>
