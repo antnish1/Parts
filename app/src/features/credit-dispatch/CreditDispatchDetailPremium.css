@@ -532,3 +532,66 @@
     margin:0 0 7px!important;
   }
 }
+
+
+/* Credit Dispatch Slip: visible header icon, bordered summary and single-line centered KPIs. */
+@media screen {
+  html body #root .pc-app .cdd-shell .cdd-document-icon,
+  html body #root .pc-app .cdd-shell .cdd-document-icon svg {
+    opacity:1!important;visibility:visible!important;color:#087f89!important;
+    stroke:#087f89!important;filter:none!important;
+  }
+  html body #root .pc-app .cdd-shell .cdd-info-grid {
+    border:1px solid #cbd5e1!important;border-radius:9px 9px 0 0!important;
+    border-bottom:0!important;padding:10px 12px!important;
+    margin:12px 12px 0!important;
+  }
+  html body #root .pc-app .cdd-shell .cdd-financial {
+    display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    margin:0 12px 0!important;padding:8px 0!important;gap:0!important;
+    border:1px solid #cbd5e1!important;border-top:1px solid #d9e0e8!important;
+    border-radius:0 0 9px 9px!important;overflow:hidden!important;
+    background:#fff!important;
+  }
+  html body #root .pc-app .cdd-shell .cdd-financial .cdd-info,
+  html body #root .pc-app .cdd-shell .cdd-financial .cdd-info:first-child,
+  html body #root .pc-app .cdd-shell .cdd-financial .cdd-info:nth-child(2) {
+    display:flex!important;flex-direction:row!important;align-items:center!important;
+    justify-content:center!important;gap:10px!important;min-width:0!important;
+    min-height:40px!important;padding:7px 10px!important;
+    border:0!important;border-radius:0!important;background:#fff!important;
+  }
+  html body #root .pc-app .cdd-shell .cdd-financial .cdd-info:not(:last-child) {
+    border-right:1px solid #cbd5e1!important;
+  }
+  html body #root .pc-app .cdd-shell .cdd-financial .cdd-label,
+  html body #root .pc-app .cdd-shell .cdd-financial .cdd-value {
+    margin:0!important;white-space:nowrap!important;text-align:center!important;
+  }
+  html body #root .pc-app .cdd-shell .cdd-remarks {
+    margin:10px 12px 8px!important;padding:9px 12px!important;
+    border:1px solid #b4e2df!important;border-left:4px solid #0d9488!important;
+    border-radius:7px!important;background:#effcfb!important;color:#173c3b!important;
+  }
+  html body #root .pc-app .cdd-shell .cdd-remarks p {color:#173c3b!important;}
+  html body #root .pc-app .cdd-shell .cdd-signature {
+    border:1px solid #cbd5e1!important;border-radius:8px!important;
+    background:#fff!important;min-height:90px!important;
+  }
+  html body #root .pc-app .cdd-shell .cdd-bottom-grid > .cdd-bottom-activity {
+    border-top:1px solid #d9e0e8!important;
+    border-bottom:1px solid #d9e0e8!important;
+  }
+}
+@media screen and (max-width:700px) {
+  html body #root .pc-app .cdd-shell .cdd-financial {
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  }
+  html body #root .pc-app .cdd-shell .cdd-financial .cdd-info,
+  html body #root .pc-app .cdd-shell .cdd-financial .cdd-info:first-child,
+  html body #root .pc-app .cdd-shell .cdd-financial .cdd-info:nth-child(2) {
+    flex-wrap:wrap!important;gap:3px!important;padding:7px 4px!important;
+  }
+  html body #root .pc-app .cdd-shell .cdd-financial .cdd-label {font-size:9px!important;}
+  html body #root .pc-app .cdd-shell .cdd-financial .cdd-value {font-size:13px!important;}
+}
