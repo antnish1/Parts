@@ -267,3 +267,47 @@ html body #root .pc-app dialog.developer-create-dialog .developer-create-message
  html body #root .pc-app dialog.developer-create-dialog .developer-create-form {padding:16px!important;gap:12px!important}
  html body #root .pc-app dialog.developer-create-dialog .developer-create-actions > button {min-width:0!important;min-height:46px!important;font-size:14px!important;padding:8px 15px!important}
 }
+
+
+/* Developer quick navigation: distinct accents, solid hover fill and click shrink. */
+html body #root .pc-app .developer-quick-nav .developer-quick-link {
+ --quick-accent:#008f83;
+ border:1.5px solid var(--quick-accent)!important;
+ background:#fff!important;background-image:none!important;
+ color:var(--quick-accent)!important;-webkit-text-fill-color:var(--quick-accent)!important;
+ transition:transform 170ms ease,background-color 170ms ease,color 170ms ease,box-shadow 170ms ease!important;
+}
+html body #root .pc-app .developer-quick-nav .developer-quick-link:nth-child(2){--quick-accent:#2563eb}
+html body #root .pc-app .developer-quick-nav .developer-quick-link:nth-child(3){--quick-accent:#8b5cf6}
+html body #root .pc-app .developer-quick-nav .developer-quick-link:nth-child(4){--quick-accent:#d18a0a}
+html body #root .pc-app .developer-quick-nav .developer-quick-link:nth-child(5){--quick-accent:#0891b2}
+html body #root .pc-app .developer-quick-nav .developer-quick-link:nth-child(6){--quick-accent:#db2777}
+html body #root .pc-app .developer-quick-nav .developer-quick-link:nth-child(7){--quick-accent:#16a34a}
+@media(hover:hover){
+ html body #root .pc-app .developer-quick-nav .developer-quick-link:hover {
+  background:var(--quick-accent)!important;background-image:none!important;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  box-shadow:0 3px 9px color-mix(in srgb,var(--quick-accent) 28%,transparent)!important;
+ }
+}
+html body #root .pc-app .developer-quick-nav .developer-quick-link:active {
+ transform:scale(.94)!important;
+}
+@media(prefers-reduced-motion:reduce){
+ html body #root .pc-app .developer-quick-nav .developer-quick-link{transition:none!important}
+}
+/* Tabs, search, refresh and dropdowns share one responsive toolbar. */
+html body #root .pc-app .developer-view-tabs {
+ display:flex!important;align-items:center!important;gap:6px!important;flex-wrap:wrap!important;
+}
+html body #root .pc-app .developer-view-tabs > .developer-profile-filters {
+ display:flex!important;align-items:center!important;flex:1 1 650px!important;
+ justify-content:flex-end!important;min-width:0!important;margin-left:auto!important;gap:7px!important;
+}
+html body #root .pc-app .developer-view-tabs .developer-profile-search {
+ flex:1 1 220px!important;min-width:160px!important;max-width:none!important;
+}
+html body #root .pc-app .developer-profiles-panel {margin-top:0!important;border-top:0!important;border-top-left-radius:0!important;border-top-right-radius:0!important}
+@media(max-width:1000px){
+ html body #root .pc-app .developer-view-tabs > .developer-profile-filters {flex:1 1 100%!important;justify-content:flex-start!important;margin-left:0!important}
+}
