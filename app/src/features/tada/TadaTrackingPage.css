@@ -429,3 +429,35 @@ html body #root .pc-app [data-page-title="TA/DA Bill Tracking"] .tada-header-con
   border-radius:50%!important;background:linear-gradient(180deg,#14c943,#007b20)!important;
   box-shadow:inset 0 1px 1px rgba(255,255,255,.42),0 1px 1px rgba(0,79,24,.22)!important;
 }
+
+/* Plain status filters: no water/gloss pills, preserving the label/count and active underline. */
+html body #root .pc-app [data-page-title="TA/DA Bill Tracking"] .tada-header-controls .tada-reference-grid {
+ display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:5px!important;
+ background:transparent!important;border:0!important;box-shadow:none!important;
+}
+html body #root .pc-app [data-page-title="TA/DA Bill Tracking"] .tada-header-controls .tada-reference-kpi,
+html body #root .pc-app [data-page-title="TA/DA Bill Tracking"] .tada-header-controls .tada-reference-kpi:is(:hover,:focus-visible,[aria-pressed="true"]) {
+ display:inline-flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;
+ flex:0 0 auto!important;width:auto!important;min-width:0!important;height:30px!important;min-height:0!important;
+ padding:0 7px!important;margin:0!important;gap:4px!important;
+ background:transparent!important;background-image:none!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;
+ filter:none!important;transform:none!important;text-shadow:none!important;
+}
+html body #root .pc-app [data-page-title="TA/DA Bill Tracking"] .tada-header-controls .tada-reference-kpi::before,
+html body #root .pc-app [data-page-title="TA/DA Bill Tracking"] .tada-header-controls .tada-reference-kpi::after {
+ content:none!important;display:none!important;
+}
+html body #root .pc-app [data-page-title="TA/DA Bill Tracking"] .tada-header-controls .tada-reference-kpi .tada-reference-kpi-label,
+html body #root .pc-app [data-page-title="TA/DA Bill Tracking"] .tada-header-controls .tada-reference-kpi .tada-reference-kpi-count {
+ display:inline!important;position:static!important;padding:0!important;
+ background:transparent!important;background-image:none!important;border:0!important;border-radius:0!important;
+ box-shadow:none!important;text-shadow:none!important;filter:none!important;
+ font-size:10px!important;line-height:1.4!important;
+}
+html body #root .pc-app [data-page-title="TA/DA Bill Tracking"] .tada-header-controls .tada-reference-kpi[aria-pressed="true"] {
+ border-bottom:2px solid #008e91!important;
+}
+html body #root .pc-app [data-page-title="TA/DA Bill Tracking"] .tada-header-controls .tada-reference-kpi:focus-visible {
+ outline:2px solid #008e91!important;outline-offset:1px!important;
+}
