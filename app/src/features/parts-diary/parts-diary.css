@@ -627,3 +627,49 @@ html body #root .pc-app[data-theme="light-pro"] .pd-root > header.pd-unified-hea
   color:#64748b!important;
   opacity:1!important;
 }
+
+
+/* Parts Diary: visually join header and records as a single continuous card. */
+@media screen {
+  html body #root .pc-app .pd-root {
+    gap:0!important;
+  }
+  html body #root .pc-app .pd-root > header.pd-unified-heading {
+    margin:0!important;
+    border:1px solid #cbd5e1!important;
+    border-bottom:1px solid #cbd5e1!important;
+    border-radius:12px 12px 0 0!important;
+    box-shadow:none!important;
+  }
+  html body #root .pc-app .pd-root > .pd-records {
+    margin:0!important;
+    border:1px solid #cbd5e1!important;
+    border-top:0!important;
+    border-radius:0 0 12px 12px!important;
+    box-shadow:none!important;
+  }
+  html body #root .pc-app .pd-root .pd-header-controls {
+    display:flex!important;align-items:center!important;
+  }
+  html body #root .pc-app .pd-root .pd-header-controls .pd-reference-action {
+    order:99!important;margin-left:auto!important;
+    flex:0 0 auto!important;min-height:32px!important;height:32px!important;
+    padding:0 12px!important;border-radius:999px!important;
+    color:#fff!important;-webkit-text-fill-color:#fff!important;
+    background:linear-gradient(180deg,#79e5eb 0%,#20adba 37%,#087b91 100%)!important;
+    border:1px solid #08768b!important;
+    box-shadow:inset 0 2px 1px #ffffffa8,inset 0 -2px 2px #07546b88,0 2px 0 #075b70,0 4px 7px #075b7040!important;
+    text-shadow:0 1px 1px #064c5e!important;
+  }
+  html body #root .pc-app .pd-root .pd-header-controls .pd-reference-action:hover:not(:disabled) {
+    filter:brightness(1.06);
+  }
+  html body #root .pc-app .pd-root .pd-header-controls .pd-reference-action:active:not(:disabled) {
+    transform:translateY(1px);
+  }
+}
+@media screen and (max-width:767px) {
+  html body #root .pc-app .pd-root .pd-header-controls .pd-reference-action {
+    margin-left:auto!important;
+  }
+}
