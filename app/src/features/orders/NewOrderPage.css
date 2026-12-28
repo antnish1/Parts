@@ -1532,3 +1532,11 @@ html body #root .pc-app[data-theme] [data-page-title="New Order"] form.new-order
     padding:10px!important;
   }
 }
+
+/* Match the Parts Builder teal left accent on the two upper cards.
+   These panels are nested inside .new-order-upper, not direct form children. */
+html body #root .pc-app[data-theme] [data-page-title="New Order"] form.new-order-form .new-order-upper > section.new-order-panel:not(.new-order-builder) {
+  border-left:3px solid #12b8cf!important;
+  border-top-left-radius:12px;
+  border-bottom-left-radius:12px;
+}
