@@ -111,13 +111,14 @@ source = source.slice(0, tabArrayStart) + newArray + source.slice(tabArrayEnd);
 const underlineMarker = 'data-track-active-underline';
 if (!source.includes(underlineMarker)) {
   const tabMapStart = source.indexOf('].map(([key, label, count, value])');
-  const tabMapEnd = source.indexOf('))}', tabMapStart);
-  if (tabMapStart < 0 || tabMapEnd < 0) throw new Error('Track KPI underline: status tab map not found');
-  const tabMap = source.slice(tabMapStart, tabMapEnd);
+  if (tabMapStart < 0) throw new Error('Track KPI underline: status tab map not found');
+  // The tab markup contains nested JSX expressions; do not stop at the first '))}'.
+  // Locate the actual closing button tag following the status map.
   const closing = '</button>';
-  if (!tabMap.includes(closing)) throw new Error('Track KPI underline: tab button closing tag missing');
+  const closingAt = source.indexOf(closing, tabMapStart);
+  if (closingAt < 0) throw new Error('Track KPI underline: tab button closing tag missing');
   const activeUnderline = '<span data-track-active-underline aria-hidden="true" style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 3, backgroundColor: statusFilter === String(key) ? "#0d9488" : "transparent", pointerEvents: "none", zIndex: 5 }} />';
-  source = source.slice(0, tabMapStart) + tabMap.replace(closing, activeUnderline + '\n        ' + closing) + source.slice(tabMapEnd);
+  source = source.slice(0, closingAt) + activeUnderline + '\\n        ' + source.slice(closingAt);
 }
 
 fs.writeFileSync(filePath, source);
