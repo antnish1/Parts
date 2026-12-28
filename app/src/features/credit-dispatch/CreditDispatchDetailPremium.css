@@ -495,3 +495,40 @@
     grid-template-columns:1fr!important;
   }
 }
+
+
+/* One distinct lower card for Signatures, Payments and Approved At.
+   Three borderless rows remain within the shared card. */
+@media screen {
+  html body #root .pc-app .cdd-shell .cdd-bottom-grid {
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:auto auto auto!important;
+    margin:12px!important;
+    padding:6px 0!important;
+    width:calc(100% - 24px)!important;
+    background:#fff!important;
+    border:1px solid #cbd5e1!important;
+    border-radius:10px!important;
+    box-shadow:none!important;
+    overflow:hidden!important;
+    gap:0!important;
+  }
+  html body #root .pc-app .cdd-shell .cdd-bottom-grid > .cdd-bottom-signatures,
+  html body #root .pc-app .cdd-shell .cdd-bottom-grid > .cdd-bottom-activity,
+  html body #root .pc-app .cdd-shell .cdd-bottom-grid > .cdd-bottom-approved {
+    display:block!important;
+    padding:10px 14px!important;
+    margin:0!important;
+    border:0!important;
+    border-bottom:0!important;
+    border-top:0!important;
+    border-right:0!important;
+    border-radius:0!important;
+    background:#fff!important;
+    box-shadow:none!important;
+  }
+  html body #root .pc-app .cdd-shell .cdd-bottom-grid .cdd-section-title {
+    margin:0 0 7px!important;
+  }
+}
