@@ -37,9 +37,9 @@ export function installCompactPagination() {
       container.querySelectorAll<HTMLElement>('span,small').forEach(el => {
         if (el.children.length) return;
         const value = (el.textContent || '').trim();
-        const page = value.match(/^Page\\s+(\\d+)\\s+of\\s+(\\d+)$/i);
+        const page = value.match(/^Page\s+(\d+)\s+of\s+(\d+)$/i);
         if (page) { const normalized = `${page[1]} / ${page[2]}`; if (value !== normalized) el.textContent = normalized; return; }
-        const showing = value.match(/^Showing\\s+(?:\\d+\\s*[–-]\\s*)?(\\d+)\\s+of\\s+(\\d+)(?:\\s+\\w+)?$/i);
+        const showing = value.match(/^Showing\s+(?:\d+\s*[–-]\s*)?(\d+)\s+of\s+(\d+)(?:\s+\w+)?$/i);
         if (showing) { const normalized = `Showing ${showing[1]} of ${showing[2]}`; if (value !== normalized) el.textContent = normalized; }
       });
     });
