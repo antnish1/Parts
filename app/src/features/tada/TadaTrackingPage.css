@@ -296,3 +296,69 @@
   height:13px!important;
   flex-shrink:0;
 }
+
+
+/* TA/DA operations: compact liquid-gloss pills. Keep the existing header footprint. */
+.pc-app [data-page-title="TA/DA Bill Tracking"] .tada-header-controls .tada-reference-kpi,
+.pc-app [data-page-title="TA/DA Bill Tracking"] .tada-header-controls .tada-reference-kpi:hover,
+.pc-app [data-page-title="TA/DA Bill Tracking"] .tada-header-controls .tada-reference-kpi:focus-visible {
+  background:linear-gradient(180deg,rgba(255,255,255,.94) 0%,rgba(255,255,255,.42) 37%,transparent 55%),linear-gradient(180deg,#f2f9ff,#b9ddf7 100%)!important;
+  background-image:linear-gradient(180deg,rgba(255,255,255,.94) 0%,rgba(255,255,255,.42) 37%,transparent 55%),linear-gradient(180deg,#f2f9ff,#b9ddf7 100%)!important;
+  border:1px solid #8ebee8!important;
+  border-radius:999px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.98),inset 0 -2px 0 rgba(36,104,159,.23),0 2px 3px rgba(26,74,126,.19)!important;
+  color:#123e6a!important;
+  transform:none!important;
+}
+.pc-app [data-page-title="TA/DA Bill Tracking"] .tada-header-controls .tada-reference-kpi .tada-reference-kpi-label {
+  color:#123e6a!important;-webkit-text-fill-color:#123e6a!important;
+  font-weight:800!important;
+}
+.pc-app [data-page-title="TA/DA Bill Tracking"] .tada-header-controls .tada-reference-kpi .tada-reference-kpi-count {
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  border-radius:999px!important;
+  padding:1px 5px!important;
+  background:linear-gradient(180deg,#2b78b8 0%,#0c4c90 55%,#07356c 100%)!important;
+  border:1px solid #286ba6!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -1px 0 rgba(0,22,56,.35)!important;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  text-shadow:0 1px 1px rgba(0,0,0,.3)!important;
+  font-weight:800!important;
+}
+.pc-app [data-page-title="TA/DA Bill Tracking"] .tada-header-controls .tada-reference-kpi[aria-pressed="true"],
+.pc-app [data-page-title="TA/DA Bill Tracking"] .tada-header-controls .tada-reference-kpi[aria-pressed="true"]:hover {
+  background:linear-gradient(180deg,rgba(255,255,255,.93) 0%,rgba(255,255,255,.37) 37%,transparent 55%),linear-gradient(180deg,#d5ffdf,#79d98c 100%)!important;
+  background-image:linear-gradient(180deg,rgba(255,255,255,.93) 0%,rgba(255,255,255,.37) 37%,transparent 55%),linear-gradient(180deg,#d5ffdf,#79d98c 100%)!important;
+  border:1px solid #52bc6d!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.98),inset 0 -2px 0 rgba(0,113,40,.25),0 2px 3px rgba(13,132,50,.2)!important;
+}
+.pc-app [data-page-title="TA/DA Bill Tracking"] .tada-header-controls .tada-reference-kpi[aria-pressed="true"] .tada-reference-kpi-label {
+  color:#08662a!important;-webkit-text-fill-color:#08662a!important;
+}
+.pc-app [data-page-title="TA/DA Bill Tracking"] .tada-header-controls .tada-reference-kpi[aria-pressed="true"] .tada-reference-kpi-count {
+  background:linear-gradient(180deg,#36c75b,#07852c 55%,#00661f)!important;
+  border-color:#118d36!important;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+
+
+/* Soften only the TA/DA textured header by 15%; keep controls fully opaque. */
+.pc-app:not([data-theme="dark-pro"]) [data-page-title="TA/DA Bill Tracking"] > header.pc-page-heading {
+  position:relative!important;
+  isolation:isolate;
+}
+.pc-app:not([data-theme="dark-pro"]) [data-page-title="TA/DA Bill Tracking"] > header.pc-page-heading::after {
+  content:""!important;
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  background:rgba(255,255,255,.15)!important;
+  border:0!important;
+  box-shadow:none!important;
+  pointer-events:none!important;
+  z-index:0!important;
+}
+.pc-app:not([data-theme="dark-pro"]) [data-page-title="TA/DA Bill Tracking"] > header.pc-page-heading > * {
+  position:relative;
+  z-index:1;
+}
