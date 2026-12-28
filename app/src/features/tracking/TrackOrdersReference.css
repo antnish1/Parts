@@ -1783,3 +1783,23 @@ html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .tra
   opacity:1 !important;
   text-shadow:0 1px 1px rgba(0,0,0,.38) !important;
 }
+
+
+/* PR #847 follow-up: use the actual generated KPI strip and visible borders.
+   The prebuild script creates [aria-label="Order status cards"] > div > button;
+   avoid ::before because older KPI CSS suppresses that pseudo-element. */
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference [aria-label="Order status cards"] > div > button.pc-kpi-card {
+  position:relative!important;
+  border-bottom:2px solid transparent!important;
+}
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference [aria-label="Order status cards"] > div > button.pc-kpi-card:not(:last-child) {
+  border-right:1px solid #d1d5db!important;
+}
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference [aria-label="Order status cards"] > div > button.pc-kpi-card[data-active="true"],
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference [aria-label="Order status cards"] > div > button.pc-kpi-card[data-active="true"]:is(:hover,:focus-visible,:active) {
+  border-bottom:2px solid #0d9488!important;
+  box-shadow:inset 0 -1px 0 #0d9488!important;
+}
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference [aria-label="Order status cards"] > div > button.pc-kpi-card[data-active="true"] :is(.pc-kpi-label,.pc-kpi-count) {
+  color:#0d9488!important;
+}
