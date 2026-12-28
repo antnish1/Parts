@@ -47,6 +47,7 @@ installChunkLoadRecovery();
 installAdaptiveForeground();
 installGlobalButtonFeedback();
 installCompactPagination();
+installGlobalEmptyTables();
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
