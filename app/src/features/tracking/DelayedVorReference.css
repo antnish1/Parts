@@ -408,3 +408,8 @@ html body #root .pc-app[data-theme="light-pro"] .pc-content > .pc-page-card[data
   background:#f8fafc!important;
   border-color:#cbd5e1!important;
 }
+
+/* Center shared empty-state artwork within the Delayed VOR table body. */
+html body #root [data-page-title="Delayed VOR"] .dvor-table:has(.dvor-empty-state) {flex:1 1 auto!important;min-height:280px!important;}
+html body #root [data-page-title="Delayed VOR"] .dvor-table:has(.dvor-empty-state) > .overflow-x-auto {flex:1 1 auto!important;display:flex;flex-direction:column;min-height:0;}
+html body #root [data-page-title="Delayed VOR"] .dvor-table .dvor-empty-state {flex:1 1 auto;min-height:220px;}
