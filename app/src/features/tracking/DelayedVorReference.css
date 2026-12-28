@@ -452,3 +452,25 @@ html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Delayed VOR"]
 html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Delayed VOR"] .dvor-table tbody td .pc-status-badge[data-status="PARTIALLY ISSUED"] {
   background-color:#d97706!important;border-color:#b45309!important;
 }
+
+/* Delayed VOR filter tabs: reference blue count circles and teal active underline. */
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Delayed VOR"] .dvor-age-tabs .dvor-header-tab .dvor-header-tab-count {
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex:0 0 auto!important;
+  min-width:22px!important;
+  height:22px!important;
+  padding:0 5px!important;
+  border-radius:999px!important;
+  border:1px solid #164b90!important;
+  background:#175ba5!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  font-size:11px!important;
+  font-weight:800!important;
+  line-height:1!important;
+}
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Delayed VOR"] .dvor-age-tabs .dvor-header-tab[aria-pressed="true"] {
+  border-bottom:3px solid #0d9488!important;
+}
