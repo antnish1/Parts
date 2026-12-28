@@ -1660,3 +1660,38 @@ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-
  content:"";position:absolute;pointer-events:none;left:5px;right:5px;top:1px;height:40%;
  border-radius:999px;background:linear-gradient(180deg,#ffffff8a,#ffffff00);
 }
+
+
+/* Restore original Comments / Activity Logs navigation after the two-section
+   layout. The older stepped-card heading uses absolute offsets and a narrow
+   max-width; in the combined section that can overlap the parts table. */
+@media screen {
+ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-group-parts-comments > section.order-detail-comments {
+   display:block!important;position:relative!important;padding:10px 12px 12px!important;
+   overflow:visible!important;visibility:visible!important;
+ }
+ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-group-parts-comments .order-detail-comments > .order-detail-stepped-heading[role="tablist"] {
+   display:flex!important;position:relative!important;top:auto!important;left:auto!important;
+   width:100%!important;max-width:none!important;height:auto!important;min-height:32px!important;
+   padding:0!important;margin:0 0 10px!important;gap:16px!important;
+   align-items:center!important;justify-content:flex-start!important;
+   visibility:visible!important;opacity:1!important;overflow:visible!important;
+   background:transparent!important;border:0!important;box-shadow:none!important;
+ }
+ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-group-parts-comments .order-detail-comments > .order-detail-stepped-heading[role="tablist"] > button.order-detail-history-tab {
+   display:inline-flex!important;position:relative!important;top:auto!important;left:auto!important;
+   visibility:visible!important;opacity:1!important;align-items:center!important;
+   width:auto!important;height:30px!important;min-height:30px!important;max-width:none!important;
+   margin:0!important;padding:5px 3px!important;
+   background:transparent!important;background-image:none!important;box-shadow:none!important;
+   border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;
+   font-size:12px!important;font-weight:500!important;color:#64748b!important;
+   text-shadow:none!important;white-space:nowrap!important;
+ }
+ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-group-parts-comments .order-detail-comments > .order-detail-stepped-heading[role="tablist"] > button.order-detail-history-tab.is-active {
+   border-bottom:2px solid #eab308!important;color:#a38200!important;font-weight:700!important;
+ }
+ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-group-parts-comments .order-detail-comments > .order-detail-stepped-heading[role="tablist"] > .order-detail-heading-icon {
+   display:inline-flex!important;position:static!important;visibility:visible!important;
+ }
+}
