@@ -556,3 +556,36 @@
   .credit-dispatch-redesign .cd-unified .cd-panel-heading {margin-left:-10px!important}
   .credit-dispatch-redesign .cd-unified .cd-signatures .grid canvas {height:120px!important}
 }
+
+
+/* New Credit Dispatch only: white angled-heading text and uniformly white form fields.
+   Override legacy search-field cyan fill without changing focus or autocomplete logic. */
+@media screen {
+  html body #root .pc-app .credit-dispatch-redesign .cd-unified .cd-panel-heading,
+  html body #root .pc-app .credit-dispatch-redesign .cd-unified .cd-panel-heading h2,
+  html body #root .pc-app .credit-dispatch-redesign .cd-unified .cd-panel-heading :is(svg,span) {
+    color:#fff!important;
+    -webkit-text-fill-color:#fff!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .credit-dispatch-redesign .cd-unified :is(input,select,textarea),
+  html body #root .pc-app:not([data-theme="dark-pro"]) .credit-dispatch-redesign .cd-unified :is(input,select,textarea):is(:hover,:focus,:focus-visible,:active),
+  html body #root .pc-app:not([data-theme="dark-pro"]) .credit-dispatch-redesign .cd-unified .cd-customer-search-field > input.cd-customer-search-input,
+  html body #root .pc-app:not([data-theme="dark-pro"]) .credit-dispatch-redesign .cd-unified .cd-customer-search-field > input.cd-customer-search-input:is(:hover,:focus,:focus-visible),
+  html body #root .pc-app:not([data-theme="dark-pro"]) .credit-dispatch-redesign .cd-unified .credit-dispatch-customer-grid .cd-customer-name-input {
+    background:#fff!important;
+    background-color:#fff!important;
+    background-image:none!important;
+    color:#111827!important;
+    -webkit-text-fill-color:#111827!important;
+    caret-color:#111827!important;
+    color-scheme:light;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .credit-dispatch-redesign .cd-unified :is(input,textarea)::placeholder {
+    color:#9ca3af!important;
+    -webkit-text-fill-color:#9ca3af!important;
+    opacity:1!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .credit-dispatch-redesign .cd-unified select option {
+    background:#fff!important;color:#111827!important;
+  }
+}
