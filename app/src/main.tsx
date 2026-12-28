@@ -1,3 +1,5 @@
+import { installGlobalEmptyTables } from './lib/globalEmptyTables';
+import './global-empty-tables.css';
 import { ChunkLoadRecovery, installChunkLoadRecovery } from './components/ui/ChunkLoadRecovery';
 import React from 'react';
 import ReactDOM from 'react-dom/client';
@@ -45,6 +47,7 @@ installChunkLoadRecovery();
 installAdaptiveForeground();
 installGlobalButtonFeedback();
 installCompactPagination();
+installGlobalEmptyTables();
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

@@ -1,0 +1,10 @@
+/* Center the shared artwork in empty table bodies without moving headers or pagination. */
+.pc-app .pc-empty-table-shell{position:relative!important;min-height:180px}
+.pc-app .pc-global-empty-state{position:absolute;inset:38px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;pointer-events:none;z-index:1;padding:12px;text-align:center;background:var(--pc-table-bg,#fff)}
+.pc-app .pc-global-empty-state img{width:144px;height:144px;max-width:40%;object-fit:contain}
+.pc-app .pc-global-empty-state p{font-size:13px;font-weight:500;color:#64748b;margin:0}
+.pc-app .pc-empty-original-message{visibility:hidden}
+.pc-app[data-theme="dark-pro"] .pc-global-empty-state{background:#0b0b0b}
+.pc-app[data-theme="dark-pro"] .pc-global-empty-state p{color:#cbd5e1}
+.pc-app .installation-records-scroll{position:relative}
+.pc-app .installation-records-empty{pointer-events:none}
