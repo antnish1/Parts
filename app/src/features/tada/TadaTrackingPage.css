@@ -608,3 +608,20 @@ html body #root .pc-app [data-page-title="TA/DA Bill Tracking"] .tada-reference-
   -webkit-text-fill-color:#fff!important;
   text-shadow:0 1px 1px rgba(0,0,0,.35)!important;
 }
+
+/* TA/DA status tabs: selected tab stays transparent over the textured header.
+   Keep the teal underline and existing blue circular count badges. */
+html body #root .pc-app [data-page-title="TA/DA Bill Tracking"] > .pc-page-heading .tada-header-controls .tada-reference-grid > button.tada-reference-kpi[aria-pressed="true"],
+html body #root .pc-app [data-page-title="TA/DA Bill Tracking"] > .pc-page-heading .tada-header-controls .tada-reference-grid > button.tada-reference-kpi[aria-pressed="true"]:is(:hover,:focus,:focus-visible,:active),
+html body #root .pc-app [data-page-title="TA/DA Bill Tracking"] > .pc-page-heading .tada-header-controls .tada-reference-grid > button.tada-reference-kpi[aria-pressed="true"]:not(:hover) {
+ background:transparent!important;
+ background-color:transparent!important;
+ background-image:none!important;
+ border-color:transparent!important;
+ border-bottom-color:transparent!important;
+ box-shadow:none!important;
+}
+html body #root .pc-app [data-page-title="TA/DA Bill Tracking"] > .pc-page-heading .tada-header-controls .tada-reference-grid > button.tada-reference-kpi[aria-pressed="true"]::after {
+ content:""!important;display:block!important;
+ background:#008e91!important;
+}
