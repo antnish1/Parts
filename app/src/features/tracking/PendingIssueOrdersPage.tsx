@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { ClipboardList, Package, Search, X } from 'lucide-react';
+import { CalendarDays, ClipboardList, Clock3, Package, Search, Settings, X } from 'lucide-react';
 import * as XLSX from 'xlsx';
 import { useAuth } from '../../auth/useAuth';
 import { PageCard } from '../../components/ui/PageCard';
@@ -201,16 +201,18 @@ export function PendingIssueOrdersPage() {
           </div>
       </header>
 
-      <div data-testid="unified-issue-kpis" className="mt-2 grid grid-cols-2 gap-1 overflow-hidden rounded-md bg-[#080b10] md:grid-cols-4 2xl:grid-cols-7">
-        {cards.map((card) => <button key={card.key} type="button" onClick={card.onClick} aria-pressed={card.active} className={`min-w-0 border-b-2 px-3 py-2 text-left transition-colors hover:bg-[#18212d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-400 ${card.active ? 'border-[#facc15] bg-[#131b26]' : 'border-transparent bg-[#080b10]'}`}>
-          <span className="pending-issue-kpi-heading flex min-w-0 items-baseline gap-2">
-            <span className="min-w-0 text-[11px] font-bold uppercase leading-tight text-[#9cb3bf]">{card.label}</span>
-            <strong className="shrink-0 text-xs font-bold leading-none tabular-nums text-white">({card.data.count})</strong>
-          </span>
-          <span className="pending-issue-kpi-amount mt-1 block w-full text-xs font-medium tabular-nums text-[#9cb3bf]">{money(card.data.value)}</span>
-        </button>)}
+      <div data-testid="unified-issue-kpis" className="pending-issue-summary-cards">
+        {cards.map((card) => {
+          const Icon = card.key === 'vor' || card.key === 'sop' ? Settings : card.key === 'partial' ? Package : card.key === 'over-7' ? Clock3 : CalendarDays;
+          return <button key={card.key} type="button" onClick={card.onClick} aria-pressed={card.active} className={`pending-issue-summary-card pending-issue-summary-card--${card.key}${card.active ? ' is-selected' : ''}`}>
+            <span className="pending-issue-kpi-heading">
+              <span className="pending-issue-kpi-icon"><Icon aria-hidden="true" size={17} strokeWidth={2.5} /></span>
+              <span className="pending-issue-kpi-label">{card.key === '0-2' ? '0–2 Days' : card.key === '3-7' ? '3–7 Days' : card.key === 'over-7' ? 'Over 7 Days' : card.key === 'vor' ? 'VOR' : card.key === 'sop' ? 'SOP' : card.label} <strong>({card.data.count})</strong></span>
+            </span>
+            <span className="pending-issue-kpi-amount">{money(card.data.value)}</span>
+          </button>;
+        })}
       </div>
-
 
       {exporting ? <div className="mt-2 rounded-md border border-[#bbf7d0] bg-[#f0fdf4] px-2 py-1.5 text-xs font-semibold text-[#006c65]">{exporting === 'parts' ? 'Preparing Excel with related part rows…' : 'Preparing order Excel…'}</div> : null}
       {message ? <div className="mt-2 flex items-center justify-between rounded-md border border-[#b9d5ef] bg-[#eef7ff] px-2 py-1.5 text-xs text-[#0b4d8a]"><span>{message}</span><button type="button" onClick={() => setMessage('')}><X className="h-4 w-4" /></button></div> : null}
