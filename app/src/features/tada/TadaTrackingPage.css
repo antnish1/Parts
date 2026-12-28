@@ -340,3 +340,25 @@
   border-color:#118d36!important;
   color:#fff!important;-webkit-text-fill-color:#fff!important;
 }
+
+
+/* Soften only the TA/DA textured header by 15%; keep controls fully opaque. */
+.pc-app:not([data-theme="dark-pro"]) [data-page-title="TA/DA Bill Tracking"] > header.pc-page-heading {
+  position:relative!important;
+  isolation:isolate;
+}
+.pc-app:not([data-theme="dark-pro"]) [data-page-title="TA/DA Bill Tracking"] > header.pc-page-heading::after {
+  content:""!important;
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  background:rgba(255,255,255,.15)!important;
+  border:0!important;
+  box-shadow:none!important;
+  pointer-events:none!important;
+  z-index:0!important;
+}
+.pc-app:not([data-theme="dark-pro"]) [data-page-title="TA/DA Bill Tracking"] > header.pc-page-heading > * {
+  position:relative;
+  z-index:1;
+}
