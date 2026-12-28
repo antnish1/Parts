@@ -1722,3 +1722,46 @@ html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order sta
 html body #root .pc-app[data-theme] .track-reference > div[aria-label="Order status cards"] > div > button.pc-kpi-card[data-active="true"]:is(:hover,:focus,:active,:focus-visible) :is(.pc-kpi-label,.pc-kpi-count) {
   color: #0d9488 !important;
 }
+
+
+/* Compact liquid-gloss finish for Track Orders status pills.
+   Preserve the existing badge dimensions, padding and table row height. */
+html body #root .pc-app[data-theme] .track-reference :is(table tbody .pc-status-badge, .space-y-2[class~="md:hidden"] .pc-status-badge) {
+  color:#fff !important;
+  background:linear-gradient(180deg,rgba(255,255,255,.48) 0%,rgba(255,255,255,.16) 28%,transparent 48%),linear-gradient(180deg,#a968e6 0%,#8034bf 48%,#5d1b9d 100%) !important;
+  border-color:#8739c1 !important;
+  border-radius:999px !important;
+  text-shadow:0 1px 1px rgba(0,0,0,.28) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -2px 0 rgba(48,12,83,.35),0 2px 4px rgba(83,31,129,.22) !important;
+}
+html body #root .pc-app[data-theme] .track-reference :is(table tbody .pc-status-badge, .space-y-2[class~="md:hidden"] .pc-status-badge):is([data-status="PROCESSED"]) {
+  background:linear-gradient(180deg,rgba(255,255,255,.48),rgba(255,255,255,.13) 35%,transparent 50%),linear-gradient(180deg,#4f91d5,#2255a0 55%,#123876) !important;
+  border-color:#24579a !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -2px 0 rgba(8,37,89,.4),0 2px 4px rgba(22,66,130,.22) !important;
+}
+html body #root .pc-app[data-theme] .track-reference :is(table tbody .pc-status-badge, .space-y-2[class~="md:hidden"] .pc-status-badge):is([data-status="APPROVED"],[data-status="DISPATCHED"],[data-status="RECEIVED"]) {
+  background:linear-gradient(180deg,rgba(255,255,255,.48),rgba(255,255,255,.13) 35%,transparent 50%),linear-gradient(180deg,#4fc996,#078650 55%,#006239) !important;
+  border-color:#087b4c !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -2px 0 rgba(0,67,35,.4),0 2px 4px rgba(0,111,62,.22) !important;
+}
+html body #root .pc-app[data-theme] .track-reference :is(table tbody .pc-status-badge, .space-y-2[class~="md:hidden"] .pc-status-badge):is([data-status="REJECTED"],[data-status="PARTIALLY REJECTED"]) {
+  background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.13) 35%,transparent 50%),linear-gradient(180deg,#ff6670,#dc1429 55%,#a90018) !important;
+  border-color:#d20c26 !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -2px 0 rgba(116,0,17,.4),0 2px 4px rgba(181,13,35,.22) !important;
+}
+html body #root .pc-app[data-theme] .track-reference :is(table tbody .pc-status-badge, .space-y-2[class~="md:hidden"] .pc-status-badge):is([data-status="PARTIALLY RECEIVED"],[data-status="ISSUED"],[data-status="PARTIALLY ISSUED"]) {
+  background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.13) 35%,transparent 50%),linear-gradient(180deg,#ffce70,#d98b1d 55%,#a5620c) !important;
+  border-color:#c17c1d !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -2px 0 rgba(109,61,5,.4),0 2px 4px rgba(157,98,16,.2) !important;
+}
+
+
+/* Order-number comment counts: same compact dimensions, glossy red liquid finish. */
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference .track-comment-count-badge {
+  background:linear-gradient(180deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,.16) 34%,transparent 51%),linear-gradient(180deg,#ff6974 0%,#e31c35 53%,#ae001b 100%) !important;
+  border:1px solid #c80d2b !important;
+  border-radius:999px !important;
+  color:#fff !important;
+  text-shadow:0 1px 1px rgba(95,0,12,.4) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.82),inset 0 -1px 0 rgba(111,0,20,.42),0 2px 3px rgba(169,9,34,.2) !important;
+}
