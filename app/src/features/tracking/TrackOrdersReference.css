@@ -1829,3 +1829,19 @@ html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .tra
   border-color:#e6b755 !important;
   color:#805010 !important;
 }
+
+
+/* Type-specific selectors match the same table/mobile scope as the VOR base rule.
+   Attribute specificity prevents the default pink gradient overriding SOP/ZMAC. */
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference :is(table tbody td, .space-y-2[class~="md:hidden"]) .track-type-liquid[data-order-type="SOP"] > span {
+  background-image:linear-gradient(180deg,rgba(255,255,255,.88),rgba(255,255,255,.36) 34%,transparent 54%),linear-gradient(180deg,#d3edff,#92cbfa)!important;
+  border-color:#62b5ed!important;color:#103c76!important;
+}
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference :is(table tbody td, .space-y-2[class~="md:hidden"]) .track-type-liquid[data-order-type="ZMAC"] > span {
+  background-image:linear-gradient(180deg,rgba(255,255,255,.88),rgba(255,255,255,.36) 34%,transparent 54%),linear-gradient(180deg,#eedcff,#d4adf5)!important;
+  border-color:#b88be6!important;color:#59208b!important;
+}
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference :is(table tbody td, .space-y-2[class~="md:hidden"]) .track-type-liquid:is([data-order-type="SPL"],[data-order-type="ZSPL"],[data-order-type="LUBES"]) > span {
+  background-image:linear-gradient(180deg,rgba(255,255,255,.88),rgba(255,255,255,.36) 34%,transparent 54%),linear-gradient(180deg,#fff0c6,#f6cd79)!important;
+  border-color:#e6b755!important;color:#805010!important;
+}
