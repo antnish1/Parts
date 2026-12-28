@@ -345,3 +345,153 @@
     box-shadow:inset 0 2px 4px rgba(0,0,0,.2),0 1px 2px rgba(0,0,0,.15)!important;
   }
 }
+
+
+/* Connected, borderless white Credit Dispatch detail — screen-only.
+   Keep stored signatures, payments, permissions and print rules unchanged. */
+@media screen {
+  html body #root .pc-app .cdd-shell {
+    background:#fff!important;
+    border:1px solid #cbd5e1!important;
+    border-radius:12px!important;
+    overflow:hidden!important;
+  }
+  html body #root .pc-app .cdd-shell > .cdd-document {
+    background:#fff!important;
+    border:0!important;
+    border-radius:0!important;
+    box-shadow:none!important;
+    color:#1e293b!important;
+  }
+  html body #root .pc-app .cdd-shell .cdd-document-header {
+    border:0!important;
+    border-bottom:0!important;
+    margin:0!important;
+  }
+  html body #root .pc-app .cdd-shell .cdd-document-identity .cdd-document-number,
+  html body #root .pc-app .cdd-shell .cdd-document-identity .cdd-eyebrow {
+    display:inline-flex!important;align-items:center!important;gap:8px!important;
+    width:auto!important;max-width:100%!important;flex:0 1 auto!important;
+    height:34px!important;min-height:34px!important;
+    padding:5px 13px!important;
+    border:1px solid #86b9d9!important;border-radius:999px!important;
+    background:linear-gradient(180deg,#fff 0%,#e7f7ff 27%,#b6ddf7 65%,#8dbfe3 100%)!important;
+    color:#173f65!important;-webkit-text-fill-color:#173f65!important;
+    box-shadow:inset 0 2px 2px #ffffffed,inset 0 -2px 2px #548fb6a0,0 3px 5px #417ca459!important;
+    text-shadow:0 1px 0 #ffffffbb!important;
+    font-size:11px!important;font-weight:800!important;
+    letter-spacing:0!important;white-space:nowrap!important;
+    overflow:hidden!important;text-overflow:ellipsis!important;
+  }
+  html body #root .pc-app .cdd-shell .cdd-pill-icon {
+    display:inline-block!important;flex:0 0 auto!important;
+    color:#16466e!important;stroke:#16466e!important;
+  }
+  html body #root .pc-app .cdd-shell .cdd-info-grid {
+    background:#fff!important;border:0!important;
+    border-radius:0!important;overflow:visible!important;
+    margin:10px 12px 0!important;gap:8px!important;
+  }
+  html body #root .pc-app .cdd-shell .cdd-info-grid .cdd-info {
+    background:#fff!important;border:0!important;box-shadow:none!important;
+    padding:6px 8px!important;min-height:40px!important;
+    color:#1e293b!important;
+  }
+  html body #root .pc-app .cdd-shell .cdd-financial {
+    margin:4px 12px 6px!important;
+    padding:6px 0!important;
+    gap:12px!important;background:#fff!important;
+    border:0!important;border-radius:0!important;
+    overflow:visible!important;
+  }
+  html body #root .pc-app .cdd-shell .cdd-financial .cdd-info,
+  html body #root .pc-app .cdd-shell .cdd-financial .cdd-info:first-child,
+  html body #root .pc-app .cdd-shell .cdd-financial .cdd-info:nth-child(2) {
+    display:flex!important;align-items:center!important;
+    justify-content:space-between!important;gap:8px!important;
+    padding:8px!important;min-height:38px!important;
+    background:#fff!important;border:0!important;border-radius:0!important;
+    box-shadow:none!important;
+  }
+  html body #root .pc-app .cdd-shell .cdd-financial .cdd-label {
+    flex:0 1 auto!important;white-space:nowrap!important;
+    font-size:10px!important;
+  }
+  html body #root .pc-app .cdd-shell .cdd-financial .cdd-value {
+    margin:0!important;flex:0 0 auto!important;
+    font-size:16px!important;text-align:right!important;
+  }
+  html body #root .pc-app .cdd-shell .cdd-financial .cdd-info:first-child .cdd-value {
+    color:#b7791f!important;-webkit-text-fill-color:#b7791f!important;
+  }
+  html body #root .pc-app .cdd-shell .cdd-financial .cdd-info:nth-child(2) .cdd-value {
+    color:#047857!important;-webkit-text-fill-color:#047857!important;
+  }
+  html body #root .pc-app .cdd-shell .cdd-financial .cdd-info:nth-child(3) .cdd-value {
+    color:#334155!important;-webkit-text-fill-color:#334155!important;
+  }
+  html body #root .pc-app .cdd-shell .cdd-remarks {
+    display:flex!important;align-items:center!important;gap:12px!important;
+    margin:0 12px 6px!important;padding:8px!important;
+    background:#fff!important;border:0!important;border-radius:0!important;
+    box-shadow:none!important;
+  }
+  html body #root .pc-app .cdd-shell .cdd-remarks p {margin:0!important}
+  html body #root .pc-app .cdd-shell .cdd-bottom-grid {
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:auto auto auto!important;
+    min-height:0!important;gap:0!important;
+    background:#fff!important;border:0!important;
+    border-top:0!important;align-items:start!important;
+  }
+  html body #root .pc-app .cdd-shell .cdd-bottom-signatures,
+  html body #root .pc-app .cdd-shell .cdd-bottom-activity,
+  html body #root .pc-app .cdd-shell .cdd-bottom-approved {
+    width:100%!important;min-width:0!important;
+    margin:0!important;padding:10px 20px!important;
+    background:#fff!important;color:#1e293b!important;
+    border:0!important;border-top:0!important;border-bottom:0!important;
+    border-right:0!important;box-shadow:none!important;
+    align-self:auto!important;
+  }
+  html body #root .pc-app .cdd-shell .cdd-section-title {
+    color:#334155!important;margin-bottom:8px!important;
+  }
+  html body #root .pc-app .cdd-shell .cdd-signature-grid {
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:12px!important;
+  }
+  html body #root .pc-app .cdd-shell .cdd-signature {
+    background:#fff!important;border:0!important;
+    border-radius:0!important;box-shadow:none!important;
+    padding:8px!important;min-height:85px!important;
+  }
+  html body #root .pc-app .cdd-shell .cdd-signature img {background:#fff!important}
+  html body #root .pc-app .cdd-shell .cdd-activity-list,
+  html body #root .pc-app .cdd-shell .cdd-activity-item {
+    border:0!important;background:#fff!important;
+  }
+  html body #root .pc-app .cdd-shell .cdd-bottom-approved .cdd-approved-value,
+  html body #root .pc-app .cdd-shell .cdd-bottom-activity p {
+    color:#64748b!important;
+  }
+}
+@media screen and (max-width:900px) {
+  html body #root .pc-app .cdd-shell .cdd-document-header {
+    flex-wrap:wrap!important;overflow:visible!important;
+  }
+  html body #root .pc-app .cdd-shell .cdd-document-identity {
+    flex-wrap:wrap!important;
+  }
+  html body #root .pc-app .cdd-shell .cdd-document-identity .cdd-eyebrow {
+    display:inline-flex!important;
+  }
+  html body #root .pc-app .cdd-shell .cdd-financial {
+    grid-template-columns:1fr!important;gap:2px!important;
+  }
+}
+@media screen and (max-width:650px) {
+  html body #root .pc-app .cdd-shell .cdd-signature-grid {
+    grid-template-columns:1fr!important;
+  }
+}
