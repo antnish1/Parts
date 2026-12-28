@@ -1574,3 +1574,44 @@ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-
     display:none!important;
   }
 }
+
+
+/* Order Detail: plain heading/icon and smaller adjacent date/portal badges. */
+@media screen {
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .pc-page-heading-title-group,
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .pc-page-heading-title-stack,
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .pc-page-heading-artwork,
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .pc-page-title {
+    background:transparent!important;background-image:none!important;
+    border:0!important;outline:0!important;border-radius:0!important;
+    box-shadow:none!important;filter:none!important;text-shadow:none!important;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .pc-page-heading-title-group::before,
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .pc-page-heading-title-group::after,
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .pc-page-heading-artwork::before,
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .pc-page-heading-artwork::after {
+    content:none!important;display:none!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] .pc-page-title {
+    color:#111827!important;-webkit-text-fill-color:#111827!important;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .pc-page-heading-artwork {
+    flex:0 0 22px!important;width:22px!important;height:26px!important;
+    padding:0!important;color:inherit!important;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .pc-page-heading-artwork svg {
+    width:19px!important;height:19px!important;filter:none!important;
+    color:inherit!important;stroke:currentColor!important;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-hero-meta {
+    gap:6px!important;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-hero-meta > span {
+    box-sizing:border-box!important;height:26px!important;min-height:26px!important;
+    padding:0 9px!important;font-size:11px!important;line-height:1!important;
+    border-radius:999px!important;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-hero-meta > span svg {
+    width:13px!important;height:13px!important;
+  }
+}
