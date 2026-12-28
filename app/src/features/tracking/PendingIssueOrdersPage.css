@@ -334,3 +334,38 @@ html body #root .pc-app .pc-content [data-page-title="Pending Issue Orders"] [da
 @media(prefers-reduced-motion:reduce) {
   .pc-app [data-page-title="Pending Issue Orders"] .pending-issue-export-button {transition:none!important}
 }
+
+
+/* Pending Issue Orders: full-height white table with footer pinned to card bottom.
+   Override older natural-height pagination rules above, scoped to this page. */
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] {
+  display:flex!important;flex-direction:column!important;
+  flex:1 1 auto!important;height:auto!important;min-height:0!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] > .pc-page-body {
+  display:flex!important;flex-direction:column!important;
+  flex:1 1 auto!important;height:auto!important;min-height:0!important;
+}
+html body #root .pc-app .pc-content [data-page-title="Pending Issue Orders"] [data-testid="unified-issue-table"] {
+  display:flex!important;flex-direction:column!important;
+  flex:1 1 auto!important;height:auto!important;min-height:240px!important;
+  background:#fff!important;
+}
+html body #root .pc-app .pc-content [data-page-title="Pending Issue Orders"] [data-testid="unified-issue-table"] > div:first-child {
+  flex:1 1 auto!important;min-height:0!important;
+  background:#fff!important;
+  overflow-x:auto!important;overflow-y:auto!important;
+}
+html body #root .pc-app .pc-content [data-page-title="Pending Issue Orders"] table.pending-issue-records,
+html body #root .pc-app .pc-content [data-page-title="Pending Issue Orders"] table.pending-issue-records tbody,
+html body #root .pc-app .pc-content [data-page-title="Pending Issue Orders"] table.pending-issue-records tbody tr,
+html body #root .pc-app .pc-content [data-page-title="Pending Issue Orders"] table.pending-issue-records tbody td {
+  background:#fff!important;
+}
+html body #root .pc-app .pc-content [data-page-title="Pending Issue Orders"] table.pending-issue-records tbody tr:hover td {
+  background:#eff6ff!important;
+}
+html body #root .pc-app .pc-content [data-page-title="Pending Issue Orders"] [data-pending-issue-pagination] {
+  margin-top:auto!important;flex:0 0 auto!important;
+  background:#fff!important;position:relative!important;
+}
