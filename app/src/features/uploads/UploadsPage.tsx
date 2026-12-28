@@ -183,7 +183,7 @@ export function UploadsPage() {
           {inventoryRequiredOpen ? <div className="mb-2 text-[11px] text-slate-600">Branch/Br Code, Item Code, Item Name, Item Group, UOM, DNP, Closing Balance, Closing Inv Val.</div> : null}
           <div className="grid grid-cols-[minmax(0,138px)_minmax(0,1fr)] items-center gap-2">
             <input type="date" aria-label="Inventory report date" className="h-[38px] w-full min-w-0 rounded-md border border-[#cbd5e1] bg-white px-2 text-xs text-[#0f172a] outline-none focus:border-[#82C8E5]" value={inventoryReportDate} onChange={(event) => setInventoryReportDate(event.target.value)} disabled={isInventoryUploading} />
-            <div onDragOver={(event) => event.preventDefault()} onDrop={(event) => { event.preventDefault(); if (!isInventoryUploading) { const file = event.dataTransfer.files[0]; if (file && /\\.xlsx?$/i.test(file.name)) setInventoryFile(file); else setInventoryMessage("Select an Excel (.xlsx or .xls) file."); } }} className="relative flex h-[38px] min-w-0 items-center gap-1.5 rounded-md border border-[#cbd8e6] bg-[#f1f7fc] px-2 text-xs font-semibold text-[#0b4c96]">
+            <div onDragOver={(event) => event.preventDefault()} onDrop={(event) => { event.preventDefault(); if (!isInventoryUploading) { const file = event.dataTransfer.files[0]; if (file && /\\.xlsx?$/i.test(file.name)) setInventoryFile(file); else setInventoryMessage("Select an Excel (.xlsx or .xls) file."); } }} className="uploads-aqua-file relative flex h-[38px] min-w-0 items-center gap-1.5 px-2 text-xs font-semibold">
               <input ref={inventoryInputRef} id="inventory-upload-file" type="file" accept=".xlsx,.xls" aria-label="Choose inventory Excel file" className="absolute inset-0 h-full w-full cursor-pointer opacity-0 disabled:cursor-not-allowed" onChange={(event) => setInventoryFile(event.target.files?.[0] ?? null)} disabled={isInventoryUploading} />
               <CloudUpload className="pointer-events-none h-4 w-4 shrink-0" />
               <span className="pointer-events-none min-w-0 flex-1 truncate">{inventoryFile?.name || 'Choose File or Drop Excel Here'}</span>
@@ -214,7 +214,7 @@ export function UploadsPage() {
           </div>
           {statusRequiredOpen ? <div className="mb-2 text-[11px] text-slate-600">Order No, Material No, Billed Qty, Billing Dt, Bill No, Docket, Transport, Delivery No</div> : null}
           <div className="flex min-w-0 items-center gap-2">
-            <input ref={statusInputRef} type="file" accept=".xlsx,.xls" className="h-[38px] w-1/2 min-w-0 flex-1 rounded-md border border-[#cbd5e1] bg-white px-2 text-xs text-[#0f172a] outline-none focus:border-[#82C8E5]" disabled={isStatusUploading} onChange={(event) => void handleStatusPreview(event.target.files?.[0])} />
+            <input ref={statusInputRef} type="file" accept=".xlsx,.xls" className="uploads-aqua-file h-[38px] w-1/2 min-w-0 flex-1 px-2 text-xs outline-none" disabled={isStatusUploading} onChange={(event) => void handleStatusPreview(event.target.files?.[0])} />
             <button className="uploads-action inline-flex h-[38px] shrink-0 items-center justify-center gap-1 rounded-md border border-[#a9c5e1] bg-[#eef6fd] px-2 text-[11px] font-semibold text-[#124780] disabled:opacity-40" disabled={!canApplyStatus} onClick={() => void handleStatusApply()}><Check className="h-4 w-4" />Apply Previewed Rows</button>
           </div>
           {isStatusUploading ? <p className="mt-1 text-xs text-slate-600">{statusStep}</p> : null}
