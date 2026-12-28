@@ -52,7 +52,7 @@ function KpiCard({ label, count, amount, icon: Icon, selected, onClick }: { labe
  const tone:Record<KpiKey,string> = {'Pending Accounts Approval':'ocean','Pending Manager Approval':'amber','Overdue':'amber','Pending Payment':'teal','Rejected':'coral','Closed':'mint','Correction':'slate','All':'navy'};
  return <button type="button" aria-pressed={selected} aria-label={`${label}: ${count} records, ${formatMoney(amount)} original credit`} title={`${label} · Original credit ${formatMoney(amount)}`}
   onClick={onClick} className={`cd-pro-kpi cd-pro-kpi--${tone[label]} ${selected?'cd-pro-kpi--active':''}`}>
-  <Icon className="cd-pro-kpi-icon" size={21} aria-hidden="true"/><span className="cd-pro-kpi-copy"><span className="cd-pro-kpi-heading"><span className="cd-pro-kpi-name">{label}</span><strong className="cd-pro-kpi-count">{count}</strong></span><small className="cd-pro-kpi-amount">{formatMoney(amount)}</small></span>
+  <Icon className="cd-pro-kpi-icon" size={21} aria-hidden="true"/><span className="cd-pro-kpi-copy"><span className="cd-pro-kpi-heading"><span className="cd-pro-kpi-name">{label}</span><strong className="cd-pro-kpi-count">({count})</strong></span><small className="cd-pro-kpi-amount">{formatMoney(amount)}</small></span>
  </button>;
 }
 
@@ -445,6 +445,7 @@ export function CreditDispatchListPage() {
         <div className="cd-pro-hero-title"><div className="cd-pro-mark"><CreditCard size={19}/></div>
           <div><h1>Credit Dispatch</h1></div>
         </div>
+        <div className="cd-pro-hero-right">
         <label className="cd-pro-search"><Search size={16} aria-hidden="true"/><input aria-label="Search credit dispatches" value={searchText} onChange={event=>setSearchText(event.target.value)} placeholder="Find customer"/>{searchText&&<button type="button" aria-label="Clear search" onClick={()=>setSearchText('')}><X size={14}/></button>}</label>
         <div className="cd-pro-header-filters"><label className="cd-pro-filter-select cd-pro-branch"><span className="sr-only">Branch</span><select aria-label="Filter by branch" value={branchFilter} onChange={event=>setBranchFilter(event.target.value)}><option value="">All branches</option>{branchOptions.map(branch=><option key={branch} value={branch}>{branch.replace(/_/g,' ')}</option>)}</select></label>
         <label className="cd-pro-filter-select cd-pro-sort"><ArrowDownUp size={15}/><span className="sr-only">Sort credits</span><select aria-label="Sort credits" value={sortBy} onChange={event=>setSortBy(event.target.value as SortKey)}><option value="newest">Newest</option><option value="due">Due first</option><option value="balance">Highest balance</option></select></label>
@@ -455,6 +456,7 @@ export function CreditDispatchListPage() {
           <Link to="/credit-dispatch/customers" className="cd-pro-top-link" title="Customer Credit Ledger" aria-label="Customer Credit Ledger"><LayoutGrid size={17}/><span>Customer Ledger</span></Link>
           <Link to="/credit-dispatch/customers/aging" className="cd-pro-top-link" title="Aging Report" aria-label="Aging Report"><Clock size={17}/><span>Aging</span></Link>
           {currentRole==='branch'&&<Link to="/credit-dispatch/new" className="cd-pro-top-new"><Plus size={16}/><span>New Credit</span></Link>}
+        </div>
         </div>
       </header>
       <section className="cd-pro-workspace" aria-label="Credit dispatch records">
