@@ -339,12 +339,12 @@ export function ApprovalsPage() {
                       {order.final_order_no ? <div className="text-[10px] font-semibold text-[#64748b]">Temp {order.order_no}</div> : null}
                     </td>
                     <td className="px-2.5 py-2 text-[#334155]">{order.branch}</td>
-                    <td className="px-2.5 py-2"><OrderTypeBadge type={order.order_type} /></td>
+                    <td className="approval-type-cell px-2.5 py-2"><OrderTypeBadge type={order.order_type} /></td>
                     <td className="max-w-[220px] truncate px-2.5 py-2 text-[#334155]" title={getOrderForLabel(order)}>{getOrderForLabel(order)}</td>
                     <td className="px-2.5 py-2 text-right font-bold text-[#0f172a]">{totalQty}</td>
                     <td className="whitespace-nowrap px-2.5 py-2 text-right font-bold text-[#0f172a]">{formatMoney(totalValue)}</td>
                     <td className="max-w-[190px] truncate px-2.5 py-2 text-[#334155]" title={order.approver?.full_name ?? '-'}>{order.approver?.full_name ?? '-'}</td>
-                    <td className="px-2.5 py-2"><StatusBadge status={displayStatus} /></td>
+                    <td className="approval-status-cell px-2.5 py-2"><StatusBadge status={displayStatus} /></td>
                     <td className="relative px-2 py-1.5 text-center" onClick={(event) => event.stopPropagation()}>
                       <div className="approval-direct-actions">
                         {(role !== 'manager' && role !== 'director') ? <>
