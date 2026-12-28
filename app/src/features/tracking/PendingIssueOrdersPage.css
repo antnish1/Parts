@@ -562,3 +562,56 @@ html body #root .pc-app .pc-content [data-page-title="Pending Issue Orders"] [da
     line-height:1.2!important;
   }
 }
+
+
+/* Pending Issue Orders: vibrant raised 3D table pills, matching status reference. */
+@media screen {
+  html body #root .pc-app .pending-issue-records .pi-gloss-badge {
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;
+    min-height:24px!important;max-width:100%!important;
+    border-radius:999px!important;padding:3px 9px!important;
+    border:1px solid var(--pi-gloss-border,#8d42c1)!important;
+    background:linear-gradient(180deg,var(--pi-gloss-top,#e7b5ff) 0%,var(--pi-gloss-mid,#a34dd8) 38%,var(--pi-gloss-bottom,#6813a2) 100%)!important;
+    color:#fff!important;-webkit-text-fill-color:#fff!important;
+    font-size:10px!important;font-weight:600!important;
+    line-height:1.1!important;text-shadow:0 1px 1px #0005!important;
+    box-shadow:inset 0 1px 1px #ffffffa8,inset 0 -1px 1px #0003,0 2px 4px #33415538!important;
+  }
+  html body #root .pc-app .pending-issue-records .pi-gloss-age {
+    --pi-gloss-top:#ffb9bc;--pi-gloss-mid:#e64d61;--pi-gloss-bottom:#a91d35;--pi-gloss-border:#c73a50;
+  }
+  html body #root .pc-app .pending-issue-records .pi-gloss-age.bg-amber-100 {
+    --pi-gloss-top:#ffe6a3;--pi-gloss-mid:#e8a82b;--pi-gloss-bottom:#ad6e00;--pi-gloss-border:#c58c16;
+  }
+  html body #root .pc-app .pending-issue-records .pi-gloss-age.bg-\\[\\#dce8fc\\] {
+    --pi-gloss-top:#b5f4d7;--pi-gloss-mid:#20ad77;--pi-gloss-bottom:#08734e;--pi-gloss-border:#12835d;
+  }
+  html body #root .pc-app .pending-issue-records .pi-gloss-type {
+    --pi-gloss-top:#e7b5ff;--pi-gloss-mid:#a34dd8;--pi-gloss-bottom:#6813a2;--pi-gloss-border:#7924ac;
+  }
+  html body #root .pc-app .pending-issue-records .pi-gloss-type.bg-\\[\\#d9eefa\\] {
+    --pi-gloss-top:#bceaff;--pi-gloss-mid:#3597d4;--pi-gloss-bottom:#145b9c;--pi-gloss-border:#2779b1;
+  }
+  html body #root .pc-app .pending-issue-records .pi-gloss-status {
+    --pi-gloss-top:#c5d9ff;--pi-gloss-mid:#558fe1;--pi-gloss-bottom:#2159a3;--pi-gloss-border:#346fbd;
+  }
+  html body #root .pc-app .pending-issue-records .pi-gloss-status.bg-amber-100 {
+    --pi-gloss-top:#ffe9a4;--pi-gloss-mid:#e7a52b;--pi-gloss-bottom:#a86c06;--pi-gloss-border:#c18b1d;
+  }
+  html body #root .pc-app .pending-issue-records button.pi-action {
+    height:28px!important;min-height:28px!important;
+    padding:0 12px!important;border-radius:999px!important;
+    border:1px solid #08768b!important;
+    background:linear-gradient(180deg,#8ce7ed 0%,#21b4bd 36%,#087a91 100%)!important;
+    color:#fff!important;-webkit-text-fill-color:#fff!important;
+    font-size:11px!important;font-weight:600!important;
+    text-shadow:0 1px 1px #075063!important;
+    box-shadow:inset 0 2px 1px #ffffffb3,inset 0 -2px 2px #07546b88,0 2px 0 #075b70,0 3px 6px #075b7040!important;
+  }
+  html body #root .pc-app .pending-issue-records button.pi-action svg {
+    color:#fff!important;stroke:#fff!important;
+  }
+  html body #root .pc-app .pending-issue-records button.pi-action:not(:disabled):hover {
+    filter:brightness(1.07)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+  }
+}
