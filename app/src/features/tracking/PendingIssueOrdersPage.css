@@ -664,3 +664,50 @@ html body #root .pc-app .pending-issue-records .pi-gloss-badge.pi-pulse {
 @media (prefers-reduced-motion:reduce) {
   html body #root .pc-app .pending-issue-records .pi-gloss-badge {transition:none!important}
 }
+
+/* Final Pending Issue reference styling: override global KPI flattening rules. */
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] [data-testid="unified-issue-kpis"].pending-issue-summary-cards {
+ display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:8px!important;
+ padding:5px 2px 15px!important;margin:8px 0 0!important;overflow-x:auto!important;overflow-y:hidden!important;
+ background:transparent!important;border:0!important;scrollbar-width:thin;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] [data-testid="unified-issue-kpis"] > button.pending-issue-summary-card {
+ box-sizing:border-box!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ justify-content:space-between!important;position:relative!important;overflow:hidden!important;
+ min-width:0!important;width:100%!important;height:105px!important;min-height:105px!important;
+ padding:13px 12px 14px!important;gap:8px!important;border:1.5px solid #86d8d1!important;
+ border-radius:25px!important;background:linear-gradient(180deg,#fff 0%,#fff 68%,#f5fffe 100%)!important;
+ box-shadow:inset 0 2px 1px #fff,0 3px 0 #8edcd66b,0 7px 13px #0c9b9126!important;
+ transform:none!important;text-align:left!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] [data-testid="unified-issue-kpis"] > button.pending-issue-summary-card.is-selected {
+ border:2px solid #0ac7bb!important;background:linear-gradient(180deg,#e9ffff 0%,#b6fff9 48%,#53e7dc 100%)!important;
+ box-shadow:inset 0 2px 1px #ffffffed,inset 0 -3px 3px #0ba99a38,0 4px 0 #0dbfb77d,0 9px 15px #009f9638!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] [data-testid="unified-issue-kpis"] > button.pending-issue-summary-card .pending-issue-kpi-heading {
+ display:flex!important;align-items:center!important;flex-wrap:nowrap!important;gap:7px!important;width:100%!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] [data-testid="unified-issue-kpis"] > button.pending-issue-summary-card .pending-issue-kpi-icon {
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ flex:0 0 31px!important;width:31px!important;height:31px!important;border-radius:9px!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] [data-testid="unified-issue-kpis"] > button.pending-issue-summary-card .pending-issue-kpi-icon svg {
+ width:19px!important;height:19px!important;color:#fff!important;stroke:#fff!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] [data-testid="unified-issue-kpis"] > button.pending-issue-summary-card .pending-issue-kpi-label,
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] [data-testid="unified-issue-kpis"] > button.pending-issue-summary-card .pending-issue-kpi-label strong {
+ font-size:clamp(10px,.8vw,14px)!important;font-weight:800!important;color:#101820!important;-webkit-text-fill-color:#101820!important;
+ line-height:1.2!important;white-space:nowrap!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] [data-testid="unified-issue-kpis"] > button.pending-issue-summary-card .pending-issue-kpi-amount {
+ display:block!important;margin:0!important;text-align:center!important;
+ font-size:clamp(16px,1.45vw,26px)!important;line-height:1.15!important;font-weight:850!important;
+ color:#080e14!important;-webkit-text-fill-color:#080e14!important;white-space:nowrap!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] table.pending-issue-records :is(.pi-gloss-age,.pi-gloss-type,.pi-gloss-status,button.pi-action),
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] table.pending-issue-records :is(.pi-gloss-age,.pi-gloss-type,.pi-gloss-status,button.pi-action) * {
+ color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+@media(max-width:1250px) {
+ html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] [data-testid="unified-issue-kpis"].pending-issue-summary-cards {grid-template-columns:repeat(7,minmax(170px,1fr))!important}
+}
