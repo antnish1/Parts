@@ -270,3 +270,21 @@ html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-dossier-main
  font-weight:800!important;
 }
 @media(max-width:720px){.tada-receipt-header{align-items:flex-start}.tada-receipt-heading-actions{gap:8px}}
+
+
+/* TA/DA dispatch: reveal original header texture without the light-theme grey/white veil. */
+html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-detail-header {
+  background-image:url('/WhatsApp%20Image%202026-12-18%20at%2013.10.31.jpeg')!important;
+  background-position:center!important;
+  background-size:cover!important;
+  background-repeat:no-repeat!important;
+  background-color:transparent!important;
+}
+/* HQ Receipt: keep the first table pure white under the cursor, including cell backgrounds. */
+html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-receipt-section .tada-receipt-table tbody tr,
+html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-receipt-section .tada-receipt-table tbody tr:hover,
+html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-receipt-section .tada-receipt-table tbody tr > td,
+html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-receipt-section .tada-receipt-table tbody tr:hover > td {
+  background:#ffffff!important;
+  color:#172033!important;
+}
