@@ -172,7 +172,7 @@ function ReviewApprovalDialog({ row, isBusy, onClose, onSubmit }: { row: CreditD
           const selected = action === value;
           const label = value === 'Approved' ? 'Approve' : value === 'Rejected' ? 'Reject' : 'Correction';
           return <button key={value} type="button" disabled={isBusy} aria-pressed={selected} onClick={() => choose(value)}
-            className={`cd-credit-decision cd-credit-decision--${value === 'Approved' ? 'approve' : value === 'Rejected' ? 'reject' : 'correction'} ${selected ? 'is-selected' : ''}`}}>{label}</button>;
+            className={`cd-credit-decision cd-credit-decision--${value === 'Approved' ? 'approve' : value === 'Rejected' ? 'reject' : 'correction'} ${selected ? 'is-selected' : ''}`}>{label}</button>;
         })}
       </div>
       <label className="block">
@@ -182,7 +182,7 @@ function ReviewApprovalDialog({ row, isBusy, onClose, onSubmit }: { row: CreditD
       {error && <p role="alert" className="text-xs font-medium text-red-400">{error}</p>}
       <div className="grid grid-cols-2 gap-3">
         <button type="button" disabled={isBusy} onClick={onClose} className="cd-credit-action cd-credit-action--cancel">Cancel</button>
-        <button type="button" disabled={isBusy} onClick={submit} className={`cd-credit-action cd-credit-action--${action === 'Approved' ? 'approve' : action === 'Rejected' ? 'reject' : 'correction'}`}}>{isBusy ? 'Saving...' : action === 'Approved' ? 'Approve Request' : action === 'Rejected' ? 'Reject Request' : 'Send for Correction'}</button>
+        <button type="button" disabled={isBusy} onClick={submit} className={`cd-credit-action cd-credit-action--${action === 'Approved' ? 'approve' : action === 'Rejected' ? 'reject' : 'correction'}`}>{isBusy ? 'Saving...' : action === 'Approved' ? 'Approve Request' : action === 'Rejected' ? 'Reject Request' : 'Send for Correction'}</button>
       </div>
     </div>
   </Dialog>;
