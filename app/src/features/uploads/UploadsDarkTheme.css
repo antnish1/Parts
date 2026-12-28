@@ -203,3 +203,52 @@ html body #root .pc-app[data-theme='dark-pro'] .pc-content .uploads-reference .u
   font-weight: 700;
   cursor: pointer;
 }
+
+
+/* Uploads reference: uniform full-width 3D liquid-aqua file selectors. */
+html body #root .pc-app[data-theme] .uploads-reference .uploads-aqua-file {
+  box-sizing:border-box!important;
+  height:40px!important;min-height:40px!important;
+  border:2px solid #24d4cb!important;border-radius:13px!important;
+  background:linear-gradient(180deg,#ffffff 0%,#f0ffff 28%,#d5fffd 63%,#b1f7f3 100%)!important;
+  color:#172b35!important;-webkit-text-fill-color:#172b35!important;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.98),inset 0 -3px 0 #00bdb5,0 2px 5px rgba(0,154,151,.28),0 0 0 1px rgba(34,211,202,.18)!important;
+  font-size:12px!important;font-weight:500!important;
+  transition:box-shadow .15s ease,filter .15s ease!important;
+}
+html body #root .pc-app[data-theme] .uploads-reference .uploads-aqua-file:hover,
+html body #root .pc-app[data-theme] .uploads-reference .uploads-aqua-file:focus-within {
+  filter:brightness(1.025)!important;
+  box-shadow:inset 0 2px 0 #fff,inset 0 -3px 0 #00bdb5,0 3px 8px rgba(0,154,151,.32),0 0 0 2px rgba(34,211,202,.22)!important;
+}
+html body #root .pc-app[data-theme] .uploads-reference input.uploads-aqua-file {
+  padding:3px 7px!important;line-height:30px!important;cursor:pointer!important;
+}
+html body #root .pc-app[data-theme] .uploads-reference input.uploads-aqua-file::file-selector-button {
+  height:30px!important;margin-right:10px!important;padding:0 14px!important;
+  border:2px solid #20cfc8!important;border-radius:11px!important;
+  background:linear-gradient(180deg,#fff 0%,#d5fffd 25%,#8cf6ef 65%,#29d8d0 100%)!important;
+  box-shadow:inset 0 2px 1px #fff,inset 0 -2px 1px #00afa9,0 1px 3px rgba(0,112,112,.28)!important;
+  color:#071f25!important;-webkit-text-fill-color:#071f25!important;
+  font-size:12px!important;font-weight:800!important;cursor:pointer!important;
+}
+html body #root .pc-app[data-theme] .uploads-reference .uploads-aqua-file-button {
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:30px;padding:0 14px;border:2px solid #20cfc8;border-radius:11px;
+  background:linear-gradient(180deg,#fff 0%,#d5fffd 25%,#8cf6ef 65%,#29d8d0 100%);
+  box-shadow:inset 0 2px 1px #fff,inset 0 -2px 1px #00afa9,0 1px 3px rgba(0,112,112,.28);
+  color:#071f25!important;-webkit-text-fill-color:#071f25!important;
+  font-size:12px;font-weight:800;white-space:nowrap;
+}
+html body #root .pc-app[data-theme] .uploads-reference .uploads-aqua-file input[type="file"]:focus-visible {
+  outline:2px solid #00a9a2!important;outline-offset:2px!important;
+}
+html body #root .pc-app[data-theme="dark-pro"] .pc-content .uploads-reference input.uploads-aqua-file {
+  color:#172b35!important;-webkit-text-fill-color:#172b35!important;
+  background:linear-gradient(180deg,#fff 0%,#f0ffff 28%,#d5fffd 63%,#b1f7f3 100%)!important;
+  border-color:#24d4cb!important;color-scheme:light!important;
+}
+html body #root .pc-app[data-theme="dark-pro"] .pc-content .uploads-reference input.uploads-aqua-file::file-selector-button {
+  background:linear-gradient(180deg,#fff 0%,#d5fffd 25%,#8cf6ef 65%,#29d8d0 100%)!important;
+  border-color:#20cfc8!important;color:#071f25!important;-webkit-text-fill-color:#071f25!important;
+}
