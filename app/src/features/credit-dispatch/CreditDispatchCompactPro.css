@@ -879,3 +879,53 @@ html body #root .pc-app .cd-pro .cd-pro-table tbody td.cd-pro-num .cd-money-wate
 .cd-credit-payment-actions button:first-child{background:linear-gradient(#fff,#a7f1ff 50%,#42bff0);border-color:#38bfe9;color:#0b3347}
 .cd-credit-payment-actions button:last-child{background:linear-gradient(#e6ffff,#11c6c7 46%,#006b83);border-color:#079aa5;color:white}
 @media(max-width:480px){.cd-credit-modal{max-width:100%}.cd-credit-decision{font-size:11px;padding:6px 3px}}
+
+/* Credit Dispatch: search beside title; branch and sort at the end of the status-tab row. */
+html body #root .pc-app .cd-pro[data-cd-theme="tracker"] .cd-pro-hero-title {
+  display:flex!important;align-items:center!important;gap:12px!important;flex:1 1 auto!important;
+  min-width:0!important;margin-right:0!important;
+}
+html body #root .pc-app .cd-pro[data-cd-theme="tracker"] .cd-pro-hero-title > .cd-pro-search {
+  display:flex!important;align-items:center!important;flex:0 1 285px!important;
+  width:285px!important;min-width:160px!important;max-width:285px!important;
+  background:#fff!important;border:1px solid #eab308!important;border-radius:8px!important;
+  box-shadow:none!important;
+}
+html body #root .pc-app .cd-pro[data-cd-theme="tracker"] .cd-pro-hero-title > .cd-pro-search:focus-within {
+  border-color:#eab308!important;box-shadow:0 0 0 1px #eab308!important;
+}
+html body #root .pc-app .cd-pro[data-cd-theme="tracker"] .cd-pro-hero-title > .cd-pro-search input {
+  min-width:0!important;background:transparent!important;border:0!important;outline:0!important;box-shadow:none!important;
+}
+html body #root .pc-app .cd-pro[data-cd-theme="tracker"] .cd-pro-hero .cd-pro-mark {
+  color:#087e83!important;border-color:#68c8c8!important;
+  background:linear-gradient(180deg,#f0ffff,#bceeed)!important;
+}
+html body #root .pc-app .cd-pro[data-cd-theme="tracker"] .cd-pro-hero .cd-pro-mark svg {
+  color:#087e83!important;stroke:#087e83!important;opacity:1!important;stroke-width:2.4!important;
+}
+html body #root .pc-app .cd-pro[data-cd-theme="tracker"] .cd-pro-hero-right {
+  flex:0 0 auto!important;margin-left:auto!important;width:auto!important;max-width:none!important;
+}
+html body #root .pc-app .cd-pro[data-cd-theme="tracker"] .cd-pro-toolbar.cd-pro-single-row {
+  display:flex!important;align-items:center!important;gap:10px!important;
+}
+html body #root .pc-app .cd-pro[data-cd-theme="tracker"] .cd-pro-kpi-scroll {
+  flex:1 1 auto!important;min-width:0!important;
+}
+html body #root .pc-app .cd-pro[data-cd-theme="tracker"] .cd-pro-tab-filters {
+  display:flex;align-items:center;justify-content:flex-end;gap:7px;flex:0 0 auto;margin-left:auto;
+}
+html body #root .pc-app .cd-pro[data-cd-theme="tracker"] .cd-pro-tab-filters > .cd-pro-filter-select {
+  display:flex;align-items:center;gap:6px;min-height:32px;padding:0 9px;
+  background:#fff!important;border:1px solid #cbd5e1!important;border-radius:7px!important;color:#1f2937!important;
+}
+html body #root .pc-app .cd-pro[data-cd-theme="tracker"] .cd-pro-tab-filters .cd-pro-filter-select select {
+  background:transparent!important;color:#1f2937!important;border:0!important;outline:0!important;box-shadow:none!important;
+}
+html body #root .pc-app .cd-pro[data-cd-theme="tracker"] .cd-pro-tab-filters .cd-pro-filter-select svg {color:#475569!important;stroke:#475569!important}
+@media(max-width:1100px){
+ html body #root .pc-app .cd-pro[data-cd-theme="tracker"] .cd-pro-hero-title {flex-wrap:wrap!important}
+ html body #root .pc-app .cd-pro[data-cd-theme="tracker"] .cd-pro-toolbar.cd-pro-single-row {flex-wrap:wrap!important}
+ html body #root .pc-app .cd-pro[data-cd-theme="tracker"] .cd-pro-tab-filters {margin-left:auto}
+}
