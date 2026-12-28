@@ -78,3 +78,54 @@ html body #root .pc-app .pc-page-card[data-page-title="Developer Workspace"] .de
 html body #root .pc-app .pc-page-card[data-page-title="Developer Workspace"] .developer-quick-nav .developer-quick-link:nth-child(6) {background:linear-gradient(#ffb9da,#db609c 43%,#a62e71)!important;border-color:#b13a79!important}
 html body #root .pc-app .pc-page-card[data-page-title="Developer Workspace"] .developer-quick-nav .developer-quick-link:nth-child(7) {background:linear-gradient(#a9eaff,#37afcf 43%,#167c9a)!important;border-color:#1a819f!important}
 @media(max-width:720px) {html body #root .pc-app .pc-page-card[data-page-title="Developer Workspace"] .developer-profile-filters select {width:calc(33.333% - 6px)!important;min-width:90px!important}}
+
+
+/* Developer Workspace: compact unified user search and filters. */
+html body #root .pc-app .pc-page-card[data-page-title="Developer Workspace"] .developer-profile-filters {justify-content:flex-end!important;gap:8px!important}
+html body #root .pc-app .pc-page-card[data-page-title="Developer Workspace"] .developer-profile-search {display:flex;align-items:center;gap:6px;flex:1 1 240px;min-width:180px;margin-right:auto}
+html body #root .pc-app .pc-page-card[data-page-title="Developer Workspace"] .developer-profile-search input {width:100%;min-width:0;min-height:32px;background:#fff!important;color:#172b43!important;border:1px solid #eab308!important}
+html body #root .pc-app .pc-page-card[data-page-title="Developer Workspace"] .developer-profile-search .developer-refresh {color:#087e8b!important}
+html body #root .pc-app .pc-page-card[data-page-title="Developer Workspace"] .developer-profile-search .developer-refresh svg {stroke:#087e8b!important}
+
+/* Neutral grey view tabs, clearly distinguish selected from unselected. */
+html body #root .pc-app .pc-page-card[data-page-title="Developer Workspace"] .developer-view-tabs button,
+html body #root .pc-app .pc-page-card[data-page-title="Developer Workspace"] .developer-view-tabs button:not([aria-pressed="true"]) {
+ background:linear-gradient(180deg,#fff,#e8ebef)!important;border:1px solid #c8cdd3!important;color:#475569!important;-webkit-text-fill-color:#475569!important;
+ box-shadow:inset 0 1px 0 #fff,0 2px 3px #00000014!important;
+}
+html body #root .pc-app .pc-page-card[data-page-title="Developer Workspace"] .developer-view-tabs button[aria-pressed="true"] {
+ background:linear-gradient(180deg,#eff1f3,#c5cbd2)!important;border:1px solid #a7afb8!important;color:#334155!important;-webkit-text-fill-color:#334155!important;
+ box-shadow:inset 0 2px 1px #ffffffb0,inset 0 -2px 2px #00000018,0 2px 4px #0000001a!important;
+}
+html body #root .pc-app .pc-page-card[data-page-title="Developer Workspace"] .developer-view-tabs button :is(span,svg) {
+ color:#334155!important;-webkit-text-fill-color:#334155!important;stroke:currentColor!important;
+}
+
+/* Plain teal heading, not a pill; white borders on the seven glossy nav buttons. */
+html body #root .pc-app .pc-page-card[data-page-title="Developer Workspace"] .developer-quick-title {
+ color:#008e91!important;-webkit-text-fill-color:#008e91!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+}
+html body #root .pc-app .pc-page-card[data-page-title="Developer Workspace"] .developer-quick-nav .developer-quick-link,
+html body #root .pc-app .pc-page-card[data-page-title="Developer Workspace"] .developer-quick-nav .developer-quick-link:is(:hover,:focus-visible) {
+ border:1.5px solid #fff!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+
+/* Comments STATUS column: compact glossy pills with pure white text. */
+html body #root .pc-app .pc-page-card[data-page-title="Developer Workspace"] .developer-comment-status {
+ --status-top:#52a0ee;--status-mid:#1768bc;--status-bottom:#104987;
+ display:inline-flex!important;align-items:center!important;border:1px solid var(--status-bottom)!important;border-radius:999px!important;
+ padding:2px 8px!important;min-height:23px!important;
+ background:linear-gradient(180deg,#ffffff70,transparent 46%),linear-gradient(180deg,var(--status-top),var(--status-mid) 54%,var(--status-bottom))!important;
+ box-shadow:inset 0 1px 0 #ffffffc0,inset 0 -2px 2px #0000002b,0 2px 4px #0000002b!important;
+ color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+html body #root .pc-app .pc-page-card[data-page-title="Developer Workspace"] .developer-comment-status[data-status*="reject"] {--status-top:#ec6670;--status-mid:#c62839;--status-bottom:#8e1929}
+html body #root .pc-app .pc-page-card[data-page-title="Developer Workspace"] .developer-comment-status[data-status*="pending"] {--status-top:#f5c54e;--status-mid:#d49a13;--status-bottom:#9c6d07}
+html body #root .pc-app .pc-page-card[data-page-title="Developer Workspace"] .developer-comment-status[data-status*="processed"] {--status-top:#38bd8b;--status-mid:#087b50;--status-bottom:#055c3c}
+html body #root .pc-app .pc-page-card[data-page-title="Developer Workspace"] .developer-comment-status[data-status*="partially-dispatched"] {--status-top:#a78ae4;--status-mid:#7851c5;--status-bottom:#51318e}
+html body #root .pc-app .pc-page-card[data-page-title="Developer Workspace"] .developer-comment-status[data-status*="received"] {--status-top:#46d0d0;--status-mid:#078d91;--status-bottom:#05666b}
+html body #root .pc-app .pc-page-card[data-page-title="Developer Workspace"] .developer-comment-status > * {
+ border:0!important;background:transparent!important;background-image:none!important;box-shadow:none!important;
+ color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 1px 1px #0006!important;padding:0!important;
+}
+@media(max-width:700px){html body #root .pc-app .pc-page-card[data-page-title="Developer Workspace"] .developer-profile-search{flex-basis:100%}}
