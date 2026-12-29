@@ -1,0 +1,30 @@
+/* Global Parts Connect form surface contract: white in both themes and every state.
+   Do not change buttons, badges, table surfaces or the existing focus rings. */
+html body #root .pc-app :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not([type="hidden"]):not([type="button"]):not([type="submit"]):not([type="reset"]),select,textarea),
+html body #root .pc-app :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not([type="hidden"]):not([type="button"]):not([type="submit"]):not([type="reset"]),select,textarea):is(:hover,:focus,:focus-visible,:active,:disabled),
+html body #root .pc-app :is([role="combobox"]:not(button):not(input):not(select),[role="searchbox"]:not(input)),
+html body #root .pc-app :is([role="combobox"]:not(button):not(input):not(select),[role="searchbox"]:not(input)):is(:hover,:focus,:focus-visible,:active,[aria-expanded="true"]) {
+  background-color:#fff!important;
+  background-image:none!important;
+  color:#263545!important;
+  -webkit-text-fill-color:#263545!important;
+}
+html body #root .pc-app :is(input,textarea)::placeholder {
+  color:#64748b!important;
+  -webkit-text-fill-color:#64748b!important;
+  opacity:1!important;
+}
+html body #root .pc-app :is(input,textarea):-webkit-autofill,
+html body #root .pc-app :is(input,textarea):-webkit-autofill:is(:hover,:focus,:active) {
+  -webkit-box-shadow:0 0 0 1000px #fff inset!important;
+  -webkit-text-fill-color:#263545!important;
+  caret-color:#263545!important;
+}
+html body #root .pc-app select option {
+  background-color:#fff!important;
+  color:#263545!important;
+}
+/* Search widgets using a wrapper should not tint the actual editable surface. */
+html body #root .pc-app :is([role="search"],[data-search-container]) :is(input,[role="searchbox"]) {
+  background-color:#fff!important;
+}
