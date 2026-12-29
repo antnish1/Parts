@@ -771,3 +771,24 @@ html body #root .pc-app .pd-root .pd-header-controls button.pd-header-status-tab
 html body #root .pc-app:not([data-theme="dark-pro"]) .pd-root .pd-header-controls button.pd-header-status-tab[aria-pressed="true"] {
   border-bottom-color:#0c9ca5!important;
 }
+
+/* Parts Diary action icons: compact soft 3D glossy tones, white SVGs. */
+html body #root .pc-app .pd-root .pd-icon-action {
+  --pd-action-top:#91d5ff;--pd-action-bottom:#1262c6;--pd-action-border:#327fc4;
+  width:28px;height:28px;border-radius:6px;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  border:1px solid var(--pd-action-border)!important;
+  background:linear-gradient(180deg,rgba(255,255,255,.42) 0%,transparent 43%),linear-gradient(180deg,var(--pd-action-top),var(--pd-action-bottom))!important;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.65),inset 0 -2px 2px rgba(0,0,0,.16),0 2px 4px rgba(0,0,0,.15)!important;
+  text-shadow:none;transition:filter .15s ease,box-shadow .15s ease;
+}
+html body #root .pc-app .pd-root .pd-icon-action.pd-icon-edit {--pd-action-top:#8de9e5;--pd-action-bottom:#008b96;--pd-action-border:#0b9ba1}
+html body #root .pc-app .pd-root .pd-icon-action.pd-icon-delete {--pd-action-top:#ffa4b3;--pd-action-bottom:#bb153d;--pd-action-border:#c82d50}
+html body #root .pc-app .pd-root .pd-icon-action.pd-icon-convert {--pd-action-top:#d2b0ff;--pd-action-bottom:#7135b5;--pd-action-border:#8250ba}
+html body #root .pc-app .pd-root .pd-icon-action svg,
+html body #root .pc-app .pd-root .pd-icon-action:is(:hover,:focus,:active) svg {
+  color:#fff!important;stroke:#fff!important;opacity:1!important;
+}
+html body #root .pc-app .pd-root .pd-icon-action:hover {filter:brightness(1.07);transform:none!important}
+html body #root .pc-app .pd-root .pd-icon-action:active {filter:brightness(.96);transform:none!important}
+html body #root .pc-app .pd-root .pd-icon-action:disabled {opacity:.48!important;cursor:not-allowed}
