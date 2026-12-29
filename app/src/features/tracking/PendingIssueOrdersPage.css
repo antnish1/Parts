@@ -1408,3 +1408,27 @@ html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue
     max-height:66px!important;
   }
 }
+
+
+/* Issue Selected Parts footer: soft 3D glossy actions, pure-white labels. */
+html body #root .pc-app .pc-issue-parts-action {
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  border:1px solid transparent!important;
+  text-shadow:0 1px 1px #0005!important;
+  box-shadow:inset 0 2px 1px #ffffff8c,inset 0 -2px 2px #0004,0 2px 4px #0003!important;
+  transition:filter .15s ease,box-shadow .15s ease!important;
+}
+html body #root .pc-app .pc-issue-parts-action--cancel {
+  background:linear-gradient(180deg,#f16b76 0%,#d63746 46%,#b91e30 100%)!important;
+  border-color:#a91c2b!important;
+}
+html body #root .pc-app .pc-issue-parts-action--issue {
+  background:linear-gradient(180deg,#7be5f1 0%,#12b9d0 42%,#008da9 100%)!important;
+  border-color:#087f9c!important;
+}
+html body #root .pc-app .pc-issue-parts-action:not(:disabled):hover {filter:brightness(1.07)!important;}
+html body #root .pc-app .pc-issue-parts-action:disabled {
+  opacity:.5!important;
+  cursor:not-allowed!important;
+}
