@@ -1090,3 +1090,13 @@ html body #root .pc-app .cd-pro[data-cd-theme="tracker"] .cd-pro-tab-filters > .
   transform: translateY(2px) !important;
   box-shadow: inset 0 2px 5px rgba(18,50,68,.3), 0 1px 2px rgba(22,54,77,.18) !important;
 }
+
+/* Credit approval correction confirmation: pure white label in all states. */
+.cd-credit-modal .cd-credit-review .cd-credit-action--correction,
+.cd-credit-modal .cd-credit-review .cd-credit-action--correction:hover,
+.cd-credit-modal .cd-credit-review .cd-credit-action--correction:focus,
+.cd-credit-modal .cd-credit-review .cd-credit-action--correction:active,
+.cd-credit-modal .cd-credit-review .cd-credit-action--correction:disabled {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
