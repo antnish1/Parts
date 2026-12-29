@@ -1744,3 +1744,25 @@ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-
     grid-row:3!important;
   }
 }
+
+
+/* Order Summary: a subtle full-width divider after the first six fields.
+   It is a grid item, so it never crosses a label or value. */
+@media screen and (min-width:1151px) {
+  html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-grid::before {
+    content:"";
+    display:block!important;
+    grid-column:1 / -1;
+    grid-row:2;
+    height:1px;
+    min-height:1px;
+    margin:0;
+    background:#e2e8f0!important;
+    border:0!important;
+    box-shadow:none!important;
+    pointer-events:none;
+  }
+  html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-grid {
+    row-gap:10px!important;
+  }
+}
