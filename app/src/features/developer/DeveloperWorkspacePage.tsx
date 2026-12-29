@@ -1,6 +1,6 @@
 import './DeveloperWorkspacePage.css';
 import { FormEvent, useMemo, useState, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Activity, Building2, CheckCircle2, ClipboardList, Code2, FileText, MessageSquare, Mail, LockKeyhole, Package, Plus, RefreshCw, Search, ShieldCheck, Users, UserRoundPlus, Pencil, ChevronLeft, ChevronRight, Clock, Zap, X, UserRoundX, UserRoundCheck } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { PageCard } from '../../components/ui/PageCard';
@@ -15,6 +15,7 @@ const roles = ['branch', 'admin', 'super', 'manager', 'director', 'viewer', 'dev
 const inputClass = 'min-w-0 w-full rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-[11px] text-slate-700 outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-100';
 
 export function DeveloperWorkspacePage() {
+  const navigate = useNavigate();
   const createDialog = useRef<HTMLDialogElement>(null);
   const [creating, setCreating] = useState(false);
   const [createMessage, setCreateMessage] = useState('');
@@ -176,7 +177,7 @@ export function DeveloperWorkspacePage() {
         </p>}
         <div className="developer-profiles-table overflow-x-auto rounded-lg border border-slate-200">
           <table className="w-full min-w-[960px] border-collapse text-left text-[11px]">
-            <thead className="bg-[#eaf2fa] text-[10px] uppercase tracking-[0.08em] text-[#173c70]"><tr><th className="px-2.5 py-2">User ID</th><th className="px-2.5 py-2">Name</th><th className="px-2.5 py-2">Branch</th><th className="px-2.5 py-2">Role</th><th className="px-2.5 py-2">Active</th><th className="px-2.5 py-1 text-right">Action</th></tr></thead>
+            <thead className="bg-[#eaf2fa] text-[10px] uppercase tracking-[0.08em] text-[#173c70]"><tr><th className="px-2.5 py-2">User ID</th><th className="px-2.5 py-2">Name</th><th className="px-2.5 py-2">Branch</th><th className="px-2.5 py-2">Role</th><th className="px-2.5 py-2">Active</th></tr></thead>
             <tbody className="divide-y divide-slate-100">{visibleProfiles.map((profile) => {
               const editing = editId === profile.id;
               return <tr key={profile.id}>
@@ -211,7 +212,7 @@ export function DeveloperWorkspacePage() {
         </div>
       </div> : <div className="mt-2 rounded-lg border border-slate-200 bg-white p-2"><div>
         {commentsLoading ? <p className="text-xs text-slate-600">Loading comments...</p> : null}
-        <div className="overflow-x-auto rounded-md border border-slate-200"><table className="w-full min-w-[900px] border-collapse text-left text-xs"><thead className="bg-[#eaf2fa] text-[10px] uppercase tracking-[0.12em] text-[#173c70]"><tr><th className="px-2.5 py-2">Order</th><th className="px-2.5 py-2">Branch</th><th className="px-2.5 py-2">Status</th><th className="px-2.5 py-2">Comment</th><th className="px-2.5 py-2">By</th><th className="px-2.5 py-1 text-right">Action</th></tr></thead><tbody className="divide-y divide-slate-100">{comments.map((item) => <tr key={item.id}><td className="px-2.5 py-1 font-semibold text-slate-800">{item.final_order_no || item.order_no}</td><td className="px-2.5 py-1 text-slate-600">{item.branch}</td><td className="px-2.5 py-2"><span className="developer-comment-status" data-status={item.status.toLowerCase().replace(/[^a-z0-9]+/g,"-")}><StatusBadge status={item.status} /></span></td><td className="px-2.5 py-1 text-slate-600">{item.comment}</td><td className="px-2.5 py-1 text-slate-600">{item.created_by || '-'} • {item.created_at.slice(0, 10)}</td><td className="px-2.5 py-1 text-right"><Link className="font-semibold text-blue-700 hover:underline" to={`/orders/${item.order_id}`}>Open</Link></td></tr>)}</tbody></table>{comments.length === 0 ? <p className="p-2.5 text-xs text-slate-600">No recent comments.</p> : null}</div>
+        <div className="overflow-x-auto rounded-md border border-slate-200"><table className="w-full min-w-[900px] border-collapse text-left text-xs"><thead className="bg-[#eaf2fa] text-[10px] uppercase tracking-[0.12em] text-[#173c70]"><tr><th className="px-2.5 py-2">Order</th><th className="px-2.5 py-2">Branch</th><th className="px-2.5 py-2">Status</th><th className="px-2.5 py-2">Comment</th><th className="px-2.5 py-2">By</th><th className="px-2.5 py-1 text-right">Action</th></tr></thead><tbody className="divide-y divide-slate-100">{comments.map((item) => <tr key={item.id} className="developer-comment-clickable-row" role="link" tabIndex={0} aria-label={`Open order ${item.final_order_no || item.order_no}`} onClick={() => navigate(`/orders/${item.order_id}`)} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); navigate(`/orders/${item.order_id}`); } }}><td className="px-2.5 py-1 font-semibold text-slate-800">{item.final_order_no || item.order_no}</td><td className="px-2.5 py-1 text-slate-600">{item.branch}</td><td className="px-2.5 py-2"><span className="developer-comment-status" data-status={item.status.toLowerCase().replace(/[^a-z0-9]+/g,"-")}><StatusBadge status={item.status} /></span></td><td className="px-2.5 py-1 text-slate-600">{item.comment}</td><td className="px-2.5 py-1 text-slate-600">{item.created_by || '-'} • {item.created_at.slice(0, 10)}</td></tr>)}</tbody></table>{comments.length === 0 ? <p className="p-2.5 text-xs text-slate-600">No recent comments.</p> : null}</div>
       </div>
       </div>}
 
