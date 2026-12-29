@@ -2,7 +2,7 @@ import './TadaDispatchDetailPage.css';
 import { useEffect, useMemo, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNavigate, useParams } from 'react-router-dom';
-import { CheckCheck, ChevronDown, MapPin, PackageCheck, ReceiptText, Pencil } from 'lucide-react';
+import { Check, CheckCheck, ChevronDown, MapPin, PackageCheck, ReceiptText, Pencil, Trash2 } from 'lucide-react';
 import { useAuth } from '../../auth/useAuth';
 import { Button } from '../../components/ui/Button';
 import { PageCard } from '../../components/ui/PageCard';
@@ -149,8 +149,8 @@ export function TadaDispatchDetailPage() {
           <div className="tada-receipt-heading-actions">
             <PackageCheck className="h-4 w-4 shrink-0 text-[#1d4ed8]"/>
             <p className="text-xs font-black text-[#172033]">{receiptStage === 'HQ' ? 'HQ Receipt' : 'Accounts Receipt'}</p>
-            <button type="button" className="tada-receipt-bulk-action" onClick={() => setAll(true)}>All Received</button>
-            <button type="button" className="tada-receipt-bulk-action" onClick={() => setAll(false)}>Clear All</button>
+            <button type="button" className="tada-receipt-bulk-action tada-receipt-bulk-received" onClick={() => setAll(true)}><Check size={14} aria-hidden="true" />All Received</button>
+            <button type="button" className="tada-receipt-bulk-action tada-receipt-bulk-clear" onClick={() => setAll(false)}><Trash2 size={14} aria-hidden="true" />Clear All</button>
           </div>
           <div className="tada-receipt-actions"><span className="shrink-0 rounded-full bg-white px-2 py-1 text-[10px] font-black text-[#172033]">{receiptItems.length} SVRs</span><Button className="tada-receipt-confirm" disabled={receiveMutation.isPending} onClick={submitReceipt}><CheckCheck className="h-4 w-4" />{receiveMutation.isPending ? 'Saving…' : `Confirm ${receiptStage === 'HQ' ? 'HQ' : 'Accounts'} Receipt`}</Button></div>
         </div>
