@@ -436,3 +436,39 @@ html body #root .pc-app .tada-dossier .tada-detail-header .tada-detail-summary .
 .tada-dossier .tada-receipt-section .tada-receipt-table td:nth-child(5) {width:37%;text-align:left;}
 .tada-dossier .tada-receipt-section .tada-receipt-table th:nth-child(6),
 .tada-dossier .tada-receipt-section .tada-receipt-table td:nth-child(6) {width:15%;text-align:center;}
+
+
+/* TA/DA Dispatch: preserve existing glossy colors and sizes; ensure white labels. */
+html body #root .pc-app .tada-dossier .tada-movement-table tbody td .tada-gloss-to-hq,
+html body #root .pc-app .tada-dossier .tada-movement-table tbody td .tada-gloss-pending,
+html body #root .pc-app .tada-dossier .tada-movement-table tbody td .tada-gloss-to-hq *,
+html body #root .pc-app .tada-dossier .tada-movement-table tbody td .tada-gloss-pending *,
+html body #root .pc-app .tada-dossier .tada-detail-meta-section .tada-detail-ribbon,
+html body #root .pc-app .tada-dossier .tada-detail-meta-section .tada-detail-ribbon * {
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+
+/* Developer-only indicator: solid red glossy fill, not a white pill. */
+html body #root .pc-app .tada-dossier .tada-dossier-main .tada-gloss-developer {
+  background:#d91e46!important;
+  background-image:linear-gradient(180deg,#ff6681 0%,#e3274e 42%,#a80930 100%)!important;
+  border-color:#a80930!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+
+/* Developer Controls: reference layout, compact 2-column editor and glossy actions. */
+.tada-dossier .tada-developer-controls > summary{padding:3px 2px 5px}
+.tada-dossier .tada-developer-controls > summary::-webkit-details-marker{display:none}
+.tada-dossier .tada-developer-controls input,
+.tada-dossier .tada-developer-controls select{background-color:#fff!important;color:#172033!important;-webkit-text-fill-color:#172033!important;border-color:#d0d5dd!important;min-height:38px}
+.tada-dossier .tada-developer-controls input:focus,
+.tada-dossier .tada-developer-controls select:focus{background-color:#fff!important}
+.tada-dossier .tada-developer-controls .tada-dev-button{border:1px solid #ffffff8a!important;border-radius:9px!important;color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 1px 1px #0005;box-shadow:inset 0 2px 2px #ffffff90,inset 0 -3px 3px #0003,0 3px 7px #0003;transition:filter .15s,transform .15s}
+.tada-dossier .tada-developer-controls .tada-dev-button:not(:disabled):hover{filter:brightness(1.08)}
+.tada-dossier .tada-developer-controls .tada-dev-button:not(:disabled):active{transform:translateY(1px)}
+.tada-dossier .tada-developer-controls .tada-dev-save-dispatch{background:linear-gradient(180deg,#78b6ff 0%,#2563db 55%,#1746aa 100%)!important}
+.tada-dossier .tada-developer-controls .tada-dev-save-svr{background:linear-gradient(180deg,#80dcf9 0%,#10a2cc 55%,#08718f 100%)!important}
+.tada-dossier .tada-developer-controls .tada-dev-delete{background:linear-gradient(180deg,#ff9aab 0%,#e62d54 55%,#aa1034 100%)!important}
+.tada-dossier .tada-developer-controls .tada-dev-svr-count{background:linear-gradient(180deg,#c785fc,#7826c0)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;box-shadow:inset 0 1px 2px #fff8,0 2px 5px #0003}

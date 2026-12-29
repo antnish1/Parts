@@ -99,16 +99,15 @@ export function TadaDeveloperControls({ dispatch, items, onChanged, onDispatchDe
 
   const reasonReady = reason.trim().length >= 3;
 
-  return <details className="mt-2 rounded-xl border border-red-200 bg-red-50/40 p-2.5 sm:p-3">
+  return <details open className="tada-developer-controls mt-2 rounded-xl border border-[#e0e5ec] bg-white p-2.5 sm:p-3">
     <summary className="flex cursor-pointer list-none items-center justify-between gap-2">
-      <div className="flex items-center gap-2"><ShieldAlert className="h-4 w-4 text-red-700"/><div><p className="text-xs font-black text-[#172033]">Developer Controls</p><p className="text-[10px] text-[#64748b]">Edit or delete at any stage. All actions are audited.</p></div></div>
+      <div className="flex items-center gap-2"><ShieldAlert className="h-4 w-4 text-red-700"/><div><p className="text-xs font-black text-[#172033]">Developer Controls</p></div></div>
       <span className="tada-gloss-developer rounded-full border border-red-200 bg-white px-2 py-1 text-[9px] font-black uppercase text-red-700">Developer only</span>
     </summary>
 
-    <div className="mt-3 rounded-lg border border-red-100 bg-white p-2.5">
+    <div className="mt-3 rounded-lg border border-red-100 bg-[#fff6f6] p-2.5">
       <label className={labelClass}>Mandatory Override Reason</label>
       <input className={inputClass} value={reason} onChange={(event) => setReason(event.target.value)} placeholder="Why is this correction or deletion required?" />
-      <p className="mt-1 text-[9px] text-[#64748b]">The reason, developer identity, time and before/after snapshot are saved permanently.</p>
     </div>
 
     <div className="mt-2 grid gap-2 lg:grid-cols-2">
@@ -121,11 +120,11 @@ export function TadaDeveloperControls({ dispatch, items, onChanged, onDispatchDe
           <div><label className={labelClass}>Ref. No.</label><input className={inputClass} value={referenceNo} onChange={(e) => setReferenceNo(e.target.value)} /></div>
           <div className="col-span-2"><label className={labelClass}>Dispatched By</label><input className={inputClass} value={dispatchedBy} onChange={(e) => setDispatchedBy(e.target.value)} /></div>
         </div>
-        <button type="button" disabled={!reasonReady || updateDispatch.isPending} onClick={() => updateDispatch.mutate()} className="mt-2 inline-flex h-9 items-center gap-1.5 rounded-md bg-[#0f5fa8] px-3 text-[11px] font-black text-white disabled:opacity-40"><Save className="h-3.5 w-3.5"/>Save Dispatch Changes</button>
+        <button type="button" disabled={!reasonReady || updateDispatch.isPending} onClick={() => updateDispatch.mutate()} className="tada-dev-button tada-dev-save-dispatch mt-2 inline-flex h-9 items-center gap-1.5 rounded-md bg-[#0f5fa8] px-3 text-[11px] font-black text-white disabled:opacity-40"><Save className="h-3.5 w-3.5"/>Save Dispatch Changes</button>
       </section>
 
       <section className="rounded-lg border border-[#dbe3ec] bg-white p-2.5">
-        <div className="mb-2 flex items-center justify-between gap-2"><div className="flex items-center gap-1.5"><Pencil className="h-3.5 w-3.5 text-[#1d4ed8]"/><p className="text-[11px] font-black text-[#172033]">Edit / Delete SVR</p></div><span className="text-[9px] font-bold text-[#64748b]">{items.length} SVRs</span></div>
+        <div className="mb-2 flex items-center justify-between gap-2"><div className="flex items-center gap-1.5"><Pencil className="h-3.5 w-3.5 text-[#1d4ed8]"/><p className="text-[11px] font-black text-[#172033]">Edit / Delete SVR</p></div><span className="tada-dev-svr-count rounded-full px-2 py-0.5 text-[9px] font-bold text-white">{items.length} SVRs</span></div>
         <label className={labelClass}>Select SVR</label>
         <select className={inputClass} value={selectedItem?.id ?? ''} onChange={(e) => setSelectedItemId(e.target.value)}>{items.map((item) => <option key={item.id} value={item.id}>{item.svr_no} • {item.engineer_name_snapshot}</option>)}</select>
         {selectedItem ? <div className="mt-2 grid grid-cols-2 gap-2">
@@ -137,17 +136,17 @@ export function TadaDeveloperControls({ dispatch, items, onChanged, onDispatchDe
           <div><label className={labelClass}>Customer</label><input className={inputClass} value={customerName} onChange={(e) => setCustomerName(e.target.value)} /></div>
         </div> : null}
         <div className="mt-2 flex flex-wrap gap-2">
-          <button type="button" disabled={!reasonReady || !selectedItem || updateSvr.isPending} onClick={() => updateSvr.mutate()} className="inline-flex h-9 items-center gap-1.5 rounded-md bg-[#0f5fa8] px-3 text-[11px] font-black text-white disabled:opacity-40"><Save className="h-3.5 w-3.5"/>Save SVR Changes</button>
-          <button type="button" disabled={!reasonReady || !selectedItem || items.length <= 1} onClick={() => selectedItem && setDeleteTarget({ type: 'svr', item: selectedItem })} className="inline-flex h-9 items-center gap-1.5 rounded-md border border-red-300 bg-white px-3 text-[11px] font-black text-red-700 disabled:opacity-40"><Trash2 className="h-3.5 w-3.5"/>Delete SVR</button>
+          <button type="button" disabled={!reasonReady || !selectedItem || updateSvr.isPending} onClick={() => updateSvr.mutate()} className="tada-dev-button tada-dev-save-svr inline-flex h-9 items-center gap-1.5 rounded-md bg-[#0f5fa8] px-3 text-[11px] font-black text-white disabled:opacity-40"><Save className="h-3.5 w-3.5"/>Save SVR Changes</button>
+          <button type="button" disabled={!reasonReady || !selectedItem || items.length <= 1} onClick={() => selectedItem && setDeleteTarget({ type: 'svr', item: selectedItem })} className="tada-dev-button tada-dev-delete inline-flex h-9 items-center gap-1.5 rounded-md border border-red-300 bg-white px-3 text-[11px] font-black text-red-700 disabled:opacity-40"><Trash2 className="h-3.5 w-3.5"/>Delete SVR</button>
         </div>
       </section>
     </div>
 
     {message ? <p className="mt-2 rounded-md border border-[#dbe3ec] bg-white px-2.5 py-2 text-[11px] font-bold text-[#334155]">{message}</p> : null}
 
-    <div className="mt-2 flex items-center justify-between gap-2 rounded-lg border border-red-200 bg-white p-2.5">
+    <div className="mt-2 flex items-center justify-between gap-2 rounded-lg border border-red-200 bg-[#fff3f3] p-2.5">
       <div><p className="text-[11px] font-black text-red-800">Delete Complete TA/DA List</p><p className="text-[9px] text-[#64748b]">Removes the live dispatch, SVRs, receipts and timeline. A permanent developer audit snapshot remains.</p></div>
-      <button type="button" disabled={!reasonReady} onClick={() => setDeleteTarget({ type: 'dispatch' })} className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-md bg-red-600 px-3 text-[11px] font-black text-white hover:bg-red-700 disabled:opacity-40"><Trash2 className="h-3.5 w-3.5"/>Delete List</button>
+      <button type="button" disabled={!reasonReady} onClick={() => setDeleteTarget({ type: 'dispatch' })} className="tada-dev-button tada-dev-delete inline-flex h-9 shrink-0 items-center gap-1.5 rounded-md bg-red-600 px-3 text-[11px] font-black text-white hover:bg-red-700 disabled:opacity-40"><Trash2 className="h-3.5 w-3.5"/>Delete List</button>
     </div>
 
     <ConfirmDialog open={Boolean(deleteTarget)} title={deleteTarget?.type === 'dispatch' ? 'Delete complete TA/DA list?' : `Delete SVR ${deleteTarget?.type === 'svr' ? deleteTarget.item.svr_no : ''}?`} message={deleteTarget?.type === 'dispatch' ? `This will permanently remove ${dispatch.dispatch_no} from the live TA/DA workflow. The audit snapshot will be retained.` : 'This SVR will be removed from the dispatch and receipt totals/status will be recalculated.'} confirmLabel={deleteTarget?.type === 'dispatch' ? 'Delete TA/DA List' : 'Delete SVR'} tone="danger" busy={deleteMutation.isPending} onCancel={() => setDeleteTarget(null)} onConfirm={() => deleteMutation.mutate()} />
