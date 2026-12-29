@@ -391,14 +391,14 @@ html body #root .pc-app .tada-dossier .tada-dossier-main > details > summary spa
 
 /* Explicitly targeted badges: override light-theme white backgrounds without
    changing existing pill dimensions, padding, or typography. */
-html body #root .pc-app .tada-dossier :is(.tada-gloss-developer,.tada-gloss-pending,.tada-gloss-received,.tada-gloss-to-hq) {
+html body #root .pc-app .tada-dossier :is(.tada-gloss-pending,.tada-gloss-received,.tada-gloss-to-hq) {
   color:#fff!important;-webkit-text-fill-color:#fff!important;
   border-radius:999px!important;
   background-image:linear-gradient(180deg,rgba(255,255,255,.66) 0%,rgba(255,255,255,.2) 34%,transparent 47%,rgba(0,0,0,.22) 100%)!important;
   box-shadow:inset 0 2px 1px rgba(255,255,255,.8),inset 0 -2px 2px rgba(0,0,0,.3),0 2px 5px rgba(0,0,0,.23)!important;
   text-shadow:0 1px 2px rgba(0,0,0,.55)!important;
 }
-html body #root .pc-app .tada-dossier .tada-gloss-developer {background-color:#e11d48!important;border-color:#be123c!important}
+/* Developer-only label uses its own red-text/white-background styling below. */
 html body #root .pc-app .tada-dossier .tada-gloss-pending {background-color:#ed9b0d!important;border-color:#c77a06!important}
 html body #root .pc-app .tada-dossier .tada-gloss-received {background-color:#059669!important;border-color:#047857!important}
 html body #root .pc-app .tada-dossier .tada-gloss-to-hq {background-color:#1768d2!important;border-color:#1252a9!important}
@@ -576,6 +576,7 @@ html body #root .pc-app .tada-dossier .tada-developer-controls button.tada-dev-b
    white-text rules. Match the actual summary span, regardless of hover state. */
 @media screen {
   html body #root .pc-app .tada-dossier .tada-developer-controls > summary span.tada-gloss-developer,
+  .tada-developer-controls > summary > span.tada-gloss-developer,
   html body #root .pc-app .tada-dossier .tada-developer-controls > summary span.tada-gloss-developer:not(:hover),
   html body #root .pc-app .tada-dossier .tada-developer-controls > summary span.tada-gloss-developer:hover,
   html body #root .pc-app .tada-dossier .tada-developer-controls > summary span.tada-gloss-developer:focus,
