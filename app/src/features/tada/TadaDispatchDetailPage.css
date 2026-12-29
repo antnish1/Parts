@@ -554,3 +554,19 @@ html body #root .pc-app .tada-dossier .tada-dossier-main .tada-gloss-developer:h
 @media(prefers-reduced-motion:reduce) {
   .tada-receipt-heading-actions .tada-receipt-bulk-action {transition:none}
 }
+
+
+/* Keep Delete SVR visibly red at rest, even while its validation gate disables it.
+   Disabled state still blocks clicks until a reason and eligible SVR are provided. */
+html body #root .pc-app .tada-dossier .tada-developer-controls button.tada-dev-button.tada-dev-delete,
+html body #root .pc-app .tada-dossier .tada-developer-controls button.tada-dev-button.tada-dev-delete:disabled {
+  background:#d91f45!important;
+  background-image:linear-gradient(180deg,#ff9aab 0%,#e62d54 55%,#aa1034 100%)!important;
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+  opacity:1!important;
+}
+html body #root .pc-app .tada-dossier .tada-developer-controls button.tada-dev-button.tada-dev-delete:disabled {
+  cursor:not-allowed!important;
+  filter:saturate(.85);
+}
