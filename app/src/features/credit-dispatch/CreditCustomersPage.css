@@ -119,3 +119,34 @@ html body #root .pc-app .customer-ledger-list .credit-customer-risk-pill:is(:hov
   -webkit-text-fill-color:#ffffff!important;
   text-shadow:0 1px 1px #0007!important;
 }
+
+/* Reference-style six KPI tiles, retaining the existing grid footprint. */
+.customer-ledger-list .customer-ledger-kpi-value {
+  display:inline-flex;align-items:center;max-width:100%;white-space:nowrap;
+  margin-top:5px;padding:3px 13px;border-radius:999px;
+  font-size:16px;font-weight:600;line-height:1.3;font-variant-numeric:tabular-nums;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  text-shadow:0 1px 2px #0006;
+  border:1px solid #ffffff70;
+  box-shadow:inset 0 3px 2px #ffffffa8,inset 0 -3px 2px #0004,0 3px 6px #0003;
+}
+.customer-ledger-list .customer-ledger-kpi-blue {background:linear-gradient(180deg,#9dc8ff 0%,#367feb 35%,#1052cb 100%)!important}
+.customer-ledger-list .customer-ledger-kpi-red {background:linear-gradient(180deg,#ffa3a9 0%,#ef4b58 35%,#cc1a31 100%)!important}
+.customer-ledger-list .customer-ledger-kpi-purple {background:linear-gradient(180deg,#c9b3ff 0%,#8965ed 35%,#5938c7 100%)!important}
+.customer-ledger-list .customer-ledger-kpi-green {background:linear-gradient(180deg,#a3f2d8 0%,#21b38f 35%,#07876c 100%)!important}
+.customer-ledger-list .customer-ledger-kpi-amber {background:linear-gradient(180deg,#ffe3a1 0%,#ffb83d 35%,#e58a00 100%)!important}
+/* Monetary values remain white, outlined and compact: no extra table row height. */
+.customer-ledger-list .customer-ledger-money-pill {
+  display:inline-flex;align-items:center;justify-content:center;max-width:100%;
+  white-space:nowrap;padding:2px 7px;border-radius:999px;
+  background:#fff!important;font-size:inherit;font-weight:600;
+  line-height:1.35;font-variant-numeric:tabular-nums;
+  border:1.5px solid var(--money-accent);
+  color:var(--money-ink)!important;-webkit-text-fill-color:var(--money-ink)!important;
+  box-shadow:0 1px 3px color-mix(in srgb,var(--money-accent) 22%,transparent),inset 0 1px 1px #ffffff;
+}
+.customer-ledger-list .customer-ledger-money-pending {--money-accent:#42a7b7;--money-ink:#237a8b}
+.customer-ledger-list .customer-ledger-money-credit {--money-accent:#567eb5;--money-ink:#345f9b}
+.customer-ledger-list .customer-ledger-money-received {--money-accent:#41a58d;--money-ink:#247d68}
+.customer-ledger-list .customer-ledger-money-outstanding {--money-accent:#456382;--money-ink:#294969}
+.customer-ledger-list .customer-ledger-money-overdue {--money-accent:#b95c70;--money-ink:#9c394f}
