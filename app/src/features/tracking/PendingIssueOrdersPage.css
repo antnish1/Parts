@@ -1392,3 +1392,19 @@ html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue
     max-height:56px!important;
   }
 }
+
+
+/* Keep the table header clear of KPI legends and the selected teal outline.
+   Reserve space in the existing fixed-height KPI strip rather than shifting
+   table columns or adding space below pagination. */
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] [data-testid="unified-issue-table"] {
+  margin-top:12px!important;
+}
+@media (min-width:1000px) {
+  html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] [data-testid="unified-issue-kpis"].pending-issue-summary-cards {
+    flex-basis:66px!important;
+    height:66px!important;
+    min-height:66px!important;
+    max-height:66px!important;
+  }
+}
