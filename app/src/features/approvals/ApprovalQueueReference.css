@@ -412,3 +412,68 @@ html body #root .pc-app .approval-reference .approval-unified-table td.approval-
 html body #root .pc-app .approval-reference .approval-unified-table td.approval-status-cell > span.pc-status-badge::after {
  opacity:.25!important;
 }
+
+
+/* Approval item review: compact palette-matched glossy surfaces. */
+.approval-review-header {
+  position: relative;
+  isolation: isolate;
+  background: #EEEAF9;
+  border: 1px solid #ded8ef;
+}
+.approval-review-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-image: url('/WhatsApp%20Image%202026-12-18%20at%2015.33.24.jpeg');
+  background-size: cover;
+  background-position: center;
+  opacity: .5;
+  pointer-events: none;
+}
+.approval-review-gloss {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 25px;
+  padding: 4px 10px;
+  border-radius: 9px;
+  color: #fff !important;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  border: 1px solid rgba(255,255,255,.38);
+  box-shadow: inset 0 2px 2px rgba(255,255,255,.36), inset 0 -2px 3px rgba(0,0,0,.12), 0 2px 4px rgba(23,28,57,.16);
+  text-shadow: 0 1px 1px rgba(0,0,0,.25);
+  transition: filter .12s ease, transform .12s ease;
+}
+button.approval-review-gloss:hover:not(:disabled) { filter: brightness(1.08); }
+button.approval-review-gloss:active:not(:disabled) { transform: translateY(1px); }
+button.approval-review-gloss:disabled { opacity: .55; cursor: not-allowed; }
+.approval-review-order-badge, .approval-review-original {
+  background: linear-gradient(180deg,#8475cb 0%,#5945AF 48%,#46358f 100%);
+}
+.approval-review-accept {
+  background: linear-gradient(180deg,#70dce2 0%,#20B8C4 48%,#118d99 100%);
+}
+.approval-review-value {
+  background: linear-gradient(180deg,#6bc6dd 0%,#159FC7 48%,#0c789a 100%);
+  font-variant-numeric: tabular-nums;
+}
+.approval-review-back {
+  padding: 4px 9px;
+  min-height: 25px;
+  border-radius: 8px;
+  border: 1px solid #5945AF;
+  background: #F7F8FA;
+  color: #5945AF;
+  font-size: 11px;
+  font-weight: 600;
+}
+.approval-review-back:hover:not(:disabled) { background: #EEEAF9; }
+@media (max-width: 640px) {
+  .approval-review-order-badge { white-space: normal; overflow-wrap: anywhere; }
+}
