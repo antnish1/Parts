@@ -1182,3 +1182,49 @@ html body #root .pc-app .cd-received-payment-actions button:disabled {opacity:.5
   .cd-received-payment-badge--balance {margin-left:0;}
   .cd-received-payment-fields {grid-template-columns:minmax(0,1fr)!important;}
 }
+
+/* Review Credit Approval: clean white header, inline branch, right-aligned balance. */
+html body #root .pc-app .cd-credit-modal:has(.cd-credit-review)>div:first-child {
+  background:#fff!important;background-image:none!important;
+  box-shadow:none!important;border:0!important;border-radius:0!important;
+  padding:12px 5px 10px!important;margin:0 0 9px!important;
+}
+html body #root .pc-app .cd-credit-review-header-line {
+  display:flex;align-items:center;gap:8px;min-width:0;width:100%;flex-wrap:wrap;
+}
+html body #root .pc-app .cd-credit-review-header-line h2 {
+  margin:0!important;font-size:16px!important;font-weight:750!important;
+  color:#172a30!important;-webkit-text-fill-color:#172a30!important;
+}
+html body #root .pc-app .cd-credit-review-header-badge {
+  display:inline-flex;align-items:center;justify-content:center;min-height:25px;
+  border-radius:999px;padding:4px 10px;white-space:nowrap;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  font-size:11px;font-weight:700;line-height:1.2;text-shadow:0 1px 1px #0006;
+  box-shadow:inset 0 2px 1px #ffffff8a,inset 0 -2px 2px #0004,0 2px 5px #0003;
+}
+html body #root .pc-app .cd-credit-review-header-branch {
+  border:1px solid #087786!important;
+  background:linear-gradient(180deg,#74dde6,#159eac 48%,#087786)!important;
+}
+html body #root .pc-app .cd-credit-review-header-balance {
+  margin-left:auto;border:1px solid #12559a!important;
+  background:linear-gradient(180deg,#76c9fa,#2684d4 48%,#12559a)!important;
+}
+html body #root .pc-app .cd-credit-modal .cd-credit-review .cd-credit-action {
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  text-shadow:0 1px 1px #0006!important;
+  box-shadow:inset 0 2px 1px #ffffffa0,inset 0 -2px 2px #0005,0 3px 6px #0003!important;
+}
+html body #root .pc-app .cd-credit-modal .cd-credit-review .cd-credit-action--cancel {
+  background:linear-gradient(180deg,#ff8d98,#e43b4d 45%,#b61e31)!important;
+  border:1px solid #b61e31!important;
+}
+html body #root .pc-app .cd-credit-modal .cd-credit-review .cd-credit-action--approve {
+  background:linear-gradient(180deg,#89f2f5,#1cc9d5 45%,#008d9b)!important;
+  border:1px solid #008d9b!important;
+}
+@media(max-width:540px) {
+  html body #root .pc-app .cd-credit-review-header-line h2 {font-size:14px!important;}
+  html body #root .pc-app .cd-credit-review-header-balance {margin-left:auto;}
+}

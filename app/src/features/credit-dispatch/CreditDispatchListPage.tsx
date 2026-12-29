@@ -95,7 +95,7 @@ function DateRangeFilter({from,to,onChange}:{from:string;to:string;onChange:(fro
    </div></>}
  </div>;
 }
-function Dialog({ title, description, children, onClose }: { title: string; description?: string; children: ReactNode; onClose: () => void }) {
+function Dialog({ title, description, children, onClose, customHeader }: { title: string; description?: string; children: ReactNode; onClose: () => void; customHeader?: ReactNode }) {
   return (
     <div className="cd-credit-modal-overlay fixed inset-0 z-[80] flex items-end p-3 sm:items-center sm:justify-center" onMouseDown={onClose}>
       <section className="cd-pro-dialog cd-credit-modal w-full max-h-[90dvh] overflow-y-auto rounded-2xl border border-slate-200 bg-white p-3 shadow-2xl sm:max-w-lg sm:p-4" onMouseDown={(event) => event.stopPropagation()}>
@@ -155,7 +155,7 @@ function ReviewApprovalDialog({ row, isBusy, onClose, onSubmit }: { row: CreditD
     if (action !== 'Approved' && !note.trim()) { setError(action === 'Rejected' ? 'Rejection reason is required.' : 'Correction note is required.'); return; }
     onSubmit(action, note.trim());
   };
-  return <Dialog title="Review Credit Approval" description={`${row.dispatch_no ?? row.customer_name} • ${formatMoney(row.credit_amount)}`} onClose={onClose}>
+  return <Dialog title="Review Credit Approval" onClose={onClose} customHeader={<div className="cd-credit-review-header-line"><h2>Review Credit Approval</h2><span data-adaptive-ignore className="cd-credit-review-header-badge cd-credit-review-header-branch">{row.branch}</span><span data-adaptive-ignore className="cd-credit-review-header-badge cd-credit-review-header-balance" aria-label={`Balance ${formatMoney(row.balance_amount)}`}>Balance {formatMoney(row.balance_amount)}</span></div>}>
     <div className="cd-credit-review space-y-4 text-slate-900">
       <div className="cd-credit-review-details grid grid-cols-1 gap-0 overflow-hidden rounded-xl border border-sky-200 sm:grid-cols-3">
         {([
@@ -181,8 +181,8 @@ function ReviewApprovalDialog({ row, isBusy, onClose, onSubmit }: { row: CreditD
       </label>
       {error && <p role="alert" className="text-xs font-medium text-red-400">{error}</p>}
       <div className="grid grid-cols-2 gap-3">
-        <button type="button" disabled={isBusy} onClick={onClose} className="cd-credit-action cd-credit-action--cancel">Cancel</button>
-        <button type="button" disabled={isBusy} onClick={submit} className={`cd-credit-action cd-credit-action--${action === 'Approved' ? 'approve' : action === 'Rejected' ? 'reject' : 'correction'}`}>{isBusy ? 'Saving...' : action === 'Approved' ? 'Approve Request' : action === 'Rejected' ? 'Reject Request' : 'Send for Correction'}</button>
+        <button type="button" disabled={isBusy} onClick={onClose} data-adaptive-ignore className="cd-credit-action cd-credit-action--cancel">Cancel</button>
+        <button type="button" disabled={isBusy} onClick={submit} data-adaptive-ignore className={`cd-credit-action cd-credit-action--${action === 'Approved' ? 'approve' : action === 'Rejected' ? 'reject' : 'correction'}`}>{isBusy ? 'Saving...' : action === 'Approved' ? 'Approve Request' : action === 'Rejected' ? 'Reject Request' : 'Send for Correction'}</button>
       </div>
     </div>
   </Dialog>;
