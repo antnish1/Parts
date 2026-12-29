@@ -46,7 +46,7 @@ function SelectField({ value, onChange, options }: { value: string; onChange: (v
 }
 
 function Modal({ title, onClose, children, wide = false }: { title: string; onClose: () => void; children: ReactNode; wide?: boolean }) {
-  return <div className="fixed inset-0 z-50 grid place-items-center bg-[#0f172a]/55 p-3"><div className={`max-h-[94vh] w-full ${wide ? "max-w-[1180px]" : "max-w-4xl"} overflow-y-auto rounded-lg`} border border-[#cbd5e1] bg-[#f8fafc] shadow-2xl"><div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#d8e0ea] bg-white px-4 py-3"><h2 className="text-base font-bold text-[#0f172a]">{title}</h2><button type="button" onClick={onClose} className="rounded-md p-1.5 text-[#475569] hover:bg-[#e2e8f0]"><X className="h-4 w-4" /></button></div><div className="p-4">{children}</div></div></div>;
+  return <div className="fixed inset-0 z-50 grid place-items-center bg-[#0f172a]/55 p-3"><div className={`max-h-[94vh] w-full ${wide ? "max-w-[1180px]" : "max-w-4xl"} overflow-y-auto rounded-lg border border-[#cbd5e1] bg-[#f8fafc] shadow-2xl`}><div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#d8e0ea] bg-white px-4 py-3"><h2 className="text-base font-bold text-[#0f172a]">{title}</h2><button type="button" onClick={onClose} className="rounded-md p-1.5 text-[#475569] hover:bg-[#e2e8f0]"><X className="h-4 w-4" /></button></div><div className="p-4">{children}</div></div></div>;
 }
 
 function CorrectionReason({ form, set }: { form: FormMap; set: (key: string, value: string) => void }) {
