@@ -7,7 +7,7 @@ import {
   markOrderItemsIssued,
   type IssuedDocumentType,
 } from '../../services/orderIssue.service';
-import { getEligibleIssueParts, toggleSelectAllIssueParts } from './issuePartsSelection';
+import { getEligibleIssueParts } from './issuePartsSelection';
 
 type IssueOrderPartsDialogProps = {
   orderId: string;
@@ -38,7 +38,6 @@ export function IssueOrderPartsDialog({
   const previouslyIssued = parts.filter((part) => part.item_status.toUpperCase() === 'ISSUED').length;
   const otherNotReady = parts.length - previouslyIssued - eligibleParts.length;
   const validSelectedIds = selectedItemIds.filter((id) => eligibleIds.includes(id));
-  const allSelected = eligibleIds.length > 0 && validSelectedIds.length === eligibleIds.length;
   const selectedQty = eligibleParts.reduce(
     (total, part) => total + (validSelectedIds.includes(part.item_id) ? part.effective_qty : 0), 0,
   );
@@ -68,14 +67,13 @@ export function IssueOrderPartsDialog({
     <div className="fixed inset-0 z-[90] grid place-items-center bg-[#0b1f3a]/70 p-3 sm:p-4"
       role="dialog" aria-modal="true" aria-labelledby="issue-parts-dialog-title">
       <div className="flex max-h-[92vh] w-full max-w-xl flex-col overflow-hidden rounded-xl border border-[#cbd5e1] bg-white shadow-2xl">
-        <div className="pc-issue-parts-header flex items-start justify-between gap-3 bg-[#0b1f3a] px-4 py-3">
-          <div className="min-w-0">
-            <p className="pc-issue-parts-header-order text-[10px] font-semibold uppercase tracking-[0.14em] !text-[#ffe47a]">{orderLabel}</p>
-            <h2 id="issue-parts-dialog-title" className="pc-issue-parts-header-title mt-1 text-base font-bold !text-white">Issue selected parts</h2>
-            <p className="pc-issue-parts-header-subtitle mt-1 text-xs !text-[#dce8f5]">Only checked, fully received parts will be marked Issued.</p>
-          </div>
+        <div className="pc-issue-parts-header flex items-center justify-between gap-3 bg-[#0b1f3a] px-4 py-3">
+          <h2 id="issue-parts-dialog-title" className="pc-issue-parts-header-title min-w-0 text-base font-bold !text-white">Issue selected parts</h2>
+          <div className="flex shrink-0 items-center gap-2">
+            <span className="pc-issue-parts-header-order rounded-full border border-[#38b5bf] bg-[#087d88] px-2.5 py-1 text-[11px] font-bold !text-white [--tw-text-opacity:1]" style={{ color: '#fff', WebkitTextFillColor: '#fff', boxShadow: 'inset 0 2px 1px #ffffff66, inset 0 -2px 2px #003c4670, 0 2px 4px #0003' }}>{orderLabel}</span>
           <button type="button" aria-label="Close" onClick={onClose} disabled={issueMutation.isPending}
             className="pc-issue-parts-header-close rounded-md p-1 text-white hover:bg-white/10 disabled:opacity-40"><X className="h-4 w-4" /></button>
+          </div>
         </div>
 
         <div className="min-h-0 space-y-3 overflow-y-auto p-4">
@@ -96,20 +94,6 @@ export function IssueOrderPartsDialog({
 
           {!partsQuery.isLoading && !partsQuery.error && (
             <div className="space-y-2">
-              <label className="flex cursor-pointer items-center justify-between gap-2 rounded-lg border border-[#b6d2c4] bg-[#f0fdf4] px-3 py-2.5">
-                <span className="flex items-center gap-2 text-xs font-bold text-[#166534]">
-                  <input type="checkbox" aria-label="Select or deselect all eligible parts"
-                    className="h-4 w-4 accent-[#166534]" checked={allSelected}
-                    disabled={eligibleIds.length === 0 || issueMutation.isPending}
-                    onChange={(event) => setSelectedItemIds(
-                      toggleSelectAllIssueParts(eligibleIds, event.target.checked),
-                    )} />
-                  Select All / Deselect All
-                </span>
-                <span className="shrink-0 text-[11px] font-semibold text-[#166534]">
-                  {validSelectedIds.length} / {eligibleIds.length}
-                </span>
-              </label>
               {eligibleParts.map((part) => (
                 <label key={part.item_id} className="flex cursor-pointer items-start gap-2 rounded-lg border border-[#d8e0ea] bg-white p-2.5 hover:bg-[#f8fbff]">
                   <input type="checkbox" className="mt-0.5 h-4 w-4 accent-[#166534]"
@@ -120,9 +104,6 @@ export function IssueOrderPartsDialog({
                       : current.filter((id) => id !== part.item_id))} />
                   <span className="min-w-0 flex-1 text-xs text-[#0f172a]">
                     <strong>{part.part_no}</strong> · {part.description ?? 'Part'}
-                    <span className="mt-0.5 block text-[11px] text-[#64748b]">
-                      Qty {part.effective_qty} · Received {part.received_qty} · {part.item_status}
-                    </span>
                   </span>
                 </label>
               ))}
@@ -152,14 +133,11 @@ export function IssueOrderPartsDialog({
           {errorMessage && <p role="alert" className="rounded-md bg-red-50 p-2 text-xs text-red-700">{errorMessage}</p>}
         </div>
 
-        <div className="flex items-center justify-between gap-2 border-t border-[#d8e0ea] bg-[#f8fafc] px-3 py-3">
-          <span className="text-[11px] font-semibold text-[#475569]">
-            {validSelectedIds.length} part line(s) · {selectedQty} unit(s) selected
-          </span>
+        <div className="flex items-center justify-end gap-2 border-t border-[#d8e0ea] bg-[#f8fafc] px-3 py-3">
           <div className="flex shrink-0 gap-2">
-            <button type="button" className="rounded-md border border-[#cbd5e1] px-3 py-2 text-xs font-semibold"
+            <button type="button" className="pc-issue-parts-action pc-issue-parts-action--cancel rounded-lg px-4 py-2 text-xs font-semibold"
               disabled={issueMutation.isPending} onClick={onClose}>Cancel</button>
-            <button type="button" className="rounded-md bg-[#166534] px-3 py-2 text-xs font-semibold text-white disabled:opacity-40"
+            <button type="button" className="pc-issue-parts-action pc-issue-parts-action--issue rounded-lg px-4 py-2 text-xs font-semibold text-white disabled:opacity-50"
               disabled={validSelectedIds.length === 0 || !documentNo.trim() || !!partsQuery.error || partsQuery.isLoading || issueMutation.isPending}
               onClick={() => { setErrorMessage(''); issueMutation.mutate(); }}>
               {issueMutation.isPending ? 'Issuing…' : `Issue ${validSelectedIds.length} part(s)`}

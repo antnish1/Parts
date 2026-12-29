@@ -1335,3 +1335,10 @@ html body #root .pc-app .pc-page-card[data-page-title="Engine Installation Manag
   letter-spacing:0!important;white-space:nowrap!important;
   vertical-align:middle!important;
 }
+
+/* Compact Issue Parts header: order reference badge uses white text. */
+.pc-issue-parts-header .pc-issue-parts-header-order,
+[data-theme='light-pro'] .pc-issue-parts-header .pc-issue-parts-header-order {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}

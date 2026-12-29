@@ -45,7 +45,7 @@ export function InventoryUploadPage() {
         ].map(({ label, value, icon: Icon, tone }) => <div key={label} className="inventory-gloss-kpi flex min-w-0 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2.5 shadow-sm">
           <span className={`inventory-gloss-icon inventory-gloss-${tone}`}><Icon className="h-4 w-4" aria-hidden="true" /></span>
           <span className="text-xs font-medium text-slate-700">{label}</span>
-          <span className={`inventory-gloss-pill inventory-gloss-${tone}`} style={{ color: "#FFFFFF", WebkitTextFillColor: "#FFFFFF" }} title={value}>{value}</span>
+          <span data-adaptive-ignore className={`inventory-gloss-pill inventory-gloss-${tone}`} style={{ color: "#FFFFFF", WebkitTextFillColor: "#FFFFFF" }} title={value}>{value}</span>
         </div>)}
       </div>
       {isLoading ? <p className="text-xs text-slate-500">Loading inventory...</p> : null}
