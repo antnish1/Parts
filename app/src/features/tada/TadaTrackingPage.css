@@ -625,3 +625,28 @@ html body #root .pc-app [data-page-title="TA/DA Bill Tracking"] > .pc-page-headi
  content:""!important;display:block!important;
  background:#008e91!important;
 }
+
+/* TA/DA list: let long dispatch lists and pagination scroll inside the
+   fixed-height portal viewport rather than being clipped at the bottom. */
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="TA/DA Bill Tracking"] {
+  min-height:0!important;
+  max-height:100%!important;
+  display:flex!important;
+  flex-direction:column!important;
+  overflow:hidden!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="TA/DA Bill Tracking"] > .pc-page-heading {
+  flex:0 0 auto!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="TA/DA Bill Tracking"] > .pc-page-body {
+  flex:1 1 auto!important;
+  min-height:0!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  overscroll-behavior-y:contain;
+  scrollbar-width:thin;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="TA/DA Bill Tracking"] .tada-reference-table {
+  overflow-x:auto!important;
+  overflow-y:visible!important;
+}
