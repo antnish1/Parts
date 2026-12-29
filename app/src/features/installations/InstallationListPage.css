@@ -73,3 +73,50 @@
 .installation-records-table .installation-glossy-delete:hover {
   filter:brightness(1.08);
 }
+
+/* Installation register only: electric cyan, softly raised header action. */
+html body #root .pc-app .installation-header-add,
+html body #root .pc-app .installation-header-add:is(:hover,:focus-visible,:active) {
+  background:linear-gradient(180deg,#92ffff 0%,#24e3eb 35%,#00b8cb 65%,#008b9d 100%)!important;
+  border:1px solid #008b9d!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  box-shadow:inset 0 1px 1px #ffffffc9,inset 0 -2px 2px #00576c66,0 2px 5px #075e6240!important;
+  text-shadow:0 1px 1px #004f55a6!important;
+}
+html body #root .pc-app .installation-header-add svg {color:#fff!important;stroke:#fff!important;}
+
+/* Status tabs stay transparent in all states, including the active filter. */
+html body #root .pc-app .installation-header-tabs .installation-status-tab:is(:hover,:focus-visible,:active,[aria-selected="true"]) {
+  background:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+}
+html body #root .pc-app .installation-header-tabs .installation-status-tab[aria-selected="true"] {
+  border-bottom:2px solid #008f91!important;
+}
+
+/* Action pills must never wash out or change hue on hover or row hover. */
+html body #root .pc-app .installation-records-table .installation-glossy-action,
+html body #root .pc-app .installation-records-table tr:hover .installation-glossy-action,
+html body #root .pc-app .installation-records-table .installation-glossy-action:hover {
+  background:linear-gradient(180deg,#ffe98b 0%,#dca716 48%,#a97505 100%)!important;
+  border-color:#a97505!important;
+  filter:none!important;
+  opacity:1!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+html body #root .pc-app .installation-records-table .installation-glossy-delete,
+html body #root .pc-app .installation-records-table tr:hover .installation-glossy-delete,
+html body #root .pc-app .installation-records-table .installation-glossy-delete:is(:hover,:focus-visible,:active) {
+  background:linear-gradient(180deg,#fb8b8b 0%,#dc2626 48%,#991b1b 100%)!important;
+  border-color:#991b1b!important;
+  filter:none!important;
+  opacity:1!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+html body #root .pc-app .installation-records-table .installation-glossy-delete svg {
+  color:#fff!important;stroke:#fff!important;
+}
