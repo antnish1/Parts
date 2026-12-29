@@ -375,23 +375,27 @@ export function ApprovalsPage() {
 
       {isReviewPage ? (
         <div className="rounded-lg border border-[#263244] bg-[#0b1020] p-3">
-          <div className="mb-2 flex items-center justify-between gap-3">
-            <p className="text-xs font-black uppercase tracking-[0.12em] text-[#82C8E5]">Item Review</p>
-            <button className="text-xs font-black text-[#82C8E5] hover:underline disabled:opacity-40" disabled={isBlockingAction} onClick={() => navigate(-1)}>Back to Queue</button>
-          </div>
-
-          {reviewQuery.isLoading ? <p className="text-xs text-[#c7d2df]">Loading item review...</p> : null}
-
-          {reviewQuery.data ? (
-            <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
-              <p className="text-xs text-[#c7d2df]">{reviewQuery.data.order.order_no} • {reviewQuery.data.order.branch} • edit qty before approval</p>
-              <div className="flex gap-3">
-                <button className="text-xs font-black text-[#82C8E5] hover:underline disabled:opacity-40" disabled={isBlockingAction} onClick={() => void runReviewOrderAction('acceptEdits')}>Accept Edits & Approve</button>
-                <button className="text-xs font-black text-[#c7d2df] hover:underline disabled:opacity-40" disabled={isBlockingAction} onClick={() => void runReviewOrderAction('approveOriginal')}>Approve Original Qty</button>
-              </div>
+          <header className="approval-review-header mb-2 flex flex-wrap items-center justify-between gap-2 rounded-md px-3 py-2">
+            <div className="flex min-w-0 flex-wrap items-center gap-2">
+              <h1 className="text-xs font-semibold uppercase tracking-[0.1em] text-[#5945AF]">Item Review</h1>
+              {reviewQuery.data ? (
+                <span className="approval-review-gloss approval-review-order-badge">
+                  {reviewQuery.data.order.order_no} • {reviewQuery.data.order.branch}
+                </span>
+              ) : null}
             </div>
-          ) : null}
-
+            <div className="flex flex-wrap items-center justify-end gap-2">
+              <button type="button" className="approval-review-back" disabled={isBlockingAction} onClick={() => navigate(-1)}>Back</button>
+              {reviewQuery.data ? (
+                <>
+                  <button type="button" className="approval-review-gloss approval-review-accept" disabled={isBlockingAction} onClick={() => void runReviewOrderAction('acceptEdits')}>Accept Edits &amp; Approve</button>
+                  <button type="button" className="approval-review-gloss approval-review-original" disabled={isBlockingAction} onClick={() => void runReviewOrderAction('approveOriginal')}>Approve Original Qty</button>
+                </>
+              ) : null}
+            </div>
+          </header>
+          {reviewQuery.isLoading ? <p className="text-xs text-[#c7d2df]">Loading item review...</p> : null}
+          
           <div className="overflow-hidden rounded-md border border-[#263244]">
             <table className="w-full min-w-[1080px] border-collapse text-left text-xs">
               <thead className="bg-[#111827] text-[10px] uppercase tracking-[0.12em] text-[#c7d2df]">
@@ -413,7 +417,7 @@ export function ApprovalsPage() {
                       />
                     </td>
                     <td className="px-2.5 py-2 text-right text-[#334155]">{item.dnp ?? 0}</td>
-                    <td className="px-2.5 py-2 text-right font-bold text-[#0f172a]">₹{getEffectiveValue(item).toFixed(2)}</td>
+                    <td className="px-2.5 py-2 text-right"><span className="approval-review-gloss approval-review-value">₹{getEffectiveValue(item).toFixed(2)}</span></td>
                   </tr>
                 ))}
               </tbody>
