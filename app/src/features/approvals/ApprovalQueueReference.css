@@ -537,3 +537,18 @@ html body #root .pc-app span.approval-review-gloss.approval-review-value {
   font-variant-numeric:tabular-nums;
   white-space:nowrap;
 }
+
+/* Pending approval stages only: softer lavender water gloss; keep white ink,
+   compact geometry and the same appearance on row/badge hover. */
+html body #root .pc-app .approval-reference .approval-unified-table td.approval-status-cell > span.pc-status-badge:is(.pc-status-pending-approval,.pc-status-pending-manager-approval),
+html body #root .pc-app .approval-reference .approval-unified-table tr:hover td.approval-status-cell > span.pc-status-badge:is(.pc-status-pending-approval,.pc-status-pending-manager-approval),
+html body #root .pc-app .approval-reference .approval-unified-table td.approval-status-cell > span.pc-status-badge:is(.pc-status-pending-approval,.pc-status-pending-manager-approval):hover {
+  background-color:#b17ad8!important;
+  background-image:linear-gradient(180deg,#f2dfff 0%,#d3a4f1 48%,#b17ad8 100%)!important;
+  border-color:#b785d8!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  text-shadow:0 1px 2px #49205ca6!important;
+  filter:none!important;
+  opacity:1!important;
+}
