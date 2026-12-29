@@ -1164,3 +1164,34 @@ html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue
     max-height:calc(100dvh - 280px)!important;
   }
 }
+
+/* Fit the actual 15 paginated Pending Issue records above the pinned footer.
+   The previous row sizing caused only ~9 of 15 rows to be visible in the
+   inner scroll viewport, even though pagination correctly reported 1–15. */
+@media (min-height: 700px) and (min-width: 1000px) {
+  html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] [data-testid="unified-issue-table"] > div:first-child {
+    max-height: none !important;
+    overflow-y: auto !important;
+  }
+  html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] table.pending-issue-records {
+    font-size: 11px !important;
+    line-height: 1.15 !important;
+  }
+  html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] table.pending-issue-records tbody tr {
+    height: 34px !important;
+    max-height: 34px !important;
+  }
+  html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] table.pending-issue-records tbody td {
+    padding-top: 2px !important;
+    padding-bottom: 2px !important;
+    line-height: 1.15 !important;
+  }
+  html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] table.pending-issue-records tbody td p {
+    margin: 0 !important;
+    line-height: 1.15 !important;
+  }
+  html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] table.pending-issue-records .pi-action {
+    height: 26px !important;
+    min-height: 26px !important;
+  }
+}
