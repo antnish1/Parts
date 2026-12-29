@@ -322,6 +322,25 @@ export function InstallationInvoicePage() {
     body:has(.pc-app[data-theme="light-pro"]) .installation-invoice-dialog button.bg-\\[\\#16a34a\\] {
       background:#16a34a!important;color:#fff!important;
     }
+    /* Upload-only styling: always-dark label and no blue file picker outline. */
+    body .installation-invoice-dialog .invoice-upload-label {
+      color:#111827!important;
+      -webkit-text-fill-color:#111827!important;
+    }
+    body .installation-invoice-dialog .invoice-upload-control,
+    body .installation-invoice-dialog .invoice-upload-control:focus,
+    body .installation-invoice-dialog .invoice-upload-control:focus-within {
+      outline:none!important;
+      box-shadow:none!important;
+      border-color:#cbd5e1!important;
+    }
+    body .installation-invoice-dialog .invoice-upload-control input,
+    body .installation-invoice-dialog .invoice-upload-control input:focus,
+    body .installation-invoice-dialog .invoice-upload-control input:focus-visible {
+      outline:none!important;
+      box-shadow:none!important;
+      --tw-ring-shadow:0 0 #0000!important;
+    }
     /* Compact raised 3D actions: dialog is portalled directly under body. */
     .installation-invoice-dialog .invoice-dialog-action {
       display:inline-flex;
@@ -517,8 +536,8 @@ export function InstallationInvoicePage() {
           <input value={dbmsNo} onChange={(e) => setDbmsNo(e.target.value.toUpperCase())} className="mt-1 h-10 w-full rounded-md border border-[#52525b] bg-[#181818] px-3 text-sm text-white uppercase" />
         </label>
         <div className="col-span-full min-w-0 text-xs font-semibold text-[#d1d5db]">
-          <span className="block">JCB Invoice *</span>
-          <label className="relative mt-1 block w-full cursor-pointer">
+          <span className="invoice-upload-label block">JCB Invoice *</span>
+          <label className="invoice-upload-control relative mt-1 block w-full cursor-pointer">
             <input
               type="text"
               readOnly
