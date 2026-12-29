@@ -555,7 +555,7 @@ export function OrderDetailPage() {
       {(role === 'manager' || role === 'director' || role === 'developer') ? <button type="button" className="order-detail-correct" disabled={isBlockingAction} onClick={() => navigate(`/orders/${orderId}/correct`)}><Pencil className="h-4 w-4" /> Correct Data</button> : null}
       <button type="button" disabled={isBlockingAction} className="order-detail-download" onClick={downloadOrderWorkbook}>Download</button>
       <button type="button" disabled={isBlockingAction} className="order-detail-print" onClick={() => window.print()}>Print</button>
-      <button type="button" disabled={isBlockingAction} className="order-detail-comment" onClick={() => { setShowLogs(false); document.getElementById('order-comments')?.scrollIntoView({ behavior: 'smooth' }); }}>Comment</button>
+      <button type="button" disabled={isBlockingAction} className="order-detail-comment" onClick={() => { setShowLogs(false); window.requestAnimationFrame(() => { const input = document.querySelector<HTMLInputElement>('#order-comments-panel input[placeholder="Add comment for this order"]'); const target = input ?? document.getElementById('order-comments'); target?.scrollIntoView({ behavior: 'smooth', block: 'center' }); input?.focus({ preventScroll: true }); }); }}>Comment</button>
       <button type="button" disabled={isBlockingAction} className="order-detail-back" onClick={() => navigate(-1)}>Back</button>
     </div>}>
       <BlockingActionOverlay show={isBlockingAction} label={blockingLabel} />

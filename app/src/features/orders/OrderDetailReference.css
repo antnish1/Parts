@@ -1766,3 +1766,19 @@ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-
     row-gap:10px!important;
   }
 }
+
+
+/* Keep all Order Detail header actions reachable and clickable at narrow widths. */
+@media screen {
+ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities {
+  display:flex!important;flex-wrap:wrap!important;align-items:center!important;
+  justify-content:flex-end!important;max-width:100%!important;min-width:0!important;
+  gap:5px!important;overflow:visible!important;
+ }
+ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities > button {
+  flex:0 0 auto!important;white-space:nowrap!important;
+ }
+ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities > .order-detail-process-reference {
+  min-width:90px!important;max-width:160px!important;flex:0 1 160px!important;
+ }
+}
