@@ -127,3 +127,67 @@ html body #root .pc-app .odc-metric-grid {
   gap:4px 12px;align-content:start;white-space:nowrap;
 }
 html body #root .pc-app .odc-metric-grid > :last-child:nth-child(odd) {grid-column:1/-1;}
+
+/* Only the Edit Order Header dialog: dense fields, labels, correction panel
+   and footer. Other correction dialogs retain their existing dimensions. */
+html body #root .odc-compact-order-modal {
+  max-width:1080px!important;
+}
+html body #root .odc-compact-order-modal > div:first-child {
+  padding:9px 12px!important;
+}
+html body #root .odc-compact-order-modal > div:nth-child(2) {
+  padding:12px!important;
+}
+html body #root .odc-compact-order-modal > div:nth-child(2) > div:first-child {
+  column-gap:10px!important;
+  row-gap:8px!important;
+}
+html body #root .odc-compact-order-modal label > span:first-child {
+  margin-bottom:3px!important;
+  line-height:1.2!important;
+}
+html body #root .odc-compact-order-modal input:not([type="checkbox"]),
+html body #root .odc-compact-order-modal select {
+  box-sizing:border-box!important;
+  height:32px!important;
+  min-height:32px!important;
+  padding:4px 9px!important;
+  line-height:20px!important;
+}
+html body #root .odc-compact-order-modal input[type="checkbox"] {
+  width:14px;
+  height:14px;
+}
+html body #root .odc-compact-order-modal label:has(> input[type="checkbox"]) {
+  gap:6px!important;
+  min-height:20px;
+}
+html body #root .odc-compact-order-modal > div:nth-child(2) > div:nth-child(2) {
+  margin-top:8px!important;
+  padding:10px!important;
+  gap:8px!important;
+}
+html body #root .odc-compact-order-modal textarea {
+  box-sizing:border-box!important;
+  min-height:52px!important;
+  height:52px!important;
+  padding:7px 9px!important;
+}
+html body #root .odc-compact-order-modal > div:nth-child(2) > div:last-child {
+  margin-top:10px!important;
+  margin-bottom:-12px!important;
+  margin-left:-12px!important;
+  margin-right:-12px!important;
+  padding:10px 12px!important;
+}
+html body #root .odc-compact-order-modal button.odc-order-modal-action {
+  min-height:34px!important;
+  height:34px!important;
+  padding-inline:14px!important;
+}
+@media(max-width:639px) {
+  html body #root .odc-compact-order-modal {
+    max-height:94vh!important;
+  }
+}
