@@ -482,3 +482,14 @@ html body #root .tada-dossier .tada-dossier-main span.tada-gloss-pending:hover {
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
 }
+
+/* Developer Only: retain compact glossy pill geometry, use red text on white. */
+html body #root .pc-app .tada-dossier .tada-dossier-main .tada-gloss-developer,
+html body #root .pc-app .tada-dossier .tada-dossier-main .tada-gloss-developer:hover {
+  background-color:#ffffff!important;
+  background-image:linear-gradient(180deg,#ffffff 0%,#ffffff 48%,#f5f5f5 100%)!important;
+  border-color:#dc2626!important;
+  color:#dc2626!important;
+  -webkit-text-fill-color:#dc2626!important;
+  text-shadow:none!important;
+}
