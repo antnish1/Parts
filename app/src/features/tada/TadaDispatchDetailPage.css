@@ -388,3 +388,17 @@ html body #root .pc-app .tada-dossier .tada-receipt-table tbody td span[class*="
 html body #root .pc-app .tada-dossier .tada-movement-table tbody td span[class*="blue"] {background-color:#1264c7!important}
 html body #root .pc-app .tada-dossier .tada-movement-table tbody td span[class*="amber"] {background-color:#e69a14!important}
 html body #root .pc-app .tada-dossier .tada-dossier-main > details > summary span[class*="red"] {color:#fff!important;-webkit-text-fill-color:#fff!important;background:linear-gradient(180deg,#ff8ba1,#e42b4d 48%,#b80e32)!important;box-shadow:inset 0 2px 1px #ffffff9c,inset 0 -2px 2px #0003,0 2px 4px #0003!important;border-radius:999px!important}
+
+/* Explicitly targeted badges: override light-theme white backgrounds without
+   changing existing pill dimensions, padding, or typography. */
+html body #root .pc-app .tada-dossier :is(.tada-gloss-developer,.tada-gloss-pending,.tada-gloss-received,.tada-gloss-to-hq) {
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  border-radius:999px!important;
+  background-image:linear-gradient(180deg,rgba(255,255,255,.66) 0%,rgba(255,255,255,.2) 34%,transparent 47%,rgba(0,0,0,.22) 100%)!important;
+  box-shadow:inset 0 2px 1px rgba(255,255,255,.8),inset 0 -2px 2px rgba(0,0,0,.3),0 2px 5px rgba(0,0,0,.23)!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.55)!important;
+}
+html body #root .pc-app .tada-dossier .tada-gloss-developer {background-color:#e11d48!important;border-color:#be123c!important}
+html body #root .pc-app .tada-dossier .tada-gloss-pending {background-color:#ed9b0d!important;border-color:#c77a06!important}
+html body #root .pc-app .tada-dossier .tada-gloss-received {background-color:#059669!important;border-color:#047857!important}
+html body #root .pc-app .tada-dossier .tada-gloss-to-hq {background-color:#1768d2!important;border-color:#1252a9!important}
