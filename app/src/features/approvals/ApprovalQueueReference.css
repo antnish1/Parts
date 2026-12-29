@@ -513,3 +513,27 @@ button.approval-review-gloss:disabled { opacity: .55; cursor: not-allowed; }
   border-color:#82c8e5!important;
   box-shadow:0 0 0 2px rgba(130,200,229,.18);
 }
+
+
+/* Approval Review only: white Accept Edits text in all interactive states. */
+html body #root .pc-app .approval-review-header button.approval-review-accept,
+html body #root .pc-app .approval-review-header button.approval-review-accept:is(:hover,:focus-visible,:active,:disabled) {
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+/* Value cells: compact teal 3D capsule with pure-white amount. */
+html body #root .pc-app span.approval-review-gloss.approval-review-value {
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:24px!important;
+  padding:3px 10px!important;
+  border:1px solid #00757a!important;
+  border-radius:999px!important;
+  background:linear-gradient(180deg,#55d3d2 0%,#11a6aa 36%,#008f95 70%,#006d73 100%)!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  box-shadow:inset 0 2px 1px #ffffff85,inset 0 -2px 2px #003f4660,0 2px 4px #00565b33!important;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
