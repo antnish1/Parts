@@ -105,3 +105,25 @@ html body button.odc-order-modal-action svg {
 html body button.odc-order-modal-action svg {
   stroke: #fff !important;
 }
+
+/* Compact correction controls; keep all glossy badge and button ink pure white. */
+html body #root .pc-app .odc-gloss-badge,
+html body #root .pc-app .odc-gloss-badge:is(:hover,:focus,:active),
+html body #root .pc-app .odc-gloss-button,
+html body #root .pc-app .odc-gloss-button:is(:hover,:focus,:active),
+html body #root .pc-app .odc-billing-add {
+  color:#fff!important;-webkit-text-fill-color:#fff!important;opacity:1!important;
+}
+html body #root .pc-app .odc-gloss-button svg,
+html body #root .pc-app .odc-billing-icon svg {color:#fff!important;stroke:#fff!important;}
+html body #root .pc-app button.odc-icon-only {
+  display:inline-flex;align-items:center;justify-content:center;
+  width:35px!important;min-width:35px!important;height:33px!important;
+  padding:0!important;gap:0!important;
+}
+html body #root .pc-app .odc-metric-column {min-width:190px;width:190px;}
+html body #root .pc-app .odc-metric-grid {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:4px 12px;align-content:start;white-space:nowrap;
+}
+html body #root .pc-app .odc-metric-grid > :last-child:nth-child(odd) {grid-column:1/-1;}
