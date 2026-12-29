@@ -18,6 +18,10 @@ export function DeveloperWorkspacePage() {
   const navigate = useNavigate();
   const createDialog = useRef<HTMLDialogElement>(null);
   const editDialog = useRef<HTMLDialogElement>(null);
+  const statusDialog = useRef<HTMLDialogElement>(null);
+  const [statusTargetId, setStatusTargetId] = useState('');
+  const [updatingStatus, setUpdatingStatus] = useState(false);
+  const [statusError, setStatusError] = useState('');
   const [savingEdit, setSavingEdit] = useState(false);
   const [editError, setEditError] = useState('');
   const [creating, setCreating] = useState(false);
@@ -82,11 +86,32 @@ export function DeveloperWorkspacePage() {
   function closeEdit() { if (!savingEdit) { editDialog.current?.close(); setEditId(''); setEditError(''); } }
   const selectedProfile = profiles.find((profile) => profile.id === editId);
 
-  async function toggleActive(profile: (typeof profiles)[number]) {
-    setMessage(profile.is_active ? 'Deactivating profile...' : 'Activating profile...');
-    try { await setTestProfileActive(profile.id, !profile.is_active); setMessage(profile.is_active ? 'Profile deactivated.' : 'Profile activated.'); await refetch(); }
-    catch (error) { setMessage(error instanceof Error ? error.message : 'Profile status update failed.'); }
+  function requestStatusChange(profile: (typeof profiles)[number]) {
+    setStatusTargetId(profile.id);
+    setStatusError('');
+    statusDialog.current?.showModal();
   }
+  function closeStatusDialog() {
+    if (updatingStatus) return;
+    statusDialog.current?.close();
+    setStatusTargetId('');
+    setStatusError('');
+  }
+  async function confirmStatusChange() {
+    if (updatingStatus) return;
+    const profile = profiles.find((item) => item.id === statusTargetId);
+    if (!profile) return;
+    setUpdatingStatus(true); setStatusError('');
+    try {
+      await setTestProfileActive(profile.id, !profile.is_active);
+      statusDialog.current?.close(); setStatusTargetId('');
+      setMessage(profile.is_active ? 'Profile deactivated.' : 'Profile activated.');
+      await refetch();
+    } catch (error) {
+      setStatusError(error instanceof Error ? error.message : 'Profile status update failed.');
+    } finally { setUpdatingStatus(false); }
+  }
+  const statusTarget = profiles.find((profile) => profile.id === statusTargetId);
 
   // Search and filter the entire dataset before paginating: hidden or older users
   // must remain discoverable, and the displayed total must not be a slice count.
@@ -155,6 +180,22 @@ export function DeveloperWorkspacePage() {
         </form>
       </dialog>
 
+
+      <dialog ref={statusDialog} className="w-[min(94vw,420px)] rounded-xl border border-slate-200 bg-white p-0 text-slate-800 shadow-2xl backdrop:bg-black/40" onCancel={(event) => { if (updatingStatus) event.preventDefault(); else closeStatusDialog(); }}>
+        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
+          <h2 className="text-base font-bold text-slate-900">Confirm User Status</h2>
+          <button type="button" aria-label="Close confirmation" onClick={closeStatusDialog} disabled={updatingStatus} className="rounded-md p-1 text-slate-600 hover:bg-slate-100"><X size={18} /></button>
+        </div>
+        {statusTarget && <div className="space-y-4 p-5">
+          <p className="text-sm text-slate-700">Are you sure you want to <strong>{statusTarget.is_active ? 'deactivate' : 'activate'}</strong> <strong>{statusTarget.full_name}</strong> ({statusTarget.login_id || statusTarget.id})?</p>
+          <p className="text-xs text-slate-500">This changes the user's active status. The user record will not be deleted.</p>
+          {statusError && <p role="alert" className="text-xs text-red-600">{statusError}</p>}
+          <div className="flex justify-end gap-2">
+            <button type="button" disabled={updatingStatus} onClick={closeStatusDialog} className="rounded-lg border border-slate-300 px-4 py-2 text-xs font-semibold text-slate-700">Cancel</button>
+            <button type="button" disabled={updatingStatus} onClick={() => void confirmStatusChange()} className={`rounded-lg px-4 py-2 text-xs font-semibold text-white ${statusTarget.is_active ? 'bg-red-700' : 'bg-teal-700'}`}>{updatingStatus ? 'Updating…' : statusTarget.is_active ? 'Confirm Deactivation' : 'Confirm Activation'}</button>
+          </div>
+        </div>}
+      </dialog>
       <dialog ref={editDialog} className="developer-profile-edit-dialog w-[min(94vw,490px)] max-h-[88vh] overflow-y-auto rounded-xl border border-slate-200 bg-white p-0 text-slate-800 shadow-2xl backdrop:bg-black/40" onCancel={(event) => { if (savingEdit) event.preventDefault(); else closeEdit(); }}>
         <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
           <h2 className="text-base font-bold text-slate-900">Edit User Profile</h2>
@@ -211,7 +252,7 @@ export function DeveloperWorkspacePage() {
                 <td className="px-2.5 py-1 text-slate-600">{profile.branch}</td>
                 <td className="px-2.5 py-1 text-slate-600">{profile.role}</td>
                 <td className="px-2.5 py-1 text-slate-600"><span className={`rounded-full px-2 py-0.5 font-bold ${profile.is_active ? 'bg-green-100 text-green-800' : 'bg-slate-100 text-slate-700'}`}>{profile.is_active ? 'Yes' : 'No'}</span></td>
-                <td className="px-2.5 py-1 text-right"><div className="flex justify-end gap-3"><button type="button" title={profile.is_active ? "Deactivate" : "Activate"} aria-label={profile.is_active ? "Deactivate" : "Activate"} className={`inline-flex h-8 w-8 items-center justify-center rounded-md focus-visible:ring-2 ${profile.is_active ? "!text-rose-600 hover:bg-rose-50 focus-visible:ring-rose-500" : "!text-emerald-700 hover:bg-emerald-50 focus-visible:ring-emerald-500"}`} onClick={(event) => { event.stopPropagation(); void toggleActive(profile); }}>{profile.is_active ? <UserRoundX aria-hidden="true" className="h-4 w-4" /> : <UserRoundCheck aria-hidden="true" className="h-4 w-4" />}</button></div></td>
+                <td className="px-2.5 py-1 text-right"><div className="flex justify-end gap-3"><button type="button" title="Change user status" aria-label={`Change status for ${profile.full_name}`} className={`inline-flex h-8 w-8 items-center justify-center rounded-md focus-visible:ring-2 ${profile.is_active ? "!text-rose-600 hover:bg-rose-50 focus-visible:ring-rose-500" : "!text-emerald-700 hover:bg-emerald-50 focus-visible:ring-emerald-500"}`} onClick={(event) => { event.stopPropagation(); requestStatusChange(profile); }}>{profile.is_active ? <UserRoundX aria-hidden="true" className="h-4 w-4" /> : <UserRoundCheck aria-hidden="true" className="h-4 w-4" />}</button></div></td>
               </tr>;
             })}</tbody>
           </table>
