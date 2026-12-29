@@ -1280,3 +1280,66 @@ html body #root .pc-app .pc-page-card[data-page-title="Pending Issue Orders"] .p
 html body #root .pc-app .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-records .pi-gloss-type[data-order-type="LUBES"] {
   --pi-gloss-top:#ffebac;--pi-gloss-mid:#f0ac24;--pi-gloss-bottom:#a96300;--pi-gloss-border:#c68a12;
 }
+
+/* Pending Issue: keep 15 orders per page, show ten rows in the desktop
+   viewport, and scroll the remaining five inside the table only.
+   All KPI states use the same fixed-height strip and table start position. */
+@media (min-width: 1000px) {
+  html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] [data-testid="unified-issue-kpis"].pending-issue-summary-cards {
+    flex:0 0 82px!important;
+    height:82px!important;
+    min-height:82px!important;
+    max-height:82px!important;
+    align-items:start!important;
+    align-content:start!important;
+  }
+  html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] [data-testid="unified-issue-kpis"] > button.pending-issue-summary-card {
+    box-sizing:border-box!important;
+    height:70px!important;
+    min-height:70px!important;
+    max-height:70px!important;
+    margin:0!important;
+    transform:none!important;
+  }
+  html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] [data-testid="unified-issue-table"] {
+    flex:1 1 auto!important;
+    min-height:0!important;
+    margin-top:0!important;
+    overflow:hidden!important;
+  }
+  html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] [data-testid="unified-issue-table"] > div:first-child {
+    flex:1 1 auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    overflow-x:auto!important;
+    overflow-y:auto!important;
+    scrollbar-gutter:stable;
+  }
+  html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] table.pending-issue-records tbody tr {
+    height:48px!important;
+    max-height:none!important;
+  }
+  html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] table.pending-issue-records tbody td {
+    padding-top:4px!important;
+    padding-bottom:4px!important;
+  }
+  html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] table.pending-issue-records thead th {
+    position:sticky;
+    top:0;
+    z-index:2;
+  }
+  html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] [data-pending-issue-pagination] {
+    flex:0 0 auto!important;
+    margin-top:0!important;
+    margin-bottom:0!important;
+  }
+}
+/* On taller desktop screens, constrain the body to ten 48px rows plus header.
+   On shorter screens, available height wins so the pagination stays reachable. */
+@media (min-width:1000px) and (min-height:900px) {
+  html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] [data-testid="unified-issue-table"] > div:first-child {
+    flex:0 1 auto!important;
+    height:516px!important;
+    max-height:516px!important;
+  }
+}
