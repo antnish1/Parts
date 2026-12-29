@@ -619,3 +619,13 @@
     flex-shrink:0!important;
   }
 }
+
+/* Keep the Credit Dispatch details visible behind Add Comment, regardless of global theme overrides. */
+@media screen {
+  html body #root .pc-app .cdd-comment-backdrop {
+    background-color:rgba(15,23,42,.35)!important;
+    background-image:none!important;
+    backdrop-filter:none!important;
+    -webkit-backdrop-filter:none!important;
+  }
+}
