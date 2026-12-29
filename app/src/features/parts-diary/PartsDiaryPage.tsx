@@ -16,42 +16,30 @@ type Tab = 'today'|'pending'|'ordered'|'history';
 const fmt = (value:number) => value.toLocaleString('en-IN',{maximumFractionDigits:2});
 const formatDate = (value:string|null|undefined) => value ? value.split('-').reverse().join('/') : 'No upload';
 function StockSummary({stock,loading=false}:{stock:DiaryStock|null|undefined;loading?:boolean}) {
- const [expanded,setExpanded]=useState(false);
+ const [expanded,setExpanded]=useState(true);
  if(loading) return <div className="animate-pulse rounded-xl bg-slate-100 p-5 text-xs text-slate-500">Retrieving current inventory reports…</div>;
  if(!stock) return <div className="rounded-xl border border-dashed border-slate-200 p-4 text-xs text-slate-500">Choose a valid part to see inventory across branches.</div>;
  return <div className="space-y-2">
-  <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
-   <div className="rounded-lg border border-blue-100 bg-[#eef5ff] px-2 py-2">
-    <div className="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wide text-[#24548b]"><Warehouse className="h-3.5 w-3.5"/> Jabalpur Available</div>
-    <div className="mt-1 text-xl font-black tabular-nums leading-tight text-[#163f73]">{stock.jabalpur ? fmt(stock.jabalpur.qty) : '—'}</div>
-    <p className="mt-1 text-[10px] font-semibold text-[#5d7495]">As of {formatDate(stock.jabalpur?.reportDate)} · Jabalpur Parts</p>
-   </div>
-   <div className="rounded-lg border border-emerald-100 bg-[#eefbf6] px-2 py-2">
-    <div className="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wide text-[#19795c]"><Layers3 className="h-3.5 w-3.5"/> All Branches Total</div>
-    <div className="mt-1 text-xl font-black tabular-nums leading-tight text-[#176a51]">{fmt(stock.totalQty)}</div>
-    <p className="mt-1 text-[10px] font-semibold text-[#4b836f]">Latest report for each of {stock.branchCount} branches</p>
-   </div>
-   <div className="rounded-lg border border-amber-100 bg-amber-50 px-2 py-2">
-    <p className="text-[10px] font-extrabold uppercase tracking-wide text-amber-800">Pending Approval Qty</p>
-    <p className="mt-0.5 text-lg font-black tabular-nums text-amber-900">{fmt(stock.pendingQty||0)}</p>
-   </div>
-   <div className="rounded-lg border border-violet-100 bg-violet-50 px-2 py-2">
-    <p className="text-[10px] font-extrabold uppercase tracking-wide text-violet-800">In-Transit Qty</p>
-    <p className="mt-0.5 text-lg font-black tabular-nums text-violet-900">{fmt(stock.transitQty||0)}</p>
-   </div>
+  <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+   {[
+    {label:'Available',value:stock.jabalpur?fmt(stock.jabalpur.qty):'—',color:'#1689d4',icon:<Warehouse className="h-4 w-4 shrink-0"/>},
+    {label:'Total',value:fmt(stock.totalQty),color:'#18a66c',icon:<Layers3 className="h-4 w-4 shrink-0"/>},
+    {label:'Pending Approval',value:fmt(stock.pendingQty||0),color:'#e9a10b',icon:<Info className="h-4 w-4 shrink-0"/>},
+    {label:'In-Transit',value:fmt(stock.transitQty||0),color:'#8b40d5',icon:<PackageSearch className="h-4 w-4 shrink-0"/>},
+   ].map(metric=><div key={metric.label} className="flex min-w-0 items-center justify-between gap-1 rounded-xl border bg-white px-2 py-2 shadow-sm" style={{borderColor:metric.color}}>
+    <div className="flex min-w-0 items-center gap-1" style={{color:metric.color}}>{metric.icon}<span className="text-[10px] font-extrabold leading-tight text-[#14283b]">{metric.label}</span></div>
+    <strong className="shrink-0 text-[14px] font-extrabold tabular-nums text-[#14283b]">{metric.value}</strong>
+   </div>)}
   </div>
-  <p className="text-[10px] text-slate-500">Pending = orders awaiting approval; transit uses existing Parts Connect dispatch and receipt rules. For Jabalpur, quantities include BHL, HL, Parts and Warranty.</p>
-  <button className="pd-quiet inline-flex items-center gap-1.5 text-xs font-bold" type="button" onClick={()=>setExpanded(x=>!x)}>
-    {expanded?'Hide':'View'} branch-wise stock <ChevronDown className={`h-3.5 w-3.5 transition-transform ${expanded?'rotate-180':''}`}/>
+  <button className="flex w-full items-center justify-between rounded-lg bg-[#d8eff7] px-3 py-2 text-xs font-extrabold text-[#075469]" type="button" onClick={()=>setExpanded(x=>!x)}>
+    BRANCH-WISE STOCK <ChevronDown className={`h-3.5 w-3.5 transition-transform ${expanded?'rotate-180':''}`}/>
   </button>
   {expanded && <div className="overflow-hidden rounded-xl border border-slate-200 text-xs">
     {stock.branches.map(row=><div key={row.branch} className="flex items-center justify-between gap-3 border-b border-slate-100 px-3 py-2 last:border-0">
-     <div className="min-w-0"><div className="truncate font-bold text-slate-700">{row.branch.replace(/_/g,' ')}</div><div className="text-[10px] text-slate-400">{formatDate(row.reportDate)}</div></div>
+     <div className="min-w-0 truncate font-bold text-slate-700">{row.branch.replace(/_/g,' ')}</div>
      <span className="font-black tabular-nums text-slate-800">{fmt(row.qty)}</span>
     </div>)}
   </div>}
-  {expanded && stock.pipelineBranches?.length>0 && <div className="rounded-xl bg-indigo-50 p-2 text-[11px] text-indigo-900">{stock.pipelineBranches.map(p=><p key={p.branch}>{p.branch.replace(/_/g,' ')} · Pending {fmt(p.pendingQty)} · Transit {fmt(p.transitQty)}</p>)}</div>}
-  <p className="text-[10px] leading-relaxed text-slate-500">DBMS uploaded stock, not live physical inventory. Totals use each reporting branch's latest upload{stock.datesDiffer?' (upload dates differ)':''}; unmapped branches are excluded.</p>
  </div>;
 }
 
@@ -280,10 +268,10 @@ export function PartsDiaryPage() {
     <footer className="pd-entry-footer"><button className="pd-outline pd-entry-cancel" type="button" disabled={add.isPending} onClick={()=>setShowAdd(false)}>Cancel</button><button className="pd-primary pd-entry-save" type="submit" disabled={!match||add.isPending}>{add.isPending?'Saving…':<><Check className="h-4 w-4"/> Save Shortage</>}</button></footer>
    </form>
   </div>}
-  {inspection&&<div className="pd-modal" onMouseDown={e=>{if(e.target===e.currentTarget)setInspection(null);}}><div className="pd-dialog max-w-lg">
-    <div className="flex items-center justify-between gap-3 border-b border-slate-100 px-4 py-3">
-      <div><p className="text-[10px] font-bold uppercase tracking-wide text-slate-400">Part availability & order pipeline</p><h2 className="text-lg font-black text-[#173b72]">{inspection.part_no}</h2><p className="text-xs text-slate-500">{inspection.description}</p></div>
-      <button type="button" className="pd-quiet rounded-lg p-2" onClick={()=>setInspection(null)} aria-label="Close"><X className="h-5 w-5"/></button>
+  {inspection&&<div className="pd-modal" onMouseDown={e=>{if(e.target===e.currentTarget)setInspection(null);}}><div className="pd-dialog w-[min(94vw,720px)] max-w-none overflow-hidden rounded-2xl bg-white">
+    <div className="flex items-center justify-between gap-3 bg-gradient-to-r from-[#087d84] to-[#00515c] px-4 py-3">
+      <div className="min-w-0"><p className="text-xs font-extrabold uppercase tracking-wide text-white">Part Availability & Order Pipeline</p><p className="mt-1 truncate text-sm font-bold text-white">{inspection.part_no} · {inspection.description}</p></div>
+      <button type="button" className="rounded-lg p-2 text-white hover:bg-white/15" onClick={()=>setInspection(null)} aria-label="Close"><X className="h-5 w-5"/></button>
     </div>
     <div className="px-4 py-3">{inspectQuery.isError?<p className="text-xs text-rose-600">Unable to retrieve stock details.</p>:<StockSummary stock={inspectQuery.data?.stock} loading={inspectQuery.isFetching}/>}</div>
    </div></div>}
