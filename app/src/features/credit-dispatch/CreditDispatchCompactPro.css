@@ -1120,3 +1120,65 @@ html body #root .pc-app[data-theme="light-pro"] .cd-pro[data-cd-theme="tracker"]
   color:#1f2937!important;
   -webkit-text-fill-color:#1f2937!important;
 }
+
+
+/* Add Received Payment only: wider compact form and 3D glossy controls. */
+html body #root .pc-app .cd-received-payment-modal {
+  width:min(750px,calc(100vw - 24px))!important;
+  max-width:750px!important;
+}
+.cd-received-payment-header {min-width:0;}
+.cd-received-payment-header .cd-received-payment-badge {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  max-width:100%;
+  border-radius:999px;
+  border:1px solid transparent;
+  padding:5px 12px;
+  font-size:11px;
+  line-height:1.25;
+  font-weight:800;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  text-shadow:0 1px 1px #0005;
+  box-shadow:inset 0 2px 1px #ffffff8c,inset 0 -2px 2px #0004,0 2px 5px #0003;
+}
+.cd-received-payment-badge--branch {
+  background:linear-gradient(180deg,#b69bdf 0%,#825bc3 38%,#603a9d 100%)!important;
+  border-color:#57318f!important;
+}
+.cd-received-payment-badge--balance {
+  margin-left:auto;
+  background:linear-gradient(180deg,#72dedc 0%,#0eafb1 38%,#007b84 100%)!important;
+  border-color:#006c75!important;
+}
+html body #root .pc-app .cd-received-payment-actions {justify-content:flex-end!important;}
+html body #root .pc-app .cd-received-payment-actions button {
+  min-width:120px;
+  border-radius:10px!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  text-shadow:0 1px 1px #0005!important;
+  box-shadow:inset 0 2px 1px #ffffffa0,inset 0 -2px 2px #0005,0 3px 6px #0003!important;
+  opacity:1;
+}
+html body #root .pc-app .cd-received-payment-actions .cd-received-payment-cancel,
+html body #root .pc-app .cd-received-payment-actions .cd-received-payment-cancel:is(:hover,:focus-visible,:active) {
+  background:linear-gradient(180deg,#f88a90 0%,#d63849 44%,#b31d30 100%)!important;
+  border:1px solid #a81d2d!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+html body #root .pc-app .cd-received-payment-actions .cd-received-payment-save,
+html body #root .pc-app .cd-received-payment-actions .cd-received-payment-save:is(:hover,:focus-visible,:active) {
+  background:linear-gradient(180deg,#7de7ee 0%,#14bad0 43%,#008ca7 100%)!important;
+  border:1px solid #007b97!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+html body #root .pc-app .cd-received-payment-actions button:disabled {opacity:.55!important;}
+@media(max-width:639px) {
+  .cd-received-payment-badge--balance {margin-left:0;}
+  .cd-received-payment-fields {grid-template-columns:minmax(0,1fr)!important;}
+}
