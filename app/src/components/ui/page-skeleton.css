@@ -11,3 +11,14 @@
 .pc-app[data-theme="dark-pro"] .pc-route-recovery-notice { background:#111925!important; color:#e5edf6!important; border-color:#354454!important; }
 .pc-app[data-theme="dark-pro"] .pc-page-skeleton { background:#111925!important; border-color:#293746!important; }
 .pc-app[data-theme="dark-pro"] .pc-skeleton-block { background-image:linear-gradient(100deg,#1c2937 8%,#354454 38%,#1c2937 68%); }
+
+
+/* Shared skeleton states for embedded panels, popups and page routes. */
+.pc-skeleton-embedded {min-height:0!important;box-shadow:none!important;}
+.pc-skeleton-modal {width:min(92vw,560px);max-height:85vh;overflow:auto;}
+.pc-skeleton-modal .pc-page-skeleton {min-height:0;}
+.pc-skeleton-inline {display:flex;align-items:center;gap:10px;min-height:44px;}
+.pc-skeleton-inline .pc-skeleton-block {flex:1;height:14px;}
+.pc-skeleton-kpi-row {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;}
+.pc-skeleton-kpi-row .pc-skeleton-block {height:62px;}
+@media(max-width:640px){.pc-skeleton-kpi-row{grid-template-columns:repeat(2,minmax(0,1fr));}}
