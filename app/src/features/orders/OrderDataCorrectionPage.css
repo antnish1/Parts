@@ -127,3 +127,16 @@ html body #root .pc-app .odc-metric-grid {
   gap:4px 12px;align-content:start;white-space:nowrap;
 }
 html body #root .pc-app .odc-metric-grid > :last-child:nth-child(odd) {grid-column:1/-1;}
+
+/* Add Missing Item: theme-wide button overrides also set -webkit-text-fill-color,
+   which ordinary Tailwind text-white does not reset. Scope to these three actions. */
+html body #root .pc-app button.odc-missing-item-action,
+html body #root .pc-app button.odc-missing-item-action:is(:hover,:focus,:focus-visible,:active,:disabled),
+html body #root .pc-app button.odc-missing-item-action *,
+html body #root .pc-app button.odc-missing-item-action:is(:hover,:focus,:focus-visible,:active,:disabled) * {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html body #root .pc-app button.odc-missing-item-action svg {
+  stroke: #ffffff !important;
+}
