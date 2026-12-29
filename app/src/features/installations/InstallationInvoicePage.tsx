@@ -516,15 +516,15 @@ export function InstallationInvoicePage() {
         <label className="text-xs font-semibold text-[#d1d5db]">DBMS No.
           <input value={dbmsNo} onChange={(e) => setDbmsNo(e.target.value.toUpperCase())} className="mt-1 h-10 w-full rounded-md border border-[#52525b] bg-[#181818] px-3 text-sm text-white uppercase" />
         </label>
-        <div className="text-xs font-semibold text-[#374151] dark:text-[#d1d5db]">
+        <div className="col-span-full min-w-0 text-xs font-semibold text-[#d1d5db]">
           <span className="block">JCB Invoice *</span>
-          <label className="relative mt-1 block cursor-pointer">
+          <label className="relative mt-1 block w-full cursor-pointer">
             <input
               type="text"
               readOnly
               value={file?.name ?? ''}
               aria-label="Selected JCB invoice file"
-              className="h-10 w-full cursor-pointer rounded-md border border-[#52525b] bg-[#181818] px-3 pr-9 text-sm font-normal text-white"
+              className="h-10 w-full cursor-pointer rounded-lg border border-[#52525b] bg-[#181818] px-3 pr-9 text-sm font-normal text-white"
             />
             <Upload className="pointer-events-none absolute right-3 top-3 h-4 w-4 text-[#0f5fa8]" />
             <input
