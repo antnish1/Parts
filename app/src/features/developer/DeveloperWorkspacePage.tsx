@@ -17,6 +17,9 @@ const inputClass = 'min-w-0 w-full rounded-lg border border-slate-200 bg-white p
 export function DeveloperWorkspacePage() {
   const navigate = useNavigate();
   const createDialog = useRef<HTMLDialogElement>(null);
+  const editDialog = useRef<HTMLDialogElement>(null);
+  const [savingEdit, setSavingEdit] = useState(false);
+  const [editError, setEditError] = useState('');
   const [creating, setCreating] = useState(false);
   const [createMessage, setCreateMessage] = useState('');
   function closeCreate() { if (!creating) { createDialog.current?.close(); setPassword(''); setCreateMessage(''); } }
@@ -62,17 +65,22 @@ export function DeveloperWorkspacePage() {
   }
 
   function startEdit(profile: (typeof profiles)[number]) {
-    setEditId(profile.id); setEditName(profile.full_name); setEditBranch(profile.branch); setEditRole(profile.role); setEditLoginId(profile.login_id ?? ''); setMessage(`Editing ${profile.full_name}`);
+    setEditId(profile.id); setEditName(profile.full_name); setEditBranch(profile.branch); setEditRole(profile.role); setEditLoginId(profile.login_id ?? ''); setEditError(''); editDialog.current?.showModal();
   }
 
   async function saveEdit(profile: (typeof profiles)[number]) {
-    if (!editBranch) return setMessage('Please select a branch or All Branches.');
-    setMessage('Saving profile...');
+    if (savingEdit) return;
+    if (!editBranch) return setEditError('Please select a branch or All Branches.');
+    setSavingEdit(true); setEditError('');
     try {
       await updateTestProfile(profile.id, { fullName: editName, branch: editBranch, role: editRole, loginId: editLoginId, isActive: profile.is_active });
-      setEditId(''); setMessage('Profile updated.'); await refetch();
-    } catch (error) { setMessage(error instanceof Error ? error.message : 'Profile update failed.'); }
+      editDialog.current?.close(); setEditId(''); setMessage('Profile updated.'); await refetch();
+    } catch (error) { setEditError(error instanceof Error ? error.message : 'Profile update failed.'); }
+    finally { setSavingEdit(false); }
   }
+
+  function closeEdit() { if (!savingEdit) { editDialog.current?.close(); setEditId(''); setEditError(''); } }
+  const selectedProfile = profiles.find((profile) => profile.id === editId);
 
   async function toggleActive(profile: (typeof profiles)[number]) {
     setMessage(profile.is_active ? 'Deactivating profile...' : 'Activating profile...');
@@ -146,6 +154,24 @@ export function DeveloperWorkspacePage() {
           </div>
         </form>
       </dialog>
+
+      <dialog ref={editDialog} className="developer-profile-edit-dialog w-[min(94vw,490px)] max-h-[88vh] overflow-y-auto rounded-xl border border-slate-200 bg-white p-0 text-slate-800 shadow-2xl backdrop:bg-black/40" onCancel={(event) => { if (savingEdit) event.preventDefault(); else closeEdit(); }}>
+        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
+          <h2 className="text-base font-bold text-slate-900">Edit User Profile</h2>
+          <button type="button" onClick={closeEdit} disabled={savingEdit} aria-label="Close edit profile" className="rounded-md p-1 text-slate-600 hover:bg-slate-100"><X size={18} /></button>
+        </div>
+        {selectedProfile && <form className="grid gap-4 p-5" onSubmit={(event) => { event.preventDefault(); void saveEdit(selectedProfile); }}>
+          <label className="grid gap-1 text-xs font-semibold text-slate-700">User ID<input className={inputClass} value={editLoginId} onChange={(event) => setEditLoginId(event.target.value.toUpperCase())} disabled={savingEdit} /></label>
+          <label className="grid gap-1 text-xs font-semibold text-slate-700">Name<input className={inputClass} value={editName} onChange={(event) => setEditName(event.target.value)} disabled={savingEdit} required /></label>
+          <label className="grid gap-1 text-xs font-semibold text-slate-700">Role<select className={inputClass} value={editRole} onChange={(event) => setEditRole(event.target.value)} disabled={savingEdit}>{roles.map((item) => <option key={item} value={item}>{item}</option>)}</select></label>
+          <label className="grid gap-1 text-xs font-semibold text-slate-700">Branch<select className={inputClass} value={editBranch} onChange={(event) => setEditBranch(event.target.value)} disabled={savingEdit} required><option value="">Select Branch</option>{editRole === 'director' ? <option value="ALL_BRANCHES">All Branches</option> : null}{branchOptions}</select></label>
+          {editError && <p role="alert" className="text-xs text-red-600">{editError}</p>}
+          <div className="flex justify-end gap-2 border-t border-slate-100 pt-3">
+            <button type="button" onClick={closeEdit} disabled={savingEdit} className="rounded-lg border border-slate-300 px-4 py-2 text-xs font-semibold text-slate-700">Cancel</button>
+            <button type="submit" disabled={savingEdit} className="rounded-lg bg-teal-700 px-4 py-2 text-xs font-semibold text-white">{savingEdit ? 'Saving…' : 'Save Changes'}</button>
+          </div>
+        </form>}
+      </dialog>
       {message ? <p role="status" className="mb-2 text-xs text-slate-700">{message}</p> : null}
       <div role="group" aria-label="Developer workspace view" className="developer-view-tabs mt-2 flex flex-wrap gap-1 rounded-lg border border-slate-200 bg-white p-1">
         <button type="button" aria-pressed={!showComments} style={{ color: !showComments ? "#ffffff" : "#334155" }} onClick={() => setShowComments(false)} className={`inline-flex items-center gap-2 rounded-md px-3 py-2 text-xs font-semibold ${!showComments ? "bg-[#123a68] !text-white" : "!text-slate-700 hover:bg-slate-100"}`}><Users className="h-4 w-4" style={{ color: !showComments ? "#ffffff" : "#334155" }} /> <span style={{ color: !showComments ? "#ffffff" : "#334155" }}>All User Profiles</span></button>
@@ -179,14 +205,13 @@ export function DeveloperWorkspacePage() {
           <table className="w-full min-w-[960px] border-collapse text-left text-[11px]">
             <thead className="bg-[#eaf2fa] text-[10px] uppercase tracking-[0.08em] text-[#173c70]"><tr><th className="px-2.5 py-2">User ID</th><th className="px-2.5 py-2">Name</th><th className="px-2.5 py-2">Branch</th><th className="px-2.5 py-2">Role</th><th className="px-2.5 py-2">Active</th><th className="px-2.5 py-2 text-right">Action</th></tr></thead>
             <tbody className="divide-y divide-slate-100">{visibleProfiles.map((profile) => {
-              const editing = editId === profile.id;
-              return <tr key={profile.id} className={`developer-profile-row ${editing ? "developer-profile-row-editing" : ""}`} role={editing ? undefined : "button"} tabIndex={editing ? undefined : 0} aria-label={editing ? undefined : `Edit user ${profile.login_id || profile.full_name}`} onClick={(event) => { if (!editing && !(event.target as HTMLElement).closest("button,input,select,a")) startEdit(profile); }} onKeyDown={(event) => { if (!editing && (event.key === "Enter" || event.key === " ") && !(event.target as HTMLElement).closest("button,input,select,a")) { event.preventDefault(); startEdit(profile); } }}>
-                <td className="px-2.5 py-1 font-semibold text-slate-800">{editing ? <input className="w-full rounded-md border border-[#263244] bg-[#111827] px-2 py-1 text-xs text-white" value={editLoginId} onChange={(event) => setEditLoginId(event.target.value.toUpperCase())} /> : profile.login_id || '-'}</td>
-                <td className="px-2.5 py-1 font-semibold text-slate-800">{editing ? <input className="w-full rounded-md border border-[#263244] bg-[#111827] px-2 py-1 text-xs text-white" value={editName} onChange={(event) => setEditName(event.target.value)} /> : profile.full_name}</td>
-                <td className="px-2.5 py-1 text-slate-600">{editing ? <select className="w-full rounded-md border border-[#263244] bg-[#111827] px-2 py-1 text-xs text-white" value={editBranch} onChange={(event) => setEditBranch(event.target.value)}><option value="">Select Branch</option>{editRole === "director" ? <option value="ALL_BRANCHES">All Branches</option> : null}{branchOptions}</select> : profile.branch}</td>
-                <td className="px-2.5 py-1 text-slate-600">{editing ? <select className="w-full rounded-md border border-[#263244] bg-[#111827] px-2 py-1 text-xs text-white" value={editRole} onChange={(event) => setEditRole(event.target.value)}>{roles.map((item) => <option key={item} value={item}>{item}</option>)}</select> : profile.role}</td>
+              return <tr key={profile.id} className="developer-profile-row" role="button" tabIndex={0} aria-label={`Edit user ${profile.login_id || profile.full_name}`} onClick={(event) => { if (!(event.target as HTMLElement).closest("button,input,select,a")) startEdit(profile); }} onKeyDown={(event) => { if ((event.key === "Enter" || event.key === " ") && !(event.target as HTMLElement).closest("button,input,select,a")) { event.preventDefault(); startEdit(profile); } }}>
+                <td className="px-2.5 py-1 font-semibold text-slate-800">{profile.login_id || '-'}</td>
+                <td className="px-2.5 py-1 font-semibold text-slate-800">{profile.full_name}</td>
+                <td className="px-2.5 py-1 text-slate-600">{profile.branch}</td>
+                <td className="px-2.5 py-1 text-slate-600">{profile.role}</td>
                 <td className="px-2.5 py-1 text-slate-600"><span className={`rounded-full px-2 py-0.5 font-bold ${profile.is_active ? 'bg-green-100 text-green-800' : 'bg-slate-100 text-slate-700'}`}>{profile.is_active ? 'Yes' : 'No'}</span></td>
-                <td className="px-2.5 py-1 text-right"><div className="flex justify-end gap-3">{editing ? <button type="button" className="font-semibold text-blue-700 hover:underline" onClick={(event) => { event.stopPropagation(); void saveEdit(profile); }}>Save</button> : null}{editing ? <button className="font-semibold text-slate-500 hover:underline" onClick={(event) => { event.stopPropagation(); setEditId(''); }}>Cancel</button> : <button type="button" title={profile.is_active ? "Deactivate" : "Activate"} aria-label={profile.is_active ? "Deactivate" : "Activate"} className={`inline-flex h-8 w-8 items-center justify-center rounded-md focus-visible:ring-2 ${profile.is_active ? "!text-rose-600 hover:bg-rose-50 focus-visible:ring-rose-500" : "!text-emerald-700 hover:bg-emerald-50 focus-visible:ring-emerald-500"}`} onClick={(event) => { event.stopPropagation(); void toggleActive(profile); }}>{profile.is_active ? <UserRoundX aria-hidden="true" className="h-4 w-4" /> : <UserRoundCheck aria-hidden="true" className="h-4 w-4" />}</button>}</div></td>
+                <td className="px-2.5 py-1 text-right"><div className="flex justify-end gap-3"><button type="button" title={profile.is_active ? "Deactivate" : "Activate"} aria-label={profile.is_active ? "Deactivate" : "Activate"} className={`inline-flex h-8 w-8 items-center justify-center rounded-md focus-visible:ring-2 ${profile.is_active ? "!text-rose-600 hover:bg-rose-50 focus-visible:ring-rose-500" : "!text-emerald-700 hover:bg-emerald-50 focus-visible:ring-emerald-500"}`} onClick={(event) => { event.stopPropagation(); void toggleActive(profile); }}>{profile.is_active ? <UserRoundX aria-hidden="true" className="h-4 w-4" /> : <UserRoundCheck aria-hidden="true" className="h-4 w-4" />}</button></div></td>
               </tr>;
             })}</tbody>
           </table>
