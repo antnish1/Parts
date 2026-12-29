@@ -1228,3 +1228,19 @@ html body #root .pc-app .cd-credit-modal .cd-credit-review .cd-credit-action--ap
   html body #root .pc-app .cd-credit-review-header-line h2 {font-size:14px!important;}
   html body #root .pc-app .cd-credit-review-header-balance {margin-left:auto;}
 }
+
+/* Keep Review Credit Approval actions compact and grouped at bottom-right. */
+.cd-credit-modal .cd-credit-review .cd-credit-review-actions {
+  display: flex !important;
+  flex-wrap: wrap;
+  justify-content: flex-end !important;
+  align-items: center;
+  gap: 8px;
+}
+.cd-credit-modal .cd-credit-review .cd-credit-review-actions > .cd-credit-action {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  min-width: 100px;
+  padding-inline: 16px !important;
+  white-space: nowrap;
+}
