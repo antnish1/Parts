@@ -402,3 +402,37 @@ html body #root .pc-app .tada-dossier .tada-gloss-developer {background-color:#e
 html body #root .pc-app .tada-dossier .tada-gloss-pending {background-color:#ed9b0d!important;border-color:#c77a06!important}
 html body #root .pc-app .tada-dossier .tada-gloss-received {background-color:#059669!important;border-color:#047857!important}
 html body #root .pc-app .tada-dossier .tada-gloss-to-hq {background-color:#1768d2!important;border-color:#1252a9!important}
+
+
+/* Dispatch header metrics: pure-white labels in both themes and every state. */
+html body #root .pc-app .tada-dossier .tada-detail-header .tada-detail-summary .tada-water-badge,
+html body #root .pc-app .tada-dossier .tada-detail-header .tada-detail-summary .tada-water-badge:hover,
+html body #root .pc-app .tada-dossier .tada-detail-header .tada-detail-summary .tada-water-badge:focus,
+html body #root .pc-app .tada-dossier .tada-detail-header .tada-detail-summary .tada-water-badge:active {
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+
+/* HQ/Accounts receipt selection table: aligned compact columns and rows. */
+.tada-dossier .tada-receipt-section .tada-receipt-table {
+  table-layout:fixed;
+  min-width:690px;
+}
+.tada-dossier .tada-receipt-section .tada-receipt-table th,
+.tada-dossier .tada-receipt-section .tada-receipt-table td {
+  box-sizing:border-box;
+  padding:6px 9px;
+  vertical-align:middle;
+}
+.tada-dossier .tada-receipt-section .tada-receipt-table th:nth-child(1),
+.tada-dossier .tada-receipt-section .tada-receipt-table td:nth-child(1) {width:4%;text-align:center;}
+.tada-dossier .tada-receipt-section .tada-receipt-table th:nth-child(2),
+.tada-dossier .tada-receipt-section .tada-receipt-table td:nth-child(2) {width:10%;text-align:left;}
+.tada-dossier .tada-receipt-section .tada-receipt-table th:nth-child(3),
+.tada-dossier .tada-receipt-section .tada-receipt-table td:nth-child(3) {width:19%;text-align:left;}
+.tada-dossier .tada-receipt-section .tada-receipt-table th:nth-child(4),
+.tada-dossier .tada-receipt-section .tada-receipt-table td:nth-child(4) {width:15%;text-align:left;}
+.tada-dossier .tada-receipt-section .tada-receipt-table th:nth-child(5),
+.tada-dossier .tada-receipt-section .tada-receipt-table td:nth-child(5) {width:37%;text-align:left;}
+.tada-dossier .tada-receipt-section .tada-receipt-table th:nth-child(6),
+.tada-dossier .tada-receipt-section .tada-receipt-table td:nth-child(6) {width:15%;text-align:center;}
