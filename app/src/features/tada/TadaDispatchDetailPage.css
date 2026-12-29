@@ -493,3 +493,64 @@ html body #root .pc-app .tada-dossier .tada-dossier-main .tada-gloss-developer:h
   -webkit-text-fill-color:#dc2626!important;
   text-shadow:none!important;
 }
+
+
+/* Receipt bulk actions: compact version of the supplied glossy water-button reference. */
+.tada-receipt-heading-actions .tada-receipt-bulk-action {
+  position:relative;
+  isolation:isolate;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  min-height:30px;
+  padding:5px 11px;
+  border:1px solid transparent;
+  border-radius:999px;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  font-size:11px;
+  font-weight:700;
+  line-height:1.1;
+  text-decoration:none!important;
+  text-shadow:0 1px 1px rgba(0,0,0,.35);
+  box-shadow:inset 0 2px 2px rgba(255,255,255,.7),inset 0 -3px 3px rgba(0,0,0,.2),0 3px 6px rgba(0,0,0,.19);
+  overflow:hidden;
+  transition:transform .15s ease,filter .15s ease,box-shadow .15s ease;
+}
+.tada-receipt-heading-actions .tada-receipt-bulk-action::before {
+  content:"";
+  position:absolute;
+  top:2px;left:8px;right:8px;height:43%;
+  border-radius:999px 999px 65% 65%;
+  background:linear-gradient(180deg,rgba(255,255,255,.65),rgba(255,255,255,0));
+  pointer-events:none;
+}
+.tada-receipt-heading-actions .tada-receipt-bulk-action svg {
+  position:relative;z-index:1;flex-shrink:0;
+  color:#fff!important;stroke:#fff!important;
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.22));
+}
+.tada-receipt-heading-actions .tada-receipt-bulk-received {
+  border-color:#087fba;
+  background:linear-gradient(110deg,#1777d1 0%,#148fdb 42%,#1bc9c7 100%);
+}
+.tada-receipt-heading-actions .tada-receipt-bulk-clear {
+  border-color:#d04a49;
+  background:linear-gradient(110deg,#e83c58 0%,#f05254 45%,#f69b48 100%);
+}
+.tada-receipt-heading-actions .tada-receipt-bulk-action:hover {
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  text-decoration:none!important;filter:brightness(1.06);
+  transform:translateY(-1px);
+}
+.tada-receipt-heading-actions .tada-receipt-bulk-action:active {
+  transform:translateY(1px);
+  box-shadow:inset 0 2px 4px rgba(0,0,0,.22),0 1px 2px rgba(0,0,0,.12);
+}
+.tada-receipt-heading-actions .tada-receipt-bulk-action:focus-visible {
+  outline:2px solid #0e7490;outline-offset:2px;
+}
+@media(prefers-reduced-motion:reduce) {
+  .tada-receipt-heading-actions .tada-receipt-bulk-action {transition:none}
+}
