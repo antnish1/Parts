@@ -1195,3 +1195,88 @@ html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue
     min-height: 26px !important;
   }
 }
+
+
+/* 2026-12-29: Native legend interrupts the top border instead of crossing its text.
+   Keep the existing 70px cards, colors, and selected outline. */
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-kpi-fieldset {
+  min-inline-size:0!important;
+  padding-block-start:2px!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-kpi-fieldset > legend.pending-issue-kpi-border-label {
+  display:table!important;
+  float:none!important;
+  position:relative!important;
+  width:max-content!important;
+  max-width:calc(100% - 12px)!important;
+  margin-inline:auto!important;
+  padding-inline:7px!important;
+  background:#fff!important;
+  background-image:none!important;
+  line-height:1.2!important;
+  text-decoration:none!important;
+  transform:none!important;
+  z-index:1!important;
+}
+
+/* Fill the page, not a fixed-height inner scroller. When fewer than 15 rows
+   exist, the unused table-body area stays above the pinned pagination. */
+html body #root .pc-app .pc-content:has(.pc-page-card[data-page-title="Pending Issue Orders"]) {
+  display:flex!important;
+  flex-direction:column!important;
+  min-height:0!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] {
+  flex:1 1 auto!important;
+  display:flex!important;
+  flex-direction:column!important;
+  min-height:0!important;
+  padding-bottom:0!important;
+  margin-bottom:0!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] > .pc-page-body,
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-unified-container {
+  display:flex!important;
+  flex-direction:column!important;
+  flex:1 1 auto!important;
+  min-height:0!important;
+  padding-bottom:0!important;
+  margin-bottom:0!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] [data-testid="unified-issue-table"] {
+  display:flex!important;
+  flex-direction:column!important;
+  flex:1 1 auto!important;
+  min-height:0!important;
+  margin-bottom:0!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] [data-testid="unified-issue-table"] > div:first-child {
+  flex:1 1 auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow-x:auto!important;
+  overflow-y:auto!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] [data-pending-issue-pagination] {
+  flex:0 0 auto!important;
+  margin-top:auto!important;
+  margin-bottom:0!important;
+}
+
+/* Per-type saturated water-gloss colors, scoped to Pending Issue table only. */
+html body #root .pc-app .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-records .pi-gloss-type {
+  --pi-gloss-top:#ffd3df;--pi-gloss-mid:#e73c69;--pi-gloss-bottom:#a90d40;--pi-gloss-border:#b91d4b;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+html body #root .pc-app .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-records .pi-gloss-type[data-order-type="SOP"] {
+  --pi-gloss-top:#bceaff;--pi-gloss-mid:#219be0;--pi-gloss-bottom:#0759a7;--pi-gloss-border:#1478b9;
+}
+html body #root .pc-app .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-records .pi-gloss-type:is([data-order-type="SPL"],[data-order-type="ZSPL"]) {
+  --pi-gloss-top:#b8f9d2;--pi-gloss-mid:#18bc6b;--pi-gloss-bottom:#08763c;--pi-gloss-border:#128b4d;
+}
+html body #root .pc-app .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-records .pi-gloss-type[data-order-type="ZMAC"] {
+  --pi-gloss-top:#e7b5ff;--pi-gloss-mid:#a34dd8;--pi-gloss-bottom:#6813a2;--pi-gloss-border:#7924ac;
+}
+html body #root .pc-app .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-records .pi-gloss-type[data-order-type="LUBES"] {
+  --pi-gloss-top:#ffebac;--pi-gloss-mid:#f0ac24;--pi-gloss-bottom:#a96300;--pi-gloss-border:#c68a12;
+}

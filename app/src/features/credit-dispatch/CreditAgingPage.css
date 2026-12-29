@@ -179,3 +179,103 @@
 @media (max-width:1279px) {
   .aging-report-page {padding-bottom:0!important}
 }
+
+
+/* Aging report reference styling: compact double-ring amounts and water-gloss actions. */
+.aging-report-page .aging-summary-strip {
+  min-height: 126px;
+  background: #f8f9fc;
+}
+.aging-report-page .aging-summary-item {
+  padding: 13px 10px;
+  gap: 12px;
+  color: #46505e;
+  font-size: 15px;
+}
+.aging-report-page .aging-summary-item strong {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 52px;
+  padding: 8px 23px;
+  border-radius: 999px;
+  border: 2px solid currentColor;
+  outline: 1px solid currentColor;
+  outline-offset: 3px;
+  background: linear-gradient(180deg,rgba(255,255,255,.98),rgba(241,248,252,.9));
+  box-shadow: inset 0 2px 3px rgba(255,255,255,.95), 0 2px 7px rgba(31,52,75,.15);
+  font-size: clamp(15px,1.5vw,23px);
+  font-weight: 800;
+  white-space: nowrap;
+}
+.aging-report-page .aging-summary-item:nth-child(1) strong { color:#1686a5!important; }
+.aging-report-page .aging-summary-item:nth-child(2) strong { color:#c52c38!important; background:linear-gradient(180deg,#fff,#fff3f3); }
+.aging-report-page .aging-summary-item:nth-child(3) strong { color:#c77c19!important; background:linear-gradient(180deg,#fff,#fff7ec); }
+.pc-app:not([data-theme="dark-pro"]) .aging-report-page .aging-summary-strip { background:#f8f9fc!important; }
+.pc-app:not([data-theme="dark-pro"]) .aging-report-page .aging-summary-item strong { color:inherit; }
+.pc-app:not([data-theme="dark-pro"]) .aging-report-page .aging-summary-item:nth-child(1) strong {color:#1686a5!important}
+.pc-app:not([data-theme="dark-pro"]) .aging-report-page .aging-summary-item:nth-child(2) strong {color:#c52c38!important}
+.pc-app:not([data-theme="dark-pro"]) .aging-report-page .aging-summary-item:nth-child(3) strong {color:#c77c19!important}
+.aging-report-page .aging-outstanding-pill {
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  min-height:24px;
+  padding:2px 8px;
+  border:1.5px solid #83b4c5;
+  outline:1px solid #b6d4df;
+  outline-offset:2px;
+  border-radius:999px;
+  background:linear-gradient(180deg,#fff,#eaf8fc);
+  color:#365f72!important;
+  box-shadow:inset 0 1px 2px #fff,0 2px 3px rgba(33,91,115,.12);
+  font-size:11px;
+  font-weight:600;
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+.aging-report-page .aging-risk-gloss,
+.aging-report-page .aging-ledger-gloss {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:27px;
+  padding:4px 12px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,.52)!important;
+  color:#fff!important;
+  font-size:11px;
+  font-weight:700;
+  line-height:1.2;
+  text-shadow:0 1px 1px rgba(0,0,0,.35);
+  box-shadow:inset 0 3px 3px rgba(255,255,255,.56),inset 0 -3px 3px rgba(0,0,0,.14),0 3px 6px rgba(25,50,88,.19);
+  white-space:nowrap;
+}
+.aging-report-page .aging-risk-gloss {
+  background:linear-gradient(180deg,#fa9da8 0%,#ee3045 44%,#b80926 100%);
+}
+.aging-report-page .aging-risk-gloss:not(:is([class*="red"],[class*="rose"])) {
+  background:linear-gradient(180deg,#a4c6e6,#4387b8 48%,#22577c);
+}
+.aging-report-page .aging-ledger-gloss {
+  background:linear-gradient(180deg,#9bc6ff 0%,#347dea 44%,#1251b8 100%)!important;
+  transition:filter .15s ease,transform .15s ease;
+  text-decoration:none;
+}
+.aging-report-page .aging-ledger-gloss:hover {filter:brightness(1.09);transform:translateY(-1px)}
+.pc-app:not([data-theme="dark-pro"]) .aging-report-page .aging-ledger-gloss,
+.pc-app:not([data-theme="dark-pro"]) .aging-report-page .aging-ledger-gloss:hover {
+  background:linear-gradient(180deg,#9bc6ff 0%,#347dea 44%,#1251b8 100%)!important;
+  border-color:rgba(255,255,255,.52)!important;
+  color:#fff!important;
+}
+@media(max-width:780px) {
+  .aging-report-page .aging-summary-strip {min-height:104px}
+  .aging-report-page .aging-summary-item {font-size:12px;gap:9px}
+  .aging-report-page .aging-summary-item strong {min-height:38px;padding:6px 10px;outline-offset:2px}
+}
+@media(max-width:480px) {
+  .aging-report-page .aging-summary-strip {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .aging-report-page .aging-summary-item {border-bottom:0;padding:12px 4px}
+  .aging-report-page .aging-summary-item strong {font-size:clamp(10px,3vw,14px);padding:5px 4px;min-height:32px}
+}
