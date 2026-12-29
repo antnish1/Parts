@@ -115,7 +115,7 @@ export function AdminPage() {
   );
 
   return (
-    <PageCard eyebrow="Admin" title="Approved Orders" description="Approved orders ready for admin processing." headerLeadingAction={<input aria-label="Search approved orders" className="approved-orders-search" placeholder="Search order, branch, customer, machine" value={search} onChange={(event) => updateSearch(event.target.value)} />}>
+    <PageCard eyebrow="" title="Approved Orders" description="Approved orders ready for admin processing." headerLeadingAction={<input aria-label="Search approved orders" className="approved-orders-search" placeholder="Search order, branch, customer, machine" value={search} onChange={(event) => updateSearch(event.target.value)} />}>
 
       {isLoading || metaQuery.isLoading ? <p className="mb-2 text-xs text-[#c7d2df]">Loading approved orders...</p> : null}
 
@@ -139,7 +139,7 @@ export function AdminPage() {
               return (
                 <tr key={order.id} className="approved-orders-row cursor-pointer transition" onClick={() => navigate(`/orders/${order.id}`)} title="Click to open order detail">
                   <td className="px-2.5 py-2 text-[#334155]">{formatDate(order.created_at)}</td>
-                  <td className="px-2.5 py-2"><OrderTypeBadge type={order.order_type} /></td>
+                  <td className="px-2.5 py-2"><span className="approved-order-type-gloss" data-order-type={(order.order_type || "").trim().toUpperCase()}><OrderTypeBadge type={order.order_type} /></span></td>
                   <td className="px-2.5 py-2 text-[#172033]">{order.order_for === 'Customer' ? order.customer_name || 'Customer' : 'Stock'}</td>
                   <td className="px-2.5 py-2 text-[#334155]">{order.branch}</td>
                   <td className="px-2.5 py-2 text-right font-black text-[#172033]">{totals.totalQty}</td>
