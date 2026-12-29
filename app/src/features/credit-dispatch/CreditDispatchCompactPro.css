@@ -1054,3 +1054,13 @@ html body #root .pc-app .cd-pro[data-cd-theme="tracker"] .cd-pro-tab-filters > .
     border-radius:8px!important;
   }
 }
+
+/* Credit approval correction confirmation: white label on existing glossy cyan. */
+.cd-credit-modal .cd-credit-review .cd-credit-action--correction,
+.cd-credit-modal .cd-credit-review .cd-credit-action--correction:hover,
+.cd-credit-modal .cd-credit-review .cd-credit-action--correction:focus,
+.cd-credit-modal .cd-credit-review .cd-credit-action--correction:active,
+.cd-credit-modal .cd-credit-review .cd-credit-action--correction:disabled {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
