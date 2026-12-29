@@ -15,3 +15,37 @@
 @media (prefers-reduced-motion: reduce) {
   #root .pc-button-pressing {transform:none!important}
 }
+
+
+/* Global short-lived action feedback, including modal and popup buttons.
+   Pseudo-label preserves React ownership of the actual button contents. */
+#root button.pc-button-action-feedback[data-pc-action-feedback]:not(:disabled) {
+  position:relative!important;
+  isolation:isolate;
+}
+#root button.pc-button-action-feedback[data-pc-action-feedback]:not(:disabled)::after {
+  content:attr(data-pc-action-feedback);
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0 5px;
+  background:inherit;
+  background-image:inherit;
+  border-radius:inherit;
+  color:inherit;
+  -webkit-text-fill-color:currentColor;
+  font:inherit;
+  font-weight:inherit;
+  letter-spacing:normal;
+  white-space:nowrap;
+  pointer-events:none;
+  z-index:2;
+}
+#root button.pc-button-action-feedback[data-pc-action-feedback]:not(:disabled) {
+  min-width:max-content;
+}
+@media(prefers-reduced-motion:reduce) {
+  #root button.pc-button-action-feedback::after {animation:none!important;}
+}
