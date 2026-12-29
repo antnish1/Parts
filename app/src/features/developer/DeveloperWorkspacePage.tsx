@@ -146,19 +146,19 @@ export function DeveloperWorkspacePage() {
   const branchOptions = branches.map((item) => <option key={item.id} value={item.branch_name}>{item.display_name ?? item.branch_name}</option>);
 
   const checks = [
-    { label: 'Orders', value: orders.length, Icon: Package, color: '#1d4ed8', bg: '#eff6ff' },
-    { label: 'Active branches', value: branches.length, Icon: Zap, color: '#7c3aed', bg: '#f5f3ff' },
-    { label: 'Loaded parts', value: parts.length, Icon: ClipboardList, color: '#7c3aed', bg: '#f5f3ff' },
-    { label: 'Approvers', value: approvers.length, Icon: ShieldCheck, color: '#b45309', bg: '#fffbeb' },
-    { label: 'User profiles', value: profilesIsError ? 'Error' : profiles.length, Icon: Users, color: '#0f766e', bg: '#f0fdfa' },
-    { label: 'Comments', value: comments.length, Icon: MessageSquare, color: '#2563eb', bg: '#eff6ff' },
-    { label: 'Pending orders', value: orders.filter((order) => order.status.includes('pending')).length, Icon: Clock, color: '#2563eb', bg: '#eff6ff' },
-    { label: 'Processed orders', value: orders.filter((order) => order.status === 'processed').length, Icon: CheckCircle2, color: '#15803d', bg: '#f0fdf4' },
+    { label: 'Orders', value: orders.length, Icon: Package, color: '#1d4ed8', bg: '#eff6ff', iconSrc: '/dashboard-kpi-icons/orders.png' },
+    { label: 'Active branches', value: branches.length, Icon: Zap, color: '#7c3aed', bg: '#f5f3ff', iconSrc: '/dashboard-kpi-icons/active_branches.png' },
+    { label: 'Loaded parts', value: parts.length, Icon: ClipboardList, color: '#7c3aed', bg: '#f5f3ff', iconSrc: '/dashboard-kpi-icons/loaded_parts.png' },
+    { label: 'Approvers', value: approvers.length, Icon: ShieldCheck, color: '#b45309', bg: '#fffbeb', iconSrc: '/dashboard-kpi-icons/approvers.png' },
+    { label: 'User profiles', value: profilesIsError ? 'Error' : profiles.length, Icon: Users, color: '#0f766e', bg: '#f0fdfa', iconSrc: '/dashboard-kpi-icons/user_profiles.png' },
+    { label: 'Comments', value: comments.length, Icon: MessageSquare, color: '#2563eb', bg: '#eff6ff', iconSrc: '/dashboard-kpi-icons/comments.png' },
+    { label: 'Pending orders', value: orders.filter((order) => order.status.includes('pending')).length, Icon: Clock, color: '#2563eb', bg: '#eff6ff', iconSrc: '/dashboard-kpi-icons/pending_orders.png' },
+    { label: 'Processed orders', value: orders.filter((order) => order.status === 'processed').length, Icon: CheckCircle2, color: '#15803d', bg: '#f0fdf4', iconSrc: '/dashboard-kpi-icons/processed_orders.png' },
   ];
 
   return (
     <PageCard description="" eyebrow="" title="Developer Workspace" headerAction={<button type="button" onClick={() => { setCreateMessage(""); createDialog.current?.showModal(); }} className="developer-create-user-button inline-flex items-center gap-2 rounded-lg bg-[#0866c6] px-3 py-2 text-xs font-semibold !text-white"><UserRoundPlus className="h-4 w-4 !text-white" /> Create Portal User</button>}>
-      <div className="developer-kpis grid grid-cols-2 gap-2 sm:grid-cols-4">{checks.map(({ label, value, Icon, color, bg }) => <div key={label} className="developer-kpi-card relative flex min-w-0 items-center justify-between gap-2 overflow-hidden rounded-xl border border-slate-200 px-3 py-2 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md" ><span className="developer-kpi-icon shrink-0 rounded-full p-2" style={{ color, background: bg, "--pc-kpi-icon-bg": bg } as import("react").CSSProperties}><Icon className="h-4 w-4" /></span><p className="min-w-0 flex-1 text-xs font-medium text-[#102b4c]">{label}</p><p className="shrink-0 text-right text-2xl font-extrabold tabular-nums text-[#102b4c]">{value}</p></div>)}</div>
+      <div className="developer-kpis grid grid-cols-2 gap-2 sm:grid-cols-4">{checks.map(({ label, value, iconSrc, color, bg }) => <div key={label} className="developer-kpi-card relative flex min-w-0 items-center justify-between gap-2 overflow-hidden rounded-xl border border-slate-200 px-3 py-2 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md" ><span className="developer-kpi-icon shrink-0 rounded-full p-2" style={{ color, background: bg, "--pc-kpi-icon-bg": bg } as import("react").CSSProperties}><img src={iconSrc} alt="" aria-hidden="true" className="h-5 w-5 object-contain" loading="eager" /></span><p className="min-w-0 flex-1 text-xs font-medium text-[#102b4c]">{label}</p><p className="shrink-0 text-right text-2xl font-extrabold tabular-nums text-[#102b4c]">{value}</p></div>)}</div>
       <div className="developer-quick-nav mt-2 rounded-xl border border-slate-200 bg-white p-3 shadow-sm"><p className="developer-quick-title mb-2 text-xs font-bold text-slate-800">Quick navigation</p><div className="grid gap-2 text-xs sm:grid-cols-3 xl:grid-cols-7"><Link className="developer-quick-link" to="/orders/new">New Order</Link><Link className="developer-quick-link" to="/orders/track">Track Orders</Link><Link className="developer-quick-link" to="/approvals/pending">Approvals</Link><Link className="developer-quick-link" to="/admin/approved">Admin</Link><Link className="developer-quick-link" to="/inventory/upload">Inventory</Link><Link className="developer-quick-link" to="/docket-scanner">Docket</Link><Link className="developer-quick-link" to="/ta-da">TA/DA Bills</Link></div></div>
       <dialog ref={createDialog} onCancel={(event) => { event.preventDefault(); closeCreate(); }} className="developer-create-dialog m-auto w-[calc(100%-2rem)] max-w-[900px] rounded-[22px] border border-slate-200 bg-white p-0 text-slate-800 shadow-xl backdrop:bg-slate-950/50">
         <div className="developer-dialog-header flex items-center justify-between px-6 py-5 !text-white">
