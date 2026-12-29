@@ -1458,3 +1458,34 @@ html body #root .pc-app .pc-issue-parts-action:disabled {
     flex:1 1 auto!important;
   }
 }
+
+
+/* Keep Pending Issue pagination at the bottom of the available page height.
+   Only the table rows scroll; never leave an empty region below the footer. */
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] > .pc-page-body > .pending-issue-unified-container {
+  display:flex!important;
+  flex-direction:column!important;
+  flex:1 1 auto!important;
+  min-height:0!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] [data-testid="unified-issue-table"] {
+  display:flex!important;
+  flex-direction:column!important;
+  flex:1 1 auto!important;
+  min-height:0!important;
+  margin-top:0!important;
+  margin-bottom:0!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] [data-testid="unified-issue-table"] > div:first-child {
+  flex:1 1 auto!important;
+  min-height:0!important;
+  overflow-x:auto!important;
+  overflow-y:auto!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] [data-pending-issue-pagination] {
+  flex:0 0 auto!important;
+  margin-top:auto!important;
+  position:relative!important;
+  bottom:auto!important;
+  z-index:2;
+}
