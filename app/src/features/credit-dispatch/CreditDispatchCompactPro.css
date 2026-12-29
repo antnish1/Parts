@@ -1100,3 +1100,23 @@ html body #root .pc-app .cd-pro[data-cd-theme="tracker"] .cd-pro-tab-filters > .
   color: #fff !important;
   -webkit-text-fill-color: #fff !important;
 }
+
+
+/* Credit Dispatch light theme: remove the white/gloss overlay from the
+   closed All branches and Newest triggers, not their opened option menus. */
+html body #root .pc-app[data-theme="light-pro"] .cd-pro[data-cd-theme="tracker"] .cd-pro-tab-filters > .cd-pro-filter-select,
+html body #root .pc-app[data-theme="light-pro"] .cd-pro[data-cd-theme="tracker"] .cd-pro-tab-filters > .cd-pro-filter-select:is(:hover,:focus-within,:active) {
+  background:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  filter:none!important;
+  border-color:#cbd5e1!important;
+}
+html body #root .pc-app[data-theme="light-pro"] .cd-pro[data-cd-theme="tracker"] .cd-pro-tab-filters > .cd-pro-filter-select select,
+html body #root .pc-app[data-theme="light-pro"] .cd-pro[data-cd-theme="tracker"] .cd-pro-tab-filters > .cd-pro-filter-select select:is(:hover,:focus,:focus-visible,:active) {
+  background:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  color:#1f2937!important;
+  -webkit-text-fill-color:#1f2937!important;
+}
