@@ -24,3 +24,13 @@ tr:hover .inventory-gloss-pill {
   filter:none!important;
 }
 
+
+/* Value column only: keep all six glossy gradients and dimensions intact,
+   and target the inner text node to defeat inherited tone/adaptive colors. */
+html body #root .pc-app [data-inventory-value-badge] .inventory-value-white-text,
+html body #root .pc-app [data-inventory-value-badge]:is(:hover,:focus,:active) .inventory-value-white-text,
+html body #root .pc-app tr:hover [data-inventory-value-badge] .inventory-value-white-text {
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  opacity:1!important;
+}
