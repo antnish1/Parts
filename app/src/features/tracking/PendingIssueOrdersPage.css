@@ -1119,3 +1119,48 @@ html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue
   border-color:#00a99e!important;
   box-shadow:inset 0 0 0 1.5px #00a99e,0 3px 9px #0c596018!important;
 }
+
+/* Pending Issue: restore reachable rows and pagination on fixed-height app screens.
+   Earlier overrides made the table auto-height and its wrapper overflow:visible,
+   leaving rows clipped by the outer app viewport. Keep the header/KPIs fixed
+   above a scrollable table body and the pagination below it. */
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] {
+  min-height:0!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] > .pc-page-body {
+  min-height:0!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-unified-container {
+  display:flex!important;
+  flex-direction:column!important;
+  flex:1 1 auto!important;
+  min-height:0!important;
+  max-height:100%!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] [data-testid="unified-issue-table"] {
+  display:flex!important;
+  flex-direction:column!important;
+  flex:1 1 auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:hidden!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] [data-testid="unified-issue-table"] > div:first-child {
+  flex:1 1 auto!important;
+  min-height:0!important;
+  height:auto!important;
+  max-height:calc(100dvh - 340px)!important;
+  overflow-x:auto!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] [data-testid="unified-issue-table"] > [data-pending-issue-pagination] {
+  flex:0 0 auto!important;
+  position:relative!important;
+  z-index:2!important;
+}
+@media(max-height:650px) {
+  html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] [data-testid="unified-issue-table"] > div:first-child {
+    max-height:calc(100dvh - 280px)!important;
+  }
+}
