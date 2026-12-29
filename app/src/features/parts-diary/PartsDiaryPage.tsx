@@ -198,15 +198,16 @@ export function PartsDiaryPage() {
  }
 
  const tabs:Array<{id:Tab;label:string;count:number}>=[{id:'today',label:"Today's Diary",count:countToday},{id:'pending',label:'Pending Review',count:pending.length},{id:'ordered',label:'Ordered',count:countConverted},{id:'history',label:'History',count:entries.length}];
- return <div className="pd-root flex w-full min-w-0 flex-1 flex-col gap-2 pb-4 text-[#152c46]">
+ return <div className="pd-root flex w-full min-w-0 flex-1 flex-col gap-2 pb-0 text-[#152c46]">
   <header className="pd-page-heading pd-unified-heading">
     <h1>Parts Diary</h1>
     <div className="pd-search pd-header-search flex h-9 items-center gap-2 rounded-lg border px-3"><Search className="h-4 w-4 shrink-0"/><input className="w-full min-w-0 bg-transparent text-xs font-medium outline-none" placeholder={search ? '' : 'Search part...'} value={search} onChange={e=>setSearch(e.target.value)} aria-label="Search diary entries"/>{search&&<button type="button" onClick={()=>setSearch('')} aria-label="Clear search" className="pd-quiet"><X className="h-4 w-4"/></button>}</div>
     <div className="pd-header-controls">
       {canEdit&&<button type="button" className="pd-primary pd-reference-action" onClick={()=>{setMessage('');setEntryError('');setShowAdd(true);}}><Plus className="h-4 w-4"/> Record Part Shortage</button>}
       <div className="pd-header-status-tabs" role="group" aria-label="Diary status">{tabs.map(x=><button key={x.id} type="button" className="pd-header-status-tab" aria-pressed={tab===x.id} onClick={()=>setTab(x.id)}><span>{x.id==='today'?'TODAY':x.id==='pending'?'PENDING':x.id==='ordered'?'ORDERED':'HISTORY'}</span><span className="pd-header-status-count">({x.count})</span></button>)}</div>
-      <select className="pd-filter pd-requirement-select" aria-label="Filter requirement type" value={requirementFilter} onChange={e=>setRequirementFilter(e.target.value)}><option value="">All</option><option value="Stock">Stock</option><option value="Customer">Customer</option></select>
       {canViewAll&&<label className="pd-branch-wrap"><span className="sr-only">Branch view</span><select aria-label="Branch view" className="pd-field pd-branch-select" value={viewBranch} onChange={e=>setViewBranch(e.target.value)}><option value="">All branches</option>{[...new Set(entries.map(x=>diaryGroup(x.branch)))].sort().map(x=><option key={x} value={x}>{diaryLabel(x)}</option>)}</select></label>}
+      <select className="pd-filter pd-requirement-select" aria-label="Filter requirement type" value={requirementFilter} onChange={e=>setRequirementFilter(e.target.value)}><option value="">All</option><option value="Stock">Stock</option><option value="Customer">Customer</option></select>
+      
     </div>
   </header>
   <div className="pd-shell pd-records overflow-hidden rounded-2xl border border-[#d7e4f0] bg-white shadow-sm">
