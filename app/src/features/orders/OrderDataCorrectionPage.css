@@ -141,7 +141,7 @@ html body #root .pc-app button.odc-missing-item-action svg {
   stroke: #ffffff !important;
 }
 
-/* Only the Edit Order Header dialog: dense fields, labels, correction panel
+/* Only the Edit Order Header dialog (PR #1093): dense fields, labels, correction panel
    and footer. Other correction dialogs retain their existing dimensions. */
 html body #root .odc-compact-order-modal {
   max-width:1080px!important;
