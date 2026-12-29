@@ -1054,3 +1054,13 @@ html body #root .pc-app .cd-pro[data-cd-theme="tracker"] .cd-pro-tab-filters > .
     border-radius:8px!important;
   }
 }
+
+/* Keep the Credit Dispatch approval confirmation label pure white in every state. */
+.cd-credit-modal .cd-credit-review .cd-credit-action--approve,
+.cd-credit-modal .cd-credit-review .cd-credit-action--approve:hover,
+.cd-credit-modal .cd-credit-review .cd-credit-action--approve:focus,
+.cd-credit-modal .cd-credit-review .cd-credit-action--approve:active,
+.cd-credit-modal .cd-credit-review .cd-credit-action--approve:disabled {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
