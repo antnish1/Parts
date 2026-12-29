@@ -140,8 +140,8 @@ export function DeveloperWorkspacePage() {
           <label className="developer-create-field developer-create-select"><ShieldCheck aria-hidden="true" /><select aria-label="Role" className={inputClass} value={role} onChange={(event) => setRole(event.target.value)}>{roles.map((item) => <option key={item} value={item}>{item}</option>)}</select></label>
           {createMessage && <p role="status" className="developer-create-message text-xs text-slate-700 sm:col-span-2">{createMessage}</p>}
           <div className="developer-create-actions flex justify-end gap-4 sm:col-span-2">
-            <button type="button" disabled={creating} onClick={closeCreate} className="developer-create-cancel">Cancel</button>
-            <button type="submit" disabled={creating} className="developer-dialog-submit inline-flex items-center justify-center gap-2 font-semibold"><Plus className="h-5 w-5" />{creating ? "Creating..." : "Create User"}</button>
+            <button type="button" disabled={creating} onClick={closeCreate} className="developer-create-cancel" data-adaptive-ignore>Cancel</button>
+            <button type="submit" disabled={creating} className="developer-dialog-submit inline-flex items-center justify-center gap-2 font-semibold" data-adaptive-ignore><Plus className="h-5 w-5" />{creating ? "Creating..." : "Create User"}</button>
           </div>
         </form>
       </dialog>

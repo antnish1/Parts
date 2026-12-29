@@ -687,7 +687,7 @@ html body #root .pc-app[data-theme="light-pro"] .pd-root > header.pd-unified-hea
     margin-left:0!important;
   }
   html body #root .pc-app .pd-root .pd-header-controls .pd-branch-wrap {
-    order:0!important;
+    order:2!important;
   }
   html body #root .pc-app .pd-root .pd-header-controls .pd-requirement-select {
     order:2!important;flex:0 0 78px!important;
@@ -742,4 +742,32 @@ html body #root .pc-app .pd-root .pd-records .pd-diary-status-badge.pd-diary-sta
 html body #root .pc-app .pd-root .pd-records .pd-diary-status-badge.pd-diary-status-deleted {
  background:linear-gradient(180deg,#ffb6bd 0%,#e34961 46%,#9f203d 100%)!important;
  border:1px solid #a82b43!important;
+}
+
+/* Diary toolbar: keep status tabs together, branch filter immediately before type. */
+.pd-root .pd-header-controls .pd-header-status-tabs {order:1!important;}
+.pd-root .pd-header-controls .pd-branch-wrap {order:2!important;margin-left:0!important;}
+.pd-root .pd-header-controls .pd-requirement-select {order:3!important;}
+/* Fill the available diary viewport and pin the pagination to its lower edge. */
+.pd-root {padding-bottom:0!important;min-height:0!important;}
+.pd-root .pd-records {display:flex!important;flex-direction:column!important;flex:1 1 auto!important;min-height:0!important;}
+.pd-root .pd-records > .pd-empty-state {flex:1 1 auto!important;}
+.pd-root .pd-records > .pd-table-wrap {flex:1 1 auto!important;min-height:0!important;}
+.pd-root .pd-records > :last-child {margin-top:auto!important;flex-shrink:0!important;}
+
+/* Consistent order at desktop and responsive widths, overriding legacy media rules. */
+html body #root .pc-app .pd-root .pd-header-controls .pd-header-status-tabs {order:1!important;}
+html body #root .pc-app .pd-root .pd-header-controls .pd-branch-wrap {order:2!important;}
+html body #root .pc-app .pd-root .pd-header-controls .pd-requirement-select {order:3!important;}
+/* Tabs are text-only, including selected/hover/focus states; retain underline. */
+html body #root .pc-app .pd-root .pd-header-controls button.pd-header-status-tab,
+html body #root .pc-app .pd-root .pd-header-controls button.pd-header-status-tab:is(:hover,:focus,:active),
+html body #root .pc-app .pd-root .pd-header-controls button.pd-header-status-tab[aria-pressed="true"] {
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) .pd-root .pd-header-controls button.pd-header-status-tab[aria-pressed="true"] {
+  border-bottom-color:#0c9ca5!important;
 }

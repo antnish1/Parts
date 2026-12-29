@@ -35,8 +35,8 @@
   }
   html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities .order-detail-process-reference {
     width:170px !important;height:32px !important;min-height:32px !important;box-sizing:border-box !important;
-    border:1px solid #62666e !important;border-radius:8px !important;
-    padding:0 10px !important;background:#181a1e !important;color:#fff !important;font-size:12px !important;
+    border:1px solid #cbd5e1 !important;border-radius:8px !important;
+    padding:0 10px !important;background:linear-gradient(180deg,#fff,#f7fafc 48%,#e8eef4) !important;color:#263545 !important;-webkit-text-fill-color:#263545 !important;font-size:12px !important;
   }
   html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities .order-detail-process {
     display:inline-flex !important;align-items:center !important;justify-content:center !important;
@@ -87,8 +87,8 @@
     background:#24262b !important;border:1px solid #5b5d63 !important;color:#fff !important;
   }
   html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-process-reference {
-    min-height:38px;width:180px;border:1px solid #62666e;border-radius:9px;
-    padding:6px 10px;background:#181a1e;color:#fff;font-size:12px;
+    min-height:38px;width:180px;border:1px solid #cbd5e1;border-radius:9px;
+    padding:6px 10px;background:#fff;color:#263545;font-size:12px;
   }
   html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-actions button:disabled,
   html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-header-utilities button:disabled {

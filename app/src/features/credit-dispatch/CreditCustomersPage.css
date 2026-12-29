@@ -182,3 +182,20 @@ html body #root .pc-app .customer-ledger-list .credit-customer-risk-pill:is(:hov
   text-shadow:none!important;
   font-variant-numeric:tabular-nums;
 }
+
+/* KPI amounts: override light-theme text-color utilities at the actual amount node. */
+html body #root .pc-app .pc-content .customer-ledger-list p.customer-ledger-kpi-value,
+html body #root .pc-app .pc-content .customer-ledger-list p.customer-ledger-kpi-value:hover,
+html body #root .pc-app .customer-ledger-list p.customer-ledger-kpi-value {
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+}
+
+/* Full-width row dividers: apply to cells instead of tr borders (table border
+   collapsing and global row rules can otherwise hide separators). */
+html body #root .pc-app .customer-ledger-list table tbody tr > td {
+  border-bottom:1px solid #d9e0e8!important;
+}
+html body #root .pc-app .customer-ledger-list table tbody tr:last-child > td {
+  border-bottom:0!important;
+}
