@@ -1054,3 +1054,49 @@ html body #root .pc-app .cd-pro[data-cd-theme="tracker"] .cd-pro-tab-filters > .
     border-radius:8px!important;
   }
 }
+
+/* Keep the Credit Dispatch approval confirmation label pure white in every state. */
+.cd-credit-modal .cd-credit-review .cd-credit-action--approve,
+.cd-credit-modal .cd-credit-review .cd-credit-action--approve:hover,
+.cd-credit-modal .cd-credit-review .cd-credit-action--approve:focus,
+.cd-credit-modal .cd-credit-review .cd-credit-action--approve:active,
+.cd-credit-modal .cd-credit-review .cd-credit-action--approve:disabled {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+
+/* Received payment actions: glossy raised glass, scoped to this dialog only. */
+.cd-credit-modal .cd-received-payment-actions button {
+  position: relative; overflow: hidden; border-radius: 8px !important;
+  border: 1px solid #b4c9d5 !important;
+  box-shadow: inset 0 2px 1px rgba(255,255,255,.95), inset 0 -3px 3px rgba(31,58,76,.22), 0 3px 6px rgba(22,54,77,.22) !important;
+  transition: filter .16s ease, transform .12s ease, box-shadow .16s ease !important;
+}
+.cd-credit-modal .cd-received-payment-actions button:first-child {
+  background: linear-gradient(to bottom,#fff 0%,#f7fcff 31%,#e3eff6 54%,#9db6c6 100%) !important;
+  color: #263844 !important; -webkit-text-fill-color: #263844 !important;
+  text-shadow: 0 1px 0 rgba(255,255,255,.9) !important;
+}
+.cd-credit-modal .cd-received-payment-actions button:last-child {
+  background: linear-gradient(to bottom,#6cb5ce 0%,#13718e 39%,#07506b 58%,#00354c 100%) !important;
+  border-color: #07526b !important; color: #fff !important;
+  -webkit-text-fill-color: #fff !important; text-shadow: 0 1px 2px rgba(0,0,0,.45) !important;
+}
+.cd-credit-modal .cd-received-payment-actions button:hover:not(:disabled) {
+  filter: brightness(1.1) !important;
+  box-shadow: inset 0 2px 2px rgba(255,255,255,1), inset 0 -3px 3px rgba(31,58,76,.22), 0 4px 9px rgba(22,54,77,.3) !important;
+}
+.cd-credit-modal .cd-received-payment-actions button:active:not(:disabled) {
+  transform: translateY(2px) !important;
+  box-shadow: inset 0 2px 5px rgba(18,50,68,.3), 0 1px 2px rgba(22,54,77,.18) !important;
+}
+
+/* Credit approval correction confirmation: pure white label in all states. */
+.cd-credit-modal .cd-credit-review .cd-credit-action--correction,
+.cd-credit-modal .cd-credit-review .cd-credit-action--correction:hover,
+.cd-credit-modal .cd-credit-review .cd-credit-action--correction:focus,
+.cd-credit-modal .cd-credit-review .cd-credit-action--correction:active,
+.cd-credit-modal .cd-credit-review .cd-credit-action--correction:disabled {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}

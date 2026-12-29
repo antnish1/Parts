@@ -239,7 +239,7 @@ function PaymentDialog({ row, isBusy, onClose, onSubmit }: { row: CreditDispatch
         </label>
       </div>
       {error ? <p className="mt-3 rounded-2xl bg-red-50 p-3 text-xs font-bold text-red-700">{error}</p> : null}
-      <div className="mt-4 grid grid-cols-2 gap-2">
+      <div className="cd-received-payment-actions mt-4 grid grid-cols-2 gap-2">
         <Button type="button" variant="secondary" onClick={onClose} disabled={isBusy}>Cancel</Button>
         <Button type="button" onClick={submit} disabled={isBusy}>{isBusy ? 'Saving...' : 'Save Payment'}</Button>
       </div>
