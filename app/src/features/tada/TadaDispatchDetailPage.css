@@ -436,3 +436,15 @@ html body #root .pc-app .tada-dossier .tada-detail-header .tada-detail-summary .
 .tada-dossier .tada-receipt-section .tada-receipt-table td:nth-child(5) {width:37%;text-align:left;}
 .tada-dossier .tada-receipt-section .tada-receipt-table th:nth-child(6),
 .tada-dossier .tada-receipt-section .tada-receipt-table td:nth-child(6) {width:15%;text-align:center;}
+
+
+/* TA/DA Dispatch: preserve existing glossy colors and sizes; ensure white labels. */
+html body #root .pc-app .tada-dossier .tada-movement-table tbody td .tada-gloss-to-hq,
+html body #root .pc-app .tada-dossier .tada-movement-table tbody td .tada-gloss-pending,
+html body #root .pc-app .tada-dossier .tada-movement-table tbody td .tada-gloss-to-hq *,
+html body #root .pc-app .tada-dossier .tada-movement-table tbody td .tada-gloss-pending *,
+html body #root .pc-app .tada-dossier .tada-detail-meta-section .tada-detail-ribbon,
+html body #root .pc-app .tada-dossier .tada-detail-meta-section .tada-detail-ribbon * {
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
