@@ -124,7 +124,7 @@ export function TadaDeveloperControls({ dispatch, items, onChanged, onDispatchDe
       </section>
 
       <section className="rounded-lg border border-[#dbe3ec] bg-white p-2.5">
-        <div className="mb-2 flex items-center justify-between gap-2"><div className="flex items-center gap-1.5"><Pencil className="h-3.5 w-3.5 text-[#1d4ed8]"/><p className="text-[11px] font-black text-[#172033]">Edit / Delete SVR</p></div><span className="tada-dev-svr-count rounded-full px-2 py-0.5 text-[9px] font-bold text-white">{items.length} SVRs</span></div>
+        <div className="mb-2 flex items-center justify-between gap-2"><div className="flex items-center gap-1.5"><Pencil className="h-3.5 w-3.5 text-[#1d4ed8]"/><p className="text-[11px] font-black text-[#172033]">Edit / Delete SVR</p></div><span className="tada-dev-svr-count rounded-full px-2 py-0.5 text-[9px] font-bold text-white" style={{ color: "#FFFFFF", WebkitTextFillColor: "#FFFFFF" }}>{items.length} SVRs</span></div>
         <label className={labelClass}>Select SVR</label>
         <select className={inputClass} value={selectedItem?.id ?? ''} onChange={(e) => setSelectedItemId(e.target.value)}>{items.map((item) => <option key={item.id} value={item.id}>{item.svr_no} • {item.engineer_name_snapshot}</option>)}</select>
         {selectedItem ? <div className="mt-2 grid grid-cols-2 gap-2">
