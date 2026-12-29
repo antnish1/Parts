@@ -1489,3 +1489,66 @@ html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue
   bottom:auto!important;
   z-index:2;
 }
+
+/* Pending Issue Orders: one scroll viewport for the actual rows, no fixed
+   516px white pane floating over rows or pagination. */
+@media (min-width:1000px) {
+  html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] [data-testid="unified-issue-table"] > div:first-child {
+    height:auto!important;
+    max-height:none!important;
+    flex:1 1 0%!important;
+    min-height:0!important;
+    overflow-y:auto!important;
+    overflow-x:auto!important;
+    position:relative!important;
+    isolation:isolate!important;
+    background:transparent!important;
+  }
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] [data-testid="unified-issue-table"] {
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  background:transparent!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] table.pending-issue-records {
+  position:relative!important;
+  z-index:0!important;
+  background:transparent!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] table.pending-issue-records thead th {
+  position:sticky!important;
+  top:0!important;
+  z-index:3!important;
+  background:#e7effa!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] [data-pending-issue-pagination] {
+  position:relative!important;
+  z-index:4!important;
+  background:#fff!important;
+}
+/* Native fieldset/legend gives a true break in the border around each title.
+   Increase unselected outline weight without changing the teal selection. */
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] [data-testid="unified-issue-kpis"] > button.pending-issue-summary-card:not(.is-selected) .pending-issue-kpi-fieldset {
+  border:2px solid #cbd1d8!important;
+  background:#fff!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] [data-testid="unified-issue-kpis"] .pending-issue-kpi-fieldset {
+  min-width:0!important;
+  overflow:visible!important;
+}
+html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] [data-testid="unified-issue-kpis"] .pending-issue-kpi-fieldset > legend.pending-issue-kpi-border-label {
+  display:table!important;
+  float:none!important;
+  position:relative!important;
+  width:max-content!important;
+  max-width:calc(100% - 16px)!important;
+  padding:0 8px!important;
+  margin:0 auto!important;
+  line-height:1.2!important;
+  background:#fff!important;
+  white-space:nowrap!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+  z-index:2!important;
+}
