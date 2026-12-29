@@ -377,7 +377,7 @@ export function ApprovalsPage() {
         <div className="rounded-lg border border-[#263244] bg-[#0b1020] p-3">
           <header className="approval-review-header mb-2 flex flex-wrap items-center justify-between gap-2 rounded-md px-3 py-2">
             <div className="flex min-w-0 flex-wrap items-center gap-2">
-              <h1 className="text-xs font-semibold uppercase tracking-[0.1em] text-[#5945AF]">Item Review</h1>
+              <h1 className="approval-review-title text-xs font-semibold uppercase tracking-[0.1em]">Item Review</h1>
               {reviewQuery.data ? (
                 <span className="approval-review-gloss approval-review-order-badge">
                   {reviewQuery.data.order.order_no} • {reviewQuery.data.order.branch}
@@ -410,7 +410,10 @@ export function ApprovalsPage() {
                     <td className="px-2.5 py-2 text-right text-[#334155]">{item.previous_30d_qty ?? 0}</td>
                     <td className="px-2.5 py-2 text-right">
                       <input
-                        className="w-20 rounded-md border border-[#263244] bg-[#0b1020] px-2 py-1 text-right text-xs text-white outline-none focus:border-[#82C8E5]"
+                        type="number"
+                        step="1"
+                        min="0"
+                        className="approval-review-qty-input w-20 rounded-md px-2 py-1 text-right text-xs outline-none"
                         value={editedQty[item.id] ?? String(item.edited_qty ?? getEffectiveQty(item))}
                         disabled={isBlockingAction}
                         onChange={(event) => setEditedQty((current) => ({ ...current, [item.id]: event.target.value }))}
