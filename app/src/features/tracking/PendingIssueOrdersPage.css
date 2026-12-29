@@ -1262,3 +1262,21 @@ html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue
   margin-top:auto!important;
   margin-bottom:0!important;
 }
+
+/* Per-type saturated water-gloss colors, scoped to Pending Issue table only. */
+html body #root .pc-app .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-records .pi-gloss-type {
+  --pi-gloss-top:#ffd3df;--pi-gloss-mid:#e73c69;--pi-gloss-bottom:#a90d40;--pi-gloss-border:#b91d4b;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+html body #root .pc-app .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-records .pi-gloss-type[data-order-type="SOP"] {
+  --pi-gloss-top:#bceaff;--pi-gloss-mid:#219be0;--pi-gloss-bottom:#0759a7;--pi-gloss-border:#1478b9;
+}
+html body #root .pc-app .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-records .pi-gloss-type:is([data-order-type="SPL"],[data-order-type="ZSPL"]) {
+  --pi-gloss-top:#b8f9d2;--pi-gloss-mid:#18bc6b;--pi-gloss-bottom:#08763c;--pi-gloss-border:#128b4d;
+}
+html body #root .pc-app .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-records .pi-gloss-type[data-order-type="ZMAC"] {
+  --pi-gloss-top:#e7b5ff;--pi-gloss-mid:#a34dd8;--pi-gloss-bottom:#6813a2;--pi-gloss-border:#7924ac;
+}
+html body #root .pc-app .pc-page-card[data-page-title="Pending Issue Orders"] .pending-issue-records .pi-gloss-type[data-order-type="LUBES"] {
+  --pi-gloss-top:#ffebac;--pi-gloss-mid:#f0ac24;--pi-gloss-bottom:#a96300;--pi-gloss-border:#c68a12;
+}
