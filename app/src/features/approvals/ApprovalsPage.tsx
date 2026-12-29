@@ -388,7 +388,7 @@ export function ApprovalsPage() {
               <button type="button" className="approval-review-back" disabled={isBlockingAction} onClick={() => navigate(-1)}>Back</button>
               {reviewQuery.data ? (
                 <>
-                  <button type="button" className="approval-review-gloss approval-review-accept" disabled={isBlockingAction} onClick={() => void runReviewOrderAction('acceptEdits')}>Accept Edits &amp; Approve</button>
+                  <button type="button" className="approval-review-gloss approval-review-accept" style={{ color: "#ffffff", WebkitTextFillColor: "#ffffff" }} disabled={isBlockingAction} onClick={() => void runReviewOrderAction('acceptEdits')}>Accept Edits &amp; Approve</button>
                   <button type="button" className="approval-review-gloss approval-review-original" disabled={isBlockingAction} onClick={() => void runReviewOrderAction('approveOriginal')}>Approve Original Qty</button>
                 </>
               ) : null}
@@ -409,18 +409,35 @@ export function ApprovalsPage() {
                     <td className="px-2.5 py-2 text-right text-[#334155]">{item.qty}</td>
                     <td className="px-2.5 py-2 text-right text-[#334155]">{item.previous_30d_qty ?? 0}</td>
                     <td className="px-2.5 py-2 text-right">
-                      <input
-                        type="number"
-                        step="1"
-                        min="0"
-                        className="approval-review-qty-input w-20 rounded-md px-2 py-1 text-right text-xs outline-none"
-                        value={editedQty[item.id] ?? String(item.edited_qty ?? getEffectiveQty(item))}
-                        disabled={isBlockingAction}
-                        onChange={(event) => setEditedQty((current) => ({ ...current, [item.id]: event.target.value }))}
-                      />
+                      <div className="approval-review-qty-stepper">
+                        <input
+                          type="number"
+                          step="1"
+                          min="0"
+                          aria-label={`Edited quantity for ${item.part_no}`}
+                          className="approval-review-qty-input approval-review-qty-stepper-input w-20 rounded-md px-2 py-1 text-right text-xs outline-none"
+                          value={editedQty[item.id] ?? String(item.edited_qty ?? getEffectiveQty(item))}
+                          disabled={isBlockingAction}
+                          onChange={(event) => setEditedQty((current) => ({ ...current, [item.id]: event.target.value }))}
+                        />
+                        <div className="approval-review-qty-stepper-buttons">
+                          <button type="button" aria-label={`Increase edited quantity for ${item.part_no}`} disabled={isBlockingAction} onClick={() => setEditedQty((current) => {
+                            const raw = current[item.id] ?? String(item.edited_qty ?? getEffectiveQty(item));
+                            const parsed = Number(raw);
+                            if (raw.trim() === '' || !Number.isFinite(parsed)) return current;
+                            return { ...current, [item.id]: String(Math.max(0, Math.floor(parsed) + 1)) };
+                          })}>▲</button>
+                          <button type="button" aria-label={`Decrease edited quantity for ${item.part_no}`} disabled={isBlockingAction || Number(editedQty[item.id] ?? String(item.edited_qty ?? getEffectiveQty(item))) <= 0} onClick={() => setEditedQty((current) => {
+                            const raw = current[item.id] ?? String(item.edited_qty ?? getEffectiveQty(item));
+                            const parsed = Number(raw);
+                            if (raw.trim() === '' || !Number.isFinite(parsed)) return current;
+                            return { ...current, [item.id]: String(Math.max(0, Math.ceil(parsed) - 1)) };
+                          })}>▼</button>
+                        </div>
+                      </div>
                     </td>
                     <td className="px-2.5 py-2 text-right text-[#334155]">{item.dnp ?? 0}</td>
-                    <td className="px-2.5 py-2 text-right"><span className="approval-review-gloss approval-review-value">₹{getEffectiveValue(item).toFixed(2)}</span></td>
+                    <td className="px-2.5 py-2 text-right"><span className="approval-review-gloss approval-review-value" style={{ display: "inline-flex", alignItems: "center", borderRadius: 999, padding: "3px 10px", color: "#ffffff", WebkitTextFillColor: "#ffffff", background: "linear-gradient(180deg,#55d3d2 0%,#11a6aa 36%,#008f95 70%,#006d73 100%)", border: "1px solid #00757a", boxShadow: "inset 0 2px 1px #ffffff85,inset 0 -2px 2px #003f4660,0 2px 4px #00565b33" }}>₹{getEffectiveValue(item).toFixed(2)}</span></td>
                   </tr>
                 ))}
               </tbody>
