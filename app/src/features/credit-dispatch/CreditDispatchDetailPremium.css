@@ -629,3 +629,69 @@
     -webkit-backdrop-filter:none!important;
   }
 }
+
+
+/* Credit Dispatch Slip: white page canvas and reference-matched glossy amount pills.
+   Scoped to the detail page; print layout and financial values are untouched. */
+@media screen {
+  html body #root .pc-app .pc-content:has(.cdd-shell),
+  html body #root .pc-app .pc-content:has(.cdd-shell) .pc-page-card,
+  html body #root .pc-app .pc-content:has(.cdd-shell) .pc-page-body,
+  html body #root .pc-app .cdd-shell,
+  html body #root .pc-app .cdd-shell .cdd-document {
+    background:#ffffff!important;
+    background-image:none!important;
+  }
+  html body #root .pc-app .cdd-shell .cdd-financial .cdd-info .cdd-value,
+  html body #root .pc-app .cdd-shell .cdd-financial .cdd-info:first-child .cdd-value,
+  html body #root .pc-app .cdd-shell .cdd-financial .cdd-info:nth-child(2) .cdd-value,
+  html body #root .pc-app .cdd-shell .cdd-financial .cdd-info:nth-child(3) .cdd-value {
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    min-height:32px!important;
+    min-width:58px!important;
+    padding:5px 14px!important;
+    border-radius:999px!important;
+    color:#ffffff!important;
+    -webkit-text-fill-color:#ffffff!important;
+    font-size:15px!important;
+    font-weight:800!important;
+    line-height:1.2!important;
+    text-shadow:0 1px 2px rgba(0,0,0,.25)!important;
+    box-shadow:inset 0 2px 2px rgba(255,255,255,.68),inset 0 -3px 4px rgba(0,0,0,.23),0 4px 8px rgba(0,0,0,.16)!important;
+    position:relative!important;
+    isolation:isolate!important;
+    overflow:hidden!important;
+  }
+  html body #root .pc-app .cdd-shell .cdd-financial .cdd-info:first-child .cdd-value {
+    background:linear-gradient(180deg,#f9cf5a 0%,#d89a12 45%,#ae7100 100%)!important;
+    border:1px solid #bc8416!important;
+  }
+  html body #root .pc-app .cdd-shell .cdd-financial .cdd-info:nth-child(2) .cdd-value {
+    background:linear-gradient(180deg,#64e8b6 0%,#08ae73 45%,#008450 100%)!important;
+    border:1px solid #07885c!important;
+  }
+  html body #root .pc-app .cdd-shell .cdd-financial .cdd-info:nth-child(3) .cdd-value {
+    background:linear-gradient(180deg,#75b8ff 0%,#1678eb 45%,#0954b8 100%)!important;
+    border:1px solid #1364ca!important;
+  }
+  html body #root .pc-app .cdd-shell .cdd-financial .cdd-info .cdd-value::before {
+    content:"";
+    position:absolute;
+    left:8px;right:8px;top:2px;height:38%;
+    border-radius:999px;
+    background:linear-gradient(180deg,rgba(255,255,255,.65),rgba(255,255,255,.03));
+    pointer-events:none;
+  }
+  html body #root .pc-app .cdd-shell .cdd-financial .cdd-label {
+    color:#66717f!important;
+    -webkit-text-fill-color:#66717f!important;
+    font-size:12px!important;
+    font-weight:750!important;
+  }
+}
+@media screen and (max-width:700px) {
+  html body #root .pc-app .cdd-shell .cdd-financial .cdd-info .cdd-value {font-size:12px!important;padding:5px 8px!important;min-width:0!important;}
+  html body #root .pc-app .cdd-shell .cdd-financial .cdd-label {font-size:10px!important;}
+}
