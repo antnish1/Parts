@@ -10,3 +10,16 @@
 .inventory-gloss-cyan{--gloss-top:#66e9f5;--gloss-bottom:#1296ae;--gloss-border:#1a9db3}
 .inventory-gloss-icon.inventory-gloss-blue{background:#e6f4ff}.inventory-gloss-icon.inventory-gloss-purple{background:#f2e8ff}.inventory-gloss-icon.inventory-gloss-green{background:#e9ffe8}.inventory-gloss-icon.inventory-gloss-gold{background:#fff6da}
 @media(max-width:650px){.inventory-gloss-kpis .inventory-gloss-kpi{flex-wrap:wrap}.inventory-gloss-kpis .inventory-gloss-pill{font-size:12px}}
+
+/* Keep KPI and inventory value amounts pure white in all interaction states. */
+.inventory-gloss-kpis .inventory-gloss-pill,
+.inventory-gloss-kpis .inventory-gloss-pill:is(:hover,:focus,:active),
+.inventory-gloss-kpis .inventory-gloss-kpi:hover .inventory-gloss-pill,
+.inventory-gloss-pill,
+.inventory-gloss-pill:is(:hover,:focus,:active),
+tr:hover .inventory-gloss-pill {
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+  opacity:1!important;
+  filter:none!important;
+}
