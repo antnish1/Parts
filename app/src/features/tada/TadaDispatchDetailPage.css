@@ -448,3 +448,12 @@ html body #root .pc-app .tada-dossier .tada-detail-meta-section .tada-detail-rib
   color:#fff!important;
   -webkit-text-fill-color:#fff!important;
 }
+
+/* Developer-only indicator: solid red glossy fill, not a white pill. */
+html body #root .pc-app .tada-dossier .tada-dossier-main .tada-gloss-developer {
+  background:#d91e46!important;
+  background-image:linear-gradient(180deg,#ff6681 0%,#e3274e 42%,#a80930 100%)!important;
+  border-color:#a80930!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
