@@ -394,7 +394,7 @@ export function ApprovalsPage() {
               ) : null}
             </div>
           </header>
-          {reviewQuery.isLoading ? <p className="text-xs text-[#64748b]">Loading item review...</p> : null}
+          {reviewQuery.isLoading ? <p className="text-xs text-[#c7d2df]">Loading item review...</p> : null}
           
           <div className="overflow-hidden rounded-md border border-[#263244]">
             <table className="w-full min-w-[1080px] border-collapse text-left text-xs">
