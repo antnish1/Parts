@@ -216,3 +216,14 @@ html body #root .odc-compact-order-modal button.odc-order-modal-action {
     max-height:94vh!important;
   }
 }
+
+/* Edit Order Header footer: keep visible text and save icon white in every state.
+   Target descendants directly so theme-level text-fill rules cannot darken labels. */
+html body #root button.odc-order-modal-action .odc-order-action-label,
+html body #root button.odc-order-modal-action:is(:hover,:focus,:focus-visible,:active,:disabled) .odc-order-action-label,
+html body #root button.odc-order-modal-action svg,
+html body #root button.odc-order-modal-action:is(:hover,:focus,:focus-visible,:active,:disabled) svg {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html body #root button.odc-order-modal-action svg { stroke: #ffffff !important; }
