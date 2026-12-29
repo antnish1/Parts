@@ -102,7 +102,7 @@ export function TadaDeveloperControls({ dispatch, items, onChanged, onDispatchDe
   return <details className="mt-2 rounded-xl border border-red-200 bg-red-50/40 p-2.5 sm:p-3">
     <summary className="flex cursor-pointer list-none items-center justify-between gap-2">
       <div className="flex items-center gap-2"><ShieldAlert className="h-4 w-4 text-red-700"/><div><p className="text-xs font-black text-[#172033]">Developer Controls</p><p className="text-[10px] text-[#64748b]">Edit or delete at any stage. All actions are audited.</p></div></div>
-      <span className="rounded-full border border-red-200 bg-white px-2 py-1 text-[9px] font-black uppercase text-red-700">Developer only</span>
+      <span className="tada-gloss-developer rounded-full border border-red-200 bg-white px-2 py-1 text-[9px] font-black uppercase text-red-700">Developer only</span>
     </summary>
 
     <div className="mt-3 rounded-lg border border-red-100 bg-white p-2.5">
