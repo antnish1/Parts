@@ -42,6 +42,7 @@ import './light-sidebar-texture.css';
 import './global-search-row-hover.css';
 import './page-header-grey-contract.css';
 import './order-detail-action-footer.css';
+import './global-white-form-controls.css';
 
 installChunkLoadRecovery();
 installAdaptiveForeground();
