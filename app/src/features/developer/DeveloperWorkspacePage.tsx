@@ -1,7 +1,7 @@
 import './DeveloperWorkspacePage.css';
 import { FormEvent, useMemo, useState, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Activity, Building2, CheckCircle2, ClipboardList, Code2, FileText, MessageSquare, Mail, LockKeyhole, Package, Plus, RefreshCw, Search, ShieldCheck, Users, UserRoundPlus, ChevronLeft, ChevronRight, Clock, Zap, X, UserRoundX, UserRoundCheck } from 'lucide-react';
+import { Activity, Building2, CheckCircle2, ClipboardList, Code2, FileText, MessageSquare, Mail, LockKeyhole, Package, Plus, RefreshCw, Search, ShieldCheck, Users, UserRoundPlus, ChevronLeft, ChevronRight, Clock, Zap, X, UserRoundX, UserRoundCheck, AlertTriangle, Power, UserRound } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { PageCard } from '../../components/ui/PageCard';
 import { StatusBadge } from '../../components/tables/StatusBadge';
@@ -18,6 +18,10 @@ export function DeveloperWorkspacePage() {
   const navigate = useNavigate();
   const createDialog = useRef<HTMLDialogElement>(null);
   const editDialog = useRef<HTMLDialogElement>(null);
+  const statusDialog = useRef<HTMLDialogElement>(null);
+  const [statusTargetId, setStatusTargetId] = useState('');
+  const [updatingStatus, setUpdatingStatus] = useState(false);
+  const [statusError, setStatusError] = useState('');
   const [savingEdit, setSavingEdit] = useState(false);
   const [editError, setEditError] = useState('');
   const [creating, setCreating] = useState(false);
@@ -82,11 +86,32 @@ export function DeveloperWorkspacePage() {
   function closeEdit() { if (!savingEdit) { editDialog.current?.close(); setEditId(''); setEditError(''); } }
   const selectedProfile = profiles.find((profile) => profile.id === editId);
 
-  async function toggleActive(profile: (typeof profiles)[number]) {
-    setMessage(profile.is_active ? 'Deactivating profile...' : 'Activating profile...');
-    try { await setTestProfileActive(profile.id, !profile.is_active); setMessage(profile.is_active ? 'Profile deactivated.' : 'Profile activated.'); await refetch(); }
-    catch (error) { setMessage(error instanceof Error ? error.message : 'Profile status update failed.'); }
+  function requestStatusChange(profile: (typeof profiles)[number]) {
+    setStatusTargetId(profile.id);
+    setStatusError('');
+    statusDialog.current?.showModal();
   }
+  function closeStatusDialog() {
+    if (updatingStatus) return;
+    statusDialog.current?.close();
+    setStatusTargetId('');
+    setStatusError('');
+  }
+  async function confirmStatusChange() {
+    if (updatingStatus) return;
+    const profile = profiles.find((item) => item.id === statusTargetId);
+    if (!profile) return;
+    setUpdatingStatus(true); setStatusError('');
+    try {
+      await setTestProfileActive(profile.id, !profile.is_active);
+      statusDialog.current?.close(); setStatusTargetId('');
+      setMessage(profile.is_active ? 'Profile deactivated.' : 'Profile activated.');
+      await refetch();
+    } catch (error) {
+      setStatusError(error instanceof Error ? error.message : 'Profile status update failed.');
+    } finally { setUpdatingStatus(false); }
+  }
+  const statusTarget = profiles.find((profile) => profile.id === statusTargetId);
 
   // Search and filter the entire dataset before paginating: hidden or older users
   // must remain discoverable, and the displayed total must not be a slice count.
@@ -155,6 +180,31 @@ export function DeveloperWorkspacePage() {
         </form>
       </dialog>
 
+
+      <dialog ref={statusDialog} aria-labelledby="developer-status-title" className="developer-status-confirm-dialog" onCancel={(event) => { if (updatingStatus) event.preventDefault(); else closeStatusDialog(); }}>
+        <div className="developer-status-confirm-header">
+          <div className="developer-status-confirm-heading"><AlertTriangle aria-hidden="true" size={27} className="developer-status-confirm-warning-icon" /><h2 id="developer-status-title">{statusTarget?.is_active ? 'Confirm Deactivation' : 'Confirm Activation'}</h2></div>
+          <button type="button" aria-label="Close confirmation" onClick={closeStatusDialog} disabled={updatingStatus} className="developer-status-confirm-close"><X size={21} /></button>
+        </div>
+        {statusTarget && <div className="developer-status-confirm-body">
+          <p className="developer-status-confirm-question">Are you sure you want to {statusTarget.is_active ? 'deactivate' : 'activate'} this user?</p>
+          <div className="developer-status-confirm-profile">
+            <UserRound size={38} aria-hidden="true" className="developer-status-confirm-avatar" />
+            <dl>
+              <div><dt>User ID</dt><dd>{statusTarget.login_id || '—'}</dd></div>
+              <div><dt>Name</dt><dd>{statusTarget.full_name}</dd></div>
+              <div><dt>Role</dt><dd>{statusTarget.role}</dd></div>
+              <div><dt>Branch</dt><dd>{statusTarget.branch}</dd></div>
+            </dl>
+          </div>
+          <p className="developer-status-confirm-notice">{statusTarget.is_active ? 'This user profile will be deactivated. You can reactivate it later.' : 'This user profile will be activated again.'}</p>
+          {statusError && <p role="alert" className="developer-status-confirm-error">{statusError}</p>}
+          <div className="developer-status-confirm-actions">
+            <button type="button" disabled={updatingStatus} onClick={closeStatusDialog} className="developer-status-confirm-cancel" data-adaptive-ignore>Cancel</button>
+            <button type="button" disabled={updatingStatus} onClick={() => void confirmStatusChange()} className="developer-status-confirm-submit" data-adaptive-ignore><Power size={17} aria-hidden="true" />{updatingStatus ? 'Updating…' : statusTarget.is_active ? 'Confirm Deactivation' : 'Confirm Activation'}</button>
+          </div>
+        </div>}
+      </dialog>
       <dialog ref={editDialog} className="developer-profile-edit-dialog w-[min(94vw,490px)] max-h-[88vh] overflow-y-auto rounded-xl border border-slate-200 bg-white p-0 text-slate-800 shadow-2xl backdrop:bg-black/40" onCancel={(event) => { if (savingEdit) event.preventDefault(); else closeEdit(); }}>
         <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
           <h2 className="text-base font-bold text-slate-900">Edit User Profile</h2>
@@ -211,7 +261,7 @@ export function DeveloperWorkspacePage() {
                 <td className="px-2.5 py-1 text-slate-600">{profile.branch}</td>
                 <td className="px-2.5 py-1 text-slate-600">{profile.role}</td>
                 <td className="px-2.5 py-1 text-slate-600"><span className={`rounded-full px-2 py-0.5 font-bold ${profile.is_active ? 'bg-green-100 text-green-800' : 'bg-slate-100 text-slate-700'}`}>{profile.is_active ? 'Yes' : 'No'}</span></td>
-                <td className="px-2.5 py-1 text-right"><div className="flex justify-end gap-3"><button type="button" title={profile.is_active ? "Deactivate" : "Activate"} aria-label={profile.is_active ? "Deactivate" : "Activate"} className={`inline-flex h-8 w-8 items-center justify-center rounded-md focus-visible:ring-2 ${profile.is_active ? "!text-rose-600 hover:bg-rose-50 focus-visible:ring-rose-500" : "!text-emerald-700 hover:bg-emerald-50 focus-visible:ring-emerald-500"}`} onClick={(event) => { event.stopPropagation(); void toggleActive(profile); }}>{profile.is_active ? <UserRoundX aria-hidden="true" className="h-4 w-4" /> : <UserRoundCheck aria-hidden="true" className="h-4 w-4" />}</button></div></td>
+                <td className="px-2.5 py-1 text-right"><div className="flex justify-end gap-3"><button type="button" title="Change user status" aria-label={`Change status for ${profile.full_name}`} className={`inline-flex h-8 w-8 items-center justify-center rounded-md focus-visible:ring-2 ${profile.is_active ? "!text-rose-600 hover:bg-rose-50 focus-visible:ring-rose-500" : "!text-emerald-700 hover:bg-emerald-50 focus-visible:ring-emerald-500"}`} onClick={(event) => { event.stopPropagation(); requestStatusChange(profile); }}>{profile.is_active ? <UserRoundX aria-hidden="true" className="h-4 w-4" /> : <UserRoundCheck aria-hidden="true" className="h-4 w-4" />}</button></div></td>
               </tr>;
             })}</tbody>
           </table>
