@@ -1432,3 +1432,29 @@ html body #root .pc-app .pc-issue-parts-action:disabled {
   opacity:.5!important;
   cursor:not-allowed!important;
 }
+
+/* Prevent the sticky table header from covering KPI fieldsets/legends.
+   Reserve the KPI row's actual rendered height inside the flex layout. */
+@media (min-width:1000px) {
+  html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] [data-testid="unified-issue-kpis"].pending-issue-summary-cards {
+    box-sizing:border-box!important;
+    flex:0 0 82px!important;
+    height:82px!important;
+    min-height:82px!important;
+    max-height:82px!important;
+    overflow:visible!important;
+    align-items:start!important;
+  }
+  html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] [data-testid="unified-issue-kpis"] > button.pending-issue-summary-card {
+    box-sizing:border-box!important;
+    height:70px!important;
+    min-height:70px!important;
+    max-height:70px!important;
+    margin:0!important;
+  }
+  html body #root .pc-app .pc-content .pc-page-card[data-page-title="Pending Issue Orders"] [data-testid="unified-issue-table"] {
+    margin-top:4px!important;
+    min-height:0!important;
+    flex:1 1 auto!important;
+  }
+}
