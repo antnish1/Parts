@@ -180,7 +180,7 @@ function ReviewApprovalDialog({ row, isBusy, onClose, onSubmit }: { row: CreditD
         <textarea className="cd-credit-field min-h-24 w-full resize-y rounded-xl px-3 py-3 text-sm outline-none" value={note} onChange={event => { setNote(event.target.value); setError(''); }} placeholder="Enter note" />
       </label>
       {error && <p role="alert" className="text-xs font-medium text-red-400">{error}</p>}
-      <div className="grid grid-cols-2 gap-3">
+      <div className="cd-credit-review-actions flex flex-wrap items-center justify-end gap-2">
         <button type="button" disabled={isBusy} onClick={onClose} data-adaptive-ignore className="cd-credit-action cd-credit-action--cancel">Cancel</button>
         <button type="button" disabled={isBusy} onClick={submit} data-adaptive-ignore className={`cd-credit-action cd-credit-action--${action === 'Approved' ? 'approve' : action === 'Rejected' ? 'reject' : 'correction'}`}>{isBusy ? 'Saving...' : action === 'Approved' ? 'Approve Request' : action === 'Rejected' ? 'Reject Request' : 'Send for Correction'}</button>
       </div>
