@@ -629,3 +629,30 @@ html body #root .pc-app[data-theme="dark-pro"] .pc-page-card[data-page-title="Or
 @media(prefers-reduced-motion:reduce) {
   html body #root .pc-app .order-detail-comments form :is(.order-comment-attach,.order-comment-post) {transition:none!important}
 }
+
+/* Order Detail: compact soft-white glossy DBMS reference field only. */
+@media screen {
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] input.order-detail-process-reference {
+    background:linear-gradient(180deg,#ffffff 0%,#f7fafc 48%,#e8eef4 100%)!important;
+    background-color:#fff!important;
+    color:#263545!important;
+    -webkit-text-fill-color:#263545!important;
+    border:1px solid #cbd5e1!important;
+    box-shadow:inset 0 2px 1px #ffffffed,inset 0 -2px 3px #94a3b81f,0 2px 5px #33415524!important;
+    transition:border-color .15s ease,box-shadow .15s ease!important;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] input.order-detail-process-reference::placeholder {
+    color:#64748b!important;
+    -webkit-text-fill-color:#64748b!important;
+    opacity:1!important;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] input.order-detail-process-reference:focus-visible {
+    outline:0!important;
+    border-color:#0d9488!important;
+    box-shadow:inset 0 2px 1px #fff,0 2px 5px #33415524,0 0 0 2px #0d94883d!important;
+  }
+  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] input.order-detail-process-reference:disabled {
+    opacity:.65!important;
+    cursor:not-allowed!important;
+  }
+}
