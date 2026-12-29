@@ -150,3 +150,35 @@ html body #root .pc-app .customer-ledger-list .credit-customer-risk-pill:is(:hov
 .customer-ledger-list .customer-ledger-money-received {--money-accent:#41a58d;--money-ink:#247d68}
 .customer-ledger-list .customer-ledger-money-outstanding {--money-accent:#456382;--money-ink:#294969}
 .customer-ledger-list .customer-ledger-money-overdue {--money-accent:#b95c70;--money-ink:#9c394f}
+
+/* Customer Ledger visual cleanup: preserve navigation, values and layout. */
+.customer-ledger-list nav[aria-label="Ledger actions"] a[aria-label="Aging report"] {
+  border:0!important;
+  outline:0;
+  background:transparent!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+}
+.customer-ledger-list nav[aria-label="Ledger actions"] a[aria-label="Aging report"] svg {
+  color:#c57925!important;
+  stroke:#c57925!important;
+}
+.customer-ledger-list .customer-ledger-kpi-value {
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+.customer-ledger-list table tbody tr + tr {
+  border-top:1px solid #d9e0e8!important;
+}
+.customer-ledger-list table tbody td .customer-ledger-money-pending,
+.customer-ledger-list table tbody td .customer-ledger-money-credit,
+.customer-ledger-list table tbody td .customer-ledger-money-received {
+  display:inline;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  text-shadow:none!important;
+  font-variant-numeric:tabular-nums;
+}
