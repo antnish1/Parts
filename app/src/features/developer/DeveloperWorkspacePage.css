@@ -472,3 +472,10 @@ html body #root .pc-app dialog.developer-create-dialog .developer-create-actions
     grid-column:1/-1!important;
   }
 }
+
+/* Comments inbox: whole record is the navigation target. */
+.developer-comment-clickable-row {cursor:pointer;transition:background-color .15s ease;}
+.developer-comment-clickable-row:hover {background-color:#e9f8f7!important;}
+.developer-comment-clickable-row:focus-visible {outline:2px solid #0d9488!important;outline-offset:-2px;background-color:#e9f8f7!important;}
+.pc-app[data-theme="dark-pro"] .developer-comment-clickable-row:hover,
+.pc-app[data-theme="dark-pro"] .developer-comment-clickable-row:focus-visible {background-color:#123e42!important;}
