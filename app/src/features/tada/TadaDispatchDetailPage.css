@@ -570,3 +570,23 @@ html body #root .pc-app .tada-dossier .tada-developer-controls button.tada-dev-b
   cursor:not-allowed!important;
   filter:saturate(.85);
 }
+
+
+/* Developer Only: fix blank default-state badge caused by competing global !important
+   white-text rules. Match the actual summary span, regardless of hover state. */
+@media screen {
+  html body #root .pc-app .tada-dossier .tada-developer-controls > summary span.tada-gloss-developer,
+  html body #root .pc-app .tada-dossier .tada-developer-controls > summary span.tada-gloss-developer:not(:hover),
+  html body #root .pc-app .tada-dossier .tada-developer-controls > summary span.tada-gloss-developer:hover,
+  html body #root .pc-app .tada-dossier .tada-developer-controls > summary span.tada-gloss-developer:focus,
+  html body #root .pc-app .tada-dossier .tada-developer-controls > summary span.tada-gloss-developer:active {
+    color:#dc2626!important;
+    -webkit-text-fill-color:#dc2626!important;
+    opacity:1!important;
+    visibility:visible!important;
+    text-shadow:none!important;
+    background:#fff!important;
+    background-image:linear-gradient(180deg,#fff 0%,#fff 60%,#f7f7f7 100%)!important;
+    border-color:#dc2626!important;
+  }
+}
