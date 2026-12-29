@@ -244,7 +244,7 @@ export function PendingIssueOrdersPage() {
                   <td className="whitespace-nowrap px-2 py-1.5 text-[#475569]">{dateLabel(order.received_date)}</td>
                   <td className="whitespace-nowrap px-2 py-1.5 font-semibold text-[#15374a]">{order.final_order_no || order.order_no}</td>
                   <td className="whitespace-nowrap px-2 py-1.5">{order.branch}</td>
-                  <td className="px-2 py-1.5"><span className={`pi-motion pi-gloss-badge pi-gloss-type inline-flex rounded-full px-2.5 py-0.5 text-[10px] font-bold ${order.order_type.toLowerCase() === 'vor' ? 'bg-[#e7d9fb] text-[#7031b5]' : 'bg-[#d9eefa] text-[#226a9a]'}`}>{order.order_type}</span></td>
+                  <td className="px-2 py-1.5"><span data-order-type={order.order_type.trim().toUpperCase()} className="pi-motion pi-gloss-badge pi-gloss-type inline-flex rounded-full px-2.5 py-0.5 text-[10px] font-bold">{order.order_type}</span></td>
                   <td className="px-2 py-1.5"><p className="pi-two-line font-medium" title={order.customer_name || undefined}>{order.customer_name || '-'}</p><p className="pi-single-line text-[10px] text-[#64748b]" title={order.contact_no || undefined}>{order.contact_no || '-'}</p></td>
                   <td className="px-2 py-1.5"><p className="pi-two-line" title={order.machine_no || undefined}>{order.machine_no || '-'}</p><p className="pi-single-line text-[10px] text-[#64748b]" title={order.call_id || undefined}>{order.call_id || '-'}</p></td>
                   <td className="px-2 py-1.5 text-right font-semibold text-[#006c65]">{order.issued_qty}</td>
