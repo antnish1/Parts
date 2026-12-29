@@ -215,9 +215,15 @@ function PaymentDialog({ row, isBusy, onClose, onSubmit }: { row: CreditDispatch
   }
 
   return (
-    <Dialog title="Add Received Payment" description={`${row.dispatch_no ?? row.customer_name} • Balance ${formatMoney(row.balance_amount)}`} onClose={onClose}>
-      <div className="grid gap-3 sm:grid-cols-2">
-        <label className="block sm:col-span-2">
+    <div className="cd-credit-modal-overlay fixed inset-0 z-[80] flex items-end p-3 sm:items-center sm:justify-center" onMouseDown={() => { if (!isBusy) onClose(); }}>
+      <section role="dialog" aria-modal="true" aria-labelledby="cd-received-payment-title" className="cd-pro-dialog cd-credit-modal cd-received-payment-modal w-full max-h-[90dvh] overflow-y-auto rounded-2xl border border-slate-200 bg-white p-3 shadow-2xl sm:p-4" onMouseDown={(event) => event.stopPropagation()}>
+        <header className="cd-received-payment-header mb-4 flex flex-wrap items-center gap-2">
+          <h2 id="cd-received-payment-title" className="text-base font-bold text-slate-950">Add Received Payment</h2>
+          <span className="cd-received-payment-badge cd-received-payment-badge--branch">{row.branch || 'Branch'}</span>
+          <span className="cd-received-payment-badge cd-received-payment-badge--balance" aria-label={`Balance ${formatMoney(row.balance_amount)}`}>Balance {formatMoney(row.balance_amount)}</span>
+        </header>
+      <div className="cd-received-payment-fields grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <label className="block">
           <span className="mb-1.5 block text-[11px] font-black uppercase tracking-[0.16em] text-slate-500">Received Amount</span>
           <input className={inputClass} type="number" min="0" max={row.balance_amount} value={receivedAmount} onChange={(event) => setReceivedAmount(event.target.value)} placeholder="0" />
         </label>
@@ -229,7 +235,7 @@ function PaymentDialog({ row, isBusy, onClose, onSubmit }: { row: CreditDispatch
           <span className="mb-1.5 block text-[11px] font-black uppercase tracking-[0.16em] text-slate-500">Payment Mode</span>
           <select className={inputClass} value={paymentMode} onChange={(event) => setPaymentMode(event.target.value as PaymentMode)}>{paymentModes.map((mode) => <option key={mode} value={mode}>{mode}</option>)}</select>
         </label>
-        <label className="block sm:col-span-2">
+        <label className="block">
           <span className="mb-1.5 block text-[11px] font-black uppercase tracking-[0.16em] text-slate-500">Reference No.</span>
           <input className={inputClass} value={referenceNo} onChange={(event) => setReferenceNo(event.target.value)} placeholder="UTR / Cheque No. / Receipt No." />
         </label>
@@ -239,11 +245,12 @@ function PaymentDialog({ row, isBusy, onClose, onSubmit }: { row: CreditDispatch
         </label>
       </div>
       {error ? <p className="mt-3 rounded-2xl bg-red-50 p-3 text-xs font-bold text-red-700">{error}</p> : null}
-      <div className="cd-received-payment-actions mt-4 grid grid-cols-2 gap-2">
-        <Button type="button" variant="secondary" onClick={onClose} disabled={isBusy}>Cancel</Button>
-        <Button type="button" onClick={submit} disabled={isBusy}>{isBusy ? 'Saving...' : 'Save Payment'}</Button>
+      <div className="cd-received-payment-actions mt-4 flex flex-wrap justify-end gap-2">
+        <Button type="button" className="cd-received-payment-cancel" variant="secondary" onClick={onClose} disabled={isBusy}>Cancel</Button>
+        <Button type="button" className="cd-received-payment-save" onClick={submit} disabled={isBusy}>{isBusy ? 'Saving...' : 'Save Payment'}</Button>
       </div>
-    </Dialog>
+      </section>
+    </div>
   );
 }
 
