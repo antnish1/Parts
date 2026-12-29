@@ -30,7 +30,6 @@ function downloadCsv(filename: string, header: string[], rows: Array<Array<strin
 export function ManagerDashboardPage() {
   const [inventorySearch, setInventorySearch] = useState('');
   const [inventoryPage, setInventoryPage] = useState(1);
-  const [movementPage, setMovementPage] = useState(1);
 
   const latestDateQuery = useQuery({
     queryKey: ['manager-inventory-latest-date'],
@@ -55,10 +54,8 @@ export function ManagerDashboardPage() {
   const inventoryRows = hasInventorySearch ? inventoryQuery.data ?? [] : [];
   const txnRows = hasInventorySearch ? txnQuery.data ?? [] : [];
   const invPage = Math.min(inventoryPage, Math.max(1, Math.ceil(inventoryRows.length / 15)));
-  const txnPage = Math.min(movementPage, Math.max(1, Math.ceil(txnRows.length / 15)));
   const pagedInventory = inventoryRows.slice((invPage - 1) * 15, invPage * 15);
-  const pagedMovements = txnRows.slice((txnPage - 1) * 15, txnPage * 15);
-  useEffect(() => { setInventoryPage(1); setMovementPage(1); }, [inventorySearch]);
+  useEffect(() => { setInventoryPage(1); }, [inventorySearch]);
   function exportInventory() {
     downloadCsv(
       `manager-inventory-${effectiveInventoryDate || 'latest'}.csv`,
@@ -131,44 +128,7 @@ export function ManagerDashboardPage() {
         ) : null}
       </div>
 
-      {hasInventorySearch ? (
-        <div className="mt-3 rounded-lg border border-[#263244] bg-[#0b1020] p-3">
-          <p className="mb-2 text-xs font-black uppercase tracking-[0.12em] text-[#82C8E5]">Part Transactions • Received / Issued Movement</p>
-          {txnQuery.isLoading ? <p className="text-xs text-[#c7d2df]">Loading transactions...</p> : null}
-          <div className="overflow-hidden rounded-md border border-[#263244]">
-            <table className="w-full min-w-[1060px] border-collapse text-left text-xs">
-              <thead className="bg-[#111827] text-[10px] uppercase tracking-[0.12em] text-[#c7d2df]">
-                <tr>
-                  <th className="px-2.5 py-2">Branch Key</th>
-                  <th className="px-2.5 py-2">Branch Code</th>
-                  <th className="px-2.5 py-2">Part No</th>
-                  <th className="px-2.5 py-2">Item Name</th>
-                  <th className="px-2.5 py-2 text-right">Received</th>
-                  <th className="px-2.5 py-2 text-right">Issued</th>
-                  <th className="px-2.5 py-2 text-right">Closing</th>
-                  <th className="px-2.5 py-2 text-right">Value</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#263244]">
-                {pagedMovements.map((row) => (
-                  <tr key={row.id} className="bg-[#111827]">
-                    <td className="px-2.5 py-2 font-black text-white">{row.branch_key ?? '-'}</td>
-                    <td className="px-2.5 py-2 text-[#d8e3ee]">{row.branch_code}</td>
-                    <td className="px-2.5 py-2 text-[#d8e3ee]">{row.item_code}</td>
-                    <td className="px-2.5 py-2 text-[#d8e3ee]">{row.item_name ?? '-'}</td>
-                    <td className="px-2.5 py-2 text-right text-[#d8e3ee]">{Number(row.received ?? 0)}</td>
-                    <td className="px-2.5 py-2 text-right text-[#d8e3ee]">{Number(row.issued ?? 0)}</td>
-                    <td className="px-2.5 py-2 text-right font-black text-white">{Number(row.closing_balance ?? 0)}</td>
-                    <td className="px-2.5 py-2 text-right text-[#d8e3ee]">{formatMoney(Number(row.closing_value ?? 0))}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <TablePagination page={txnPage} onPageChange={setMovementPage} total={txnRows.length} />
-            {txnRows.length === 0 ? <p className="p-2.5 text-xs text-[#c7d2df]">No movement rows found for this part/date/branch.</p> : null}
-          </div>
-        </div>
-      ) : null}
+
     </PageCard>
   );
 }
