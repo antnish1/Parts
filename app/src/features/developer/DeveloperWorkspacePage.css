@@ -479,3 +479,15 @@ html body #root .pc-app dialog.developer-create-dialog .developer-create-actions
 .developer-comment-clickable-row:focus-visible {outline:2px solid #0d9488!important;outline-offset:-2px;background-color:#e9f8f7!important;}
 .pc-app[data-theme="dark-pro"] .developer-comment-clickable-row:hover,
 .pc-app[data-theme="dark-pro"] .developer-comment-clickable-row:focus-visible {background-color:#123e42!important;}
+
+/* Developer profile row acts as the edit trigger; inline controls remain independent. */
+.developer-profiles-table .developer-profile-row:not(.developer-profile-row-editing) {cursor:pointer;transition:background-color .16s ease}
+.developer-profiles-table .developer-profile-row:not(.developer-profile-row-editing):hover {background-color:#e9f8f7!important}
+.developer-profiles-table .developer-profile-row:focus-visible {outline:2px solid #0d9488;outline-offset:-2px;background-color:#e9f8f7!important}
+.pc-app[data-theme="dark-pro"] .developer-profiles-table .developer-profile-row:not(.developer-profile-row-editing):hover {background-color:#123e42!important}
+/* Gentle colored border glow without filling quick-navigation buttons. */
+@keyframes developer-quick-pulse {0%,100% {box-shadow:0 0 0 0 color-mix(in srgb,currentColor 13%,transparent)} 50% {box-shadow:0 0 0 3px color-mix(in srgb,currentColor 16%,transparent)}}
+.developer-quick-nav .developer-quick-link {animation:developer-quick-pulse 3.2s ease-in-out infinite;background-color:transparent}
+.developer-quick-nav .developer-quick-link:nth-child(2n) {animation-delay:-1.1s}
+.developer-quick-nav .developer-quick-link:nth-child(3n) {animation-delay:-2.1s}
+@media(prefers-reduced-motion:reduce){.developer-quick-nav .developer-quick-link{animation:none!important}}
