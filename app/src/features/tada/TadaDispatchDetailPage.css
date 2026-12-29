@@ -353,3 +353,38 @@ html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-receipt-tabl
 html body #root .pc-app[data-theme="light-pro"] .tada-dossier .tada-receipt-table input[type="checkbox"] {
   accent-color:#008f91!important;
 }
+
+/* Compact water-gloss badges: do not enlarge existing badges or change type scale. */
+html body #root .pc-app .tada-dossier .tada-detail-summary {
+  display:flex!important;align-items:center!important;justify-content:flex-end!important;
+  flex-wrap:wrap!important;gap:6px!important;
+}
+html body #root .pc-app .tada-dossier .tada-water-badge,
+html body #root .pc-app .tada-dossier .tada-detail-glossy-status > *,
+html body #root .pc-app .tada-dossier .tada-receipt-section .tada-receipt-table tbody td span[class*="rounded"],
+html body #root .pc-app .tada-dossier .tada-dossier-main .tada-movement-table tbody td span[class*="rounded"] {
+  position:relative!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  border-radius:999px!important;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  font-size:inherit!important;
+  font-weight:inherit!important;
+  line-height:inherit!important;
+  text-shadow:0 1px 1px #0007!important;
+  box-shadow:inset 0 2px 1px #ffffffa8,inset 0 -2px 2px #0004,0 2px 4px #0003!important;
+  background-image:linear-gradient(180deg,#ffffff80 0%,#ffffff2c 34%,transparent 48%,#00000024 100%)!important;
+}
+html body #root .pc-app .tada-dossier .tada-water-badge {
+  font-size:10px!important;font-weight:600!important;line-height:1.15!important;
+  padding:4px 9px!important;min-height:0!important;height:auto!important;
+  white-space:nowrap!important;border:1px solid #ffffff55!important;
+}
+html body #root .pc-app .tada-dossier .tada-water-blue {background-color:#1264c7!important}
+html body #root .pc-app .tada-dossier .tada-water-green {background-color:#07986d!important}
+html body #root .pc-app .tada-dossier .tada-water-purple {background-color:#7541cc!important}
+html body #root .pc-app .tada-dossier .tada-water-red {background-color:#d81e43!important}
+html body #root .pc-app .tada-dossier .tada-receipt-table tbody td span[class*="emerald"] {background-color:#0a986c!important}
+html body #root .pc-app .tada-dossier .tada-receipt-table tbody td span[class*="slate"] {background-color:#e69a14!important}
+html body #root .pc-app .tada-dossier .tada-movement-table tbody td span[class*="blue"] {background-color:#1264c7!important}
+html body #root .pc-app .tada-dossier .tada-movement-table tbody td span[class*="amber"] {background-color:#e69a14!important}
+html body #root .pc-app .tada-dossier .tada-dossier-main > details > summary span[class*="red"] {color:#fff!important;-webkit-text-fill-color:#fff!important;background:linear-gradient(180deg,#ff8ba1,#e42b4d 48%,#b80e32)!important;box-shadow:inset 0 2px 1px #ffffff9c,inset 0 -2px 2px #0003,0 2px 4px #0003!important;border-radius:999px!important}
