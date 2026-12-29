@@ -1,0 +1,92 @@
+/* Scoped to Order Data Correction: compact centered inline KPIs and 3D soft-gloss actions. */
+.odc-summary-card {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:8px;
+  min-height:56px;
+  padding:10px 12px;
+  border:1px solid #d8e0ea;
+  border-radius:8px;
+  background:#fff;
+  text-align:center;
+}
+.odc-summary-card span {
+  color:#64748b;
+  font-size:11px;
+  font-weight:600;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+.odc-summary-card strong {
+  color:#0f172a;
+  font-size:16px;
+  font-weight:750;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+.odc-gloss-badge {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:5px 11px;
+  max-width:100%;
+  border:1px solid transparent;
+  border-radius:999px;
+  font-size:11px;
+  line-height:1.25;
+  font-weight:800;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  text-shadow:0 1px 1px #0005;
+  box-shadow:inset 0 2px 1px #ffffff95,inset 0 -2px 2px #0004,0 2px 5px #0003;
+}
+.odc-gloss-badge--number {background:linear-gradient(180deg,#baa0e9 0%,#7850ba 40%,#573394 100%);border-color:#573394;}
+.odc-gloss-badge--branch {background:linear-gradient(180deg,#78e4e1 0%,#10a7ab 42%,#007c83 100%);border-color:#007c83;}
+html body #root .pc-app button.odc-gloss-button,
+html body #root .pc-app button.odc-gloss-button:is(:hover,:focus-visible,:active) {
+  border:1px solid transparent!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  text-shadow:0 1px 1px #0005;
+  box-shadow:inset 0 2px 1px #ffffffa0,inset 0 -2px 2px #0005,0 3px 6px #0003!important;
+  opacity:1;
+  filter:none;
+}
+html body #root .pc-app button.odc-gloss-button--back,
+html body #root .pc-app button.odc-gloss-button--back:is(:hover,:focus-visible,:active) {background:linear-gradient(180deg,#6b809b,#31465f 45%,#17283e)!important;border-color:#17283e!important;}
+html body #root .pc-app button.odc-gloss-button--refresh,
+html body #root .pc-app button.odc-gloss-button--refresh:is(:hover,:focus-visible,:active),
+html body #root .pc-app button.odc-gloss-button--teal,
+html body #root .pc-app button.odc-gloss-button--teal:is(:hover,:focus-visible,:active) {background:linear-gradient(180deg,#79dedb,#0e9da2 44%,#006f79)!important;border-color:#006f79!important;}
+html body #root .pc-app button.odc-gloss-button--cyan,
+html body #root .pc-app button.odc-gloss-button--cyan:is(:hover,:focus-visible,:active) {background:linear-gradient(180deg,#7eeaf0,#12b7cf 44%,#00839e)!important;border-color:#00839e!important;}
+html body #root .pc-app button.odc-gloss-button--red,
+html body #root .pc-app button.odc-gloss-button--red:is(:hover,:focus-visible,:active) {background:linear-gradient(180deg,#ff9297,#db3646 44%,#a9192b)!important;border-color:#a9192b!important;}
+html body #root .pc-app button.odc-billing-icon {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:5px;
+  border:1px solid transparent;
+  border-radius:7px;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  box-shadow:inset 0 1px 1px #ffffffaa,0 2px 3px #0002;
+}
+html body #root .pc-app button.odc-billing-icon--edit,
+html body #root .pc-app button.odc-billing-icon--edit:hover {background:linear-gradient(#81dfe8,#048a9d)!important;border-color:#048a9d!important;}
+html body #root .pc-app button.odc-billing-icon--delete,
+html body #root .pc-app button.odc-billing-icon--delete:hover {background:linear-gradient(#ff9b9f,#c82235)!important;border-color:#c82235!important;}
+html body #root .pc-app button.odc-billing-add,
+html body #root .pc-app button.odc-billing-add:hover {
+  padding:4px 8px;
+  border:1px solid #1776bb;
+  border-radius:8px;
+  background:linear-gradient(#88c6f3,#247cb9 48%,#12568d)!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  box-shadow:inset 0 1px 1px #ffffff9c,0 2px 4px #0002;
+}
+@media(max-width:639px){.odc-summary-card{min-height:48px;gap:5px}.odc-summary-card strong{font-size:14px}}
