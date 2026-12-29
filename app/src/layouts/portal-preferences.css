@@ -170,7 +170,7 @@
     background:#e3f4fb !important;
     box-shadow:none !important;
   }
-  .pc-app .pc-sidebar .pc-sidebar-tab > img { width:23px; height:23px; object-fit:contain; flex-shrink:0; }
+  .pc-app .pc-sidebar .pc-sidebar-tab > img { width:26px; height:26px; object-fit:contain; flex-shrink:0; }
   .pc-app .pc-sidebar .pc-sidebar-tab .pc-nav-badge { background:#dc2626 !important; color:#fff !important; -webkit-text-fill-color:#fff !important; }
   .pc-app .pc-sidebar .pc-nav-submenu-link[aria-current='page'] {
     background: #e3f4fb !important;
