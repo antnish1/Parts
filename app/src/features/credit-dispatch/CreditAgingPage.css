@@ -371,3 +371,27 @@
   .pc-app .aging-report-page .aging-summary-strip {overflow-x:auto;}
   .pc-app .aging-report-page .aging-summary-item {min-width:max-content;padding-inline:9px!important;}
 }
+
+/* Aging Report: cell borders survive table border-spacing/global row overrides. */
+html body #root .pc-app .aging-report-page .aging-report-table {
+  border-collapse:collapse!important;
+  border-spacing:0!important;
+}
+html body #root .pc-app .aging-report-page .aging-report-table tbody tr > td {
+  border-bottom:1px solid #d9e0e8!important;
+}
+html body #root .pc-app .aging-report-page .aging-report-table tbody tr:last-child > td {
+  border-bottom:0!important;
+}
+html body #root .pc-app[data-theme="dark-pro"] .aging-report-page .aging-report-table tbody tr > td {
+  border-bottom-color:#45515f!important;
+}
+/* Override inherited dark label colors on actual risk and ledger badge text. */
+html body #root .pc-app .aging-report-page .aging-risk-gloss,
+html body #root .pc-app .aging-report-page .aging-risk-gloss:is(:hover,:focus,:active),
+html body #root .pc-app .aging-report-page a.aging-ledger-gloss,
+html body #root .pc-app .aging-report-page a.aging-ledger-gloss:is(:hover,:focus,:active),
+html body #root .pc-app .aging-report-page a.aging-ledger-gloss .aging-ledger-label {
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+}
