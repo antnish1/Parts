@@ -1,7 +1,7 @@
 import './DeveloperWorkspacePage.css';
 import { FormEvent, useMemo, useState, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Activity, Building2, CheckCircle2, ClipboardList, Code2, FileText, MessageSquare, Mail, LockKeyhole, Package, Plus, RefreshCw, Search, ShieldCheck, Users, UserRoundPlus, ChevronLeft, ChevronRight, Clock, Zap, X, UserRoundX, UserRoundCheck } from 'lucide-react';
+import { Activity, Building2, CheckCircle2, ClipboardList, Code2, FileText, MessageSquare, Mail, LockKeyhole, Package, Plus, RefreshCw, Search, ShieldCheck, Users, UserRoundPlus, ChevronLeft, ChevronRight, Clock, Zap, X, UserRoundX, UserRoundCheck, AlertTriangle, Power, UserRound } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { PageCard } from '../../components/ui/PageCard';
 import { StatusBadge } from '../../components/tables/StatusBadge';
@@ -181,18 +181,27 @@ export function DeveloperWorkspacePage() {
       </dialog>
 
 
-      <dialog ref={statusDialog} className="w-[min(94vw,420px)] rounded-xl border border-slate-200 bg-white p-0 text-slate-800 shadow-2xl backdrop:bg-black/40" onCancel={(event) => { if (updatingStatus) event.preventDefault(); else closeStatusDialog(); }}>
-        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
-          <h2 className="text-base font-bold text-slate-900">Confirm User Status</h2>
-          <button type="button" aria-label="Close confirmation" onClick={closeStatusDialog} disabled={updatingStatus} className="rounded-md p-1 text-slate-600 hover:bg-slate-100"><X size={18} /></button>
+      <dialog ref={statusDialog} aria-labelledby="developer-status-title" className="developer-status-confirm-dialog" onCancel={(event) => { if (updatingStatus) event.preventDefault(); else closeStatusDialog(); }}>
+        <div className="developer-status-confirm-header">
+          <div className="developer-status-confirm-heading"><AlertTriangle aria-hidden="true" size={27} className="developer-status-confirm-warning-icon" /><h2 id="developer-status-title">{statusTarget?.is_active ? 'Confirm Deactivation' : 'Confirm Activation'}</h2></div>
+          <button type="button" aria-label="Close confirmation" onClick={closeStatusDialog} disabled={updatingStatus} className="developer-status-confirm-close"><X size={21} /></button>
         </div>
-        {statusTarget && <div className="space-y-4 p-5">
-          <p className="text-sm text-slate-700">Are you sure you want to <strong>{statusTarget.is_active ? 'deactivate' : 'activate'}</strong> <strong>{statusTarget.full_name}</strong> ({statusTarget.login_id || statusTarget.id})?</p>
-          <p className="text-xs text-slate-500">This changes the user's active status. The user record will not be deleted.</p>
-          {statusError && <p role="alert" className="text-xs text-red-600">{statusError}</p>}
-          <div className="flex justify-end gap-2">
-            <button type="button" disabled={updatingStatus} onClick={closeStatusDialog} className="rounded-lg border border-slate-300 px-4 py-2 text-xs font-semibold text-slate-700">Cancel</button>
-            <button type="button" disabled={updatingStatus} onClick={() => void confirmStatusChange()} className={`rounded-lg px-4 py-2 text-xs font-semibold text-white ${statusTarget.is_active ? 'bg-red-700' : 'bg-teal-700'}`}>{updatingStatus ? 'Updating…' : statusTarget.is_active ? 'Confirm Deactivation' : 'Confirm Activation'}</button>
+        {statusTarget && <div className="developer-status-confirm-body">
+          <p className="developer-status-confirm-question">Are you sure you want to {statusTarget.is_active ? 'deactivate' : 'activate'} this user?</p>
+          <div className="developer-status-confirm-profile">
+            <UserRound size={38} aria-hidden="true" className="developer-status-confirm-avatar" />
+            <dl>
+              <div><dt>User ID</dt><dd>{statusTarget.login_id || '—'}</dd></div>
+              <div><dt>Name</dt><dd>{statusTarget.full_name}</dd></div>
+              <div><dt>Role</dt><dd>{statusTarget.role}</dd></div>
+              <div><dt>Branch</dt><dd>{statusTarget.branch}</dd></div>
+            </dl>
+          </div>
+          <p className="developer-status-confirm-notice">{statusTarget.is_active ? 'This user profile will be deactivated. You can reactivate it later.' : 'This user profile will be activated again.'}</p>
+          {statusError && <p role="alert" className="developer-status-confirm-error">{statusError}</p>}
+          <div className="developer-status-confirm-actions">
+            <button type="button" disabled={updatingStatus} onClick={closeStatusDialog} className="developer-status-confirm-cancel" data-adaptive-ignore>Cancel</button>
+            <button type="button" disabled={updatingStatus} onClick={() => void confirmStatusChange()} className="developer-status-confirm-submit" data-adaptive-ignore><Power size={17} aria-hidden="true" />{updatingStatus ? 'Updating…' : statusTarget.is_active ? 'Confirm Deactivation' : 'Confirm Activation'}</button>
           </div>
         </div>}
       </dialog>
