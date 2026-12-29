@@ -140,3 +140,15 @@ html body #root .pc-app button.odc-missing-item-action:is(:hover,:focus,:focus-v
 html body #root .pc-app button.odc-missing-item-action svg {
   stroke: #ffffff !important;
 }
+
+/* Force default-state white ink directly on the visible labels, regardless of theme
+   selectors and WebKit text-fill overrides on the surrounding button. */
+html body #root button.odc-missing-item-action .odc-missing-item-label,
+html body #root button.odc-missing-item-action .odc-missing-item-label:is(:hover,:focus,:active),
+html body #root button.odc-missing-item-action svg,
+html body #root button.odc-missing-item-action:is(:hover,:focus,:active,:disabled) .odc-missing-item-label,
+html body #root button.odc-missing-item-action:is(:hover,:focus,:active,:disabled) svg {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+html body #root button.odc-missing-item-action svg { stroke: #fff !important; }
