@@ -72,6 +72,7 @@ export function OrderDetailPage() {
   const [actionMessage, setActionMessage] = useState('');
   const [busyAction, setBusyAction] = useState('');
   const [processReference, setProcessReference] = useState('');
+  const [duplicateDbms, setDuplicateDbms] = useState<{ number: string; orderNo: string; orderId: string } | null>(null);
   const [showLogs, setShowLogs] = useState(false);
   const [showManagerOverride, setShowManagerOverride] = useState(false);
   const [expandedItems, setExpandedItems] = useState<Record<string, boolean>>({});
@@ -274,8 +275,15 @@ export function OrderDetailPage() {
     const finalNo = processReference.trim().toUpperCase();
     if (!finalNo) return setActionMessage('DBMS order number is required.');
     setActionMessage('');
+    if (busyAction) return;
     setBusyAction('process');
     try {
+      // Early UX check only; the existing server-side duplicate validation remains authoritative.
+      const { data: existing } = await supabase.from('orders').select('id,order_no').neq('id', order.id).or(`final_order_no.eq.${finalNo},processing_reference.eq.${finalNo},order_no.eq.${finalNo}`).limit(1).maybeSingle();
+      if (existing) {
+        setDuplicateDbms({ number: finalNo, orderNo: existing.order_no || finalNo, orderId: existing.id });
+        return;
+      }
       await setTestOrderProcessed(order as unknown as TestOrder, finalNo);
       setProcessReference('');
       setActionMessage(`Order processed with DBMS Order No. ${finalNo}.`);
@@ -283,7 +291,11 @@ export function OrderDetailPage() {
       await queryClient.invalidateQueries({ queryKey: ['test-orders'] });
       await queryClient.invalidateQueries({ queryKey: ['order-list-paged'] });
     } catch (adminError) {
-      setActionMessage(adminError instanceof Error ? adminError.message : 'Admin action failed.');
+      const message = adminError instanceof Error ? adminError.message : 'Admin action failed.';
+      if (/final order number already exists|already exists|duplicate/i.test(message)) {
+        const { data: existing } = await supabase.from('orders').select('id,order_no').neq('id', order.id).or(`final_order_no.eq.${finalNo},processing_reference.eq.${finalNo},order_no.eq.${finalNo}`).limit(1).maybeSingle();
+        setDuplicateDbms({ number: finalNo, orderNo: existing?.order_no || 'Existing order', orderId: existing?.id || '' });
+      } else setActionMessage(message);
     } finally {
       setBusyAction('');
     }
@@ -558,6 +570,13 @@ export function OrderDetailPage() {
       <button type="button" disabled={isBlockingAction} className="order-detail-back" onClick={() => navigate(-1)}>Back</button>
     </div>}>
       <BlockingActionOverlay show={isBlockingAction} label={blockingLabel} />
+      {duplicateDbms ? <div className="fixed inset-0 z-[100] flex items-center justify-center bg-[#101828]/60 p-4" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setDuplicateDbms(null); }}>
+        <div role="alertdialog" aria-modal="true" aria-labelledby="dbms-duplicate-title" className="w-full max-w-[540px] overflow-hidden rounded-2xl border-2 border-[#db4656] bg-white shadow-2xl">
+          <div className="flex items-center gap-3 px-5 pt-5"><span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-b from-[#ff808d] to-[#d6092a] text-2xl font-bold text-white shadow-md">!</span><h2 id="dbms-duplicate-title" className="flex-1 text-xl font-bold text-[#17212b]">DBMS Number Already Used</h2><button type="button" aria-label="Close" onClick={() => setDuplicateDbms(null)} className="rounded-md p-1 text-[#344054]"><X size={22}/></button></div>
+          <div className="px-5 py-4 text-base text-[#25303b]">DBMS No. <strong className="break-all">{duplicateDbms.number}</strong> is already used in Order # <span className="inline-block rounded-full bg-gradient-to-b from-[#1cc9c2] to-[#007c81] px-3 py-1 font-bold text-white">{duplicateDbms.orderNo}</span></div>
+          <div className="flex justify-end gap-3 px-5 pb-5"><button type="button" onClick={() => setDuplicateDbms(null)} className="rounded-full border border-[#c5cbd2] bg-gradient-to-b from-white to-[#dfe8ee] px-5 py-2 font-semibold text-[#23303c] shadow-md">Cancel</button><button type="button" disabled={!duplicateDbms.orderId} onClick={() => { const id = duplicateDbms.orderId; setDuplicateDbms(null); navigate(`/orders/${id}`); }} className="rounded-full border border-[#008d91] bg-gradient-to-b from-[#69e3e0] via-[#00aeb2] to-[#006e76] px-5 py-2 font-semibold text-white shadow-md disabled:opacity-50">View Order</button></div>
+        </div>
+      </div> : null}
 
 
       {actionMessage ? <p className="no-print mb-2 rounded-md border border-[#d9dee7] bg-[#f8fbff] px-3 py-2 text-xs font-medium text-[#344054]">{actionMessage}</p> : null}
