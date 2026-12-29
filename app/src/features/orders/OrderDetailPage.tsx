@@ -814,7 +814,7 @@ export function OrderDetailPage() {
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-base text-[#475569]">
                 <span className="inline-flex items-center gap-2"><Package className="h-7 w-7 text-[#3987d2]" aria-hidden="true" /> Part No. <strong className="text-[#0f172a]">{selectedInTransit.partNo}</strong></span>
                 <span className="hidden h-6 w-px bg-[#cbd5e1] sm:block" />
-                <span className="inline-flex items-center gap-2">Qty In Transit <strong className="in-transit-gloss-pill in-transit-gloss-blue in-transit-qty-pill">{selectedInTransit.qty}</strong></span>
+                <span className="inline-flex items-center gap-2">Qty In Transit <strong data-adaptive-ignore className="in-transit-gloss-pill in-transit-gloss-blue in-transit-qty-pill">{selectedInTransit.qty}</strong></span>
               </div>
               <button type="button" onClick={() => setSelectedInTransit(null)} className="in-transit-close-x inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl" aria-label="Close In Transit details"><X className="h-6 w-6" /></button>
             </div>
@@ -832,12 +832,12 @@ export function OrderDetailPage() {
                       {(inTransitDetailsQuery.data ?? []).map((detail) => (
                         <tr key={`${detail.order_id}-${detail.order_no ?? ''}-${detail.qty}`} className="hover:bg-[#f8fbff]">
                           <td className="px-3 py-3 font-semibold text-[#1e293b]">{detail.branch || '-'}</td>
-                          <td className="px-3 py-3"><span className="in-transit-gloss-pill in-transit-gloss-blue text-[11px] font-bold uppercase">{detail.order_type || '-'}</span></td>
+                          <td className="px-3 py-3"><span data-adaptive-ignore className="in-transit-gloss-pill in-transit-gloss-blue text-[11px] font-bold uppercase">{detail.order_type || '-'}</span></td>
                           <td className="px-3 py-3"><button type="button" onClick={() => { setSelectedInTransit(null); navigate(`/orders/${detail.order_id}`); }} className="font-bold text-[#0f5fa8] hover:underline">{detail.order_no || '-'}</button></td>
                           <td className="whitespace-nowrap px-3 py-3 text-[#334155]">{formatDateOnly(detail.order_date)}</td>
                           <td className="px-3 py-3 text-[#334155]">{detail.order_for || '-'}</td>
-                          <td className="px-3 py-3"><span className="in-transit-gloss-pill in-transit-gloss-green text-[11px] font-bold uppercase">{detail.status || '-'}</span></td>
-                          <td className="px-3 py-3 text-right"><span className="in-transit-gloss-pill in-transit-gloss-blue in-transit-qty-pill">{detail.qty}</span></td>
+                          <td className="px-3 py-3"><span data-adaptive-ignore className="in-transit-gloss-pill in-transit-gloss-green text-[11px] font-bold uppercase">{detail.status || '-'}</span></td>
+                          <td className="px-3 py-3 text-right"><span data-adaptive-ignore className="in-transit-gloss-pill in-transit-gloss-blue in-transit-qty-pill">{detail.qty}</span></td>
                         </tr>
                       ))}
                       {(inTransitDetailsQuery.data ?? []).length === 0 ? <tr><td colSpan={7} className="px-3 py-8 text-center text-sm text-[#64748b]">No active In Transit rows found.</td></tr> : null}
