@@ -90,3 +90,18 @@ html body #root .pc-app button.odc-billing-add:hover {
   box-shadow:inset 0 1px 1px #ffffff9c,0 2px 4px #0002;
 }
 @media(max-width:639px){.odc-summary-card{min-height:48px;gap:5px}.odc-summary-card strong{font-size:14px}}
+
+/* Edit Order Header modal only: override inherited button foreground in every interactive state. */
+html body button.odc-order-modal-action,
+html body button.odc-order-modal-action:hover,
+html body button.odc-order-modal-action:focus,
+html body button.odc-order-modal-action:focus-visible,
+html body button.odc-order-modal-action:active,
+html body button.odc-order-modal-action:disabled,
+html body button.odc-order-modal-action svg {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+html body button.odc-order-modal-action svg {
+  stroke: #fff !important;
+}
