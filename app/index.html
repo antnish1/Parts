@@ -12,6 +12,75 @@
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      // Runs before the application bundle: a missing entry module cannot be
+      // caught by React's route error boundary.
+      (function () {
+        var key = 'pc-entry-recovery:' + location.pathname;
+        var refreshParam = '_pc_asset_refresh';
+        var maxAge = 120000;
+        var failed = false;
+        function isAssetFailure(message) {
+          return /Failed to fetch dynamically imported module|Importing a module script failed|ChunkLoadError|Loading chunk|Failed to load module script|error loading dynamically imported module|Unable to preload CSS|Failed to load resource.*assets\\//i.test(message || '');
+        }
+        function showFallback(message) {
+          if (document.getElementById('pc-bootstrap-fallback')) return;
+          var root = document.getElementById('root');
+          if (!root || root.childElementCount) return;
+          var panel = document.createElement('div');
+          panel.id = 'pc-bootstrap-fallback';
+          panel.setAttribute('role', 'alert');
+          panel.style.cssText = 'font:14px system-ui,sans-serif;max-width:540px;margin:12vh auto;padding:24px;border:1px solid #cbd5e1;border-radius:12px;background:white;color:#172b4d;box-shadow:0 5px 20px #0001';
+          var title = document.createElement('h2');
+          title.textContent = 'Parts Connect could not finish loading';
+          var detail = document.createElement('p');
+          detail.textContent = message || 'The website files may have changed during a deployment. You can safely retry loading the current version.';
+          var button = document.createElement('button');
+          button.type = 'button';
+          button.textContent = 'Reload latest website';
+          button.style.cssText = 'padding:10px 16px;border:0;border-radius:7px;background:#087c88;color:white;font-weight:600;cursor:pointer';
+          button.onclick = function () { var url = new URL(location.href); url.searchParams.set(refreshParam, String(Date.now())); location.replace(url.toString()); };
+          panel.append(title, detail, button);
+          root.appendChild(panel);
+        }
+        function recover(message) {
+          if (failed) return;
+          failed = true;
+          try {
+            var last = Number(sessionStorage.getItem(key) || 0);
+            if (Date.now() - last > maxAge) {
+              sessionStorage.setItem(key, String(Date.now()));
+              var url = new URL(location.href);
+              url.searchParams.set(refreshParam, String(Date.now()));
+              location.replace(url.toString());
+              return;
+            }
+          } catch (_) {}
+          showFallback(message);
+        }
+        window.addEventListener('error', function (event) {
+          var target = event.target;
+          if (target && target.tagName === 'SCRIPT' && target.type === 'module') {
+            recover('A website JavaScript file failed to load.');
+          } else if (isAssetFailure(event.message)) {
+            recover('A website file failed to load.');
+          }
+        }, true);
+        window.addEventListener('unhandledrejection', function (event) {
+          var reason = event.reason;
+          var message = String(reason && reason.message || reason || '');
+          if (isAssetFailure(message)) recover('A website module failed to load.');
+        });
+        window.addEventListener('DOMContentLoaded', function () {
+          // If entrypoint loading failed silently, show an actionable message
+          // instead of an indefinitely blank screen.
+          setTimeout(function () {
+            var root = document.getElementById('root');
+            if (root && root.childElementCount === 0) showFallback('The application did not start. Reload to fetch the latest website files.');
+          }, 12000);
+        });
+      })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
