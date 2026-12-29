@@ -64,7 +64,7 @@
 .tada-detail-id{color:#e8bd43;background:#302818;border:1px solid #5c4925;border-radius:6px;padding:5px 8px;font-size:11px;font-weight:700}
 .tada-detail-summary{margin-left:auto;color:#aeb3bd;font-size:10px;white-space:nowrap}
 .tada-detail-meta-section{margin:0 0 8px;padding:0 9px 9px;border:1px solid #9c7927;border-radius:7px;background:#14171d}
-.tada-detail-ribbon{display:inline-block;background:#f1b72d;color:#25201a;font-size:12px;font-weight:800;padding:7px 11px;margin-left:-9px;clip-path:polygon(0 0,100% 0,94% 100%,0 100%)}
+.tada-detail-ribbon{display:inline-block;background:#008f95!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font-size:12px;font-weight:800;padding:7px 11px;margin-left:-9px;clip-path:polygon(0 0,100% 0,94% 100%,0 100%)}
 .tada-detail-meta-section .tada-dossier-meta{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:7px!important;background:transparent!important;border:0!important;padding:8px 0 0!important;margin:0!important}
 .tada-detail-meta-section .tada-dossier-meta>div{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;padding:9px 10px;background:#1c2330;border:1px solid #293244;border-radius:6px}
 .tada-detail-meta-section .tada-dossier-meta strong{max-width:100%;text-align:left;font-size:11px}
