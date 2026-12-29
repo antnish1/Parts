@@ -128,6 +128,19 @@ html body #root .pc-app .odc-metric-grid {
 }
 html body #root .pc-app .odc-metric-grid > :last-child:nth-child(odd) {grid-column:1/-1;}
 
+/* Add Missing Item: theme-wide button overrides also set -webkit-text-fill-color,
+   which ordinary Tailwind text-white does not reset. Scope to these three actions. */
+html body #root .pc-app button.odc-missing-item-action,
+html body #root .pc-app button.odc-missing-item-action:is(:hover,:focus,:focus-visible,:active,:disabled),
+html body #root .pc-app button.odc-missing-item-action *,
+html body #root .pc-app button.odc-missing-item-action:is(:hover,:focus,:focus-visible,:active,:disabled) * {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html body #root .pc-app button.odc-missing-item-action svg {
+  stroke: #ffffff !important;
+}
+
 /* Only the Edit Order Header dialog: dense fields, labels, correction panel
    and footer. Other correction dialogs retain their existing dimensions. */
 html body #root .odc-compact-order-modal {
