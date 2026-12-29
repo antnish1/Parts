@@ -115,7 +115,7 @@ export function AdminPage() {
   );
 
   return (
-    <PageCard title="Approved Orders" description="Approved orders ready for admin processing." headerLeadingAction={<input aria-label="Search approved orders" className="approved-orders-search" placeholder="Search order, branch, customer, machine" value={search} onChange={(event) => updateSearch(event.target.value)} />}>
+    <PageCard eyebrow="" title="Approved Orders" description="Approved orders ready for admin processing." headerLeadingAction={<input aria-label="Search approved orders" className="approved-orders-search" placeholder="Search order, branch, customer, machine" value={search} onChange={(event) => updateSearch(event.target.value)} />}>
 
       {isLoading || metaQuery.isLoading ? <p className="mb-2 text-xs text-[#c7d2df]">Loading approved orders...</p> : null}
 
