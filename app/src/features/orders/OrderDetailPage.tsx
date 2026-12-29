@@ -1,3 +1,4 @@
+import './InTransitReferenceModal.css';
 import './OrderDetailReference.css';
 import { ChangeEvent, Fragment, FormEvent, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -72,7 +73,6 @@ export function OrderDetailPage() {
   const [actionMessage, setActionMessage] = useState('');
   const [busyAction, setBusyAction] = useState('');
   const [processReference, setProcessReference] = useState('');
-  const [duplicateDbms, setDuplicateDbms] = useState<{ number: string; orderNo: string; orderId: string } | null>(null);
   const [showLogs, setShowLogs] = useState(false);
   const [showManagerOverride, setShowManagerOverride] = useState(false);
   const [expandedItems, setExpandedItems] = useState<Record<string, boolean>>({});
@@ -275,15 +275,8 @@ export function OrderDetailPage() {
     const finalNo = processReference.trim().toUpperCase();
     if (!finalNo) return setActionMessage('DBMS order number is required.');
     setActionMessage('');
-    if (busyAction) return;
     setBusyAction('process');
     try {
-      // Early UX check only; the existing server-side duplicate validation remains authoritative.
-      const { data: existing } = await supabase.from('orders').select('id,order_no').neq('id', order.id).or(`final_order_no.eq.${finalNo},processing_reference.eq.${finalNo},order_no.eq.${finalNo}`).limit(1).maybeSingle();
-      if (existing) {
-        setDuplicateDbms({ number: finalNo, orderNo: existing.order_no || finalNo, orderId: existing.id });
-        return;
-      }
       await setTestOrderProcessed(order as unknown as TestOrder, finalNo);
       setProcessReference('');
       setActionMessage(`Order processed with DBMS Order No. ${finalNo}.`);
@@ -291,11 +284,7 @@ export function OrderDetailPage() {
       await queryClient.invalidateQueries({ queryKey: ['test-orders'] });
       await queryClient.invalidateQueries({ queryKey: ['order-list-paged'] });
     } catch (adminError) {
-      const message = adminError instanceof Error ? adminError.message : 'Admin action failed.';
-      if (/final order number already exists|already exists|duplicate/i.test(message)) {
-        const { data: existing } = await supabase.from('orders').select('id,order_no').neq('id', order.id).or(`final_order_no.eq.${finalNo},processing_reference.eq.${finalNo},order_no.eq.${finalNo}`).limit(1).maybeSingle();
-        setDuplicateDbms({ number: finalNo, orderNo: existing?.order_no || 'Existing order', orderId: existing?.id || '' });
-      } else setActionMessage(message);
+      setActionMessage(adminError instanceof Error ? adminError.message : 'Admin action failed.');
     } finally {
       setBusyAction('');
     }
@@ -570,13 +559,6 @@ export function OrderDetailPage() {
       <button type="button" disabled={isBlockingAction} className="order-detail-back" onClick={() => navigate(-1)}>Back</button>
     </div>}>
       <BlockingActionOverlay show={isBlockingAction} label={blockingLabel} />
-      {duplicateDbms ? <div className="fixed inset-0 z-[100] flex items-center justify-center bg-[#101828]/60 p-4" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setDuplicateDbms(null); }}>
-        <div role="alertdialog" aria-modal="true" aria-labelledby="dbms-duplicate-title" className="w-full max-w-[540px] overflow-hidden rounded-2xl border-2 border-[#db4656] bg-white shadow-2xl">
-          <div className="flex items-center gap-3 px-5 pt-5"><span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-b from-[#ff808d] to-[#d6092a] text-2xl font-bold text-white shadow-md">!</span><h2 id="dbms-duplicate-title" className="flex-1 text-xl font-bold text-[#17212b]">DBMS Number Already Used</h2><button type="button" aria-label="Close" onClick={() => setDuplicateDbms(null)} className="rounded-md p-1 text-[#344054]"><X size={22}/></button></div>
-          <div className="px-5 py-4 text-base text-[#25303b]">DBMS No. <strong className="break-all">{duplicateDbms.number}</strong> is already used in Order # <span className="inline-block rounded-full bg-gradient-to-b from-[#1cc9c2] to-[#007c81] px-3 py-1 font-bold text-white">{duplicateDbms.orderNo}</span></div>
-          <div className="flex justify-end gap-3 px-5 pb-5"><button type="button" onClick={() => setDuplicateDbms(null)} className="rounded-full border border-[#c5cbd2] bg-gradient-to-b from-white to-[#dfe8ee] px-5 py-2 font-semibold text-[#23303c] shadow-md">Cancel</button><button type="button" disabled={!duplicateDbms.orderId} onClick={() => { const id = duplicateDbms.orderId; setDuplicateDbms(null); navigate(`/orders/${id}`); }} className="rounded-full border border-[#008d91] bg-gradient-to-b from-[#69e3e0] via-[#00aeb2] to-[#006e76] px-5 py-2 font-semibold text-white shadow-md disabled:opacity-50">View Order</button></div>
-        </div>
-      </div> : null}
 
 
       {actionMessage ? <p className="no-print mb-2 rounded-md border border-[#d9dee7] bg-[#f8fbff] px-3 py-2 text-xs font-medium text-[#344054]">{actionMessage}</p> : null}
@@ -827,46 +809,46 @@ export function OrderDetailPage() {
 
       {selectedInTransit ? (
         <div className="fixed inset-0 z-[80] flex items-center justify-center bg-[#0f172a]/45 p-4 backdrop-blur-[1px]" role="dialog" aria-modal="true" aria-label="In Transit details" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelectedInTransit(null); }}>
-          <div className="flex max-h-[calc(100vh-2rem)] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-[#d9dee7] bg-white shadow-2xl">
-            <div className="flex items-start justify-between gap-4 border-b border-[#e4e7ec] px-6 py-5">
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-[#475569]">
-                <span>Part No. <strong className="ml-1 text-[#0f172a]">{selectedInTransit.partNo}</strong></span>
-                <span className="hidden h-4 w-px bg-[#cbd5e1] sm:block" />
-                <span>Qty In Transit <strong className="ml-1 text-[#0f172a]">{selectedInTransit.qty}</strong></span>
+          <div className="in-transit-reference-modal flex max-h-[calc(100vh-2rem)] w-full max-w-[1100px] flex-col overflow-hidden rounded-[22px] border border-[#d9dee7] bg-white shadow-2xl">
+            <div className="flex items-center justify-between gap-4 border-b border-[#e4e7ec] px-7 py-6">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-base text-[#475569]">
+                <span className="inline-flex items-center gap-2"><Package className="h-7 w-7 text-[#3987d2]" aria-hidden="true" /> Part No. <strong className="text-[#0f172a]">{selectedInTransit.partNo}</strong></span>
+                <span className="hidden h-6 w-px bg-[#cbd5e1] sm:block" />
+                <span className="inline-flex items-center gap-2">Qty In Transit <strong className="in-transit-gloss-pill in-transit-gloss-blue in-transit-qty-pill">{selectedInTransit.qty}</strong></span>
               </div>
-              <button type="button" onClick={() => setSelectedInTransit(null)} className="inline-flex h-9 w-9 items-center justify-center rounded-md text-[#64748b] hover:bg-[#f1f5f9] hover:text-[#0f172a]" aria-label="Close In Transit details"><X className="h-5 w-5" /></button>
+              <button type="button" onClick={() => setSelectedInTransit(null)} className="in-transit-close-x inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl" aria-label="Close In Transit details"><X className="h-6 w-6" /></button>
             </div>
 
-            <div className="min-h-0 flex-1 overflow-auto px-6 py-5">
+            <div className="min-h-0 flex-1 overflow-auto px-7 py-6">
               {inTransitDetailsQuery.isLoading ? <p className="py-6 text-center text-sm text-[#64748b]">Loading In Transit details...</p> : null}
               {inTransitDetailsQuery.isError ? <p className="rounded-lg border border-[#f2c8c8] bg-[#fff7f7] px-3 py-2 text-sm font-semibold text-[#b42318]">Unable to load In Transit details. Please refresh and try again.</p> : null}
               {!inTransitDetailsQuery.isLoading && !inTransitDetailsQuery.isError ? (
-                <div className="overflow-x-auto rounded-lg border border-[#d9dee7]">
-                  <table className="w-full min-w-[760px] border-collapse text-left text-xs">
-                    <thead className="bg-[#f3f6fb] text-[10px] uppercase tracking-[0.12em] text-[#475569]">
-                      <tr><th className="px-4 py-3">Branch</th><th className="px-4 py-3">Type</th><th className="px-4 py-3">Order No.</th><th className="px-4 py-3">Date</th><th className="px-4 py-3">For</th><th className="px-4 py-3">Status</th><th className="px-4 py-3 text-right">Qty</th></tr>
+                <div className="overflow-x-auto rounded-xl border border-[#cbd5e1]">
+                  <table className="w-full min-w-[760px] border-collapse text-left text-sm">
+                    <thead className="bg-[#e4eefc] text-[11px] uppercase tracking-[0.08em] text-[#334155]">
+                      <tr><th className="px-3 py-3">Branch</th><th className="px-3 py-3">Type</th><th className="px-3 py-3">Order No.</th><th className="px-3 py-3">Date</th><th className="px-3 py-3">For</th><th className="px-3 py-3">Status</th><th className="px-3 py-3 text-right">Qty</th></tr>
                     </thead>
                     <tbody className="divide-y divide-[#e4e7ec] bg-white">
                       {(inTransitDetailsQuery.data ?? []).map((detail) => (
                         <tr key={`${detail.order_id}-${detail.order_no ?? ''}-${detail.qty}`} className="hover:bg-[#f8fbff]">
-                          <td className="px-4 py-3 font-semibold text-[#334155]">{detail.branch || '-'}</td>
-                          <td className="px-4 py-3"><span className="inline-flex rounded-full border border-[#b9d5ef] bg-[#eef7ff] px-2.5 py-1 text-[10px] font-black uppercase text-[#1d4ed8]">{detail.order_type || '-'}</span></td>
-                          <td className="px-4 py-3"><button type="button" onClick={() => { setSelectedInTransit(null); navigate(`/orders/${detail.order_id}`); }} className="font-black text-[#0f5fa8] hover:underline">{detail.order_no || '-'}</button></td>
-                          <td className="whitespace-nowrap px-4 py-3 text-[#475569]">{formatDateOnly(detail.order_date)}</td>
-                          <td className="px-4 py-3 text-[#334155]">{detail.order_for || '-'}</td>
-                          <td className="px-4 py-3"><StatusBadge status={detail.status || '-'} /></td>
-                          <td className="px-4 py-3 text-right font-black text-[#0f172a]">{detail.qty}</td>
+                          <td className="px-3 py-3 font-semibold text-[#1e293b]">{detail.branch || '-'}</td>
+                          <td className="px-3 py-3"><span className="in-transit-gloss-pill in-transit-gloss-blue text-[11px] font-bold uppercase">{detail.order_type || '-'}</span></td>
+                          <td className="px-3 py-3"><button type="button" onClick={() => { setSelectedInTransit(null); navigate(`/orders/${detail.order_id}`); }} className="font-bold text-[#0f5fa8] hover:underline">{detail.order_no || '-'}</button></td>
+                          <td className="whitespace-nowrap px-3 py-3 text-[#334155]">{formatDateOnly(detail.order_date)}</td>
+                          <td className="px-3 py-3 text-[#334155]">{detail.order_for || '-'}</td>
+                          <td className="px-3 py-3"><span className="in-transit-gloss-pill in-transit-gloss-green text-[11px] font-bold uppercase">{detail.status || '-'}</span></td>
+                          <td className="px-3 py-3 text-right"><span className="in-transit-gloss-pill in-transit-gloss-blue in-transit-qty-pill">{detail.qty}</span></td>
                         </tr>
                       ))}
-                      {(inTransitDetailsQuery.data ?? []).length === 0 ? <tr><td colSpan={7} className="px-4 py-8 text-center text-sm text-[#64748b]">No active In Transit rows found.</td></tr> : null}
+                      {(inTransitDetailsQuery.data ?? []).length === 0 ? <tr><td colSpan={7} className="px-3 py-8 text-center text-sm text-[#64748b]">No active In Transit rows found.</td></tr> : null}
                     </tbody>
                   </table>
                 </div>
               ) : null}
             </div>
 
-            <div className="flex justify-end border-t border-[#e4e7ec] bg-[#f8fafc] px-6 py-4">
-              <button type="button" onClick={() => setSelectedInTransit(null)} className="h-10 rounded-md border border-[#cbd5e1] bg-white px-5 text-sm font-semibold text-[#334155] hover:bg-[#f8fafc]">Close</button>
+            <div className="flex justify-end border-t border-[#e4e7ec] bg-[#f8fafc] px-7 py-5">
+              <button type="button" onClick={() => setSelectedInTransit(null)} className="in-transit-footer-close rounded-xl border border-[#cbd5e1] bg-white px-6 py-3 text-sm font-semibold text-[#334155] hover:bg-[#f8fafc]">Close</button>
             </div>
           </div>
         </div>
