@@ -308,7 +308,7 @@
    Screen-only: preserve print rendering and all existing action handlers. */
 @media screen {
   html body #root .pc-app:not([data-theme="dark-pro"]) .cdd-shell .cdd-document-header {
-    background:linear-gradient(rgba(255,255,255,.20),rgba(255,255,255,.20)),
+    background:linear-gradient(rgba(255,255,255,.30),rgba(255,255,255,.30)),
       url('../../../WhatsApp Image 2026-12-18 at 15.33.24.jpeg') center/cover no-repeat!important;
   }
   html body #root .pc-app .cdd-shell .cdd-document-header .cdd-document-number {
