@@ -792,3 +792,19 @@ html body #root .pc-app .pd-root .pd-icon-action:is(:hover,:focus,:active) svg {
 html body #root .pc-app .pd-root .pd-icon-action:hover {filter:brightness(1.07);transform:none!important}
 html body #root .pc-app .pd-root .pd-icon-action:active {filter:brightness(.96);transform:none!important}
 html body #root .pc-app .pd-root .pd-icon-action:disabled {opacity:.48!important;cursor:not-allowed}
+
+/* Light theme: white Parts Diary table surface, without zebra striping.
+   Preserve the header tint, dividers, hover feedback and dark theme. */
+html body #root .pc-app:not([data-theme="dark-pro"]) .pd-root .pd-records .pd-table-wrap,
+html body #root .pc-app:not([data-theme="dark-pro"]) .pd-root .pd-records .pd-table-wrap table,
+html body #root .pc-app:not([data-theme="dark-pro"]) .pd-root .pd-records .pd-table-wrap tbody,
+html body #root .pc-app:not([data-theme="dark-pro"]) .pd-root .pd-records .pd-table-wrap tbody tr,
+html body #root .pc-app:not([data-theme="dark-pro"]) .pd-root .pd-records .pd-table-wrap tbody tr:nth-child(odd),
+html body #root .pc-app:not([data-theme="dark-pro"]) .pd-root .pd-records .pd-table-wrap tbody tr:nth-child(even),
+html body #root .pc-app:not([data-theme="dark-pro"]) .pd-root .pd-records .pd-table-wrap tbody td {
+  background:#fff!important;
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) .pd-root .pd-records .pd-table-wrap tbody tr:hover,
+html body #root .pc-app:not([data-theme="dark-pro"]) .pd-root .pd-records .pd-table-wrap tbody tr:hover td {
+  background:#eaf8f7!important;
+}
