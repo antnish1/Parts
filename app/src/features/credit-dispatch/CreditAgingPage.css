@@ -395,3 +395,17 @@ html body #root .pc-app .aging-report-page a.aging-ledger-gloss .aging-ledger-la
   color:#ffffff!important;
   -webkit-text-fill-color:#ffffff!important;
 }
+
+
+/* Risk labels must be white at rest, not only after hover.
+   Target the actual table/mobile spans to beat inherited global badge text rules. */
+html body #root .pc-app .aging-report-page .aging-report-table tbody td span.aging-risk-gloss,
+html body #root .pc-app .aging-report-page span.aging-risk-gloss,
+html body #root .pc-app .aging-report-page span.aging-risk-gloss:link,
+html body #root .pc-app .aging-report-page span.aging-risk-gloss:visited,
+html body #root .pc-app .aging-report-page span.aging-risk-gloss:hover,
+html body #root .pc-app .aging-report-page span.aging-risk-gloss:focus,
+html body #root .pc-app .aging-report-page span.aging-risk-gloss:active {
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+}

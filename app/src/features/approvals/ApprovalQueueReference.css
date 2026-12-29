@@ -538,6 +538,59 @@ html body #root .pc-app span.approval-review-gloss.approval-review-value {
   white-space:nowrap;
 }
 
+
+/* Review quantity: explicit compact arrows on the right, including Chromium
+   where native number spinners are suppressed by shared form styles. */
+.approval-review-qty-stepper {
+  position:relative;
+  display:inline-flex;
+  width:80px;
+  align-items:center;
+  vertical-align:middle;
+}
+.approval-review-qty-stepper .approval-review-qty-stepper-input {
+  width:100%;
+  padding-right:23px!important;
+  text-align:right;
+  appearance:textfield;
+  -moz-appearance:textfield;
+}
+.approval-review-qty-stepper-input::-webkit-inner-spin-button,
+.approval-review-qty-stepper-input::-webkit-outer-spin-button {
+  -webkit-appearance:none;
+  margin:0;
+}
+.approval-review-qty-stepper-buttons {
+  position:absolute;
+  top:2px;
+  right:3px;
+  bottom:2px;
+  display:flex;
+  width:17px;
+  flex-direction:column;
+  border-left:1px solid #e2e8f0;
+}
+.approval-review-qty-stepper-buttons button {
+  flex:1;
+  min-height:0;
+  padding:0;
+  background:#fff!important;
+  color:#334155!important;
+  -webkit-text-fill-color:#334155!important;
+  font-size:8px;
+  line-height:1;
+  cursor:pointer;
+}
+.approval-review-qty-stepper-buttons button:hover:not(:disabled) {
+  background:#e6f7f8!important;
+  color:#007e86!important;
+  -webkit-text-fill-color:#007e86!important;
+}
+.approval-review-qty-stepper-buttons button:disabled {
+  opacity:.4;
+  cursor:not-allowed;
+}
+
 /* Pending approval stages only: softer lavender water gloss; keep white ink,
    compact geometry and the same appearance on row/badge hover. */
 html body #root .pc-app .approval-reference .approval-unified-table td.approval-status-cell > span.pc-status-badge:is(.pc-status-pending-approval,.pc-status-pending-manager-approval),
