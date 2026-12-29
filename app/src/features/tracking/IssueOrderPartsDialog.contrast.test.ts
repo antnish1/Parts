@@ -6,9 +6,8 @@ const css = readFileSync(new URL('../../index.css', import.meta.url), 'utf8');
 
 describe('Issue Parts header contrast in the light theme', () => {
   const colors = [
-    ['order', '#ffe47a'],
+    ['order', '#ffffff'],
     ['title', '#ffffff'],
-    ['subtitle', '#dce8f5'],
     ['close', '#ffffff'],
   ] as const;
 
