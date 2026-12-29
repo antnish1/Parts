@@ -22,7 +22,7 @@ describe('Issue Parts header contrast in the light theme', () => {
     const cls = `pc-issue-parts-header-${name}`;
     expect(dialogSource).toContain(cls);
     const selector = `[data-theme='light-pro'] .pc-issue-parts-header .${cls} {`;
-    const start = css.indexOf(selector);
+    const start = css.lastIndexOf(selector);
     expect(start).toBeGreaterThan(-1);
     expect(css.slice(start, css.indexOf('}', start))).toContain(`color: ${color} !important;`);
   });
