@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
-import { Save, Send, X, FilePenLine, PenLine, Calculator } from 'lucide-react';
+import { Save, Send, X, FilePenLine, PenLine, Calculator, AlertCircle } from 'lucide-react';
 import { Button } from '../../components/ui/Button';
 import { useAuth } from '../../auth/useAuth';
 import { calculateDueDate, createCreditDispatch, formatMoney, type CreditDispatchFormInput } from '../../services/creditDispatch.service';
@@ -51,6 +51,8 @@ export function NewCreditDispatchPage() {
   const draftKey = `credit-dispatch-draft:${profile?.id ?? 'guest'}`;
   const [form, setForm] = useState<FormState>(() => initialState(profile?.branch ?? ''));
   const [reviewOpen, setReviewOpen] = useState(false);
+  const [validationIssues, setValidationIssues] = useState<string[]>([]);
+  const [checkingSubmit, setCheckingSubmit] = useState(false);
 
   useEffect(() => {
     const saved = localStorage.getItem(draftKey);
@@ -86,41 +88,49 @@ export function NewCreditDispatchPage() {
     setForm((current) => ({ ...current, [key]: value }));
   }
 
-  function validate(targetStep: number) {
-    if (targetStep === 0) {
-      if (!form.customerName.trim()) return 'Customer name is required.';
-      if (!/^\d{10}$/.test(form.mobileNo.trim())) return 'Enter a valid 10 digit mobile number.';
-    }
-    if (targetStep === 1) {
-      if (!form.documentType || !form.documentNo.trim()) return 'Document type and number are required.';
-      if (!form.documentDate) return 'Document date is required.';
-      if (!creditAmountNumber || creditAmountNumber <= 0) return 'Credit amount must be greater than zero.';
-    }
-    if (targetStep === 2) {
-      if (!(form.salesEmployeeName ?? '').trim()) return 'Sales employee name is required.';
-      if (!form.customerSignatureDataUrl) return 'Customer signature is required.';
-      if (!form.issuerSignatureDataUrl) return 'Issuing official signature is required.';
-    }
-    return '';
+  function validateAll(): string[] {
+    const issues: string[] = [];
+    if (!form.customerName.trim()) issues.push('Customer Name: Customer name is required.');
+    if (!/^\d{10}$/.test(form.mobileNo.trim())) issues.push('Mobile No.: Enter a valid 10-digit mobile number.');
+    if (!form.documentType) issues.push('Document Type: Document type is required.');
+    if (!form.documentNo.trim()) issues.push('Document No.: Document number is required.');
+    if (!form.documentDate || Number.isNaN(Date.parse(form.documentDate))) issues.push('Document Date: Enter a valid document date.');
+    if (!Number.isFinite(creditAmountNumber) || creditAmountNumber <= 0) issues.push('Credit Amount: Amount must be greater than zero.');
+    if (!(form.salesEmployeeName ?? '').trim()) issues.push('Sales Employee Name: Sales employee name is required.');
+    if (!form.customerSignatureDataUrl) issues.push('Customer Signature: Customer signature is required.');
+    if (!form.issuerSignatureDataUrl) issues.push('Issuer Signature: Issuer signature is required.');
+    return issues;
+  }
+
+  function closeValidation() {
+    const first = validationIssues[0]?.split(':')[0];
+    setValidationIssues([]);
+    if (!first) return;
+    window.requestAnimationFrame(() => {
+      const labels = Array.from(document.querySelectorAll<HTMLLabelElement>('.credit-dispatch-redesign label'));
+      const label = labels.find((node) => node.querySelector('span')?.textContent?.replace('*', '').trim().toLowerCase() === first.toLowerCase());
+      const field = label?.querySelector<HTMLElement>('input,select,textarea,[role="combobox"]');
+      if (field) { field.scrollIntoView({ block: 'center', behavior: 'smooth' }); field.focus(); }
+      else {
+        const heading = Array.from(document.querySelectorAll<HTMLElement>('.credit-dispatch-redesign *')).find((node) => node.children.length === 0 && node.textContent?.trim().toLowerCase() === first.toLowerCase());
+        heading?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      }
+    });
   }
 
   function submit() {
-    for (let index = 0; index <= 2; index += 1) {
-      const error = validate(index);
-      if (error) {
-        alert(error);
-        return;
-      }
-    }
-    setReviewOpen(true);
+    if (checkingSubmit || createMutation.isPending) return;
+    setCheckingSubmit(true);
+    const issues = validateAll();
+    if (issues.length) setValidationIssues(issues);
+    else setReviewOpen(true);
+    window.requestAnimationFrame(() => setCheckingSubmit(false));
   }
 
   function confirmSubmit() {
     if (createMutation.isPending) return;
-    for (let index = 0; index <= 2; index += 1) {
-      const error = validate(index);
-      if (error) { setReviewOpen(false); alert(error); return; }
-    }
+    const issues = validateAll();
+    if (issues.length) { setReviewOpen(false); setValidationIssues(issues); return; }
     createMutation.mutate();
   }
 
@@ -188,10 +198,20 @@ export function NewCreditDispatchPage() {
           <div className="hidden items-center gap-2 text-xs font-bold text-slate-600 dark:text-slate-300 sm:flex"><Save className="h-4 w-4" />Draft auto-saved on this device</div>
           <div className="flex shrink-0 items-center gap-2">
             <Button type="button" variant="secondary" onClick={() => navigate('/credit-dispatch')} disabled={createMutation.isPending}>Cancel</Button>
-          <Button type="button" onClick={submit} disabled={createMutation.isPending}><Send className="h-4 w-4" />{createMutation.isPending ? 'Submitting...' : 'Submit Dispatch'}</Button>
+          <Button type="button" onClick={submit} disabled={createMutation.isPending || checkingSubmit}><Send className="h-4 w-4" />{createMutation.isPending ? 'Submitting...' : checkingSubmit ? 'Checking...' : 'Submit Dispatch'}</Button>
           </div>
         </div>
       </div>
+      {validationIssues.length > 0 ? (
+        <div className="fixed inset-0 z-[110] flex items-center justify-center bg-slate-950/70 p-3">
+          <section role="alertdialog" aria-modal="true" aria-labelledby="credit-validation-title" aria-describedby="credit-validation-description" className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-4 shadow-2xl">
+            <div className="flex items-center gap-2"><AlertCircle className="h-5 w-5 text-red-600" /><h2 id="credit-validation-title" className="text-base font-bold text-slate-900">Required Information Missing</h2></div>
+            <p id="credit-validation-description" className="mt-2 text-sm text-slate-600">Correct the following fields before submitting.</p>
+            <ul className="mt-3 max-h-56 space-y-2 overflow-y-auto rounded-lg bg-slate-50 p-3 text-sm text-red-700">{validationIssues.map((issue) => <li key={issue}>{issue}</li>)}</ul>
+            <div className="mt-4 flex justify-end"><Button type="button" onClick={closeValidation}>Correct Fields</Button></div>
+          </section>
+        </div>
+      ) : null}
       {reviewOpen ? (
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/75 p-3 sm:p-6" onMouseDown={(event) => { if (event.target === event.currentTarget && !createMutation.isPending) setReviewOpen(false); }}>
           <section role="dialog" aria-modal="true" aria-labelledby="credit-review-title" className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-slate-300 bg-white p-4 shadow-2xl dark:border-slate-700 dark:bg-slate-900 sm:p-6">
