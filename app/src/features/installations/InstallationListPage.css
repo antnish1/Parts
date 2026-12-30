@@ -120,3 +120,18 @@ html body #root .pc-app .installation-records-table .installation-glossy-delete:
 html body #root .pc-app .installation-records-table .installation-glossy-delete svg {
   color:#fff!important;stroke:#fff!important;
 }
+
+/* Register header: yellow Add New Entry button with black label in all states. */
+html body #root .pc-app .installation-header-add,
+html body #root .pc-app .installation-header-add:is(:hover,:focus,:focus-visible,:active,:disabled) {
+  background:linear-gradient(180deg,#fff07a 0%,#ffd21f 45%,#e7ad00 100%)!important;
+  border-color:#d5a000!important;
+  color:#000000!important;
+  -webkit-text-fill-color:#000000!important;
+  text-shadow:none!important;
+}
+html body #root .pc-app .installation-header-add svg,
+html body #root .pc-app .installation-header-add:is(:hover,:focus,:focus-visible,:active,:disabled) svg {
+  color:#000000!important;
+  stroke:#000000!important;
+}
