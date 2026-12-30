@@ -217,24 +217,24 @@ export function NewCreditDispatchPage() {
         </div>,
         document.body
       ) : null}
-      {reviewOpen ? (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/75 p-3 sm:p-6" onMouseDown={(event) => { if (event.target === event.currentTarget && !createMutation.isPending) setReviewOpen(false); }}>
-          <section role="dialog" aria-modal="true" aria-labelledby="credit-review-title" className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-slate-300 bg-white p-4 shadow-2xl dark:border-slate-700 dark:bg-slate-900 sm:p-6">
+      {reviewOpen ? createPortal(
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/55 p-3 sm:p-6" onMouseDown={(event) => { if (event.target === event.currentTarget && !createMutation.isPending) setReviewOpen(false); }}>
+          <section role="dialog" aria-modal="true" aria-labelledby="credit-review-title" className="max-h-[90dvh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-slate-200 bg-white p-4 shadow-2xl sm:p-6">
             <div className="mb-3 flex items-center justify-between gap-3">
-              <h2 id="credit-review-title" className="text-lg font-black text-slate-900 dark:text-white">Review Credit Dispatch</h2>
+              <h2 id="credit-review-title" className="text-base font-semibold text-slate-900">Review Credit Dispatch</h2>
               <button type="button" aria-label="Close review" disabled={createMutation.isPending} onClick={() => setReviewOpen(false)} className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"><X className="h-5 w-5" /></button>
             </div>
             <p className="mb-4 text-xs font-semibold text-slate-600 dark:text-slate-300">Verify the details before sending to Accounts for approval.</p>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
               {[
                 ['Customer', form.customerName], ['Mobile', form.mobileNo], ['Customer Type', form.customerType],
-                ['Branch', form.branch], ['Sales Employee', form.salesEmployeeName ?? ''],
+                ['Branch', form.branch],
                 ['Document', `${form.documentType} • ${form.documentNo}`], ['Document Date', form.documentDate],
                 ['Credit Amount', formatMoney(creditAmountNumber)], ['Closure', `Within ${form.tentativeClosureDays} Days`],
                 ['Due Date', dueDate], ['Remarks', form.remarks || '—'],
                 ['Customer Signature', form.customerSignatureDataUrl ? 'Signed' : 'Missing'],
                 ['Issuer Signature', form.issuerSignatureDataUrl ? 'Signed' : 'Missing'],
-              ].map(([label, value]) => <div key={label} className="min-w-0 rounded-lg bg-slate-50 p-2 dark:bg-slate-800"><p className="text-[10px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">{label}</p><p className="mt-1 break-words text-sm font-bold text-slate-900 dark:text-white">{value}</p></div>)}
+              ].map(([label, value]) => <div key={label} className="min-w-0 rounded-lg border border-slate-200 bg-white p-2.5"><p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">{label}</p><p className="mt-1 break-words text-sm font-medium text-slate-900">{value}</p></div>)}
             </div>
             <p className="mt-4 text-xs text-slate-600 dark:text-slate-300">Accounts approval is required before Manager approval.</p>
             {createMutation.error ? <p role="alert" className="mt-3 text-sm font-semibold text-red-600">{(createMutation.error as Error).message || 'Could not submit credit dispatch.'}</p> : null}
@@ -244,7 +244,7 @@ export function NewCreditDispatchPage() {
             </div>
           </section>
         </div>
-      ) : null}
+      , document.body) : null}
     </div>
   );
 }
