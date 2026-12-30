@@ -310,3 +310,13 @@ html body #root .odc-compact-order-modal input.odc-contact-number-compact {
   padding-bottom:2px!important;
   line-height:20px!important;
 }
+
+/* Light theme: white canvas across the full Order Data Correction viewport. */
+.pc-app[data-theme='light-pro'] .odc-page-surface {
+  background: #fff !important;
+  min-height: calc(100dvh - 110px);
+}
+.pc-app[data-theme='light-pro']:has(.odc-page-surface) .pc-main,
+.pc-app[data-theme='light-pro']:has(.odc-page-surface) main {
+  background-color: #fff !important;
+}
