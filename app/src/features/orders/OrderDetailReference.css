@@ -1833,3 +1833,20 @@ html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Order Detail"
  -webkit-text-fill-color:#ffffff!important;
  --adaptive-ink:#ffffff!important;
 }
+
+/* Order Summary: reference-style raised water-gloss pills with pure-white labels. */
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-field > p.order-detail-glossy-value {
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ width:max-content!important;max-width:100%!important;min-height:30px!important;
+ padding:5px 16px!important;border-radius:999px!important;
+ font-size:12px!important;font-weight:750!important;line-height:1.25!important;
+ white-space:normal!important;overflow-wrap:anywhere!important;text-align:center!important;
+ color:#fff!important;-webkit-text-fill-color:#fff!important;
+ text-shadow:0 1px 1px rgba(0,0,0,.3)!important;
+ border:1px solid rgba(255,255,255,.8)!important;
+ box-shadow:inset 0 2px 1px rgba(255,255,255,.95),inset 0 5px 6px rgba(255,255,255,.3),inset 0 -4px 5px rgba(0,0,0,.21),0 2px 0 rgba(0,0,0,.12),0 4px 8px rgba(15,23,42,.16)!important;
+}
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-field > p.order-detail-glossy-red {background:linear-gradient(180deg,#ff9aa8 0%,#ff3559 32%,#e90034 68%,#bd0029 100%)!important;}
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-field > p.order-detail-glossy-teal {background:linear-gradient(180deg,#a1f8f0 0%,#0fbfbc 32%,#008f96 68%,#00636b 100%)!important;}
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-field > p.order-detail-glossy-gold {background:linear-gradient(180deg,#fff9b4 0%,#ffe64d 32%,#ffcc00 68%,#d99800 100%)!important;}
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-field > p.order-detail-glossy-green {background:linear-gradient(180deg,#c6ffae 0%,#65e33d 32%,#21b71b 68%,#078408 100%)!important;}
