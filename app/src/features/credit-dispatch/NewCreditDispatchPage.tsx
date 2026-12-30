@@ -37,7 +37,7 @@ function initialState(branch: string): FormState {
 function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
     <label className="block">
-      <span className="mb-1.5 block text-[11px] font-black uppercase tracking-[0.16em] text-slate-500">{label}</span>
+      <span className="mb-1.5 block text-[11px] font-black uppercase tracking-[0.16em] text-slate-500">{label.endsWith(" *") ? <>{label.slice(0, -2)} <span className="text-red-600">*</span></> : label}</span>
       {children}
     </label>
   );
