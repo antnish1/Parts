@@ -1822,3 +1822,14 @@ html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-det
 html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-field > p.order-detail-glossy-value.order-detail-glossy-green {
  color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;text-shadow:0 1px 1px rgba(0,0,0,.28)!important;
 }
+
+/* Keep glossy badge labels pure white even when adaptive foreground sets inline ink. */
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Order Detail"] .order-parts-water-pill,
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Order Detail"] .order-parts-water-status,
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Order Detail"] .order-parts-water-status .status-badge,
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Order Detail"] .order-parts-water-pill [data-adaptive-ink],
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Order Detail"] .order-parts-water-status [data-adaptive-ink] {
+ color:#ffffff!important;
+ -webkit-text-fill-color:#ffffff!important;
+ --adaptive-ink:#ffffff!important;
+}
