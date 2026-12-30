@@ -846,3 +846,13 @@ html body .pc-app .pd-root .pd-entry-dialog button.pd-entry-glossy-cancel * {
   color: #fff !important;
   -webkit-text-fill-color: #fff !important;
 }
+
+/* Explicit label nodes: don't depend on inherited button text color. */
+.pd-entry-dialog .pd-entry-white-label,
+.pd-entry-dialog .pd-entry-branch .pd-entry-white-label,
+.pd-entry-dialog .pd-entry-kind-btn.pd-entry-kind-on .pd-entry-white-label,
+.pd-entry-dialog .pd-entry-glossy-cancel .pd-entry-white-label {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  text-shadow: 0 1px 1px rgba(0,0,0,.2);
+}
