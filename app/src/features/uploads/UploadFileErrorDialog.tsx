@@ -2,7 +2,7 @@ import { createPortal } from 'react-dom';
 import { AlertCircle, X } from 'lucide-react';
 
 export function isExcelUploadFile(file: File): boolean {
-  return /\\.(xlsx|xls)$/i.test(file.name);
+  return /\.(xlsx|xls)$/i.test(file.name);
 }
 
 export function UploadFileErrorDialog({ message, onClose }: { message: string; onClose: () => void }) {
