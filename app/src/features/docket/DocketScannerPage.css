@@ -321,3 +321,9 @@
   padding: 0 !important;
   margin-top: 0 !important;
 }
+
+/* White page canvas without restoring the removed outer frame. */
+.pc-app[data-theme='light-pro'] [data-page-title='Docket Scanner'].ds-page,
+.pc-app[data-theme='light-pro'] [data-page-title='Docket Scanner'].ds-page .ds-reference {
+  background: #fff !important;
+}
