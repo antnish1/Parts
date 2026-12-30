@@ -308,3 +308,17 @@
 .pc-app [data-page-title='Docket Scanner'] .ds-reference .ds-button.ds-primary svg {
   color: #fff !important;
 }
+
+/* Fill the remaining viewport instead of leaving a large blank area below the scanner. */
+@media (min-width: 901px) {
+  .pc-app [data-page-title='Docket Scanner'] .ds-reference .ds-grid {
+    min-height: max(460px, calc(100dvh - 180px));
+  }
+  .pc-app [data-page-title='Docket Scanner'] .ds-reference .ds-receive {
+    display: flex;
+    flex-direction: column;
+  }
+  .pc-app [data-page-title='Docket Scanner'] .ds-reference .ds-receive .ds-empty {
+    flex: 1 1 auto;
+  }
+}
