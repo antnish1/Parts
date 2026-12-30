@@ -308,3 +308,22 @@
 .pc-app [data-page-title='Docket Scanner'] .ds-reference .ds-button.ds-primary svg {
   color: #fff !important;
 }
+
+/* Remove only the redundant outer workspace frame; retain the two inner cards. */
+.pc-app[data-theme] .ds-page .ds-reference {
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  overflow: visible !important;
+}
+.pc-app[data-theme] .ds-page .ds-reference .ds-grid {
+  padding: 0 !important;
+  margin-top: 0 !important;
+}
+
+/* White page canvas without restoring the removed outer frame. */
+.pc-app[data-theme='light-pro'] [data-page-title='Docket Scanner'].ds-page,
+.pc-app[data-theme='light-pro'] [data-page-title='Docket Scanner'].ds-page .ds-reference {
+  background: #fff !important;
+}
