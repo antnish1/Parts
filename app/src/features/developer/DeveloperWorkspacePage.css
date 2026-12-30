@@ -526,3 +526,12 @@ html body #root .pc-app dialog.developer-create-dialog .developer-create-actions
 .developer-status-confirm-actions button:hover:not(:disabled) {filter:brightness(1.08);}
 .developer-status-confirm-actions button:disabled {opacity:.65;cursor:wait;}
 @media(max-width:480px){.developer-status-confirm-body{padding:15px}.developer-status-confirm-profile{padding:13px;gap:12px}.developer-status-confirm-actions{flex-wrap:wrap}.developer-status-confirm-actions button{flex:1;min-width:120px}}
+
+/* Show KPI artwork directly, without circular icon backgrounds in either theme. */
+.developer-kpis .developer-kpi-icon {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+}
