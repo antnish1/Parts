@@ -344,3 +344,12 @@ html body #root .odc-page-surface .odc-kpi-purple .odc-kpi-pill{background:linea
 html body #root .odc-page-surface .odc-kpi-green .odc-kpi-pill{background:linear-gradient(180deg,#b6ffbe,#26cb3b 48%,#009821)!important;}
 html body #root .odc-page-surface .odc-kpi-gold .odc-kpi-pill{background:linear-gradient(180deg,#fff2b5,#f7c629 48%,#d89b00)!important;}
 @media(max-width:480px){html body #root .odc-page-surface .odc-kpi-card{justify-content:flex-start!important;}}
+
+/* KPI figures: plain inline amounts and counts, not glossy pills. */
+html body #root .odc-page-surface .odc-kpi-card .odc-kpi-pill {
+ display:inline!important;min-width:0!important;min-height:0!important;max-width:none!important;
+ padding:0!important;margin:0!important;border:0!important;border-radius:0!important;
+ background:transparent!important;background-image:none!important;box-shadow:none!important;
+ color:#0f172a!important;-webkit-text-fill-color:#0f172a!important;text-shadow:none!important;
+ font-size:14px!important;font-weight:700!important;line-height:1.3!important;white-space:nowrap!important;
+}
