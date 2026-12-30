@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
 import { createPortal } from 'react-dom';
-import { Save, Send, X, FilePenLine, PenLine, Calculator, AlertCircle } from 'lucide-react';
+import { Save, Send, X, FilePenLine, PenLine, Calculator, AlertCircle, ClipboardCheck, Info, UserRound, Phone, UsersRound, IdCard, MapPin, FileText, CalendarDays, IndianRupee, Hourglass, MessageSquareText, PenLine as SignatureIcon } from 'lucide-react';
 import { Button } from '../../components/ui/Button';
 import { useAuth } from '../../auth/useAuth';
 import { calculateDueDate, createCreditDispatch, formatMoney, type CreditDispatchFormInput } from '../../services/creditDispatch.service';
@@ -218,30 +218,45 @@ export function NewCreditDispatchPage() {
         document.body
       ) : null}
       {reviewOpen ? createPortal(
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/55 p-3 sm:p-6" onMouseDown={(event) => { if (event.target === event.currentTarget && !createMutation.isPending) setReviewOpen(false); }}>
-          <section role="dialog" aria-modal="true" aria-labelledby="credit-review-title" className="max-h-[90dvh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-slate-200 bg-white p-4 shadow-2xl sm:p-6">
-            <div className="mb-3 flex items-center justify-between gap-3">
-              <h2 id="credit-review-title" className="text-base font-semibold text-slate-900">Review Credit Dispatch</h2>
-              <button type="button" aria-label="Close review" disabled={createMutation.isPending} onClick={() => setReviewOpen(false)} className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"><X className="h-5 w-5" /></button>
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/55 p-3 backdrop-blur-[2px] sm:p-6" onMouseDown={(event) => { if (event.target === event.currentTarget && !createMutation.isPending) setReviewOpen(false); }}>
+          <section role="dialog" aria-modal="true" aria-labelledby="credit-review-title" className="max-h-[92dvh] w-full max-w-[900px] overflow-y-auto rounded-[22px] border border-slate-200 bg-white shadow-2xl">
+            <header className="flex items-center justify-between gap-3 border-b border-teal-300 px-4 py-3 sm:px-5">
+              <div className="flex min-w-0 items-center gap-3">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-cyan-100 text-teal-700"><ClipboardCheck className="h-5 w-5" /></span>
+                <span className="h-9 w-[3px] rounded-full bg-teal-600" aria-hidden="true" />
+                <h2 id="credit-review-title" className="text-base font-semibold text-slate-950 sm:text-lg">Review Credit Dispatch</h2>
+              </div>
+              <button type="button" aria-label="Close review" disabled={createMutation.isPending} onClick={() => setReviewOpen(false)} className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 disabled:opacity-50"><X className="h-5 w-5" /></button>
+            </header>
+            <div className="space-y-3 px-4 py-3 sm:px-5">
+              <p className="flex items-center gap-2 rounded-lg border border-cyan-200 bg-cyan-50 px-3 py-2 text-xs font-medium text-slate-800"><Info className="h-4 w-4 shrink-0 text-teal-700" />Verify the details before sending to Accounts for approval.</p>
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                {[
+                  ['Customer', form.customerName, UserRound],
+                  ['Mobile', form.mobileNo, Phone],
+                  ['Customer Type', form.customerType, UsersRound],
+                  ['Sales Employee', form.salesEmployeeName ?? '—', IdCard],
+                  ['Branch', form.branch, MapPin],
+                  ['Document', `${form.documentType} • ${form.documentNo}`, FileText],
+                  ['Document Date', form.documentDate, CalendarDays],
+                  ['Credit Amount', formatMoney(creditAmountNumber), IndianRupee],
+                  ['Closure', `Within ${form.tentativeClosureDays} Days`, Hourglass],
+                  ['Due Date', dueDate, CalendarDays],
+                  ['Remarks', form.remarks || '—', MessageSquareText],
+                  ['Customer Signature', form.customerSignatureDataUrl ? 'Signed' : 'Missing', SignatureIcon],
+                  ['Issuer Signature', form.issuerSignatureDataUrl ? 'Signed' : 'Missing', SignatureIcon],
+                ].map(([label, value, Icon]) => <div key={label as string} className="flex min-w-0 items-center gap-2.5 rounded-xl border border-cyan-200 bg-white px-3 py-2 shadow-sm">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-cyan-100 text-teal-700"><Icon className="h-[18px] w-[18px]" /></span>
+                  <div className="min-w-0"><p className="text-[11px] font-medium text-slate-600">{label}</p><p className="break-words text-sm font-semibold text-slate-950">{value}</p></div>
+                </div>)}
+              </div>
+              <p className="flex items-center gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-medium text-slate-800"><Info className="h-4 w-4 shrink-0 text-amber-600" />Accounts approval is required before Manager approval.</p>
+              {createMutation.error ? <p role="alert" className="text-sm font-semibold text-red-600">{(createMutation.error as Error).message || 'Could not submit credit dispatch.'}</p> : null}
             </div>
-            <p className="mb-4 text-xs font-semibold text-slate-600 dark:text-slate-300">Verify the details before sending to Accounts for approval.</p>
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-              {[
-                ['Customer', form.customerName], ['Mobile', form.mobileNo], ['Customer Type', form.customerType],
-                ['Branch', form.branch],
-                ['Document', `${form.documentType} • ${form.documentNo}`], ['Document Date', form.documentDate],
-                ['Credit Amount', formatMoney(creditAmountNumber)], ['Closure', `Within ${form.tentativeClosureDays} Days`],
-                ['Due Date', dueDate], ['Remarks', form.remarks || '—'],
-                ['Customer Signature', form.customerSignatureDataUrl ? 'Signed' : 'Missing'],
-                ['Issuer Signature', form.issuerSignatureDataUrl ? 'Signed' : 'Missing'],
-              ].map(([label, value]) => <div key={label} className="min-w-0 rounded-lg border border-slate-200 bg-white p-2.5"><p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">{label}</p><p className="mt-1 break-words text-sm font-medium text-slate-900">{value}</p></div>)}
-            </div>
-            <p className="mt-4 text-xs text-slate-600 dark:text-slate-300">Accounts approval is required before Manager approval.</p>
-            {createMutation.error ? <p role="alert" className="mt-3 text-sm font-semibold text-red-600">{(createMutation.error as Error).message || 'Could not submit credit dispatch.'}</p> : null}
-            <div className="mt-4 flex justify-end gap-2 border-t border-slate-200 pt-3 dark:border-slate-700">
-              <Button type="button" variant="secondary" disabled={createMutation.isPending} onClick={() => setReviewOpen(false)}>Edit Details</Button>
-              <Button type="button" disabled={createMutation.isPending} onClick={confirmSubmit}><Send className="h-4 w-4" />{createMutation.isPending ? 'Submitting...' : 'Submit Details'}</Button>
-            </div>
+            <footer className="flex flex-wrap justify-end gap-2 border-t border-slate-200 px-4 py-3 sm:px-5">
+              <button type="button" disabled={createMutation.isPending} onClick={() => setReviewOpen(false)} className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-[#132d57] bg-[linear-gradient(180deg,#47658c_0%,#1b355d_45%,#0b1c39_100%)] px-4 text-xs font-semibold !text-white shadow-[inset_0_1px_1px_rgba(255,255,255,.55),0_3px_6px_rgba(0,0,0,.18)] hover:brightness-110 disabled:opacity-50" style={{color:'#fff',WebkitTextFillColor:'#fff'}}><PenLine className="h-4 w-4" />Edit Details</button>
+              <button type="button" disabled={createMutation.isPending} onClick={confirmSubmit} className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-[#007d87] bg-[linear-gradient(180deg,#74e7e5_0%,#00b4bc_45%,#007a85_100%)] px-4 text-xs font-semibold !text-white shadow-[inset_0_1px_1px_rgba(255,255,255,.65),0_3px_6px_rgba(0,0,0,.18)] hover:brightness-110 disabled:opacity-50" style={{color:'#fff',WebkitTextFillColor:'#fff'}}><Send className="h-4 w-4" />{createMutation.isPending ? 'Submitting...' : 'Submit Details'}</button>
+            </footer>
           </section>
         </div>
       , document.body) : null}
