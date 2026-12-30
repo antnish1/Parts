@@ -1850,3 +1850,17 @@ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-
 html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-field > p.order-detail-glossy-teal {background:linear-gradient(180deg,#a1f8f0 0%,#0fbfbc 32%,#008f96 68%,#00636b 100%)!important;}
 html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-field > p.order-detail-glossy-gold {background:linear-gradient(180deg,#fff9b4 0%,#ffe64d 32%,#ffcc00 68%,#d99800 100%)!important;}
 html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-field > p.order-detail-glossy-green {background:linear-gradient(180deg,#c6ffae 0%,#65e33d 32%,#21b71b 68%,#078408 100%)!important;}
+
+/* Order Detail: replace light-blue parts and docket header strips with Proceed-style purple. */
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts > table > thead,
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts thead,
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-billing-chunks thead {
+ background:linear-gradient(180deg,#b9b1ff 0%,#8171f5 18%,#6551d8 65%,#4930b3 100%)!important;
+ color:#fff!important;
+ box-shadow:inset 0 2px 2px rgba(255,255,255,.6),inset 0 -3px 4px rgba(44,24,120,.35)!important;
+}
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts thead th,
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-billing-chunks thead th {
+ background:transparent!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+ text-shadow:0 1px 1px rgba(35,23,91,.3)!important;
+}
