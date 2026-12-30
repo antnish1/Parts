@@ -1865,6 +1865,25 @@ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-
  text-shadow:0 1px 1px rgba(35,23,91,.3)!important;
 }
 
+/* Order Detail: readable column labels on the light table header strip. */
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts thead,
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-billing-chunks thead {
+ background:linear-gradient(180deg,#edf3ff 0%,#dce6f7 100%)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 #cbd5e1!important;
+}
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts thead th,
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-billing-chunks thead th,
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts thead th[data-adaptive-ink],
+html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-billing-chunks thead th[data-adaptive-ink] {
+ background:transparent!important;
+ color:#243449!important;
+ -webkit-text-fill-color:#243449!important;
+ --adaptive-ink:#243449!important;
+ text-shadow:none!important;
+ font-weight:700!important;
+ opacity:1!important;
+}
+
 /* Order Detail table headings: purple outline only, black bold text, no filled background. */
 html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts thead,
 html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-billing-chunks thead {
