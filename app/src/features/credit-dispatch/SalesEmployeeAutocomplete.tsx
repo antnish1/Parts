@@ -65,7 +65,8 @@ export function SalesEmployeeAutocomplete({ value, onChange, inputClassName }: P
             <button
               key={employee.id}
               type="button"
-              className="flex w-full min-w-0 shrink-0 items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-sm font-semibold text-slate-800 hover:bg-teal-50 hover:text-teal-700"\n              style={{ display: "flex", width: "100%", flexShrink: 0, textAlign: "left" }}
+              className="flex w-full min-w-0 shrink-0 items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-sm font-semibold text-slate-800 hover:bg-teal-50 hover:text-teal-700"
+              style={{ display: "flex", width: "100%", flexShrink: 0, textAlign: "left" }}
               onMouseDown={(event) => event.preventDefault()}
               onClick={() => choose(employee.name)}
             >
@@ -77,7 +78,8 @@ export function SalesEmployeeAutocomplete({ value, onChange, inputClassName }: P
           {!employeeQuery.isLoading && !exactMatch && normalized.length >= 2 ? (
             <button
               type="button"
-              className="mt-1 flex w-full min-w-0 shrink-0 items-center gap-2 rounded-lg border border-dashed border-teal-300 bg-teal-50 px-3 py-2 text-left text-sm font-semibold text-teal-700 hover:bg-teal-100 disabled:opacity-60"\n              style={{ display: "flex", width: "100%", flexShrink: 0, textAlign: "left" }}
+              className="mt-1 flex w-full min-w-0 shrink-0 items-center gap-2 rounded-lg border border-dashed border-teal-300 bg-teal-50 px-3 py-2 text-left text-sm font-semibold text-teal-700 hover:bg-teal-100 disabled:opacity-60"
+              style={{ display: "flex", width: "100%", flexShrink: 0, textAlign: "left" }}
               onMouseDown={(event) => event.preventDefault()}
               onClick={() => addMutation.mutate(normalized)}
               disabled={addMutation.isPending}
