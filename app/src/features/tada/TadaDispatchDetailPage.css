@@ -591,3 +591,10 @@ html body #root .pc-app .tada-dossier .tada-developer-controls button.tada-dev-b
     border-color:#dc2626!important;
   }
 }
+
+/* SVR Movement: enforce pure white To HQ lettering over global badge theme rules. */
+html body #root .pc-app[data-theme] .tada-dossier .tada-movement-section .tada-gloss-to-hq,
+html body #root .pc-app[data-theme] .tada-dossier .tada-movement-section .tada-gloss-to-hq * {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
