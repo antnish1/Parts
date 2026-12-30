@@ -243,3 +243,22 @@ html body #root .pc-app button.odc-missing-item-action:is(:hover,:focus,:focus-v
   color: #ffffff !important;
   stroke: #ffffff !important;
 }
+
+
+/* Compact Add/Edit Billing Row: three fields per row on desktop. */
+.odc-billing-compact input,
+.odc-billing-compact select,
+.odc-billing-reason input,
+.odc-billing-reason select {
+  min-height: 34px;
+  height: 34px;
+  padding-block: 5px;
+}
+.odc-billing-reason > div {
+  margin-top: 10px;
+  gap: 8px 12px;
+  padding: 10px 12px;
+}
+.odc-billing-reason textarea {
+  min-height: 54px;
+}
