@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
 import { createPortal } from 'react-dom';
-import { Save, Send, X, FilePenLine, PenLine, Calculator, AlertCircle, ClipboardCheck, Info, UserRound, Phone, UsersRound, IdCard, MapPin, FileText, CalendarDays, IndianRupee, Hourglass, MessageSquareText, PenLine as SignatureIcon } from 'lucide-react';
+import { type LucideIcon, Save, Send, X, FilePenLine, PenLine, Calculator, AlertCircle, ClipboardCheck, Info, UserRound, Phone, UsersRound, IdCard, MapPin, FileText, CalendarDays, IndianRupee, Hourglass, MessageSquareText, PenLine as SignatureIcon } from 'lucide-react';
 import { Button } from '../../components/ui/Button';
 import { useAuth } from '../../auth/useAuth';
 import { calculateDueDate, createCreditDispatch, formatMoney, type CreditDispatchFormInput } from '../../services/creditDispatch.service';
@@ -245,7 +245,7 @@ export function NewCreditDispatchPage() {
                   ['Remarks', form.remarks || '—', MessageSquareText],
                   ['Customer Signature', form.customerSignatureDataUrl ? 'Signed' : 'Missing', SignatureIcon],
                   ['Issuer Signature', form.issuerSignatureDataUrl ? 'Signed' : 'Missing', SignatureIcon],
-                ].map(([label, value, Icon]) => <div key={label as string} className="flex min-w-0 items-center gap-2.5 rounded-xl border border-cyan-200 bg-white px-3 py-2 shadow-sm">
+                ] as Array<[string, string, LucideIcon]>).map(([label, value, Icon]) => <div key={label as string} className="flex min-w-0 items-center gap-2.5 rounded-xl border border-cyan-200 bg-white px-3 py-2 shadow-sm">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-cyan-100 text-teal-700"><Icon className="h-[18px] w-[18px]" /></span>
                   <div className="min-w-0"><p className="text-[11px] font-medium text-slate-600">{label}</p><p className="break-words text-sm font-semibold text-slate-950">{value}</p></div>
                 </div>)}
