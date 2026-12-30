@@ -1,3 +1,4 @@
+import { UploadFileErrorDialog, isExcelUploadFile } from './UploadFileErrorDialog';
 import { Tag, Trash2 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -78,6 +79,7 @@ export function DealerPriceListUploadSection() {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const canManage = profile?.role === 'admin' || profile?.role === 'developer' || profile?.role === 'manager' || profile?.role === 'director';
   const [month, setMonth] = useState('');
+  const [fileError, setFileError] = useState('');
   const [file, setFile] = useState<File | null>(null);
   const [message, setMessage] = useState('');
   const [step, setStep] = useState<'idle' | 'reading' | 'duplicate-review' | 'staging' | 'preview' | 'publishing' | 'complete' | 'failed'>('idle');
@@ -237,6 +239,8 @@ export function DealerPriceListUploadSection() {
   }
 
   return (
+    <>
+    <UploadFileErrorDialog message={fileError} onClose={() => setFileError("")} />
     <section className="rounded-lg border border-[#dbe4ee] bg-white p-3 shadow-sm lg:col-span-2">
       <div className="mb-2 flex flex-wrap items-start justify-between gap-2">
         <div className="flex flex-wrap items-center gap-3"><p className="text-sm font-bold uppercase text-[#102b4c]"><Tag className="mr-1 inline h-4 w-4" />Dealer Price List</p><details className="flex min-w-0 items-center gap-2 text-[11px] text-slate-600 [&[open]]:flex"><summary className="shrink-0 cursor-pointer">Required columns</summary><span className="min-w-0 text-[11px]">Material, Description, DNP, RTL, MRP, HSN, GST, Cat 1, Cat 2.</span></details></div>
@@ -245,7 +249,7 @@ export function DealerPriceListUploadSection() {
 
       <div className="grid gap-2 md:grid-cols-[160px_1fr_auto]">
         <input type="month" className="rounded-md border border-[#cbd5e1] bg-white px-2.5 py-1.5 text-xs text-[#0f172a] outline-none focus:border-[#82C8E5]" value={month} onChange={(event) => setMonth(event.target.value)} disabled={inputLocked} />
-        <div className="flex min-w-0 items-center gap-2"><input ref={fileInputRef} type="file" accept=".xlsx,.xls" className="uploads-aqua-file h-[38px] min-w-0 flex-1 px-2.5 text-xs outline-none" onChange={(event) => setFile(event.target.files?.[0] ?? null)} disabled={inputLocked} />{file && !inputLocked ? <button type="button" aria-label="Remove selected dealer price list file" title="Remove selected file" className="rounded-md border border-red-200 p-2 text-red-700 hover:bg-red-50" onClick={() => { setFile(null); if (fileInputRef.current) fileInputRef.current.value = ''; }}><Trash2 className="h-4 w-4" /></button> : null}</div>
+        <div className="flex min-w-0 items-center gap-2"><div className="min-w-0 flex-1 rounded-md transition-colors" onDragOver={(event) => { if (!inputLocked) { event.preventDefault(); event.currentTarget.classList.add('uploads-drop-active'); } }} onDragLeave={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node)) event.currentTarget.classList.remove('uploads-drop-active'); }} onDrop={(event) => { event.preventDefault(); event.currentTarget.classList.remove('uploads-drop-active'); if (inputLocked) return; const dropped = event.dataTransfer.files[0]; if (dropped && isExcelUploadFile(dropped)) { setFile(dropped); if (fileInputRef.current) fileInputRef.current.value = ''; } else if (dropped) { setFileError("Dealer Price List accepts Excel files (.xlsx or .xls) only."); } }}><input ref={fileInputRef} type="file" accept=".xlsx,.xls" className="uploads-aqua-file h-[38px] w-full min-w-0 px-2.5 text-xs outline-none" onChange={(event) => { const chosen = event.target.files?.[0]; if (chosen && !isExcelUploadFile(chosen)) { setFileError("Dealer Price List accepts Excel files (.xlsx or .xls) only."); event.target.value = ""; return; } setFile(chosen ?? null); }} disabled={inputLocked} /></div>{file && !inputLocked ? <button type="button" aria-label="Remove selected dealer price list file" title="Remove selected file" className="rounded-md border border-red-200 p-2 text-red-700 hover:bg-red-50" onClick={() => { setFile(null); if (fileInputRef.current) fileInputRef.current.value = ''; }}><Trash2 className="h-4 w-4" /></button> : null}</div>
         <button className="uploads-action rounded-md border border-[#a9c5e1] bg-[#eef6fd] px-4 py-1.5 text-xs font-semibold text-[#124780] hover:bg-[#dcecfb] disabled:opacity-40" disabled={!file || !month || inputLocked} onClick={() => void handlePreview()}>{step === 'reading' || step === 'staging' ? 'Preparing...' : 'Preview Price List'}</button>
       </div>
 
@@ -290,5 +294,6 @@ export function DealerPriceListUploadSection() {
   {row.status === 'previewed' ? <button type="button" className="mt-2 rounded-md border border-[#1677ff] bg-[#eef6ff] px-3 py-1.5 text-[11px] font-black text-[#0f5ed7] disabled:opacity-40" disabled={inputLocked} onClick={() => void handleResumePreview(row)}>Review &amp; Publish</button> : null}
 </div>)}</div></div> : null}
     </section>
+    </>
   );
 }

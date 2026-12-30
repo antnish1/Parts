@@ -322,3 +322,6 @@ html body #root .pc-app[data-theme] .uploads-reference .uploads-aqua-file-button
   -webkit-text-fill-color:#fff!important;
   box-shadow:inset 0 2px 1px rgba(255,255,255,.65),inset 0 -2px 2px rgba(0,53,59,.35),0 2px 4px rgba(0,80,85,.25)!important;
 }
+
+/* Highlight Excel upload drop targets without changing Choose File behavior. */
+.uploads-drop-active { outline: 2px solid #0d9488 !important; outline-offset: 2px; background: rgba(13,148,136,.08) !important; }
