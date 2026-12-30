@@ -283,7 +283,7 @@ export function DealerPriceListUploadSection() {
       <p className="mt-1 truncate">{row.filename}</p>
     </div>
     <div className="flex shrink-0 flex-col items-end gap-1 text-right">
-      <span className={`uploads-price-status uploads-price-status--${row.status === 'published' ? 'published' : row.status === 'previewed' ? 'previewed' : 'other'}`}>{row.status}</span>
+      <span className={`uploads-price-status uploads-price-status--${row.status === 'published' ? 'published' : row.status === 'previewed' ? 'previewed' : 'other'}`} style={{ color: "#ffffff", WebkitTextFillColor: "#ffffff" }}>{row.status}</span>
       <span className="whitespace-nowrap">{row.publishedAt ? `${new Date(row.publishedAt).toLocaleDateString('en-IN')} · ${new Date(row.publishedAt).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}` : 'Not published'}</span>
     </div>
   </div>
