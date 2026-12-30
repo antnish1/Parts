@@ -229,7 +229,7 @@ export function PartsDiaryPage() {
   {showAdd&&<div className="pd-modal" onMouseDown={e=>{if(e.target===e.currentTarget&&!add.isPending)setShowAdd(false);}} role="presentation">
    <form className="pd-dialog pd-entry-dialog" onSubmit={submit} role="dialog" aria-modal="true" aria-labelledby="pd-entry-heading" aria-label="Add shortage to Parts Diary">
     <header className="pd-entry-header">
-     <div className="pd-entry-heading"><span className="pd-entry-cube" aria-hidden="true"><Layers3 className="h-5 w-5"/></span><span className="pd-entry-header-divider" aria-hidden="true"/><h2 id="pd-entry-heading">Add Shortage</h2><span className="pd-entry-branch" style={{ color: "#FFFFFF", WebkitTextFillColor: "#FFFFFF" }} title={branch}>{diaryLabel(branch)}</span></div>
+     <div className="pd-entry-heading"><span className="pd-entry-cube" aria-hidden="true"><Layers3 className="h-5 w-5"/></span><span className="pd-entry-header-divider" aria-hidden="true"/><h2 id="pd-entry-heading">Add Shortage</h2><span className="pd-entry-branch" style={{ color: "#FFFFFF", WebkitTextFillColor: "#FFFFFF" }} title={branch}><span className="pd-entry-white-label">{diaryLabel(branch)}</span></span></div>
      <button type="button" className="pd-entry-close" aria-label="Close entry" disabled={add.isPending} onClick={()=>setShowAdd(false)}><X className="h-4 w-4"/></button>
     </header>
     <div className="pd-entry-body">
@@ -246,7 +246,7 @@ export function PartsDiaryPage() {
      {duplicates.length>0&&<div className="pd-entry-duplicate" role="alert"><Info className="h-4 w-4 shrink-0"/><p><strong>{duplicates.length} open shortage(s)</strong> for this part. Add only if this is a new requirement.</p></div>}
      <div className="pd-entry-control-grid">
       <div><span className="pd-caption">Requirement for</span><div className="pd-entry-kind" role="group" aria-label="Requirement for">
-       <button type="button" aria-pressed={kind==='Stock'} className={kind==='Stock'?'pd-entry-kind-btn pd-entry-kind-on':'pd-entry-kind-btn'} style={{ color: "#FFFFFF", WebkitTextFillColor: "#FFFFFF" }} onClick={()=>setKind('Stock')}><Warehouse className="h-4 w-4" aria-hidden="true"/> Stock</button>
+       <button type="button" aria-pressed={kind==='Stock'} className={kind==='Stock'?'pd-entry-kind-btn pd-entry-kind-on':'pd-entry-kind-btn'} onClick={()=>setKind('Stock')}><Warehouse className="h-4 w-4" aria-hidden="true"/><span className={kind==='Stock' ? 'pd-entry-white-label' : undefined}>Stock</span></button>
        <button type="button" aria-pressed={kind==='Customer'} className={kind==='Customer'?'pd-entry-kind-btn pd-entry-kind-on':'pd-entry-kind-btn'} onClick={()=>setKind('Customer')}><UserRound className="h-4 w-4" aria-hidden="true"/> Customer</button>
       </div></div>
       <div><label htmlFor="pd-shortage-qty" className="pd-caption">Shortage Qty <span className="text-rose-500">*</span></label><div className="pd-entry-qty">
@@ -265,7 +265,7 @@ export function PartsDiaryPage() {
      </div>
      {entryError&&<div className="pd-entry-error" role="alert">{entryError}</div>}
     </div>
-    <footer className="pd-entry-footer"><button className="pd-outline pd-entry-cancel pd-entry-glossy-cancel" style={{ color: "#FFFFFF", WebkitTextFillColor: "#FFFFFF" }} type="button" disabled={add.isPending} onClick={()=>setShowAdd(false)}>Cancel</button><button className="pd-primary pd-entry-save pd-entry-glossy-save" type="submit" disabled={!match||add.isPending}>{add.isPending?'Saving…':<><Check className="h-4 w-4"/> Save Shortage</>}</button></footer>
+    <footer className="pd-entry-footer"><button className="pd-outline pd-entry-cancel pd-entry-glossy-cancel" style={{ color: "#FFFFFF", WebkitTextFillColor: "#FFFFFF" }} type="button" disabled={add.isPending} onClick={()=>setShowAdd(false)}><span className="pd-entry-white-label">Cancel</span></button><button className="pd-primary pd-entry-save pd-entry-glossy-save" type="submit" disabled={!match||add.isPending}>{add.isPending?'Saving…':<><Check className="h-4 w-4"/> Save Shortage</>}</button></footer>
    </form>
   </div>}
   {inspection&&<div className="pd-modal" onMouseDown={e=>{if(e.target===e.currentTarget)setInspection(null);}}><div className="pd-dialog w-[min(94vw,720px)] max-w-none overflow-hidden rounded-2xl bg-white">
