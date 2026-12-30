@@ -329,11 +329,11 @@
 }
 
 /* Enforce pure-white Search and Start Scanner labels/icons in default, hover and active states. */
-html body .pc-app[data-theme] [data-page-title="Docket Scanner"] .ds-page .ds-reference button.ds-button.ds-primary,
-html body .pc-app[data-theme] [data-page-title="Docket Scanner"] .ds-page .ds-reference button.ds-button.ds-primary:hover,
-html body .pc-app[data-theme] [data-page-title="Docket Scanner"] .ds-page .ds-reference button.ds-button.ds-primary:active,
-html body .pc-app[data-theme] [data-page-title="Docket Scanner"] .ds-page .ds-reference button.ds-button.ds-primary svg,
-html body .pc-app[data-theme] [data-page-title="Docket Scanner"] .ds-page .ds-reference button.ds-button.ds-primary * {
+html body .pc-app[data-theme] [data-page-title="Docket Scanner"].ds-page .ds-reference button.ds-button.ds-primary,
+html body .pc-app[data-theme] [data-page-title="Docket Scanner"].ds-page .ds-reference button.ds-button.ds-primary:hover,
+html body .pc-app[data-theme] [data-page-title="Docket Scanner"].ds-page .ds-reference button.ds-button.ds-primary:active,
+html body .pc-app[data-theme] [data-page-title="Docket Scanner"].ds-page .ds-reference button.ds-button.ds-primary svg,
+html body .pc-app[data-theme] [data-page-title="Docket Scanner"].ds-page .ds-reference button.ds-button.ds-primary * {
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
 }
