@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
+import { createPortal } from 'react-dom';
 import { Save, Send, X, FilePenLine, PenLine, Calculator, AlertCircle } from 'lucide-react';
 import { Button } from '../../components/ui/Button';
 import { useAuth } from '../../auth/useAuth';
@@ -164,7 +165,7 @@ export function NewCreditDispatchPage() {
               <Field label="Mobile No."><input className={inputClass} inputMode="numeric" maxLength={10} value={form.mobileNo} onChange={(event) => update('mobileNo', event.target.value.replace(/\D/g, '').slice(0, 10))} placeholder="10 digit mobile no." /></Field>
               <Field label="Customer Type"><select className={inputClass} value={form.customerType} onChange={(event) => update('customerType', event.target.value as FormState['customerType'])}>{customerTypes.map((item) => <option key={item} value={item}>{item}</option>)}</select></Field>
               <Field label="Branch"><input className={`${inputClass} bg-slate-50`} value={form.branch} readOnly /></Field>
-              <Field label="Sales Employee Name"><SalesEmployeeAutocomplete inputClassName={inputClass} value={form.salesEmployeeName ?? ''} onChange={(value) => update('salesEmployeeName', value)} /></Field>
+              <Field label="Sales Employee Name *"><SalesEmployeeAutocomplete inputClassName={inputClass} value={form.salesEmployeeName ?? ''} onChange={(value) => update('salesEmployeeName', value)} /></Field>
             </div>
           </div>
           <div className="cd-subsection">
@@ -202,15 +203,19 @@ export function NewCreditDispatchPage() {
           </div>
         </div>
       </div>
-      {validationIssues.length > 0 ? (
-        <div className="fixed inset-0 z-[110] flex items-center justify-center bg-slate-950/70 p-3">
-          <section role="alertdialog" aria-modal="true" aria-labelledby="credit-validation-title" aria-describedby="credit-validation-description" className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-4 shadow-2xl">
-            <div className="flex items-center gap-2"><AlertCircle className="h-5 w-5 text-red-600" /><h2 id="credit-validation-title" className="text-base font-bold text-slate-900">Required Information Missing</h2></div>
-            <p id="credit-validation-description" className="mt-2 text-sm text-slate-600">Correct the following fields before submitting.</p>
-            <ul className="mt-3 max-h-56 space-y-2 overflow-y-auto rounded-lg bg-slate-50 p-3 text-sm text-red-700">{validationIssues.map((issue) => <li key={issue}>{issue}</li>)}</ul>
-            <div className="mt-4 flex justify-end"><Button type="button" onClick={closeValidation}>Correct Fields</Button></div>
+      {validationIssues.length > 0 ? createPortal(
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-900/55 p-3">
+          <section role="alertdialog" aria-modal="true" aria-labelledby="credit-validation-title" aria-describedby="credit-validation-description" className="w-full max-w-[320px] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
+            <div className="flex flex-col items-center px-4 pb-3 pt-4 text-center">
+              <div className="mb-2 flex h-9 w-9 items-center justify-center rounded-full bg-orange-50"><AlertCircle className="h-5 w-5 text-orange-500" /></div>
+              <h2 id="credit-validation-title" className="text-base font-bold text-[#193454]">Check details</h2>
+              <p id="credit-validation-description" className="mt-1 text-xs text-slate-500">Please correct the following fields.</p>
+            </div>
+            <ul className="mx-3 mb-3 max-h-40 space-y-1 overflow-y-auto rounded-lg bg-red-50 px-3 py-2 text-xs text-red-700">{validationIssues.map((issue) => <li key={issue}>• {issue}</li>)}</ul>
+            <div className="border-t border-slate-100 px-3 py-3"><button type="button" autoFocus onClick={closeValidation} className="w-full rounded-lg bg-[#193C69] px-3 py-2 text-sm font-semibold text-white transition hover:bg-[#244e83] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#193C69]">OK</button></div>
           </section>
-        </div>
+        </div>,
+        document.body
       ) : null}
       {reviewOpen ? (
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/75 p-3 sm:p-6" onMouseDown={(event) => { if (event.target === event.currentTarget && !createMutation.isPending) setReviewOpen(false); }}>
