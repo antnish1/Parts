@@ -293,19 +293,27 @@ export function PartsDiaryPage() {
    </div>
   </div>}
   {editing&&<div className="pd-modal" onMouseDown={e=>{if(e.target===e.currentTarget)setEditing(null);}}>
-   <form onSubmit={e=>{e.preventDefault();edit.mutate(false);}} className="pd-dialog w-[min(94vw,480px)] max-w-none overflow-hidden rounded-2xl border border-[#dbe6ef] bg-white shadow-2xl">
-    <div className="flex items-start justify-between gap-3 border-b border-[#e8edf3] bg-[#f5f9fc] px-5 py-4">
-     <div className="min-w-0"><p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#64839e]">Parts Diary / Edit entry</p><h2 className="mt-1 text-lg font-black tracking-tight text-[#102f4b]">Edit Shortage</h2><p className="mt-1 truncate text-xs font-semibold text-[#5a7489]">{editing.part_no} <span className="text-[#a2b2bf]">·</span> {editing.description}</p></div>
+   <form onSubmit={e=>{e.preventDefault();edit.mutate(false);}} className="pd-dialog w-[min(94vw,720px)] max-w-none overflow-hidden rounded-2xl border border-[#dbe6ef] bg-white shadow-2xl">
+    <div className="flex items-center justify-between gap-3 border-b border-[#dbe7ee] bg-[#f8fcfd] px-5 py-3">
+     <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#008b96]">Parts Diary / Edit Entry</p>
      <button className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#dbe5ed] bg-white text-[#466278] hover:bg-[#e9f1f8]" type="button" onClick={()=>setEditing(null)} aria-label="Close"><X className="h-4 w-4"/></button>
     </div>
-    <div className="space-y-4 px-5 py-4">
-     <label className="block"><span className="mb-1.5 block text-[11px] font-extrabold text-[#25445e]">Physical Shortage Qty <span className="text-rose-600">*</span></span><input required min="1" step="1" type="number" className="h-10 w-full rounded-lg border border-[#ccdbe7] bg-[#f8fbfd] px-3 text-sm font-bold text-[#153750] outline-none focus:border-[#1687b5] focus:ring-2 focus:ring-[#1687b5]/15" value={editQty} onChange={e=>setEditQty(e.target.value)}/></label>
-     <label className="block"><span className="mb-1.5 block text-[11px] font-extrabold text-[#25445e]">Remarks <span className="font-medium text-[#8ca0af]">(optional)</span></span><textarea className="min-h-[74px] w-full resize-y rounded-lg border border-[#ccdbe7] bg-[#f8fbfd] px-3 py-2 text-sm text-[#153750] outline-none focus:border-[#1687b5] focus:ring-2 focus:ring-[#1687b5]/15" rows={2} placeholder="Add a short note..." value={editRemarks} onChange={e=>setEditRemarks(e.target.value)}/></label>
-     <p className="flex items-center gap-2 rounded-lg bg-[#eef7fa] px-3 py-2 text-[11px] font-medium text-[#38677b]"><Info className="h-3.5 w-3.5 shrink-0"/> Already ordered quantities remain protected.</p>
+    <div className="border-b-2 border-[#1dbcc2] px-5 py-3">
+     <div className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-1">
+      <h2 className="text-base font-semibold tracking-tight text-[#102f4b]">Edit Shortage</h2>
+      <span className="text-sm font-normal text-[#64748b]">{editing.part_no} · {editing.description}</span>
+     </div>
     </div>
-    <div className="flex items-center justify-between gap-3 border-t border-[#e8edf3] bg-[#f8fafc] px-5 py-3">
-     <div>{editing.converted_qty===0&&<button className="text-[11px] font-semibold text-rose-600 underline-offset-2 hover:underline disabled:opacity-50" disabled={edit.isPending} type="button" onClick={()=>edit.mutate(true)}>Cancel shortage</button>}</div>
-     <div className="flex gap-2"><button className="min-h-9 rounded-lg border border-[#ccdbe7] bg-white px-4 text-xs font-bold text-[#34536c] hover:bg-[#eef4f8]" type="button" onClick={()=>setEditing(null)}>Cancel</button><button className="min-h-9 rounded-lg bg-[#1268a2] px-5 text-xs font-extrabold text-white shadow-sm hover:bg-[#0c5586] disabled:opacity-50" type="submit" disabled={edit.isPending}>{edit.isPending?'Saving...':'Save changes'}</button></div>
+    <div className="space-y-3 px-5 py-4">
+     <div className="grid gap-3 sm:grid-cols-2">
+      <label className="block min-w-0"><span className="mb-1.5 block text-[11px] font-semibold text-[#25445e]">Physical Shortage Qty <span className="text-rose-600">*</span></span><input required min="1" step="1" type="number" className="h-10 w-full rounded-lg border border-[#ccdbe7] bg-white px-3 text-sm font-medium text-[#153750] outline-none focus:border-[#1687b5] focus:ring-2 focus:ring-[#1687b5]/15" value={editQty} onChange={e=>setEditQty(e.target.value)}/></label>
+      <label className="block min-w-0"><span className="mb-1.5 block text-[11px] font-semibold text-[#25445e]">Remarks</span><textarea className="h-10 min-h-10 w-full resize-y rounded-lg border border-[#ccdbe7] bg-white px-3 py-2 text-sm font-normal text-[#153750] outline-none focus:border-[#1687b5] focus:ring-2 focus:ring-[#1687b5]/15" rows={1} placeholder="Add a short note..." value={editRemarks} onChange={e=>setEditRemarks(e.target.value)}/></label>
+     </div>
+     <p className="flex items-center gap-2 rounded-lg bg-[#e7f8fa] px-3 py-2 text-[11px] font-medium text-[#38677b]"><Info className="h-3.5 w-3.5 shrink-0"/> Already ordered quantities remain protected.</p>
+    </div>
+    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#e8edf3] bg-white px-5 py-3">
+     <div>{editing.converted_qty===0&&<button className="inline-flex min-h-9 items-center justify-center rounded-lg border border-[#b60f29] bg-[linear-gradient(180deg,#ff7183_0%,#e71b3d_48%,#ad0827_100%)] px-4 text-xs font-semibold !text-white shadow-[inset_0_1px_1px_rgba(255,255,255,.6),inset_0_-2px_2px_rgba(0,0,0,.16),0_2px_5px_rgba(0,0,0,.15)] hover:brightness-105 disabled:opacity-50" style={{color:'#fff',WebkitTextFillColor:'#fff'}} disabled={edit.isPending} type="button" onClick={()=>{if(window.confirm('Cancel this shortage entry? This will remove it from the active diary.'))edit.mutate(true);}}>Cancel Shortage</button>}</div>
+     <div className="flex gap-2"><button className="min-h-9 rounded-lg border border-[#6d7e93] bg-[linear-gradient(180deg,#dce4eb_0%,#a3b1c0_48%,#6d7e93_100%)] px-4 text-xs font-semibold !text-white shadow-[inset_0_1px_1px_rgba(255,255,255,.65),0_2px_4px_rgba(0,0,0,.15)] hover:brightness-105" style={{color:'#fff',WebkitTextFillColor:'#fff'}} type="button" onClick={()=>setEditing(null)}>Cancel</button><button className="min-h-9 rounded-lg border border-[#008b98] bg-[linear-gradient(180deg,#70e7e6_0%,#00b4c0_48%,#007a8d_100%)] px-5 text-xs font-semibold !text-white shadow-[inset_0_1px_1px_rgba(255,255,255,.65),0_2px_4px_rgba(0,0,0,.15)] hover:brightness-105 disabled:opacity-50" style={{color:'#fff',WebkitTextFillColor:'#fff'}} type="submit" disabled={edit.isPending}>{edit.isPending?'Saving...':'Save Changes'}</button></div>
     </div>
    </form>
   </div>}
