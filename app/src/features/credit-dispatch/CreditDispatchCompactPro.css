@@ -1244,3 +1244,16 @@ html body #root .pc-app .cd-credit-modal .cd-credit-review .cd-credit-action--ap
   padding-inline: 16px !important;
   white-space: nowrap;
 }
+
+/* Received-payment header: override global glossy badge foreground rules in all themes. */
+html body #root .pc-app .cd-credit-modal.cd-received-payment-modal .cd-received-payment-header .cd-received-payment-badge.cd-received-payment-badge--branch,
+html body #root .pc-app .cd-credit-modal.cd-received-payment-modal .cd-received-payment-header .cd-received-payment-badge.cd-received-payment-badge--balance {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  text-shadow: 0 1px 1px rgba(0,0,0,.35) !important;
+}
+html body #root .pc-app .cd-credit-modal.cd-received-payment-modal .cd-received-payment-header .cd-received-payment-badge.cd-received-payment-badge--branch *,
+html body #root .pc-app .cd-credit-modal.cd-received-payment-modal .cd-received-payment-header .cd-received-payment-badge.cd-received-payment-badge--balance * {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
