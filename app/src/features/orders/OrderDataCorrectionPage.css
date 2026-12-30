@@ -345,6 +345,13 @@ html body #root .odc-page-surface .odc-kpi-green .odc-kpi-pill{background:linear
 html body #root .odc-page-surface .odc-kpi-gold .odc-kpi-pill{background:linear-gradient(180deg,#fff2b5,#f7c629 48%,#d89b00)!important;}
 @media(max-width:480px){html body #root .odc-page-surface .odc-kpi-card{justify-content:flex-start!important;}}
 
+/* Keep correction-table glossy status badge text pure white in every theme. */
+html body #root .pc-app .odc-page-surface td.odc-status-cell .odc-water-status,
+html body #root .pc-app .odc-page-surface td.odc-status-cell .odc-water-status-received,
+html body #root .pc-app .odc-page-surface td.odc-status-cell .odc-water-status-processed {
+ color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;text-shadow:0 1px 1px rgba(0,0,0,.25)!important;
+}
+
 /* KPI figures: plain inline amounts and counts, not glossy pills. */
 html body #root .odc-page-surface .odc-kpi-card .odc-kpi-pill {
  display:inline!important;min-width:0!important;min-height:0!important;max-width:none!important;
