@@ -302,3 +302,9 @@
   .pc-app[data-theme="light-pro"] [data-page-title="Docket Scanner"] .ds-reference .ds-hero h1 {font-size:16px;}
   .pc-app[data-theme="light-pro"] [data-page-title="Docket Scanner"] .ds-reference .ds-grid {padding:10px;}
 }
+
+/* Keep Search and Start Scanner labels/icons pure white in every theme and state. */
+.pc-app [data-page-title='Docket Scanner'] .ds-reference .ds-button.ds-primary,
+.pc-app [data-page-title='Docket Scanner'] .ds-reference .ds-button.ds-primary svg {
+  color: #fff !important;
+}
