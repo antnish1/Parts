@@ -87,11 +87,11 @@ export function AppLayout() {
   const normalizedBranch = (profile?.branch ?? '').trim().replace(/\s+/g, '_').toUpperCase();
   const isJabalpurParts = normalizedBranch === 'JABALPUR_PARTS';
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
-  // Restore the user's explicit theme choice across refreshes and new sessions.
-  const [theme, setTheme] = useState<ThemePreference>(() => {
-    const saved = localStorage.getItem('pc-theme-preference');
-    return saved === 'dark' || saved === 'light' || saved === 'system' ? saved : 'light';
-  });
+  // Start every authenticated session in light theme; allow switching during the session.
+  const [theme, setTheme] = useState<ThemePreference>('light');
+  useEffect(() => {
+    localStorage.setItem('pc-theme-preference', 'light');
+  }, []);
   const [layout, setLayout] = useState<LayoutPreference>(() => localStorage.getItem('pc-layout-preference') === 'top' ? 'top' : 'sidebar');
   const [systemDark, setSystemDark] = useState(() => window.matchMedia('(prefers-color-scheme: dark)').matches);
   useEffect(() => {
