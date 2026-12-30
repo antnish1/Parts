@@ -231,7 +231,7 @@ export function NewCreditDispatchPage() {
             <div className="space-y-3 px-4 py-3 sm:px-5">
               <p className="flex items-center gap-2 rounded-lg border border-cyan-200 bg-cyan-50 px-3 py-2 text-xs font-medium text-slate-800"><Info className="h-4 w-4 shrink-0 text-teal-700" />Verify the details before sending to Accounts for approval.</p>
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
-                {[
+                {([
                   ['Customer', form.customerName, UserRound],
                   ['Mobile', form.mobileNo, Phone],
                   ['Customer Type', form.customerType, UsersRound],
