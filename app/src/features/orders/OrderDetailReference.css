@@ -1797,3 +1797,12 @@ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-
 html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-glossy-teal {background:linear-gradient(180deg,#a4f5ed 0%,#10b9b6 43%,#007c83 100%)!important;color:#fff!important;}
 html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-glossy-gold {background:linear-gradient(180deg,#fff7b2 0%,#ffd534 45%,#e6a700 100%)!important;color:#172b45!important;}
 html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-glossy-green {background:linear-gradient(180deg,#c3f8a7 0%,#51c928 43%,#1b8e12 100%)!important;color:#fff!important;}
+
+/* Order Summary: always render pure-white text on all 3D glossy value badges. */
+html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-field > p.order-detail-glossy-value,
+html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-field > p.order-detail-glossy-value.order-detail-glossy-red,
+html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-field > p.order-detail-glossy-value.order-detail-glossy-teal,
+html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-field > p.order-detail-glossy-value.order-detail-glossy-gold,
+html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-field > p.order-detail-glossy-value.order-detail-glossy-green {
+ color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;text-shadow:0 1px 1px rgba(0,0,0,.28)!important;
+}
