@@ -836,3 +836,13 @@ html body #root .pc-app:not([data-theme="dark-pro"]) .pd-root .pd-records .pd-ta
 .pd-root button.pd-entry-glossy-cancel:hover,.pd-root button.pd-entry-glossy-save:hover {filter:brightness(1.05);}
 .pd-root button.pd-entry-glossy-save:disabled {opacity:.55;cursor:not-allowed;}
 @media(max-width:480px){.pd-root .pd-entry-header{padding:11px 13px}.pd-root .pd-entry-body{padding:13px}.pd-root .pd-entry-control-grid{gap:9px}.pd-root .pd-entry-heading h2{font-size:15px}}
+
+/* Add Shortage: white text must survive global button and badge theme rules. */
+html body .pc-app .pd-root .pd-entry-dialog .pd-entry-branch,
+html body .pc-app .pd-root .pd-entry-dialog button.pd-entry-kind-btn.pd-entry-kind-on,
+html body .pc-app .pd-root .pd-entry-dialog button.pd-entry-glossy-cancel,
+html body .pc-app .pd-root .pd-entry-dialog button.pd-entry-kind-btn.pd-entry-kind-on *,
+html body .pc-app .pd-root .pd-entry-dialog button.pd-entry-glossy-cancel * {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
