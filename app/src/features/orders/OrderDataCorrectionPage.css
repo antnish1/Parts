@@ -301,3 +301,12 @@ html body #root button.odc-order-modal-action svg {
   color: #ffffff !important;
   stroke: #ffffff !important;
 }
+
+/* Edit Order Header: contact number alone is 25% shorter (32px -> 24px). */
+html body #root .odc-compact-order-modal input.odc-contact-number-compact {
+  height:24px!important;
+  min-height:24px!important;
+  padding-top:2px!important;
+  padding-bottom:2px!important;
+  line-height:20px!important;
+}
