@@ -286,3 +286,18 @@ html body #root .pc-app button.odc-missing-item-action svg {
   color: #fff !important;
   stroke: #fff !important;
 }
+
+
+/* Edit Order Header: default state must render pure-white action labels. */
+html body #root button.odc-order-modal-action,
+html body #root button.odc-order-modal-action:not(:hover),
+html body #root button.odc-order-modal-action:is(:hover,:focus,:focus-visible,:active,:disabled),
+html body #root button.odc-order-modal-action span.odc-order-action-label,
+html body #root button.odc-order-modal-action:not(:hover) span.odc-order-action-label {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html body #root button.odc-order-modal-action svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
