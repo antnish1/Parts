@@ -150,7 +150,7 @@ export function NewCreditDispatchPage() {
         </div>
       </section>
 
-      <section className="cd-panel cd-unified mt-3">
+      <section className="cd-panel cd-unified mt-0">
 
           <div className="cd-subsection">
             <div className="cd-panel-heading mb-3 flex items-center gap-2">
