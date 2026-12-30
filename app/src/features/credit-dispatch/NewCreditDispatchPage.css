@@ -589,3 +589,13 @@
     background:#fff!important;color:#111827!important;
   }
 }
+
+/* New Credit Dispatch only: maintain a pure-white page/form surface in light mode.
+   Leave the textured hero, teal headings, inputs, signatures and modal overlay intact. */
+html body #root .pc-app:not([data-theme="dark-pro"]) .credit-dispatch-redesign {
+  background-color:#ffffff!important;
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) .credit-dispatch-redesign .cd-unified,
+html body #root .pc-app:not([data-theme="dark-pro"]) .credit-dispatch-redesign .cd-unified > .cd-subsection {
+  background-color:#ffffff!important;
+}
