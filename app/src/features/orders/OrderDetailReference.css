@@ -1864,3 +1864,17 @@ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-
  background:transparent!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
  text-shadow:0 1px 1px rgba(35,23,91,.3)!important;
 }
+
+/* Order Detail table headings: purple outline only, black bold text, no filled background. */
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts thead,
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-billing-chunks thead {
+ background:transparent!important;background-image:none!important;
+ color:#111827!important;box-shadow:none!important;
+ border-top:1px solid #6551d8!important;border-bottom:1px solid #6551d8!important;
+}
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts thead th,
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-billing-chunks thead th {
+ background:transparent!important;background-image:none!important;
+ color:#111827!important;-webkit-text-fill-color:#111827!important;
+ font-weight:700!important;text-shadow:none!important;
+}
