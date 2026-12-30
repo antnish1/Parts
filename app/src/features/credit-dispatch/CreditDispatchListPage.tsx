@@ -219,8 +219,8 @@ function PaymentDialog({ row, isBusy, onClose, onSubmit }: { row: CreditDispatch
       <section role="dialog" aria-modal="true" aria-labelledby="cd-received-payment-title" className="cd-pro-dialog cd-credit-modal cd-received-payment-modal w-full max-h-[90dvh] overflow-y-auto rounded-2xl border border-slate-200 bg-white p-3 shadow-2xl sm:p-4" onMouseDown={(event) => event.stopPropagation()}>
         <header className="cd-received-payment-header mb-4 flex flex-wrap items-center gap-2">
           <h2 id="cd-received-payment-title" className="text-base font-bold text-slate-950">Add Received Payment</h2>
-          <span className="cd-received-payment-badge cd-received-payment-badge--branch">{row.branch || 'Branch'}</span>
-          <span className="cd-received-payment-badge cd-received-payment-badge--balance" aria-label={`Balance ${formatMoney(row.balance_amount)}`}>Balance {formatMoney(row.balance_amount)}</span>
+          <span className="cd-received-payment-badge cd-received-payment-badge--branch" style={{ color: '#FFFFFF', WebkitTextFillColor: '#FFFFFF' }}>{row.branch || 'Branch'}</span>
+          <span className="cd-received-payment-badge cd-received-payment-badge--balance" style={{ color: '#FFFFFF', WebkitTextFillColor: '#FFFFFF' }} aria-label={`Balance ${formatMoney(row.balance_amount)}`}>Balance {formatMoney(row.balance_amount)}</span>
         </header>
       <div className="cd-received-payment-fields grid grid-cols-1 gap-3 sm:grid-cols-2">
         <label className="block">
