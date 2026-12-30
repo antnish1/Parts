@@ -598,3 +598,12 @@ html body #root .pc-app[data-theme] .tada-dossier .tada-movement-section .tada-g
   color: #fff !important;
   -webkit-text-fill-color: #fff !important;
 }
+
+/* HQ/Accounts receipt bulk actions: pure white labels and icons at rest and interaction states. */
+html body #root .pc-app[data-theme] .tada-dossier .tada-receipt-heading-actions button.tada-receipt-bulk-action,
+html body #root .pc-app[data-theme] .tada-dossier .tada-receipt-heading-actions button.tada-receipt-bulk-action:hover,
+html body #root .pc-app[data-theme] .tada-dossier .tada-receipt-heading-actions button.tada-receipt-bulk-action:focus-visible,
+html body #root .pc-app[data-theme] .tada-dossier .tada-receipt-heading-actions button.tada-receipt-bulk-action svg {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
