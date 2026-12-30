@@ -276,19 +276,20 @@ export function PartsDiaryPage() {
     <div className="px-4 py-3">{inspectQuery.isError?<p className="text-xs text-rose-600">Unable to retrieve stock details.</p>:<StockSummary stock={inspectQuery.data?.stock} loading={inspectQuery.isFetching}/>}</div>
    </div></div>}
   {deleteCandidate&&<div className="pd-modal" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget&&!deleting)setDeleteCandidate(null);}}>
-   <div role="alertdialog" aria-modal="true" aria-labelledby="pd-delete-title" aria-describedby="pd-delete-description" className="pd-dialog w-[min(92vw,440px)] max-w-none overflow-hidden rounded-2xl border border-[#e2e8f0] bg-white shadow-2xl">
-    <div className="flex items-start justify-between gap-3 border-b border-[#e8edf3] bg-[#fff8f6] px-5 py-4">
-     <div><p className="text-[10px] font-extrabold uppercase tracking-widest text-[#b45342]">Parts Diary</p><h2 id="pd-delete-title" className="mt-1 text-lg font-black text-[#23374c]">Delete shortage?</h2></div>
-     <button type="button" disabled={deleting} aria-label="Close" onClick={()=>setDeleteCandidate(null)} className="rounded-lg p-1.5 text-[#587085] hover:bg-white disabled:opacity-50"><X className="h-4 w-4"/></button>
+   <div role="alertdialog" aria-modal="true" aria-labelledby="pd-delete-title" aria-describedby="pd-delete-description" className="pd-dialog w-[min(92vw,600px)] max-w-none overflow-hidden rounded-2xl border border-[#dbe6ef] bg-white shadow-2xl">
+    <div className="flex items-center justify-between gap-3 border-b-2 border-[#46cbd0] bg-[#f8fcfd] px-5 py-3">
+     <div className="flex items-center gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#d3f6f8] text-[#008c99]"><Trash2 className="h-5 w-5"/></span><div><p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-[#64748b]">Parts Diary</p><h2 id="pd-delete-title" className="text-base font-semibold text-[#102f4b]">Delete shortage?</h2></div></div>
+     <button type="button" disabled={deleting} aria-label="Close" onClick={()=>setDeleteCandidate(null)} className="rounded-lg p-1.5 text-[#587085] hover:bg-[#e9f1f8] disabled:opacity-50"><X className="h-4 w-4"/></button>
     </div>
-    <div className="space-y-3 px-5 py-4">
-     <p id="pd-delete-description" className="text-sm text-[#334b60]">Remove <strong>{deleteCandidate.part_no}</strong> from the active diary?</p>
-     <p className="text-xs text-[#637b8d]">{deleteCandidate.description}</p>
-     <p className="rounded-lg bg-[#eff6fa] px-3 py-2 text-xs text-[#42647b]">This entry will remain in the audit history.</p>
+    <div className="px-5 py-4">
+     <div className="rounded-xl border border-[#e2e8f0] px-4 py-3">
+      <p id="pd-delete-description" className="flex flex-wrap items-center gap-2 text-sm text-[#23374c]"><Info className="h-4 w-4 shrink-0 text-[#1687b5]"/> <span>Remove <strong>{deleteCandidate.part_no}</strong> from the active diary?</span></p>
+      <span className="mt-2 inline-flex items-center rounded-full bg-[#d5f7f8] px-3 py-1 text-xs font-medium text-[#14566b]">{deleteCandidate.description}</span>
+     </div>
     </div>
-    <div className="flex justify-end gap-2 border-t border-[#e8edf3] bg-[#f8fafc] px-5 py-3">
-     <button type="button" disabled={deleting} onClick={()=>setDeleteCandidate(null)} className="min-h-9 rounded-lg border border-[#ccdbe7] bg-white px-4 text-xs font-bold text-[#34536c] disabled:opacity-50">Keep entry</button>
-     <button type="button" disabled={deleting} onClick={()=>void confirmDelete()} className="min-h-9 rounded-lg bg-[#b83e38] px-4 text-xs font-extrabold text-white hover:bg-[#9d322d] disabled:opacity-50">{deleting?'Deleting...':'Delete shortage'}</button>
+    <div className="flex justify-end gap-2 border-t border-[#e8edf3] bg-white px-5 py-3">
+     <button type="button" disabled={deleting} onClick={()=>setDeleteCandidate(null)} className="min-h-9 rounded-lg border border-[#6d7e93] bg-[linear-gradient(180deg,#dce4eb_0%,#a3b1c0_48%,#6d7e93_100%)] px-4 text-xs font-semibold !text-white shadow-[inset_0_1px_1px_rgba(255,255,255,.65),0_2px_4px_rgba(0,0,0,.15)] hover:brightness-105 disabled:opacity-50" style={{color:'#fff',WebkitTextFillColor:'#fff'}}>Keep entry</button>
+     <button type="button" disabled={deleting} onClick={()=>void confirmDelete()} className="min-h-9 rounded-lg border border-[#b60f29] bg-[linear-gradient(180deg,#ff7183_0%,#e71b3d_48%,#ad0827_100%)] px-4 text-xs font-semibold !text-white shadow-[inset_0_1px_1px_rgba(255,255,255,.6),0_2px_4px_rgba(0,0,0,.15)] hover:brightness-105 disabled:opacity-50" style={{color:'#fff',WebkitTextFillColor:'#fff'}}>{deleting?'Deleting...':'Delete shortage'}</button>
     </div>
    </div>
   </div>}
@@ -312,7 +313,7 @@ export function PartsDiaryPage() {
      <p className="flex items-center gap-2 rounded-lg bg-[#e7f8fa] px-3 py-2 text-[11px] font-medium text-[#38677b]"><Info className="h-3.5 w-3.5 shrink-0"/> Already ordered quantities remain protected.</p>
     </div>
     <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#e8edf3] bg-white px-5 py-3">
-     <div>{editing.converted_qty===0&&<button className="inline-flex min-h-9 items-center justify-center rounded-lg border border-[#b60f29] bg-[linear-gradient(180deg,#ff7183_0%,#e71b3d_48%,#ad0827_100%)] px-4 text-xs font-semibold !text-white shadow-[inset_0_1px_1px_rgba(255,255,255,.6),inset_0_-2px_2px_rgba(0,0,0,.16),0_2px_5px_rgba(0,0,0,.15)] hover:brightness-105 disabled:opacity-50" style={{color:'#fff',WebkitTextFillColor:'#fff'}} disabled={edit.isPending} type="button" onClick={()=>{if(window.confirm('Cancel this shortage entry? This will remove it from the active diary.'))edit.mutate(true);}}>Cancel Shortage</button>}</div>
+     <div>{editing.converted_qty===0&&<button className="inline-flex min-h-9 items-center justify-center rounded-lg border border-[#b60f29] bg-[linear-gradient(180deg,#ff7183_0%,#e71b3d_48%,#ad0827_100%)] px-4 text-xs font-semibold !text-white shadow-[inset_0_1px_1px_rgba(255,255,255,.6),inset_0_-2px_2px_rgba(0,0,0,.16),0_2px_5px_rgba(0,0,0,.15)] hover:brightness-105 disabled:opacity-50" style={{color:'#fff',WebkitTextFillColor:'#fff'}} disabled={edit.isPending} type="button" onClick={()=>{setDeleteCandidate(editing);setEditing(null);}}>Cancel Shortage</button>}</div>
      <div className="flex gap-2"><button className="min-h-9 rounded-lg border border-[#6d7e93] bg-[linear-gradient(180deg,#dce4eb_0%,#a3b1c0_48%,#6d7e93_100%)] px-4 text-xs font-semibold !text-white shadow-[inset_0_1px_1px_rgba(255,255,255,.65),0_2px_4px_rgba(0,0,0,.15)] hover:brightness-105" style={{color:'#fff',WebkitTextFillColor:'#fff'}} type="button" onClick={()=>setEditing(null)}>Cancel</button><button className="min-h-9 rounded-lg border border-[#008b98] bg-[linear-gradient(180deg,#70e7e6_0%,#00b4c0_48%,#007a8d_100%)] px-5 text-xs font-semibold !text-white shadow-[inset_0_1px_1px_rgba(255,255,255,.65),0_2px_4px_rgba(0,0,0,.15)] hover:brightness-105 disabled:opacity-50" style={{color:'#fff',WebkitTextFillColor:'#fff'}} type="submit" disabled={edit.isPending}>{edit.isPending?'Saving...':'Save Changes'}</button></div>
     </div>
    </form>
