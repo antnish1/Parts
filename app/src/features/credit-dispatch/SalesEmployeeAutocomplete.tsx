@@ -41,7 +41,7 @@ export function SalesEmployeeAutocomplete({ value, onChange, inputClassName }: P
   }
 
   return (
-    <div className="relative">
+    <div className="relative w-full min-w-0">
       <div className="relative">
         <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
         <input
@@ -59,17 +59,18 @@ export function SalesEmployeeAutocomplete({ value, onChange, inputClassName }: P
       </div>
 
       {open && normalized.length >= 2 ? (
-        <div className="absolute z-40 mt-1 max-h-64 w-full overflow-y-auto rounded-xl border border-slate-200 bg-white p-1.5 shadow-xl">
+        <div className="absolute left-0 right-0 z-40 mt-1 flex max-h-64 w-full min-w-0 flex-col items-stretch gap-0 overflow-x-hidden overflow-y-auto rounded-xl border border-slate-200 bg-white p-1.5 shadow-xl" style={{ display: "flex", flexDirection: "column", alignItems: "stretch" }}>
           {employeeQuery.isLoading ? <p className="px-3 py-2 text-xs font-semibold text-slate-500">Searching employees…</p> : null}
           {(employeeQuery.data ?? []).map((employee) => (
             <button
               key={employee.id}
               type="button"
-              className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm font-semibold text-slate-800 hover:bg-blue-50 hover:text-blue-700"
+              className="flex w-full min-w-0 shrink-0 items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-sm font-semibold text-slate-800 hover:bg-teal-50 hover:text-teal-700"
+              style={{ display: "flex", width: "100%", flexShrink: 0, textAlign: "left" }}
               onMouseDown={(event) => event.preventDefault()}
               onClick={() => choose(employee.name)}
             >
-              <span>{employee.name}</span>
+              <span className="min-w-0 flex-1 whitespace-normal break-words">{employee.name}</span>
               {employee.name === normalized ? <Check className="h-4 w-4 text-emerald-600" /> : null}
             </button>
           ))}
@@ -77,7 +78,8 @@ export function SalesEmployeeAutocomplete({ value, onChange, inputClassName }: P
           {!employeeQuery.isLoading && !exactMatch && normalized.length >= 2 ? (
             <button
               type="button"
-              className="mt-1 flex w-full items-center gap-2 rounded-lg border border-dashed border-blue-300 bg-blue-50 px-3 py-2 text-left text-sm font-semibold text-blue-700 hover:bg-blue-100 disabled:opacity-60"
+              className="mt-1 flex w-full min-w-0 shrink-0 items-center gap-2 rounded-lg border border-dashed border-teal-300 bg-teal-50 px-3 py-2 text-left text-sm font-semibold text-teal-700 hover:bg-teal-100 disabled:opacity-60"
+              style={{ display: "flex", width: "100%", flexShrink: 0, textAlign: "left" }}
               onMouseDown={(event) => event.preventDefault()}
               onClick={() => addMutation.mutate(normalized)}
               disabled={addMutation.isPending}
