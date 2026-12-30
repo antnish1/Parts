@@ -1798,6 +1798,22 @@ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-
 html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-glossy-gold {background:linear-gradient(180deg,#fff7b2 0%,#ffd534 45%,#e6a700 100%)!important;color:#172b45!important;}
 html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-glossy-green {background:linear-gradient(180deg,#c3f8a7 0%,#51c928 43%,#1b8e12 100%)!important;color:#fff!important;}
 
+/* Water-gloss highlights in the interactive Order Detail parts table. */
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-parts-water-pill,
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-parts-water-status {
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ border-radius:999px!important;min-width:32px!important;min-height:25px!important;
+ padding:3px 9px!important;font-size:11px!important;font-weight:700!important;line-height:1.3!important;
+ white-space:nowrap!important;border:1px solid rgba(255,255,255,.72)!important;
+ box-shadow:inset 0 2px 2px rgba(255,255,255,.75),inset 0 -3px 4px rgba(0,0,0,.14),0 2px 4px rgba(15,23,42,.16)!important;
+}
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-parts-water-blue {background:linear-gradient(180deg,#d9f8ff,#65d8f5 46%,#13a9d8)!important;color:#07344d!important;}
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-parts-water-gold {background:linear-gradient(180deg,#fff9c2,#ffdf52 46%,#edaa00)!important;color:#553600!important;}
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-parts-water-cyan {background:linear-gradient(180deg,#c8ffff,#34e3f2 45%,#00a7c3)!important;color:#063b4a!important;}
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-parts-water-green {background:linear-gradient(180deg,#c3ffd2,#3dd788 45%,#00965b)!important;color:#fff!important;}
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-parts-water-purple {background:linear-gradient(180deg,#e8d3ff,#a67bfa 45%,#7539d0)!important;color:#fff!important;}
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-parts-water-status .status-badge {background:transparent!important;border:0!important;box-shadow:none!important;color:inherit!important;padding:0!important;}
+
 /* Order Summary: always render pure-white text on all 3D glossy value badges. */
 html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-field > p.order-detail-glossy-value,
 html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-field > p.order-detail-glossy-value.order-detail-glossy-red,
