@@ -591,3 +591,19 @@ html body #root .pc-app .tada-dossier .tada-developer-controls button.tada-dev-b
     border-color:#dc2626!important;
   }
 }
+
+/* SVR Movement: enforce pure white To HQ lettering over global badge theme rules. */
+html body #root .pc-app[data-theme] .tada-dossier .tada-movement-section .tada-gloss-to-hq,
+html body #root .pc-app[data-theme] .tada-dossier .tada-movement-section .tada-gloss-to-hq * {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+
+/* HQ/Accounts receipt bulk actions: pure white labels and icons at rest and interaction states. */
+html body #root .pc-app[data-theme] .tada-dossier .tada-receipt-heading-actions button.tada-receipt-bulk-action,
+html body #root .pc-app[data-theme] .tada-dossier .tada-receipt-heading-actions button.tada-receipt-bulk-action:hover,
+html body #root .pc-app[data-theme] .tada-dossier .tada-receipt-heading-actions button.tada-receipt-bulk-action:focus-visible,
+html body #root .pc-app[data-theme] .tada-dossier .tada-receipt-heading-actions button.tada-receipt-bulk-action svg {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
