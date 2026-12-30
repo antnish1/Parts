@@ -1878,3 +1878,16 @@ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-
  color:#111827!important;-webkit-text-fill-color:#111827!important;
  font-weight:700!important;text-shadow:none!important;
 }
+
+/* Part Details QTY, PENDING and VALUE: colored outlines, white fill, bold black values. */
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts > div > table > tbody > tr > td:nth-child(4) .order-parts-water-pill,
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts > div > table > tbody > tr > td:nth-child(6) .order-parts-water-pill,
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts > div > table > tbody > tr > td:nth-child(9) .order-parts-water-pill {
+ background:#fff!important;background-image:none!important;
+ color:#111827!important;-webkit-text-fill-color:#111827!important;
+ --adaptive-ink:#111827!important;font-weight:700!important;text-shadow:none!important;
+ box-shadow:none!important;
+}
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts > div > table > tbody > tr > td:nth-child(4) .order-parts-water-pill {border:1.5px solid #13a9d8!important;}
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts > div > table > tbody > tr > td:nth-child(6) .order-parts-water-pill {border:1.5px solid #edaa00!important;}
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts > div > table > tbody > tr > td:nth-child(9) .order-parts-water-pill {border:1.5px solid #00a7c3!important;}
