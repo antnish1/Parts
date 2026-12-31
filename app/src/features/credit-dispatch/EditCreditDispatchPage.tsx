@@ -13,7 +13,7 @@ import {
 import { SalesEmployeeAutocomplete } from './SalesEmployeeAutocomplete';
 import { SignaturePad } from './SignaturePad';
 
-const customerTypes = ['Major Account', 'Retailer', 'Customer'] as const;
+const customerTypes = ['Major Account', 'Retailer', 'Customer', 'PO'] as const;
 const documentTypes = ['DC', 'Tax Invoice', 'PI'] as const;
 const closureOptions = [7, 15, 30] as const;
 type EditState = Omit<CreditDispatchFormInput, 'creditAmount'> & { creditAmount: string };
@@ -30,6 +30,7 @@ export function EditCreditDispatchPage() {
   const queryClient = useQueryClient();
   const { profile } = useAuth();
   const [form, setForm] = useState<EditState | null>(null);
+  const [poFile, setPoFile] = useState<File | null>(null);
 
   const requestQuery = useQuery({
     queryKey: ['credit-dispatch', dispatchId],
@@ -44,6 +45,7 @@ export function EditCreditDispatchPage() {
       branch: row.branch,
       customerName: row.customer_name,
       customerType: row.customer_type,
+      existingPoAttachmentPath: row.po_attachment_path,
       mobileNo: row.mobile_no,
       documentType: row.document_type,
       documentNo: row.document_no ?? '',
@@ -74,6 +76,7 @@ export function EditCreditDispatchPage() {
       if (!form.customerSignatureDataUrl || !form.issuerSignatureDataUrl) throw new Error('Fresh customer and issuer signatures are required.');
       return resubmitCorrectedCreditDispatch(dispatchId, {
         ...form,
+        poFile,
         branch: requestQuery.data.branch,
         customerName: form.customerName.toUpperCase(),
         documentNo: form.documentNo.toUpperCase(),
@@ -112,6 +115,7 @@ export function EditCreditDispatchPage() {
           <label><span className="mb-1 block text-xs font-semibold text-slate-500">Customer Name</span><input className={inputClass} value={form.customerName} onChange={(e) => update('customerName', e.target.value)} /></label>
           <label><span className="mb-1 block text-xs font-semibold text-slate-500">Mobile No.</span><input className={inputClass} value={form.mobileNo} maxLength={10} onChange={(e) => update('mobileNo', e.target.value.replace(/\D/g, '').slice(0, 10))} /></label>
           <label><span className="mb-1 block text-xs font-semibold text-slate-500">Customer Type</span><select className={inputClass} value={form.customerType} onChange={(e) => update('customerType', e.target.value as EditState['customerType'])}>{customerTypes.map((x) => <option key={x}>{x}</option>)}</select></label>
+          {form.customerType === "PO" ? <label><span className="mb-1 block text-xs font-semibold text-slate-500">Attach PO {form.existingPoAttachmentPath ? "(replace existing)" : "*"}</span><input type="file" accept=".pdf,.png,.jpg,.jpeg,.webp" className={inputClass} onChange={(event) => setPoFile(event.target.files?.[0] ?? null)} />{form.existingPoAttachmentPath ? <small className="text-slate-500">Existing PO retained unless replaced.</small> : null}</label> : null}
           <label><span className="mb-1 block text-xs font-semibold text-slate-500">Branch</span><input className={`${inputClass} bg-slate-50`} value={form.branch} readOnly /></label>
           <label><span className="mb-1 block text-xs font-semibold text-slate-500">Document Type</span><select className={inputClass} value={form.documentType} onChange={(e) => update('documentType', e.target.value as EditState['documentType'])}>{documentTypes.map((x) => <option key={x}>{x}</option>)}</select></label>
           <label><span className="mb-1 block text-xs font-semibold text-slate-500">Document No.</span><input className={inputClass} value={form.documentNo} onChange={(e) => update('documentNo', e.target.value)} /></label>
