@@ -2540,3 +2540,16 @@ html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .tra
 html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference.track-status-filter-section [aria-label="Order status cards"] {
   padding-left:3px!important;
 }
+
+
+/* Reduce the visual gap between Track Orders header and status pills by half. */
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference.track-status-filter-section {
+  height:60px!important;min-height:60px!important;max-height:60px!important;
+}
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference.track-status-filter-section [aria-label="Order status cards"] {
+  height:60px!important;min-height:60px!important;max-height:60px!important;
+  padding-top:4px!important;padding-bottom:8px!important;
+}
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference.track-status-filter-section [aria-label="Order status cards"] > div {
+  height:42px!important;min-height:42px!important;max-height:42px!important;
+}
