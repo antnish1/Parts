@@ -5,7 +5,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { MessageSquarePlus, Printer, X, FileText, Building2 } from 'lucide-react';
 import { Button } from '../../components/ui/Button';
 import './CreditDispatchDetailPremium.css';
-import { formatMoney } from '../../services/creditDispatch.service';
+import { acceptCreditDispatchPo, formatMoney } from '../../services/creditDispatch.service';
 import { addCreditDispatchComment, formatDateTime, getCreditDispatchDetail } from '../../services/creditDispatchDetail.service';
 
 function Box({ label, value }: { label: string; value: string }) {
@@ -30,6 +30,8 @@ export function CreditDispatchDetailPage() {
     },
   });
   const [commentOpen, setCommentOpen] = useState(false);
+  const [receiptFile, setReceiptFile] = useState<File | null>(null);
+  const [receiptError, setReceiptError] = useState('');
   const [commentText, setCommentText] = useState('');
   const [commentError, setCommentError] = useState('');
   const query = useQuery({ queryKey: ['credit-dispatch-detail', recordId], queryFn: () => getCreditDispatchDetail(recordId), enabled: Boolean(recordId) });
@@ -44,6 +46,21 @@ export function CreditDispatchDetailPage() {
     onError: (error) => setCommentError(error instanceof Error ? error.message : 'Unable to add comment.'),
   });
 
+  const receiptMutation = useMutation({
+    mutationFn: () => {
+      if (!receiptFile) throw new Error('Upload Your Receipt is mandatory.');
+      return acceptCreditDispatchPo(recordId, receiptFile);
+    },
+    onSuccess: async () => {
+      setReceiptFile(null);
+      setReceiptError('');
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['credit-dispatch-detail', recordId] }),
+        queryClient.invalidateQueries({ queryKey: ['credit-dispatches'] }),
+      ]);
+    },
+    onError: (error) => setReceiptError(error instanceof Error ? error.message : 'Could not accept PO.'),
+  });
   function openComment() {
     setCommentError('');
     setCommentOpen(true);
@@ -68,7 +85,7 @@ export function CreditDispatchDetailPage() {
   if (query.isLoading) return <div className="rounded-3xl bg-white p-6 font-bold text-slate-600">Loading...</div>;
   if (query.error || !query.data) return <div className="rounded-3xl bg-red-50 p-6 font-bold text-red-700">Unable to load record.</div>;
 
-  const { dispatch, payments, customerSignatureUrl, issuerSignatureUrl } = query.data;
+  const { dispatch, payments, customerSignatureUrl, issuerSignatureUrl, poAttachmentUrl, poReceiptUrl } = query.data;
   const sameBranch = (value: string) => value.toUpperCase().replace(/[^A-Z0-9]/g, '');
   const canComment = Boolean(profile && (profile.role !== 'branch' || sameBranch(dispatch.branch) === sameBranch(profile.branch) || crossBranchCommentGrant.data === true));
 
@@ -86,6 +103,20 @@ export function CreditDispatchDetailPage() {
         </div>
         <div className="cdd-financial grid grid-cols-3 gap-2 print:gap-1.5"><Box label="Credit Amount" value={formatMoney(dispatch.credit_amount)}/><Box label="Received" value={formatMoney(dispatch.total_received_amount)}/><Box label="Balance" value={formatMoney(dispatch.balance_amount)}/></div>
         {dispatch.remarks ? <div className="cdd-remarks print:mt-2"><p className="cdd-label">Remarks</p><p>{dispatch.remarks}</p></div> : null}
+        {dispatch.customer_type === 'PO' ? <div className="mt-3 rounded-xl border border-teal-300 bg-white p-3 print:hidden">
+          <h2 className="text-sm font-bold text-slate-900">PO Acceptance</h2>
+          <div className="mt-2 flex flex-wrap items-center gap-3 text-xs">
+            {poAttachmentUrl ? <a className="font-semibold text-teal-700 underline" href={poAttachmentUrl} target="_blank" rel="noopener noreferrer">View Attached PO</a> : <span className="text-red-600">PO attachment unavailable</span>}
+            {poReceiptUrl ? <a className="font-semibold text-teal-700 underline" href={poReceiptUrl} target="_blank" rel="noopener noreferrer">View Uploaded Receipt</a> : null}
+          </div>
+          {dispatch.po_receipt_path ? <p className="mt-2 text-xs font-semibold text-green-700">PO Accepted — receipt uploaded.</p> : <div className="mt-3 flex flex-wrap items-end gap-3">
+            <label className="min-w-[230px] flex-1 text-xs font-semibold text-slate-800">Upload Your Receipt <span className="text-red-600">*</span>
+              <input type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,application/pdf,image/png,image/jpeg,image/webp" className="mt-1 block w-full rounded-lg border border-slate-300 bg-white p-2 text-xs" onChange={(event) => {setReceiptFile(event.target.files?.[0] ?? null);setReceiptError('');}} aria-required="true"/>
+            </label>
+            <Button type="button" disabled={!receiptFile || receiptMutation.isPending} onClick={() => receiptMutation.mutate()}>{receiptMutation.isPending ? 'Uploading...' : 'Upload & Accept PO'}</Button>
+          </div>}
+          {receiptError ? <p role="alert" className="mt-2 text-xs font-semibold text-red-600">{receiptError}</p> : null}
+        </div> : null}
         <div className="cdd-bottom-grid">
           <div className="cdd-bottom-signatures"><h2 className="cdd-section-title">SIGNATURES</h2><div className="cdd-signature-grid grid grid-cols-2 gap-2 print:gap-1.5"><SignatureBox label="Customer Signature" url={customerSignatureUrl}/><SignatureBox label="Issuing Official Signature" url={issuerSignatureUrl}/></div></div>
           <div className="cdd-bottom-activity print:hidden"><h2 className="cdd-section-title">PAYMENTS</h2><div className="cdd-activity-list">{payments.length === 0 ? <p>No payments recorded.</p> : payments.map(payment => <div key={payment.id} className="cdd-activity-item">{payment.received_date} • {payment.payment_mode} • {formatMoney(payment.received_amount)} • {payment.reference_no || '-'}</div>)}</div></div><div className="cdd-bottom-approved"><h2 className="cdd-section-title">APPROVED AT</h2><div className="cdd-approved-value">{dispatch.approved_at ? formatDateTime(dispatch.approved_at) : '-'}</div></div>
