@@ -1,0 +1,61 @@
+/* Single authoritative layout for Order Activity Logs.
+   v2 classes intentionally avoid historical .order-activity-* overrides. */
+.pc-page-card[data-page-title="Order Detail"] .order-activity-v2-panel {
+  background:#fff;
+  border-color:#e2e8f0;
+  color:#111827;
+}
+.pc-page-card[data-page-title="Order Detail"] .order-activity-v2-scroll {
+  max-height:440px;
+  overflow-y:auto;
+}
+.pc-page-card[data-page-title="Order Detail"] .order-activity-v2-row {
+  display:grid;
+  grid-template-columns:170px minmax(0,1fr) max-content;
+  gap:16px;
+  align-items:center;
+  padding:10px 8px;
+  min-height:42px;
+  border-bottom:1px solid #e2e8f0;
+  font-size:12px;
+}
+.pc-page-card[data-page-title="Order Detail"] .order-activity-v2-row:last-child {border-bottom:0}
+.pc-page-card[data-page-title="Order Detail"] .order-activity-v2-title {
+  min-width:0;
+  font-weight:650;
+  color:#1f2937;
+}
+.pc-page-card[data-page-title="Order Detail"] .order-activity-v2-description {
+  min-width:0;
+  color:#111827;
+  line-height:1.45;
+  overflow-wrap:anywhere;
+}
+.pc-page-card[data-page-title="Order Detail"] .order-activity-v2-date {
+  white-space:nowrap;
+  text-align:right;
+  color:#64748b;
+  font-variant-numeric:tabular-nums;
+}
+.pc-page-card[data-page-title="Order Detail"] .order-activity-v2-highlight {
+  color:#0d9488;
+  -webkit-text-fill-color:#0d9488;
+  font-weight:600;
+}
+.pc-app[data-theme="dark-pro"] .pc-page-card[data-page-title="Order Detail"] .order-activity-v2-panel {
+  background:#101317;
+  border-color:#34383d;
+}
+.pc-app[data-theme="dark-pro"] .pc-page-card[data-page-title="Order Detail"] .order-activity-v2-row {border-color:#34383d}
+.pc-app[data-theme="dark-pro"] .pc-page-card[data-page-title="Order Detail"] .order-activity-v2-title {color:#f0f0f0}
+.pc-app[data-theme="dark-pro"] .pc-page-card[data-page-title="Order Detail"] .order-activity-v2-description {color:#e2e8f0}
+.pc-app[data-theme="dark-pro"] .pc-page-card[data-page-title="Order Detail"] .order-activity-v2-date {color:#aeb7c2}
+@media(max-width:750px) {
+  .pc-page-card[data-page-title="Order Detail"] .order-activity-v2-row {
+    grid-template-columns:minmax(0,1fr) auto;
+    gap:4px 10px;
+  }
+  .pc-page-card[data-page-title="Order Detail"] .order-activity-v2-title {grid-column:1;grid-row:1}
+  .pc-page-card[data-page-title="Order Detail"] .order-activity-v2-description {grid-column:1/-1;grid-row:2}
+  .pc-page-card[data-page-title="Order Detail"] .order-activity-v2-date {grid-column:2;grid-row:1}
+}
