@@ -2015,3 +2015,16 @@ html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .tra
   height:4px!important;
   z-index:20!important;
 }
+
+/* Never wrap status badges in Track Orders desktop table. */
+html body #root .track-reference .track-orders-stable-table td.track-orders-status-cell,
+html body #root .track-reference .track-orders-stable-table td.track-orders-status-cell .pc-status-badge {
+  white-space:nowrap!important;
+  overflow-wrap:normal!important;
+  word-break:normal!important;
+}
+html body #root .track-reference .track-orders-stable-table td.track-orders-status-cell .pc-status-badge {
+  flex-wrap:nowrap!important;
+  max-width:none!important;
+  width:max-content!important;
+}
