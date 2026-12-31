@@ -1910,3 +1910,31 @@ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-
 html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts > div > table > tbody > tr > td:nth-child(4) .order-parts-water-pill {border:1.5px solid #13a9d8!important;}
 html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts > div > table > tbody > tr > td:nth-child(6) .order-parts-water-pill {border:1.5px solid #edaa00!important;}
 html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts > div > table > tbody > tr > td:nth-child(9) .order-parts-water-pill {border:1.5px solid #00a7c3!important;}
+
+/* Billing / Docket Chunks: white outlined reference design, scoped to expanded chunk table. */
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-billing-chunks {
+ border:1px solid #42a9a9!important;border-radius:12px!important;overflow:hidden!important;background:#fff!important;
+}
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-billing-chunks > div:first-child {
+ background:#fff!important;color:#26667b!important;-webkit-text-fill-color:#26667b!important;
+ font-weight:700!important;letter-spacing:.13em!important;border-bottom:1px solid #8261db!important;
+}
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-billing-chunks thead {
+ background:#fff!important;background-image:none!important;box-shadow:none!important;
+ border-bottom:1px solid #8261db!important;
+}
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-billing-chunks thead th {
+ background:#fff!important;color:#243449!important;-webkit-text-fill-color:#243449!important;
+ font-weight:700!important;text-shadow:none!important;
+}
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-billing-chunks tbody td:nth-child(1) .order-parts-water-pill,
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-billing-chunks tbody td:nth-child(3) .order-parts-water-pill,
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-billing-chunks tbody td:nth-child(6) .order-parts-water-pill,
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-billing-chunks tbody td:nth-child(7) .order-parts-water-pill {
+ background:#fff!important;background-image:none!important;box-shadow:none!important;
+ font-weight:700!important;text-shadow:none!important;
+}
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-billing-chunks tbody td:nth-child(1) .order-parts-water-pill {border:1.5px solid #19b8c5!important;color:#19a4b3!important;-webkit-text-fill-color:#19a4b3!important;--adaptive-ink:#19a4b3!important;}
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-billing-chunks tbody td:nth-child(3) .order-parts-water-pill {border:1.5px solid #43a7bd!important;color:#358ca4!important;-webkit-text-fill-color:#358ca4!important;--adaptive-ink:#358ca4!important;}
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-billing-chunks tbody td:nth-child(6) .order-parts-water-pill {border:1.5px solid #32b5d1!important;color:#278daa!important;-webkit-text-fill-color:#278daa!important;--adaptive-ink:#278daa!important;}
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-billing-chunks tbody td:nth-child(7) .order-parts-water-pill {border:1.5px solid #24b766!important;color:#18974d!important;-webkit-text-fill-color:#18974d!important;--adaptive-ink:#18974d!important;}
