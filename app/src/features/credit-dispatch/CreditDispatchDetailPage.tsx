@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../auth/useAuth';
 import { supabase } from '../../lib/supabase';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -19,6 +20,7 @@ function SignatureBox({ label, url }: { label: string; url: string | null }) {
 export function CreditDispatchDetailPage() {
   const recordId = new URLSearchParams(window.location.search).get('id') ?? '';
   const queryClient = useQueryClient();
+  const navigate = useNavigate();
   const { profile } = useAuth();
   const crossBranchCommentGrant = useQuery({
     queryKey: ['credit-dispatch-cross-branch-read-grant', profile?.id],
@@ -51,13 +53,12 @@ export function CreditDispatchDetailPage() {
       if (!receiptFile) throw new Error('Upload Your Receipt is mandatory.');
       return acceptCreditDispatchPo(recordId, receiptFile);
     },
-    onSuccess: async () => {
+    onSuccess: () => {
       setReceiptFile(null);
       setReceiptError('');
-      await Promise.all([
-        queryClient.invalidateQueries({ queryKey: ['credit-dispatch-detail', recordId] }),
-        queryClient.invalidateQueries({ queryKey: ['credit-dispatches'] }),
-      ]);
+      void queryClient.invalidateQueries({ queryKey: ['credit-dispatch-detail', recordId] });
+      void queryClient.invalidateQueries({ queryKey: ['credit-dispatches'] });
+      navigate('/credit-dispatch');
     },
     onError: (error) => setReceiptError(error instanceof Error ? error.message : 'Could not accept PO.'),
   });
