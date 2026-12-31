@@ -144,7 +144,7 @@ if (!source.includes('track-orders-active-tab-visibility')) {
     '    return () => { cancelAnimationFrame(frame); window.removeEventListener(\'resize\', keepVisible); };',
     '  }, [statusFilter]);',
     '',
-  ].join('\\n').replace(/\\n/g, '\\n');
+  ].join('\n');
   source = source.replace(effectAnchor, effect + effectAnchor);
 }
 
