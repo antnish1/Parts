@@ -2553,3 +2553,15 @@ html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .tra
 html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference.track-status-filter-section [aria-label="Order status cards"] > div {
   height:42px!important;min-height:42px!important;max-height:42px!important;
 }
+
+
+/* Hide only the Track Orders status-pill scrollbar; preserve horizontal scrolling. */
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference [aria-label="Order status cards"]{
+  scrollbar-width:none!important;
+  -ms-overflow-style:none!important;
+}
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference [aria-label="Order status cards"]::-webkit-scrollbar{
+  display:none!important;
+  width:0!important;
+  height:0!important;
+}
