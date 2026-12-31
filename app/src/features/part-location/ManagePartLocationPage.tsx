@@ -146,26 +146,38 @@ export function ManagePartLocationPage() {
 
         {verifiedPartNo ? (
           <>
-            <section className="pc-manage-location-card rounded-xl border border-[#d9e2ec] bg-white p-3 shadow-sm">
-              <p className="text-[10px] font-black uppercase tracking-[0.14em] text-[#64748b]">Verified Part</p>
-              <h2 className="break-all text-lg font-black text-[#0f172a]">{verifiedPartNo}</h2>
-              <p className="mt-0.5 text-sm font-semibold text-[#475569]">{part?.description || 'Part details unavailable in Parts Master'}</p>
-              {part?.dnp != null ? <p className="pc-manage-dnp mt-1 text-xs font-black text-[#0f4c81]">DNP ₹{part.dnp.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</p> : null}
-            </section>
+            <div className="pc-manage-dual-grid">
+              <section className="pc-manage-location-card pc-manage-feature-card">
+                <p className="pc-manage-feature-label">Verified Part</p>
+                <div className="pc-manage-part-inline">
+                  <h2 className="pc-manage-part-number">{verifiedPartNo}</h2>
+                  <span className="pc-manage-part-divider" aria-hidden="true" />
+                  <p className="pc-manage-part-description">{part?.description || 'Part details unavailable in Parts Master'}</p>
+                  {part?.dnp != null ? (
+                    <>
+                      <span className="pc-manage-part-divider" aria-hidden="true" />
+                      <p className="pc-manage-dnp">DNP ₹{part.dnp.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</p>
+                    </>
+                  ) : null}
+                </div>
+              </section>
 
-            <form onSubmit={handleAdd} className="pc-manage-location-card rounded-xl border border-[#d9e2ec] bg-white p-3 shadow-sm">
-              <label htmlFor="part-location-input" className="mb-1.5 block text-[11px] font-black uppercase tracking-[0.12em] text-[#475569]">Location</label>
-              <div className="relative">
-                <MapPin className="pointer-events-none absolute left-3 top-[14px] h-4 w-4 text-[#64748b]" />
-                <input id="part-location-input" value={location} onChange={(event) => setLocation(event.target.value)} autoComplete="off" placeholder="Search or enter location" className="h-11 w-full rounded-xl border border-[#cbd5e1] bg-white pl-9 pr-3 text-sm font-bold text-[#0f172a] outline-none focus:border-[#0f4c81] focus:ring-2 focus:ring-[#0f4c81]/10" />
-                {suggestions.length > 0 ? (
-                  <div className="absolute left-0 right-0 top-[48px] z-20 max-h-52 overflow-y-auto rounded-xl border border-[#d9e2ec] bg-white p-1.5 shadow-xl">
-                    {suggestions.map((item) => <button key={item} type="button" onClick={() => { setLocation(item); setSuggestions([]); }} className="block w-full rounded-lg px-3 py-2 text-left text-xs font-bold text-[#334155] hover:bg-[#eef8ff]">{item}</button>)}
+              <form onSubmit={handleAdd} className="pc-manage-location-card pc-manage-feature-card">
+                <label htmlFor="part-location-input" className="pc-manage-feature-label">Location</label>
+                <div className="pc-manage-location-inline">
+                  <div className="pc-manage-location-field relative min-w-0">
+                    <MapPin className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748b]" />
+                    <input id="part-location-input" value={location} onChange={(event) => setLocation(event.target.value)} autoComplete="off" placeholder="Search or enter location" className="h-11 w-full rounded-xl border border-[#cbd5e1] bg-white pl-9 pr-3 text-sm font-bold text-[#0f172a] outline-none focus:border-[#0f4c81] focus:ring-2 focus:ring-[#0f4c81]/10" />
+                    {suggestions.length > 0 ? (
+                      <div className="absolute left-0 right-0 top-[48px] z-20 max-h-52 overflow-y-auto rounded-xl border border-[#d9e2ec] bg-white p-1.5 shadow-xl">
+                        {suggestions.map((item) => <button key={item} type="button" onClick={() => { setLocation(item); setSuggestions([]); }} className="block w-full rounded-lg px-3 py-2 text-left text-xs font-bold text-[#334155] hover:bg-[#eef8ff]">{item}</button>)}
+                      </div>
+                    ) : null}
                   </div>
-                ) : null}
-              </div>
-              <Button type="submit" disabled={!canAdd} className="pc-manage-glossy-button mt-3 w-full rounded-xl sm:w-auto"><Plus className="h-4 w-4" />{isSaving ? 'Adding…' : 'Add Location'}</Button>
-            </form>
+                  <Button type="submit" disabled={!canAdd} className="pc-manage-glossy-button pc-manage-add-inline"><Plus className="h-4 w-4" />{isSaving ? 'Adding…' : 'Add Location'}</Button>
+                </div>
+              </form>
+            </div>
 
             <section className="pc-manage-location-card rounded-xl border border-[#d9e2ec] bg-white p-3 shadow-sm">
               <p className="mb-2 text-[11px] font-black uppercase tracking-[0.12em] text-[#475569]">Current Locations ({locations.length})</p>

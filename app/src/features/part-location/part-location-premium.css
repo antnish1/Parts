@@ -995,3 +995,100 @@ html body #root .pc-app:not([data-theme="dark-pro"]) .pc-content .pc-locator-ref
   border-radius:10px!important;
   padding:14px!important;
 }
+
+/* Reference layout: paired water-glass verified part and location cards. */
+.pc-manage-location .pc-manage-dual-grid {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:16px;
+  align-items:stretch;
+}
+.pc-manage-location .pc-manage-location-card.pc-manage-feature-card {
+  min-width:0;
+  min-height:132px;
+  padding:18px 20px!important;
+  border:2px solid #8cbfc0!important;
+  border-radius:24px!important;
+  background:linear-gradient(155deg,#f7ffff 0%,#e1f5f5 53%,#d3edee 100%)!important;
+  box-shadow:inset 0 3px 3px rgba(255,255,255,.98),inset 0 -5px 5px rgba(255,255,255,.9),inset 3px 0 4px rgba(255,255,255,.85),0 6px 0 rgba(83,158,163,.25),0 10px 17px rgba(42,112,124,.19)!important;
+}
+.pc-manage-location .pc-manage-feature-label {
+  display:block;
+  margin:0 0 15px;
+  color:#3d6a70;
+  font-size:12px;
+  line-height:1.25;
+  font-weight:800;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+.pc-manage-location .pc-manage-part-inline {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  min-width:0;
+  flex-wrap:wrap;
+}
+.pc-manage-location .pc-manage-part-number {
+  margin:0;
+  font-size:clamp(19px,2vw,28px);
+  line-height:1.2;
+  font-weight:900;
+  color:#143d54;
+  text-shadow:0 2px 2px rgba(24,70,88,.19);
+  overflow-wrap:anywhere;
+}
+.pc-manage-location .pc-manage-part-description {
+  margin:0;
+  min-width:0;
+  color:#224d59;
+  font-size:clamp(12px,1.2vw,16px);
+  font-weight:800;
+  overflow-wrap:anywhere;
+}
+.pc-manage-location .pc-manage-part-divider {
+  height:30px;
+  width:1px;
+  flex:none;
+  background:#b0d0d0;
+}
+.pc-manage-location .pc-manage-part-inline .pc-manage-dnp {
+  margin:0!important;
+  padding:8px 12px!important;
+  font-size:14px!important;
+  font-weight:800!important;
+}
+.pc-manage-location .pc-manage-location-inline {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.pc-manage-location .pc-manage-location-field {
+  flex:1 1 auto;
+}
+.pc-manage-location .pc-manage-location-field input {
+  height:43px!important;
+  min-height:43px!important;
+  border:2px solid #d3b875!important;
+  border-radius:13px!important;
+  box-shadow:inset 0 2px 4px rgba(30,66,75,.1),0 2px 5px rgba(118,102,50,.13)!important;
+}
+.pc-manage-location .pc-manage-glossy-button.pc-manage-add-inline {
+  flex:none;
+  height:43px!important;
+  min-height:43px!important;
+  margin:0!important;
+  padding:0 15px!important;
+  white-space:nowrap;
+  font-size:13px!important;
+}
+@media(max-width:1050px) {
+  .pc-manage-location .pc-manage-dual-grid { grid-template-columns:minmax(0,1fr); }
+}
+@media(max-width:480px) {
+  .pc-manage-location .pc-manage-location-card.pc-manage-feature-card {padding:14px!important;}
+  .pc-manage-location .pc-manage-part-inline {gap:9px;}
+  .pc-manage-location .pc-manage-part-divider {height:22px;}
+  .pc-manage-location .pc-manage-location-inline {flex-wrap:wrap;}
+  .pc-manage-location .pc-manage-glossy-button.pc-manage-add-inline {width:100%!important;}
+}
