@@ -870,3 +870,57 @@ html body #root .pc-app .pc-content .pc-locator-reference {
     flex-basis:100%!important;
   }
 }
+
+/* Approved compact three-panel layout: Verified | Qty | Storage. */
+@media(min-width:1101px) {
+  html body #root .pc-app[data-theme] .pc-content .pc-locator-reference.pc-locator-has-results {
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.45fr)!important;
+    grid-template-areas:"header header header" "search search search" "verified qty storage"!important;
+    grid-template-rows:auto auto auto!important;
+    align-content:start!important;
+    gap:10px!important;
+  }
+  html body #root .pc-app[data-theme] .pc-content .pc-locator-reference.pc-locator-has-results .pc-locator-part-head,
+  html body #root .pc-app[data-theme] .pc-content .pc-locator-reference.pc-locator-has-results .pc-locator-metrics>div:first-child,
+  html body #root .pc-app[data-theme] .pc-content .pc-locator-reference.pc-locator-has-results .pc-locator-storage {
+    min-height:300px!important;
+    height:100%!important;
+    padding:15px!important;
+    align-self:stretch!important;
+  }
+  html body #root .pc-app[data-theme] .pc-content .pc-locator-reference.pc-locator-has-results .pc-locator-metrics>div:first-child {
+    justify-content:flex-start!important;
+  }
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) .pc-content .pc-locator-reference.pc-locator-has-results .pc-locator-part-head {
+  background:radial-gradient(ellipse at 85% 15%,rgba(255,255,255,.92),transparent 45%),linear-gradient(145deg,#e8fcfb,#c6f0ed)!important;
+  border:2px solid #63c5c4!important;
+  box-shadow:inset 0 3px 5px #fff,inset 0 -4px 6px rgba(11,147,147,.16),0 4px 9px rgba(10,94,108,.17)!important;
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) .pc-content .pc-locator-reference.pc-locator-has-results .pc-locator-metrics>div:first-child {
+  background:radial-gradient(ellipse at 85% 15%,rgba(255,255,255,.9),transparent 48%),linear-gradient(145deg,#f1fbff,#ccebf7)!important;
+  border:2px solid #7bbbd7!important;
+  box-shadow:inset 0 3px 5px #fff,inset 0 -4px 6px rgba(34,126,179,.13),0 4px 9px rgba(10,94,108,.17)!important;
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) .pc-content .pc-locator-reference.pc-locator-has-results .pc-locator-part-head h2 {
+  font-size:clamp(22px,2.3vw,34px)!important;
+  font-weight:850!important;
+  color:#0a4059!important;
+  -webkit-text-fill-color:#0a4059!important;
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) .pc-content .pc-locator-reference.pc-locator-has-results .pc-locator-qty {
+  font-size:clamp(36px,4vw,64px)!important;
+  font-weight:850!important;
+  color:#0a5e80!important;
+  -webkit-text-fill-color:#0a5e80!important;
+}
+html body #root .pc-app .pc-content .pc-locator-reference.pc-locator-has-results .pc-locator-storage {
+  min-height:0!important;
+}
+html body #root .pc-app .pc-content .pc-locator-reference.pc-locator-has-results .pc-locator-storage>div:first-child {
+  margin-bottom:8px!important;
+}
+html body #root .pc-app .pc-content .pc-locator-reference.pc-locator-has-results .pc-locator-storage>p:last-child {
+  margin-top:8px!important;
+  padding-top:8px!important;
+}
