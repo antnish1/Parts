@@ -11,7 +11,7 @@ import { formatMoney } from '../../services/creditDispatch.service';
 import { getCreditCustomerOutstanding, getCreditCustomerOffices, type CreditCustomerOutstanding } from '../../services/creditCustomer.service';
 
 function SmallStat({ label, value, tone }: { label: string; value: string; tone: string }) {
-  return <div className="min-w-0 border-r border-slate-200 px-3 py-2 last:border-r-0"><p className="truncate text-[10px] font-semibold uppercase tracking-wide text-slate-500">{label}</p><p className={`customer-ledger-kpi-value customer-ledger-kpi-${tone}`} title={value}>{value}</p></div>;
+  return <div className="min-w-0 border-r border-slate-200 px-3 py-2 last:border-r-0"><p className="truncate text-[10px] font-bold uppercase tracking-wide text-slate-500">{label}</p><p className={`customer-ledger-kpi-value customer-ledger-kpi-${tone}`} title={value}>{value}</p></div>;
 }
 
 function CustomerCard({ row }: { row: CreditCustomerOutstanding }) {
