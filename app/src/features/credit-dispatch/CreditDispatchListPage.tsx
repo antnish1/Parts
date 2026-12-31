@@ -456,6 +456,7 @@ export function CreditDispatchListPage() {
         </div>
         <div className="cd-pro-hero-right">
         <div className="cd-pro-header-filters"><DateRangeFilter from={dateFrom} to={dateTo} onChange={(from,to)=>{setDateFrom(from);setDateTo(to)}}/>
+          <label className="cd-pro-filter-select cd-pro-sort"><ArrowDownUp size={15}/><span className="sr-only">Sort credits</span><select aria-label="Sort credits" value={sortBy} onChange={event=>setSortBy(event.target.value as SortKey)}><option value="newest">Newest</option><option value="due">Due first</option><option value="balance">Highest balance</option></select></label>
 
         {(searchText||branchFilter||sortBy!=='newest'||dateFrom||dateTo)&&<button className="cd-pro-reset" type="button" onClick={()=>{setSearchText('');setBranchFilter('');setSortBy('newest');setDateFrom('');setDateTo('');}} title="Clear search and filters">Clear</button>}</div>
         <div className="cd-pro-top-actions">
@@ -481,7 +482,7 @@ export function CreditDispatchListPage() {
         </div>
       </nav>
       <div className="cd-pro-tab-filters"><label className="cd-pro-filter-select cd-pro-branch"><span className="sr-only">Branch</span><select aria-label="Filter by branch" value={branchFilter} onChange={event=>setBranchFilter(event.target.value)}><option value="">All branches</option>{branchOptions.map(branch=><option key={branch} value={branch}>{branch.replace(/_/g,' ')}</option>)}</select></label>
-        <label className="cd-pro-filter-select cd-pro-sort"><ArrowDownUp size={15}/><span className="sr-only">Sort credits</span><select aria-label="Sort credits" value={sortBy} onChange={event=>setSortBy(event.target.value as SortKey)}><option value="newest">Newest</option><option value="due">Due first</option><option value="balance">Highest balance</option></select></label></div>
+        </div>
        </div>
        {approvalMutation.error||paymentMutation.error?<div className="cd-pro-error" role="alert">{((approvalMutation.error||paymentMutation.error) as Error).message||'Could not complete action.'}</div>:null}
        {dispatchQuery.isLoading?<div className="cd-pro-loading" role="status">Loading credits…</div>:
