@@ -156,10 +156,16 @@ if (!source.includes('data-track-status-legend')) {
   const buttonEnd = source.indexOf('</button>', buttonStart);
   if (tabMapStart < 0 || buttonStart < 0 || buttonEnd < 0) throw new Error('Track status legend: generated tab button missing');
   const button = source.slice(buttonStart, buttonEnd);
-  const labelMatch = button.match(/<p[^>]*pc-kpi-label[^>]*>[^<]*<\\/p>/);
-  const countMatch = button.match(/<p[^>]*pc-kpi-count[^>]*>[^<]*<\\/p>/);
-  if (!labelMatch || !countMatch) throw new Error('Track status legend: label/count markers missing');
-  const withLegend = button.replace(labelMatch[0], '<span className="track-status-legend" data-track-status-legend>{label} ({count})</span>').replace(countMatch[0], '');
+  const labelStart = button.indexOf('pc-kpi-label');
+  const countStart = button.indexOf('pc-kpi-count');
+  const labelOpen = button.lastIndexOf('<p', labelStart);
+  const countOpen = button.lastIndexOf('<p', countStart);
+  const labelClose = button.indexOf('</p>', labelStart) + 4;
+  const countClose = button.indexOf('</p>', countStart) + 4;
+  if (labelStart < 0 || countStart < 0 || labelOpen < 0 || countOpen < 0 || labelClose < 4 || countClose < 4) throw new Error('Track status legend: label/count markers missing');
+  const labelTag = button.slice(labelOpen, labelClose);
+  const countTag = button.slice(countOpen, countClose);
+  const withLegend = button.replace(labelTag, '<span className="track-status-legend" data-track-status-legend>{label} ({count})</span>').replace(countTag, '');
   source = source.slice(0, buttonStart) + withLegend + source.slice(buttonEnd);
 }
 
