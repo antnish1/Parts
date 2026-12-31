@@ -183,5 +183,10 @@ if (!source.includes('track-status-filter-section')) {
   source = source.replace(wrapper, '<div className="track-reference track-status-filter-section">');
 }
 
+// Keep the mobile order cards hidden at desktop widths after separating containers.
+if (!source.includes('track-orders-mobile-cards')) {
+  source = source.replace('<div className="space-y-2 md:hidden">', '<div className="track-orders-mobile-cards space-y-2 md:hidden">');
+}
+
 fs.writeFileSync(filePath, source);
 console.log('Track Orders partial-status KPI cards and horizontal scrolling applied.');
