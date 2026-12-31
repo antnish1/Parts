@@ -47,8 +47,8 @@ patch(
 );
 
 patch(
-  '<td className="px-2.5 py-2"><StatusBadge status={order.status} /></td>',
-  '<td className="px-2.5 py-2"><StatusBadge status={meta.resolvedStatus || order.status} /></td>',
+  '<td className="track-orders-status-cell whitespace-nowrap px-2.5 py-2"><StatusBadge status={order.status} /></td>',
+  '<td className="track-orders-status-cell whitespace-nowrap px-2.5 py-2"><StatusBadge status={meta.resolvedStatus || order.status} /></td>',
   'desktop status badge',
 );
 
