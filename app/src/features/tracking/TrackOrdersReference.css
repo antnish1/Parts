@@ -2531,3 +2531,12 @@ html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .tra
 }
 html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference.track-status-filter-section [aria-label="Order status cards"] > div > button.pc-kpi-card > [data-track-active-underline],
 html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference.track-status-filter-section [aria-label="Order status cards"] > div > button.pc-kpi-card .track-status-legend {display:none!important;}
+
+
+/* Align the glossy status pills closer to the left table edge without changing pills. */
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference.track-status-filter-section {
+  padding-left:0!important;
+}
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference.track-status-filter-section [aria-label="Order status cards"] {
+  padding-left:3px!important;
+}
