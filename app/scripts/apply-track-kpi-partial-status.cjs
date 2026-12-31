@@ -117,7 +117,7 @@ if (!source.includes(underlineMarker)) {
   const closing = '</button>';
   const closingAt = source.indexOf(closing, tabMapStart);
   if (closingAt < 0) throw new Error('Track KPI underline: tab button closing tag missing');
-  const activeUnderline = '<span data-track-active-underline aria-hidden="true" style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 3, backgroundColor: statusFilter === String(key) ? "#0d9488" : "transparent", pointerEvents: "none", zIndex: 5 }} />';
+  const activeUnderline = '<span data-track-active-underline aria-hidden="true" style={{ position: "absolute", left: 0, right: 0, bottom: 2, height: 4, backgroundColor: statusFilter === String(key) ? "#008f89" : "transparent", pointerEvents: "none", zIndex: 5 }} />';
   source = source.slice(0, closingAt) + activeUnderline + '\n        ' + source.slice(closingAt);
 }
 
