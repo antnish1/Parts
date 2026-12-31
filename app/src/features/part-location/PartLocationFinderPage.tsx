@@ -325,7 +325,7 @@ export function PartLocationFinderPage() {
               </div>
             </div>
             <div className="pc-locator-metrics grid grid-cols-2 gap-2 p-3 sm:gap-3 sm:p-4">
-              <div className="pc-locator-center-qty min-w-0 rounded-xl border border-[#dce6f1] bg-[#f0f6fd] p-3">
+              <div className="pc-locator-center-qty flex min-w-0 flex-col items-center justify-center rounded-xl border border-[#dce6f1] bg-[#f0f6fd] p-3 text-center">
                 <p className="text-[10px] font-black uppercase tracking-wide text-[#58708d]">Jabalpur Available Qty</p>
                 <p className="pc-locator-qty mt-1 text-2xl font-black tabular-nums text-[#0b2a52]">{inventory?.available && inventory.quantity != null ? inventory.quantity.toLocaleString('en-IN', { maximumFractionDigits: 2 }) : '—'}</p>
                 <p className="mt-1 text-[10px] font-semibold text-[#64748b]">{inventory?.available ? `DBMS inventory · ${inventoryDate}` : inventory?.warning || 'Not in latest Jabalpur report'}</p>
