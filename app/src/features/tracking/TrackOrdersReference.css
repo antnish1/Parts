@@ -2028,3 +2028,50 @@ html body #root .track-reference .track-orders-stable-table td.track-orders-stat
   max-width:none!important;
   width:max-content!important;
 }
+
+
+/* Track Orders: one and only one 4px active-tab underline.
+   Older styles layered border-bottom, inset shadow and ::after together. */
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference [aria-label="Order status cards"] > div > button.pc-kpi-card,
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference [aria-label="Order status cards"] > div > button.pc-kpi-card:is(:hover,:focus,:focus-visible,:active),
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference [aria-label="Order status cards"] > div > button.pc-kpi-card[data-active="true"],
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference [aria-label="Order status cards"] > div > button.pc-kpi-card[data-active="true"]:is(:hover,:focus,:focus-visible,:active){
+  border-bottom:0!important;
+  box-shadow:none!important;
+}
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference [aria-label="Order status cards"] > div > button.pc-kpi-card::before{
+  box-shadow:none!important;
+  border-bottom:0!important;
+}
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference [aria-label="Order status cards"] > div > button.pc-kpi-card::after{
+  bottom:0!important;
+  height:4px!important;
+  background:transparent!important;
+}
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference [aria-label="Order status cards"] > div > button.pc-kpi-card:is([data-active="true"],[aria-selected="true"],[aria-pressed="true"])::after{
+  background:#0d9488!important;
+}
+
+
+/* Keep the full status strip reachable rather than clipping later filters. */
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference [aria-label="Order status cards"]{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  overscroll-behavior-x:contain;
+  scrollbar-width:thin!important;
+  scrollbar-color:#8baeb4 #edf3f4;
+  padding-bottom:5px!important;
+}
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference [aria-label="Order status cards"]::-webkit-scrollbar{height:6px}
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference [aria-label="Order status cards"]::-webkit-scrollbar-thumb{background:#8baeb4;border-radius:6px}
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference [aria-label="Order status cards"] > div{
+  display:flex!important;
+  flex-wrap:nowrap!important;
+  width:max-content!important;
+  min-width:100%!important;
+  max-width:none!important;
+}
