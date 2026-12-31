@@ -2077,3 +2077,30 @@ html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Order Detail"
 html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts > .order-detail-stepped-heading {display:flex!important;align-items:center!important;gap:9px!important;color:#111827!important;letter-spacing:normal!important;text-transform:none!important;font-size:13px!important;font-weight:700!important;}
 html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts > .order-detail-stepped-heading .order-detail-heading-icon {display:inline-flex!important;align-items:center!important;justify-content:center!important;color:#0b9996!important;font-size:initial!important;line-height:1!important;}
 html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts > .order-detail-stepped-heading .order-detail-part-heading-divider {display:inline-block!important;width:1px!important;height:17px!important;flex:none!important;background:#0b9996!important;}
+
+/* Align QTY through STATUS headings and values to each column center. */
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts > div > table > thead > tr > th:nth-child(4),
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts > div > table > tbody > tr > td:nth-child(4),
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts > div > table > thead > tr > th:nth-child(5),
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts > div > table > tbody > tr > td:nth-child(5),
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts > div > table > thead > tr > th:nth-child(6),
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts > div > table > tbody > tr > td:nth-child(6),
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts > div > table > thead > tr > th:nth-child(7),
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts > div > table > tbody > tr > td:nth-child(7),
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts > div > table > thead > tr > th:nth-child(8),
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts > div > table > tbody > tr > td:nth-child(8),
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts > div > table > thead > tr > th:nth-child(9),
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts > div > table > tbody > tr > td:nth-child(9),
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts > div > table > thead > tr > th:nth-child(10),
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts > div > table > tbody > tr > td:nth-child(10) {
+ text-align:center!important;
+}
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts > div > table > tbody > tr > td:nth-child(4) > .order-parts-water-pill,
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts > div > table > tbody > tr > td:nth-child(5) > .order-parts-water-pill,
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts > div > table > tbody > tr > td:nth-child(6) > .order-parts-water-pill,
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts > div > table > tbody > tr > td:nth-child(7) > .order-parts-water-pill,
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts > div > table > tbody > tr > td:nth-child(8) > .order-parts-water-pill,
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts > div > table > tbody > tr > td:nth-child(9) > .order-parts-water-pill,
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts > div > table > tbody > tr > td:nth-child(10) > .order-parts-water-pill {
+ margin-inline:auto!important;
+}
