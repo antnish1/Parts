@@ -1948,8 +1948,9 @@ html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .tra
   background:#0d9488!important;
 }
 
-/* Selected status tab: one consistent full-width 4px teal underline.
-   This also overrides the legacy 3px pseudo-element, borders and shadows. */
+/* Responsive active status tab: paint the 4px underline on the actual button.
+   Unlike the old child-span selector, this works even when generated tabs have no
+   data-track-active-underline element, at any viewport width or zoom level. */
 html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference [aria-label="Order status cards"] > div > button.pc-kpi-card {
   position:relative!important;
   border-bottom:0!important;
@@ -1957,21 +1958,24 @@ html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .tra
   background:#fff!important;
 }
 html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference [aria-label="Order status cards"] > div > button.pc-kpi-card::after {
-  content:none!important;
-  display:none!important;
-}
-html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference [aria-label="Order status cards"] > div > button.pc-kpi-card > [data-track-active-underline] {
+  content:""!important;
+  display:block!important;
   position:absolute!important;
-  left:0!important;right:0!important;bottom:0!important;
-  width:100%!important;height:4px!important;
+  left:0!important;
+  right:0!important;
+  bottom:0!important;
+  height:4px!important;
   background:transparent!important;
-  z-index:10!important;
   pointer-events:none!important;
+  z-index:10!important;
 }
-html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference [aria-label="Order status cards"] > div > button.pc-kpi-card[data-active="true"] > [data-track-active-underline],
-html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference [aria-label="Order status cards"] > div > button.pc-kpi-card[data-active="true"]:is(:hover,:focus,:focus-visible,:active) > [data-track-active-underline] {
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference [aria-label="Order status cards"] > div > button.pc-kpi-card:is([data-active="true"],[aria-selected="true"],[aria-pressed="true"]),
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference [aria-label="Order status cards"] > div > button.pc-kpi-card:is([data-active="true"],[aria-selected="true"],[aria-pressed="true"]):is(:hover,:focus,:focus-visible,:active) {
+  background:linear-gradient(to top,rgba(13,148,136,.13),#fff 65%)!important;
+  border-bottom:0!important;
+  box-shadow:none!important;
+}
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference [aria-label="Order status cards"] > div > button.pc-kpi-card:is([data-active="true"],[aria-selected="true"],[aria-pressed="true"])::after,
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference [aria-label="Order status cards"] > div > button.pc-kpi-card:is([data-active="true"],[aria-selected="true"],[aria-pressed="true"]):is(:hover,:focus,:focus-visible,:active)::after {
   background:#008f89!important;
-}
-html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference [aria-label="Order status cards"] > div > button.pc-kpi-card:not([data-active="true"]) > [data-track-active-underline] {
-  background:transparent!important;
 }
