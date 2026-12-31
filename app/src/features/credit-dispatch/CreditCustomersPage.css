@@ -199,3 +199,26 @@ html body #root .pc-app .customer-ledger-list table tbody tr > td {
 html body #root .pc-app .customer-ledger-list table tbody tr:last-child > td {
   border-bottom:0!important;
 }
+
+
+/* Customer Ledger: same subtle machinery texture as Credit Dispatch, with readable white KPI cards. */
+.customer-ledger-list .customer-ledger-textured-panel{
+  border:1px solid #dce7e9;
+  border-radius:14px;
+  overflow:hidden;
+  padding:8px 9px 10px;
+  background-image:linear-gradient(90deg,rgba(255,255,255,.88),rgba(255,255,255,.81)),url('../../../WhatsApp Image 2026-12-18 at 15.33.24.jpeg');
+  background-position:center;
+  background-size:cover;
+  background-repeat:no-repeat;
+}
+.customer-ledger-list .customer-ledger-textured-header{background:transparent!important;color:#152c3a!important}
+.customer-ledger-list .customer-ledger-textured-kpis>div{
+  min-width:0;
+  background:#fff;
+  border:1px solid #c5e1e4!important;
+  border-radius:12px;
+  padding:10px 12px;
+  box-shadow:0 2px 5px rgba(23,65,83,.09);
+}
+.customer-ledger-list .customer-ledger-textured-kpis>div>p:first-child{color:#253e4b!important}
