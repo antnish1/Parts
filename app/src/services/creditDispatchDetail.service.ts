@@ -30,11 +30,20 @@ export type CreditDispatchDetail = {
   events: CreditDispatchEvent[];
   customerSignatureUrl: string | null;
   issuerSignatureUrl: string | null;
+  poAttachmentUrl: string | null;
+  poReceiptUrl: string | null;
 };
 
 async function getSignedSignatureUrl(path: string | null | undefined) {
   if (!path) return null;
   const { data, error } = await supabase.storage.from('credit-dispatch-signatures').createSignedUrl(path, 60 * 60);
+  if (error) return null;
+  return data?.signedUrl ?? null;
+}
+
+async function getSignedPoUrl(path: string | null | undefined) {
+  if (!path) return null;
+  const { data, error } = await supabase.storage.from('credit-dispatch-po').createSignedUrl(path, 3600);
   if (error) return null;
   return data?.signedUrl ?? null;
 }
@@ -76,9 +85,11 @@ export async function getCreditDispatchDetail(dispatchId: string): Promise<Credi
 
   const record = withDerivedRecoveryStatus(dispatch as CreditDispatchRecord);
   const rawEvents = (events ?? []) as Omit<CreditDispatchEvent, 'actor_name'>[];
-  const [customerSignatureUrl, issuerSignatureUrl, eventsWithActors] = await Promise.all([
+  const [customerSignatureUrl, issuerSignatureUrl, poAttachmentUrl, poReceiptUrl, eventsWithActors] = await Promise.all([
     getSignedSignatureUrl(record.customer_signature_path),
     getSignedSignatureUrl(record.issuer_signature_path),
+    getSignedPoUrl(record.po_attachment_path),
+    getSignedPoUrl(record.po_receipt_path),
     attachEventActorNames(rawEvents),
   ]);
 
@@ -88,6 +99,8 @@ export async function getCreditDispatchDetail(dispatchId: string): Promise<Credi
     events: eventsWithActors,
     customerSignatureUrl,
     issuerSignatureUrl,
+    poAttachmentUrl,
+    poReceiptUrl,
   };
 }
 

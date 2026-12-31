@@ -7,7 +7,10 @@ export type CreditDispatchRecord = {
   dispatch_no: string | null;
   branch: string;
   customer_name: string;
-  customer_type: 'Major Account' | 'Retailer' | 'Customer';
+  customer_type: 'Major Account' | 'Retailer' | 'Customer' | 'PO';
+  po_attachment_path?: string | null;
+  po_receipt_path?: string | null;
+  po_accepted_at?: string | null;
   mobile_no: string;
   document_type: 'DC' | 'Tax Invoice' | 'PI';
   document_no: string | null;
@@ -38,6 +41,8 @@ export type CreditDispatchFormInput = {
   branch: string;
   customerName: string;
   customerType: CreditDispatchRecord['customer_type'];
+  poFile?: File | null;
+  existingPoAttachmentPath?: string | null;
   mobileNo: string;
   documentType: CreditDispatchRecord['document_type'];
   documentNo: string;
@@ -85,6 +90,24 @@ async function uploadSignature(dataUrl: string, type: 'customer' | 'issuer') {
   return path;
 }
 
+export async function uploadCreditDispatchPoFile(file: File) {
+  const allowed = ['application/pdf', 'image/png', 'image/jpeg', 'image/webp'];
+  if (!allowed.includes(file.type) || file.size > 10 * 1024 * 1024 || file.size === 0) throw new Error('Select a PDF or image under 10 MB.');
+  const { data: userData, error: userError } = await supabase.auth.getUser();
+  if (userError || !userData.user) throw new Error('Sign in to upload a PO document.');
+  const extension = file.type === 'application/pdf' ? 'pdf' : file.type === 'image/png' ? 'png' : file.type === 'image/webp' ? 'webp' : 'jpg';
+  const path = `${userData.user.id}/${crypto.randomUUID()}.${extension}`;
+  const { error } = await supabase.storage.from('credit-dispatch-po').upload(path, file, { contentType: file.type, upsert: false });
+  if (error) throw error;
+  return path;
+}
+
+export async function acceptCreditDispatchPo(dispatchId: string, receipt: File) {
+  const path = await uploadCreditDispatchPoFile(receipt);
+  const { error } = await supabase.rpc('portal_accept_credit_dispatch_po', { p_dispatch_id: dispatchId, p_receipt_path: path });
+  if (error) throw error;
+}
+
 async function addEvent(dispatchId: string, eventType: string, eventNote?: string) {
   const { error } = await supabase.from('portal_credit_dispatch_events').insert({
     dispatch_id: dispatchId,
@@ -113,6 +136,7 @@ function withDerivedRecoveryStatus(row: CreditDispatchRecord): CreditDispatchRec
 }
 
 function validateRequestInput(input: CreditDispatchFormInput) {
+  if (input.customerType === 'PO' && !input.poFile && !input.existingPoAttachmentPath) throw new Error('Attach PO is mandatory for PO customer type.');
   if (!input.customerName.trim()) throw new Error('Customer name is required.');
   if (!/^\d{10}$/.test(input.mobileNo.trim())) throw new Error('Enter a valid 10 digit mobile number.');
   if (!input.documentNo.trim()) throw new Error('Document no. is required.');
@@ -182,6 +206,7 @@ export async function resubmitCorrectedCreditDispatch(dispatchId: string, input:
   if (normalizeBranch(current.branch) !== normalizeBranch(loggedInBranch)) throw new Error('This request belongs to another branch.');
 
   const salesEmployeeName = await ensureSalesEmployeeName(input.salesEmployeeName ?? '');
+  const poAttachmentPath = input.customerType === 'PO' && input.poFile ? await uploadCreditDispatchPoFile(input.poFile) : input.customerType === 'PO' ? current.po_attachment_path : null;
   const customerSignaturePath = await uploadSignature(input.customerSignatureDataUrl, 'customer');
   const issuerSignaturePath = await uploadSignature(input.issuerSignatureDataUrl, 'issuer');
   const nowIso = new Date().toISOString();
@@ -192,6 +217,7 @@ export async function resubmitCorrectedCreditDispatch(dispatchId: string, input:
     .update({
       customer_name: input.customerName.trim(),
       customer_type: input.customerType,
+      po_attachment_path: poAttachmentPath,
       mobile_no: input.mobileNo.trim(),
       document_type: input.documentType,
       document_no: input.documentNo.trim(),
@@ -226,6 +252,7 @@ export async function resubmitCorrectedCreditDispatch(dispatchId: string, input:
 export async function createCreditDispatch(input: CreditDispatchFormInput) {
   validateRequestInput(input);
   const salesEmployeeName = await ensureSalesEmployeeName(input.salesEmployeeName ?? '');
+  const poAttachmentPath = input.customerType === 'PO' && input.poFile ? await uploadCreditDispatchPoFile(input.poFile) : null;
   const customerSignaturePath = await uploadSignature(input.customerSignatureDataUrl, 'customer');
   const issuerSignaturePath = await uploadSignature(input.issuerSignatureDataUrl, 'issuer');
   const nowIso = new Date().toISOString();
@@ -236,6 +263,7 @@ export async function createCreditDispatch(input: CreditDispatchFormInput) {
       branch: input.branch,
       customer_name: input.customerName.trim(),
       customer_type: input.customerType,
+      po_attachment_path: poAttachmentPath,
       mobile_no: input.mobileNo.trim(),
       document_type: input.documentType,
       document_no: input.documentNo.trim(),

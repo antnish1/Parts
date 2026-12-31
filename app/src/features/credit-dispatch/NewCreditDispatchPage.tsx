@@ -10,7 +10,7 @@ import { SignaturePad } from './SignaturePad';
 import { SalesEmployeeAutocomplete } from './SalesEmployeeAutocomplete';
 import './NewCreditDispatchPage.css';
 
-const customerTypes = ['Major Account', 'Retailer', 'Customer'] as const;
+const customerTypes = ['Major Account', 'Retailer', 'Customer', 'PO'] as const;
 const documentTypes = ['DC', 'Tax Invoice', 'PI'] as const;
 const closureOptions = [7, 15, 30] as const;
 const today = new Date().toISOString().slice(0, 10);
@@ -52,6 +52,7 @@ export function NewCreditDispatchPage() {
   const draftKey = `credit-dispatch-draft:${profile?.id ?? 'guest'}`;
   const [form, setForm] = useState<FormState>(() => initialState(profile?.branch ?? ''));
   const [reviewOpen, setReviewOpen] = useState(false);
+  const [poFile, setPoFile] = useState<File | null>(null);
   const [validationIssues, setValidationIssues] = useState<string[]>([]);
   const [checkingSubmit, setCheckingSubmit] = useState(false);
 
@@ -77,7 +78,7 @@ export function NewCreditDispatchPage() {
   const creditAmountNumber = Number(form.creditAmount || 0);
 
   const createMutation = useMutation({
-    mutationFn: () => createCreditDispatch({ ...form, branch: form.branch.toUpperCase(), customerName: form.customerName.toUpperCase(), documentNo: form.documentNo.toUpperCase(), remarks: form.remarks.toUpperCase(), creditAmount: creditAmountNumber }),
+    mutationFn: () => createCreditDispatch({ ...form, poFile, branch: form.branch.toUpperCase(), customerName: form.customerName.toUpperCase(), documentNo: form.documentNo.toUpperCase(), remarks: form.remarks.toUpperCase(), creditAmount: creditAmountNumber }),
     onSuccess: async () => {
       localStorage.removeItem(draftKey);
       await queryClient.invalidateQueries({ queryKey: ['credit-dispatches'] });
@@ -91,6 +92,7 @@ export function NewCreditDispatchPage() {
 
   function validateAll(): string[] {
     const issues: string[] = [];
+    if (form.customerType === 'PO' && !poFile) issues.push('Attach PO: PO attachment is required.');
     if (!form.customerName.trim()) issues.push('Customer Name: Customer name is required.');
     if (!/^\d{10}$/.test(form.mobileNo.trim())) issues.push('Mobile No.: Enter a valid 10-digit mobile number.');
     if (!form.documentType) issues.push('Document Type: Document type is required.');
@@ -164,6 +166,7 @@ export function NewCreditDispatchPage() {
               <Field label="Customer Name"><input className={`${inputClass} cd-customer-name-input`} value={form.customerName} onChange={(event) => update('customerName', event.target.value.toUpperCase())} placeholder="Enter customer name" /></Field>
               <Field label="Mobile No."><input className={inputClass} inputMode="numeric" maxLength={10} value={form.mobileNo} onChange={(event) => update('mobileNo', event.target.value.replace(/\D/g, '').slice(0, 10))} placeholder="10 digit mobile no." /></Field>
               <Field label="Customer Type"><select className={inputClass} value={form.customerType} onChange={(event) => update('customerType', event.target.value as FormState['customerType'])}>{customerTypes.map((item) => <option key={item} value={item}>{item}</option>)}</select></Field>
+              {form.customerType === 'PO' ? <Field label="Attach PO *"><input type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,application/pdf,image/png,image/jpeg,image/webp" className={inputClass} onChange={(event) => setPoFile(event.target.files?.[0] ?? null)} aria-required="true" /><span className="mt-1 block text-[11px] text-slate-500">PDF or image, maximum 10 MB. Required for PO.</span></Field> : null}
               <Field label="Branch"><input className={`${inputClass} bg-slate-50`} value={form.branch} readOnly /></Field>
               <Field label="Sales Employee Name *"><SalesEmployeeAutocomplete inputClassName={inputClass} value={form.salesEmployeeName ?? ''} onChange={(value) => update('salesEmployeeName', value)} /></Field>
             </div>
