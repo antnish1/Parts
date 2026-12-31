@@ -11,7 +11,7 @@ function readableEventType(value: string) {
 
 /** Highlight only structured identifiers in activity notes; never interpret notes as HTML. */
 function renderActivityNotes(notes: string) {
-  const pattern = /(final order number:\\s*)([A-Za-z0-9/-]+)|(Original approver:\\s*|Approver:\\s*|Created by\\s*|Branch:\\s*)([A-Za-z][A-Za-z _-]*?)(?=\\.|,|\\s+\\d+\\s+item\\b|$)/gi;
+  const pattern = /(final order number:\s*)([A-Za-z0-9/-]+)|(Original approver:\s*|Approver:\s*|Created by\s*|Branch:\s*)([A-Za-z][A-Za-z _-]*?)(?=\.|,|\s+\d+\s+item\b|$)/gi;
   const parts: React.ReactNode[] = [];
   let last = 0;
   for (const match of notes.matchAll(pattern)) {
