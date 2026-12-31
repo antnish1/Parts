@@ -2142,3 +2142,17 @@ html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .tra
 html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference [aria-label="Order status cards"] > div > button.pc-kpi-card[data-active="true"] > [data-track-active-underline] {
   background:#0d9488!important;
 }
+
+
+/* Track Orders active status: paint the teal line on the actual button background.
+   This does not depend on the injected child span, pseudo-elements, or overflow. */
+section[data-page-title="Track Orders"] [aria-label="Order status cards"] button.pc-kpi-card[data-active="true"],
+section[data-page-title="Track Orders"] [aria-label="Order status cards"] button.pc-kpi-card[data-active="true"]:is(:hover,:focus,:active,:focus-visible) {
+  background-image:linear-gradient(to top,#0d9488 0,#0d9488 4px,transparent 4px)!important;
+  background-repeat:no-repeat!important;
+  background-size:100% 100%!important;
+  background-position:bottom left!important;
+}
+section[data-page-title="Track Orders"] [aria-label="Order status cards"] button.pc-kpi-card:not([data-active="true"]) {
+  background-image:none!important;
+}
