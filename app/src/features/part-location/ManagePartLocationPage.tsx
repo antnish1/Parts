@@ -1,6 +1,6 @@
 import { FormEvent, useEffect, useMemo, useState } from 'react';
-import { MapPin, Plus, Search, Trash2 } from 'lucide-react';
-import { useSearchParams } from 'react-router-dom';
+import { ArrowLeft, CheckCircle2, MapPin, Plus, Search, Trash2, X } from 'lucide-react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import './part-location-premium.css';
 import { Button } from '../../components/ui/Button';
 import { PageCard } from '../../components/ui/PageCard';
@@ -12,6 +12,7 @@ function normalizePartNo(value: string) {
 }
 
 export function ManagePartLocationPage() {
+  const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const initialPartNo = normalizePartNo(searchParams.get('partNo') || '');
   const [partNo, setPartNo] = useState(initialPartNo);
@@ -25,6 +26,12 @@ export function ManagePartLocationPage() {
   const [removingId, setRemovingId] = useState('');
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    if (!message) return;
+    const timeout = window.setTimeout(() => setMessage(''), 3500);
+    return () => window.clearTimeout(timeout);
+  }, [message]);
 
   const canAdd = useMemo(() => Boolean(verifiedPartNo && location.trim() && !isSaving), [verifiedPartNo, location, isSaving]);
 
@@ -128,7 +135,7 @@ export function ManagePartLocationPage() {
   }
 
   return (
-    <PageCard eyebrow="Inventory" title="Manage Part Location" description="Add or remove physical storage locations for a part.">
+    <PageCard eyebrow="Inventory" title="Manage Part Location" description="Add or remove physical storage locations for a part." headerAction={<button type="button" onClick={() => navigate(-1)} className="pc-manage-header-back"><ArrowLeft className="h-4 w-4" />Back</button>}>
       <div className="pc-manage-location w-full space-y-3">
         <form onSubmit={handleVerify} className="pc-manage-location-card rounded-xl border border-[#d9e2ec] bg-white p-3 shadow-sm">
           <label htmlFor="manage-part-no" className="mb-1.5 block text-[11px] font-black uppercase tracking-[0.12em] text-[#475569]">Part Number</label>
@@ -142,7 +149,7 @@ export function ManagePartLocationPage() {
         </form>
 
         {error ? <div className="rounded-xl border border-[#fecaca] bg-[#fff7f7] px-3 py-2.5 text-sm font-semibold text-[#b91c1c]">{error}</div> : null}
-        {message ? <div className="rounded-xl border border-[#bae6c7] bg-[#f0fdf4] px-3 py-2.5 text-sm font-semibold text-[#166534]">{message}</div> : null}
+        {message ? <div role="status" aria-live="polite" className="pc-manage-success-toast"><CheckCircle2 className="h-5 w-5 shrink-0" /><span>{message}</span><button type="button" onClick={() => setMessage('')} aria-label="Dismiss notification" className="pc-manage-toast-close"><X className="h-4 w-4" /></button></div> : null}
 
         {verifiedPartNo ? (
           <>
