@@ -42,8 +42,10 @@ create or replace function public.credit_dispatch_verify_po_file()
 returns trigger language plpgsql security definer set search_path=public,storage as $$
 begin
   if new.customer_type = 'PO' then
-    if tg_op = 'UPDATE' and new.po_attachment_path is not distinct from old.po_attachment_path then
-      return new;
+    if tg_op = 'UPDATE' then
+      if new.po_attachment_path is not distinct from old.po_attachment_path then
+        return new;
+      end if;
     end if;
     if new.po_attachment_path is null or split_part(new.po_attachment_path,'/',1) <> auth.uid()::text
        or not exists (select 1 from storage.objects where bucket_id='credit-dispatch-po' and name=new.po_attachment_path)
