@@ -2104,3 +2104,26 @@ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-
 html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts > div > table > tbody > tr > td:nth-child(10) > .order-parts-water-pill {
  margin-inline:auto!important;
 }
+
+
+/* Keep activity names next to their descriptions rather than reserving
+   a large empty column. The date remains in its own trailing column. */
+@media screen and (min-width:651px) {
+  html body #root .pc-page-card[data-page-title="Order Detail"] .order-activity-panel .order-activity-record {
+    grid-template-columns:170px minmax(0,1fr) max-content!important;
+    column-gap:16px!important;
+  }
+  html body #root .pc-page-card[data-page-title="Order Detail"] .order-activity-panel .order-activity-status {
+    grid-column:1!important;
+    max-width:170px!important;
+  }
+  html body #root .pc-page-card[data-page-title="Order Detail"] .order-activity-panel .order-activity-notes {
+    grid-column:2!important;
+    min-width:0!important;
+    margin-left:0!important;
+    padding-left:0!important;
+  }
+  html body #root .pc-page-card[data-page-title="Order Detail"] .order-activity-panel .order-activity-date {
+    grid-column:3!important;
+  }
+}
