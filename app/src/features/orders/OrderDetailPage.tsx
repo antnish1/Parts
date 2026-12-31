@@ -655,7 +655,7 @@ export function OrderDetailPage() {
             {summaryRows.map((row) => (
               <div key={row.label} className="order-detail-summary-field min-w-0">
                 <p className="order-detail-summary-label text-[10px] font-medium uppercase"><span className="order-detail-field-dot" aria-hidden="true" />{row.label}</p>
-                {row.type === 'status' ? <div className="mt-1"><StatusBadge status={displayStatus} /></div> : <p className={`mt-0.5 text-sm ${row.label === 'Order Type' ? 'order-detail-glossy-value order-detail-glossy-red' : row.label === 'Order For' ? 'order-detail-glossy-value order-detail-glossy-teal' : row.label === 'Machine No' && summaryValue(row.value) !== '-' ? 'order-detail-glossy-value order-detail-glossy-gold' : row.label === 'Approved By' && summaryValue(row.value) !== '-' ? 'order-detail-glossy-value order-detail-glossy-green' : ''}`} title={summaryValue(row.value)}>{summaryValue(row.value)}</p>}
+                {<p className={`mt-0.5 text-sm ${row.label === 'Order Type' ? 'order-detail-glossy-value order-detail-glossy-red' : row.label === 'Order For' ? 'order-detail-glossy-value order-detail-glossy-teal' : row.label === 'Machine No' && summaryValue(row.value) !== '-' ? 'order-detail-glossy-value order-detail-glossy-gold' : row.label === 'Approved By' && summaryValue(row.value) !== '-' ? 'order-detail-glossy-value order-detail-glossy-green' : ''}`} title={summaryValue(row.value)}>{summaryValue(row.value)}</p>}
               </div>
             ))}
           </div>
