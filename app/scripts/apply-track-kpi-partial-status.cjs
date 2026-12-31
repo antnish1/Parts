@@ -117,8 +117,35 @@ if (!source.includes(underlineMarker)) {
   const closing = '</button>';
   const closingAt = source.indexOf(closing, tabMapStart);
   if (closingAt < 0) throw new Error('Track KPI underline: tab button closing tag missing');
-  const activeUnderline = '<span data-track-active-underline aria-hidden="true" style={{ position: "absolute", left: 0, right: 0, bottom: 2, height: 4, backgroundColor: statusFilter === String(key) ? "#008f89" : "transparent", pointerEvents: "none", zIndex: 5 }} />';
+  const activeUnderline = '<span data-track-active-underline aria-hidden="true" style={{ position: "absolute", left: 0, right: 0, bottom: 2, height: 4, pointerEvents: "none", zIndex: 5 }} />';
   source = source.slice(0, closingAt) + activeUnderline + '\n        ' + source.slice(closingAt);
+}
+
+// Keep the active tab in view when the filter or viewport size changes.
+// The status strip scrolls horizontally; do not scroll the entire page.
+if (!source.includes('track-orders-active-tab-visibility')) {
+  const effectAnchor = '  const totalPages = Math.max(1, Math.ceil(filteredOrders.length / pageSize));';
+  if (!source.includes(effectAnchor)) throw new Error('Track KPI visibility: totalPages anchor missing');
+  const effect = [
+    '  // track-orders-active-tab-visibility',
+    '  useEffect(() => {',
+    '    const strip = document.querySelector<HTMLElement>(\'[aria-label="Order status cards"]\');',
+    '    if (!strip) return;',
+    '    const keepVisible = () => {',
+    '      const active = strip.querySelector<HTMLElement>(\'button.pc-kpi-card[data-active="true"]\');',
+    '      if (!active) return;',
+    '      const container = strip.getBoundingClientRect();',
+    '      const tab = active.getBoundingClientRect();',
+    '      if (tab.left < container.left) strip.scrollLeft -= container.left - tab.left;',
+    '      else if (tab.right > container.right) strip.scrollLeft += tab.right - container.right;',
+    '    };',
+    '    const frame = requestAnimationFrame(keepVisible);',
+    '    window.addEventListener(\'resize\', keepVisible);',
+    '    return () => { cancelAnimationFrame(frame); window.removeEventListener(\'resize\', keepVisible); };',
+    '  }, [statusFilter]);',
+    '',
+  ].join('\\n').replace(/\\n/g, '\\n');
+  source = source.replace(effectAnchor, effect + effectAnchor);
 }
 
 fs.writeFileSync(filePath, source);
