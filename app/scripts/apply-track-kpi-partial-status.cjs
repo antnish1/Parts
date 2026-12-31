@@ -169,5 +169,19 @@ if (!source.includes('data-track-status-legend')) {
   source = source.slice(0, buttonStart) + withLegend + source.slice(buttonEnd);
 }
 
+// Separate the status cards from the table's full-height container.
+// The generated strip ends with two closing divs; move the table to a sibling.
+if (!source.includes('track-status-filter-section')) {
+  const wrapper = '<div className="track-reference track-orders-full-height">';
+  const strip = 'aria-label="Order status cards"';
+  const start = source.indexOf(wrapper);
+  const stripAt = source.indexOf(strip, start);
+  const mapAt = source.indexOf('].map(([key, label, count, value])', stripAt);
+  const stripEnd = source.indexOf('))}</div></div>', mapAt);
+  if (start < 0 || stripAt < 0 || mapAt < 0 || stripEnd < 0) throw new Error('Track status separation: expected generated strip missing');
+  source = source.slice(0, stripEnd + '))}</div></div>'.length) + '\\n      </div>\\n      <div className="track-reference track-orders-full-height track-orders-table-container">' + source.slice(stripEnd + '))}</div></div>'.length);
+  source = source.replace(wrapper, '<div className="track-reference track-status-filter-section">');
+}
+
 fs.writeFileSync(filePath, source);
 console.log('Track Orders partial-status KPI cards and horizontal scrolling applied.');
