@@ -482,7 +482,7 @@ html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Delayed VOR"]
   gap:12px!important;
   width:100%!important;
   min-width:0!important;
-  padding:26px 0 22px!important;
+  padding:10px 0 8px!important;
   background:#fff!important;
 }
 html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Delayed VOR"] .dvor-outline-tab {
