@@ -779,17 +779,17 @@ export function OrderDetailPage() {
           {comments.map((comment) => {
             const authorName = comment.author?.full_name || 'Unknown User';
             return (
-              <div key={comment.id} className="order-detail-comment-record rounded-xl border border-[#91cdd0] bg-white px-3 py-2 text-xs">
-                <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2 md:flex-nowrap">
+              <div key={comment.id} className="order-detail-comment-record order-comment-inline-record rounded-xl border border-[#91cdd0] bg-white px-3 py-2 text-xs">
+                <div className="order-comment-inline-content flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2 md:flex-nowrap">
                   <span className="order-detail-comment-author shrink-0 font-bold text-[#0f172a]">{authorName}</span>
                   <span className="hidden h-5 w-px shrink-0 bg-[#cbd5e1] md:block" aria-hidden="true" />
                   <p className="order-detail-comment-body min-w-0 shrink-0 font-semibold text-[#0f172a]">{comment.body || '-'}</p>
                   {comment.attachments.length ? (
                     <>
                       <span className="hidden h-5 w-px shrink-0 bg-[#cbd5e1] md:block" aria-hidden="true" />
-                      <div className="no-print flex min-w-0 flex-1 flex-wrap items-center gap-2">
+                      <div className="order-comment-inline-attachments no-print flex min-w-0 flex-1 flex-wrap items-center gap-2">
                         {comment.attachments.map((attachment) => (
-                          <button key={attachment.id} type="button" className="inline-flex min-w-0 max-w-full items-center gap-1.5 rounded-full border border-[#82c8cc] bg-white px-2.5 py-1 text-[11px] font-bold text-[#07546b] hover:bg-[#f1fbfb] disabled:opacity-50" disabled={isBlockingAction} onClick={() => void handleAttachmentDownload(attachment.id)} title={attachment.original_file_name}>
+                          <button key={attachment.id} type="button" className="order-comment-inline-file inline-flex min-w-0 max-w-full items-center gap-1.5 rounded-full border border-[#82c8cc] bg-white px-2.5 py-1 text-[11px] font-bold text-[#07546b] hover:bg-[#f1fbfb] disabled:opacity-50" disabled={isBlockingAction} onClick={() => void handleAttachmentDownload(attachment.id)} title={attachment.original_file_name}>
                             <Paperclip className="h-3.5 w-3.5 shrink-0" />
                             <span className="min-w-0 truncate">{attachmentBusy === attachment.id ? 'Opening...' : `${attachment.original_file_name} (${formatBytes(attachment.file_size_bytes)})`}</span>
                           </button>
