@@ -10,7 +10,7 @@ import { SignaturePad } from './SignaturePad';
 import { SalesEmployeeAutocomplete } from './SalesEmployeeAutocomplete';
 import './NewCreditDispatchPage.css';
 
-const customerTypes = ['Major Account', 'Retailer', 'Customer', 'PO'] as const;
+const customerTypes = ['Retailer', 'Customer', 'PO'] as const;
 const documentTypes = ['DC', 'Tax Invoice', 'PI'] as const;
 const closureOptions = [7, 15, 30] as const;
 const today = new Date().toISOString().slice(0, 10);
