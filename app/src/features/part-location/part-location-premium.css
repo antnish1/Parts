@@ -1149,3 +1149,57 @@ html body #root .pc-app:not([data-theme="dark-pro"]) .pc-content .pc-locator-ref
 .pc-manage-toast-close:hover {background:#d2f6df;}
 @keyframes pc-manage-toast-in {from {opacity:0;transform:translateX(12px);}to {opacity:1;transform:translateX(0);}}
 @media(max-width:640px) {.pc-manage-success-toast {top:75px;right:12px;}}
+
+
+/* Center the two lookup panels without changing their glossy outer cards. */
+html body #root .pc-app .pc-content .pc-locator-reference.pc-locator-has-results .pc-locator-part-head.pc-locator-center-lookup,
+html body #root .pc-app .pc-content .pc-locator-reference.pc-locator-has-results .pc-locator-metrics>div.pc-locator-center-qty {
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  text-align:center!important;
+}
+html body #root .pc-app .pc-content .pc-locator-reference .pc-locator-lookup-inner {
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100%!important;
+  text-align:center!important;
+}
+html body #root .pc-app .pc-content .pc-locator-reference .pc-locator-part-head.pc-locator-center-lookup h2 {
+  font-size:clamp(20px,2vw,28px)!important;
+  line-height:1.2!important;
+  margin:8px 0 9px!important;
+}
+html body #root .pc-app .pc-content .pc-locator-reference .pc-locator-lookup-detail-row {
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex-wrap:wrap!important;
+  gap:12px!important;
+  max-width:100%;
+}
+html body #root .pc-app .pc-content .pc-locator-reference .pc-locator-lookup-detail-row p {
+  margin:0!important;
+  text-align:center!important;
+  font-size:13px!important;
+  line-height:1.5!important;
+}
+html body #root .pc-app .pc-content .pc-locator-reference .pc-locator-lookup-separator {
+  display:block;
+  height:20px;
+  width:1px;
+  flex:0 0 1px;
+  background:#9bb5bd;
+}
+html body #root .pc-app .pc-content .pc-locator-reference .pc-locator-metrics>div.pc-locator-center-qty .pc-locator-qty {
+  font-size:clamp(32px,3vw,44px)!important;
+  line-height:1.12!important;
+  letter-spacing:-1px!important;
+  margin:10px 0!important;
+}
+html body #root .pc-app .pc-content .pc-locator-reference .pc-locator-metrics>div.pc-locator-center-qty p {
+  text-align:center!important;
+}
