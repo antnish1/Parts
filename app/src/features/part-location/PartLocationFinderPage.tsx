@@ -314,16 +314,18 @@ export function PartLocationFinderPage() {
 
         {searchedPartNo && !isSearching ? (
           <section aria-label="Part lookup result" className="pc-locator-results overflow-hidden rounded-xl border border-[#d9e2ec] bg-white shadow-sm">
-            <div className="pc-locator-part-head flex flex-wrap items-start justify-between gap-3 border-b border-[#e2e8f0] p-3 sm:p-4">
-              <div className="min-w-0 flex-1">
+            <div className="pc-locator-part-head pc-locator-center-lookup flex flex-wrap items-start justify-between gap-3 border-b border-[#e2e8f0] p-3 sm:p-4">
+              <div className="pc-locator-lookup-inner min-w-0 flex-1">
                 <p className="text-[10px] font-black uppercase tracking-[0.14em] text-[#64748b]">Verified lookup</p>
                 <h2 className="break-all text-lg font-black text-[#0b2a52]">{searchedPartNo}</h2>
-                <p className="mt-1 text-sm text-[#475569]">{part?.description || 'Description unavailable'}</p>
-                {part?.dnp != null ? <p className="mt-1 text-xs font-bold text-[#0f4c81]">DNP ₹{part.dnp.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</p> : null}
+                <div className="pc-locator-lookup-detail-row">
+                  <p className="pc-locator-lookup-description text-sm text-[#475569]">{part?.description || 'Description unavailable'}</p>
+                  {part?.dnp != null ? <><span className="pc-locator-lookup-separator" aria-hidden="true" /><p className="pc-locator-lookup-dnp text-xs font-bold text-[#0f4c81]">DNP ₹{part.dnp.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</p></> : null}
+                </div>
               </div>
             </div>
             <div className="pc-locator-metrics grid grid-cols-2 gap-2 p-3 sm:gap-3 sm:p-4">
-              <div className="min-w-0 rounded-xl border border-[#dce6f1] bg-[#f0f6fd] p-3">
+              <div className="pc-locator-center-qty min-w-0 rounded-xl border border-[#dce6f1] bg-[#f0f6fd] p-3">
                 <p className="text-[10px] font-black uppercase tracking-wide text-[#58708d]">Jabalpur Available Qty</p>
                 <p className="pc-locator-qty mt-1 text-2xl font-black tabular-nums text-[#0b2a52]">{inventory?.available && inventory.quantity != null ? inventory.quantity.toLocaleString('en-IN', { maximumFractionDigits: 2 }) : '—'}</p>
                 <p className="mt-1 text-[10px] font-semibold text-[#64748b]">{inventory?.available ? `DBMS inventory · ${inventoryDate}` : inventory?.warning || 'Not in latest Jabalpur report'}</p>
