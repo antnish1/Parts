@@ -148,5 +148,20 @@ if (!source.includes('track-orders-active-tab-visibility')) {
   source = source.replace(effectAnchor, effect + effectAnchor);
 }
 
+// Render the status label and count as a single border-interrupting legend.
+// Preserve the button and its existing filter handler for accessibility.
+if (!source.includes('data-track-status-legend')) {
+  const tabMapStart = source.indexOf('].map(([key, label, count, value])');
+  const buttonStart = source.indexOf('<button', tabMapStart);
+  const buttonEnd = source.indexOf('</button>', buttonStart);
+  if (tabMapStart < 0 || buttonStart < 0 || buttonEnd < 0) throw new Error('Track status legend: generated tab button missing');
+  const button = source.slice(buttonStart, buttonEnd);
+  const labelMatch = button.match(/<p className=[^>]*pc-kpi-label[^>]*>\\{label\\}<\\/p>/);
+  const countMatch = button.match(/<p className=[^>]*pc-kpi-count[^>]*>\\{count\\}<\\/p>/);
+  if (!labelMatch || !countMatch) throw new Error('Track status legend: label/count markers missing');
+  const withLegend = button.replace(labelMatch[0], '<span className="track-status-legend" data-track-status-legend>{label} ({count})</span>').replace(countMatch[0], '');
+  source = source.slice(0, buttonStart) + withLegend + source.slice(buttonEnd);
+}
+
 fs.writeFileSync(filePath, source);
 console.log('Track Orders partial-status KPI cards and horizontal scrolling applied.');
