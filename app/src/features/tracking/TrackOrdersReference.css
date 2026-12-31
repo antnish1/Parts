@@ -2426,3 +2426,44 @@ html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .tra
     overflow:visible!important;
   }
 }
+
+
+/* Final legend placement: keep text INSIDE the card viewport at every zoom.
+   The opaque white legend masks the top stroke to form the requested gap. */
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference.track-status-filter-section [aria-label="Order status cards"] > div > button.pc-kpi-card .track-status-legend,
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference.track-status-filter-section [aria-label="Order status cards"] > div > button.pc-kpi-card[data-active="true"] .track-status-legend {
+  position:absolute!important;
+  top:0!important;
+  left:50%!important;
+  transform:translate(-50%,-2px)!important;
+  display:block!important;
+  box-sizing:border-box!important;
+  width:max-content!important;
+  max-width:calc(100% - 12px)!important;
+  height:21px!important;
+  line-height:21px!important;
+  padding:0 6px!important;
+  margin:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:#fff!important;
+  color:#086d75!important;
+  font-size:12px!important;
+  font-weight:700!important;
+  white-space:nowrap!important;
+  text-align:center!important;
+  opacity:1!important;
+  visibility:visible!important;
+  z-index:80!important;
+}
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference.track-status-filter-section [aria-label="Order status cards"] {
+  padding-top:8px!important;
+  height:69px!important;
+  min-height:69px!important;
+  max-height:69px!important;
+}
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference.track-status-filter-section {
+  height:69px!important;
+  min-height:69px!important;
+  max-height:69px!important;
+}
