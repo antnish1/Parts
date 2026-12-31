@@ -1,6 +1,7 @@
 import { FormEvent, useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, MapPin, Plus, Search, Trash2 } from 'lucide-react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { MapPin, Plus, Search, Trash2 } from 'lucide-react';
+import { useSearchParams } from 'react-router-dom';
+import './part-location-premium.css';
 import { Button } from '../../components/ui/Button';
 import { PageCard } from '../../components/ui/PageCard';
 import { addPartLocation, deactivatePartLocation, findPartLocations, getKnownPartLocations, type PartLocation } from '../../services/partLocation.service';
@@ -11,7 +12,6 @@ function normalizePartNo(value: string) {
 }
 
 export function ManagePartLocationPage() {
-  const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const initialPartNo = normalizePartNo(searchParams.get('partNo') || '');
   const [partNo, setPartNo] = useState(initialPartNo);
@@ -129,17 +129,15 @@ export function ManagePartLocationPage() {
 
   return (
     <PageCard eyebrow="Inventory" title="Manage Part Location" description="Add or remove physical storage locations for a part.">
-      <div className="mx-auto max-w-3xl space-y-3">
-        <button type="button" onClick={() => navigate(-1)} className="inline-flex min-h-9 items-center gap-1.5 rounded-lg px-2 text-xs font-black text-[#475569] hover:bg-[#eaf2f8] hover:text-[#0f172a]"><ArrowLeft className="h-4 w-4" />Back</button>
-
-        <form onSubmit={handleVerify} className="rounded-xl border border-[#d9e2ec] bg-white p-3 shadow-sm">
+      <div className="pc-manage-location w-full space-y-3">
+        <form onSubmit={handleVerify} className="pc-manage-location-card rounded-xl border border-[#d9e2ec] bg-white p-3 shadow-sm">
           <label htmlFor="manage-part-no" className="mb-1.5 block text-[11px] font-black uppercase tracking-[0.12em] text-[#475569]">Part Number</label>
           <div className="flex gap-2">
             <div className="relative min-w-0 flex-1">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748b]" />
               <input id="manage-part-no" value={partNo} onChange={(event) => { setPartNo(event.target.value); setVerifiedPartNo(''); }} autoCapitalize="characters" enterKeyHint="search" placeholder="Enter part number" className="h-11 w-full rounded-xl border border-[#cbd5e1] bg-white pl-9 pr-3 text-sm font-bold text-[#0f172a] outline-none focus:border-[#0f4c81] focus:ring-2 focus:ring-[#0f4c81]/10" />
             </div>
-            <Button type="submit" disabled={isVerifying} className="h-11 shrink-0 rounded-xl px-4">{isVerifying ? 'Checking…' : 'Verify'}</Button>
+            <Button type="submit" disabled={isVerifying} className="pc-manage-glossy-button h-11 shrink-0 rounded-xl px-4">{isVerifying ? 'Checking…' : 'Verify'}</Button>
           </div>
         </form>
 
@@ -148,14 +146,14 @@ export function ManagePartLocationPage() {
 
         {verifiedPartNo ? (
           <>
-            <section className="rounded-xl border border-[#d9e2ec] bg-white p-3 shadow-sm">
+            <section className="pc-manage-location-card rounded-xl border border-[#d9e2ec] bg-white p-3 shadow-sm">
               <p className="text-[10px] font-black uppercase tracking-[0.14em] text-[#64748b]">Verified Part</p>
               <h2 className="break-all text-lg font-black text-[#0f172a]">{verifiedPartNo}</h2>
               <p className="mt-0.5 text-sm font-semibold text-[#475569]">{part?.description || 'Part details unavailable in Parts Master'}</p>
-              {part?.dnp != null ? <p className="mt-1 text-xs font-black text-[#0f4c81]">DNP ₹{part.dnp.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</p> : null}
+              {part?.dnp != null ? <p className="pc-manage-dnp mt-1 text-xs font-black text-[#0f4c81]">DNP ₹{part.dnp.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</p> : null}
             </section>
 
-            <form onSubmit={handleAdd} className="rounded-xl border border-[#d9e2ec] bg-white p-3 shadow-sm">
+            <form onSubmit={handleAdd} className="pc-manage-location-card rounded-xl border border-[#d9e2ec] bg-white p-3 shadow-sm">
               <label htmlFor="part-location-input" className="mb-1.5 block text-[11px] font-black uppercase tracking-[0.12em] text-[#475569]">Location</label>
               <div className="relative">
                 <MapPin className="pointer-events-none absolute left-3 top-[14px] h-4 w-4 text-[#64748b]" />
@@ -166,10 +164,10 @@ export function ManagePartLocationPage() {
                   </div>
                 ) : null}
               </div>
-              <Button type="submit" disabled={!canAdd} className="mt-3 w-full rounded-xl sm:w-auto"><Plus className="h-4 w-4" />{isSaving ? 'Adding…' : 'Add Location'}</Button>
+              <Button type="submit" disabled={!canAdd} className="pc-manage-glossy-button mt-3 w-full rounded-xl sm:w-auto"><Plus className="h-4 w-4" />{isSaving ? 'Adding…' : 'Add Location'}</Button>
             </form>
 
-            <section className="rounded-xl border border-[#d9e2ec] bg-white p-3 shadow-sm">
+            <section className="pc-manage-location-card rounded-xl border border-[#d9e2ec] bg-white p-3 shadow-sm">
               <p className="mb-2 text-[11px] font-black uppercase tracking-[0.12em] text-[#475569]">Current Locations ({locations.length})</p>
               {locations.length > 0 ? (
                 <div className="space-y-2">
@@ -180,7 +178,7 @@ export function ManagePartLocationPage() {
                     </div>
                   ))}
                 </div>
-              ) : <p className="rounded-xl border border-dashed border-[#cbd5e1] bg-[#f8fafc] px-3 py-5 text-center text-xs font-semibold text-[#64748b]">No active locations yet.</p>}
+              ) : <p className="pc-manage-empty rounded-xl border border-dashed border-[#cbd5e1] bg-[#f8fafc] px-3 py-5 text-center text-xs font-semibold text-[#64748b]">No active locations yet.</p>}
             </section>
           </>
         ) : null}
