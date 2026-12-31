@@ -1938,3 +1938,23 @@ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-
 html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-billing-chunks tbody td:nth-child(3) .order-parts-water-pill {border:1.5px solid #43a7bd!important;color:#358ca4!important;-webkit-text-fill-color:#358ca4!important;--adaptive-ink:#358ca4!important;}
 html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-billing-chunks tbody td:nth-child(6) .order-parts-water-pill {border:1.5px solid #32b5d1!important;color:#278daa!important;-webkit-text-fill-color:#278daa!important;--adaptive-ink:#278daa!important;}
 html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-billing-chunks tbody td:nth-child(7) .order-parts-water-pill {border:1.5px solid #24b766!important;color:#18974d!important;-webkit-text-fill-color:#18974d!important;--adaptive-ink:#18974d!important;}
+
+/* Order Summary reference: white outlined value pills, no filled water-gloss backgrounds. */
+html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-field > p.order-detail-glossy-value {
+ background:#fff!important;background-image:none!important;
+ box-shadow:none!important;text-shadow:none!important;
+ border-width:1.5px!important;border-style:solid!important;
+ font-weight:750!important;
+}
+html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-field > p.order-detail-glossy-red {
+ border-color:#e41c4a!important;color:#e41c4a!important;-webkit-text-fill-color:#e41c4a!important;--adaptive-ink:#e41c4a!important;
+}
+html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-field > p.order-detail-glossy-teal {
+ border-color:#009fa9!important;color:#009fa9!important;-webkit-text-fill-color:#009fa9!important;--adaptive-ink:#009fa9!important;
+}
+html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-field > p.order-detail-glossy-gold {
+ border-color:#e6b512!important;color:#d6a000!important;-webkit-text-fill-color:#d6a000!important;--adaptive-ink:#d6a000!important;
+}
+html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-field > p.order-detail-glossy-green {
+ border-color:#22aa38!important;color:#168d30!important;-webkit-text-fill-color:#168d30!important;--adaptive-ink:#168d30!important;
+}
