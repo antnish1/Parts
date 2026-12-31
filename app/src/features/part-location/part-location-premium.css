@@ -924,3 +924,65 @@ html body #root .pc-app .pc-content .pc-locator-reference.pc-locator-has-results
   margin-top:8px!important;
   padding-top:8px!important;
 }
+
+/* Manage Part Location: full-width compact white water-gloss layout. */
+.pc-manage-location {
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:0!important;
+}
+.pc-manage-location .pc-manage-location-card {
+  width:100%!important;
+  max-width:none!important;
+  padding:12px 14px!important;
+  border:1px solid #c9dce2!important;
+  border-radius:16px!important;
+  background:#fff!important;
+  background-image:none!important;
+  box-shadow:inset 0 2px 3px rgba(255,255,255,.98),inset 0 -2px 3px rgba(101,154,171,.1),0 3px 7px rgba(44,95,116,.14)!important;
+}
+.pc-manage-location .pc-manage-location-card input {
+  height:36px!important;
+  min-height:36px!important;
+  background:#fff!important;
+  border-radius:9px!important;
+}
+.pc-manage-location .pc-manage-glossy-button {
+  display:inline-flex!important;
+  width:auto!important;
+  min-width:0!important;
+  height:36px!important;
+  min-height:36px!important;
+  padding:0 13px!important;
+  border:1px solid #087f92!important;
+  border-radius:10px!important;
+  background:linear-gradient(165deg,rgba(255,255,255,.75),rgba(255,255,255,0) 35%),linear-gradient(180deg,#52d9e2 0%,#13afc1 40%,#08758e 100%)!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  font-size:12px!important;
+  font-weight:750!important;
+  box-shadow:inset 0 2px 2px rgba(255,255,255,.8),inset 0 -3px 3px rgba(0,61,84,.3),0 3px 6px rgba(0,94,114,.2)!important;
+  text-shadow:0 1px 1px rgba(0,49,67,.4)!important;
+}
+.pc-manage-location .pc-manage-glossy-button:disabled {
+  opacity:.55!important;
+  cursor:not-allowed!important;
+}
+.pc-manage-location .pc-manage-dnp {
+  display:inline-flex!important;
+  width:max-content!important;
+  padding:5px 10px!important;
+  border:1px solid #85d5d5!important;
+  border-radius:999px!important;
+  background:linear-gradient(180deg,#f7ffff,#b6f0ee)!important;
+  color:#15586a!important;
+  -webkit-text-fill-color:#15586a!important;
+  box-shadow:inset 0 2px 2px #fff,0 2px 5px rgba(13,104,115,.18)!important;
+}
+.pc-manage-location .pc-manage-empty {
+  background:#fff!important;
+  border-color:#c4d8df!important;
+  border-radius:10px!important;
+  padding:14px!important;
+}
