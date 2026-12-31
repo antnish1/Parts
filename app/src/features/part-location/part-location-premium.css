@@ -778,3 +778,95 @@ html body #root .pc-app:not([data-theme="dark-pro"]) .pc-content .pc-locator-ref
 html body #root .pc-app:not([data-theme="dark-pro"]) .pc-content .pc-locator-reference .pc-locator-storage > p:last-child {
   border-top-color:#e2e8f0!important;
 }
+
+/* Compact, water-glossy Part Location Finder controls and storage card. */
+html body #root .pc-app .pc-content .pc-locator-reference .pc-locator-search {
+  margin-bottom:0!important;
+}
+html body #root .pc-app .pc-content .pc-locator-reference .pc-locator-input-row {
+  gap:7px!important;
+  align-items:center!important;
+}
+html body #root .pc-app .pc-content .pc-locator-reference .pc-locator-input-row .pc-locator-header-actions {
+  display:flex!important;
+  flex:0 0 auto!important;
+  gap:7px!important;
+  margin:0!important;
+  padding:0!important;
+  align-items:center!important;
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) .pc-content .pc-locator-reference .pc-locator-input-row .pc-locator-header-refresh,
+html body #root .pc-app:not([data-theme="dark-pro"]) .pc-content .pc-locator-reference .pc-locator-input-row .pc-locator-header-add,
+html body #root .pc-app:not([data-theme="dark-pro"]) .pc-content .pc-locator-reference .pc-locator-input-row .pc-locator-submit,
+html body #root .pc-app:not([data-theme="dark-pro"]) .pc-content .pc-locator-reference .pc-locator-add-location {
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:5px!important;
+  height:36px!important;
+  min-height:36px!important;
+  width:auto!important;
+  min-width:0!important;
+  padding:0 12px!important;
+  border-radius:12px!important;
+  border:1px solid #087e91!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  font-size:12px!important;
+  font-weight:750!important;
+  white-space:nowrap!important;
+  background:linear-gradient(165deg,rgba(255,255,255,.75) 0%,rgba(255,255,255,.08) 22%,transparent 42%),linear-gradient(180deg,#43d6e4 0%,#13a5c3 34%,#0786a4 58%,#056179 100%)!important;
+  box-shadow:inset 0 2px 2px rgba(255,255,255,.8),inset 0 -3px 3px rgba(0,54,77,.35),0 3px 5px rgba(0,87,107,.2)!important;
+  text-shadow:0 1px 1px rgba(0,40,65,.35)!important;
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) .pc-content .pc-locator-reference .pc-locator-input-row .pc-locator-header-refresh {
+  width:36px!important;
+  padding:0!important;
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) .pc-content .pc-locator-reference .pc-locator-input-row .pc-locator-header-add {
+  background:linear-gradient(165deg,rgba(255,255,255,.8) 0%,transparent 38%),linear-gradient(180deg,#ffe46a,#ffc124 42%,#e99b00 100%)!important;
+  border-color:#b77a00!important;
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) .pc-content .pc-locator-reference .pc-locator-storage {
+  min-height:0!important;
+  padding:12px!important;
+  border:1px solid #b8d4de!important;
+  border-radius:18px!important;
+  background:linear-gradient(145deg,#fff 0%,#f0f9fc 100%)!important;
+  box-shadow:inset 0 2px 3px #fff,0 4px 9px rgba(13,93,112,.13)!important;
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) .pc-content .pc-locator-reference .pc-locator-empty {
+  min-height:175px!important;
+  padding:18px 12px!important;
+  border:2px dashed #bed4dc!important;
+  border-radius:15px!important;
+  background:linear-gradient(135deg,#f9fdff,#eaf6fa)!important;
+  box-shadow:inset 0 2px 4px #fff,0 3px 6px rgba(16,80,102,.1)!important;
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) .pc-content .pc-locator-reference .pc-locator-empty-pin {
+  width:32px!important;
+  height:32px!important;
+  color:#159bb6!important;
+  filter:drop-shadow(0 2px 2px rgba(0,94,133,.3));
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) .pc-content .pc-locator-reference .pc-locator-mapped-count {
+  border-radius:999px!important;
+  box-shadow:inset 0 2px 3px #fff,0 2px 4px rgba(35,74,90,.16)!important;
+}
+html body #root .pc-app:not([data-theme="dark-pro"]) .pc-content .pc-locator-reference .pc-locator-part-head,
+html body #root .pc-app:not([data-theme="dark-pro"]) .pc-content .pc-locator-reference .pc-locator-metrics > div:first-child {
+  border-radius:16px!important;
+  border:1px solid #c3dce3!important;
+  box-shadow:0 3px 8px rgba(13,93,112,.1)!important;
+}
+html body #root .pc-app .pc-content .pc-locator-reference {
+  row-gap:9px!important;
+}
+@media(max-width:680px) {
+  html body #root .pc-app .pc-content .pc-locator-reference .pc-locator-input-row {
+    flex-wrap:wrap!important;
+  }
+  html body #root .pc-app .pc-content .pc-locator-reference .pc-locator-input-row > div:first-child {
+    flex-basis:100%!important;
+  }
+}
