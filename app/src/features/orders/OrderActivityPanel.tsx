@@ -1,3 +1,4 @@
+import './OrderActivityPanelLayout.css';
 import type { TestOrderEvent } from '../../services/testOrderView.service';
 
 function formatDate(value: string | null | undefined) {
@@ -20,7 +21,7 @@ function renderActivityNotes(notes: string) {
     const label = match[1] ?? match[3] ?? '';
     const value = match[2] ?? match[4] ?? '';
     parts.push(label);
-    parts.push(<strong key={index} className="order-activity-highlight">{value}</strong>);
+    parts.push(<strong key={index} className="order-activity-v2-highlight">{value}</strong>);
     last = index + match[0].length;
   }
   if (last < notes.length) parts.push(notes.slice(last));
@@ -29,13 +30,13 @@ function renderActivityNotes(notes: string) {
 
 export function OrderActivityPanel({ events }: { events: TestOrderEvent[] }) {
   return (
-    <div className="order-activity-panel rounded-lg border border-[#34383d] bg-[#101317] p-3">
-      <div className="order-activity-scroll">
+    <div className="order-activity-panel order-activity-v2-panel rounded-lg border p-3">
+      <div className="order-activity-v2-scroll">
         {events.map((event) => (
-          <div key={event.id} className="order-activity-record" title={`${readableEventType(event.event_type)} — ${event.notes || '-'} — ${formatDate(event.created_at)}`}>
-            <span className="order-activity-status" title={readableEventType(event.event_type)}>{readableEventType(event.event_type)}</span>
-            <span className="order-activity-notes">{renderActivityNotes(event.notes || '-')}</span>
-            <time className="order-activity-date" dateTime={event.created_at}>{formatDate(event.created_at)}</time>
+          <div key={event.id} className="order-activity-v2-row" title={`${readableEventType(event.event_type)} — ${event.notes || '-'} — ${formatDate(event.created_at)}`}>
+            <span className="order-activity-v2-title" title={readableEventType(event.event_type)}>{readableEventType(event.event_type)}</span>
+            <span className="order-activity-v2-description">{renderActivityNotes(event.notes || '-')}</span>
+            <time className="order-activity-v2-date" dateTime={event.created_at}>{formatDate(event.created_at)}</time>
           </div>
         ))}
         {events.length === 0 ? <p className="text-xs text-[#667085]">No activity yet.</p> : null}
