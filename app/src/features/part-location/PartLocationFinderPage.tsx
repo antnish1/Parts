@@ -279,15 +279,16 @@ export function PartLocationFinderPage() {
               ) : null}
             </div>
             <button type="button" disabled={isSearching} onClick={() => { scanLockedRef.current = false; setScannerError(''); setScannerOpen(true); }} aria-label="Scan part barcode or QR code" title="Scan part barcode or QR code" className="pc-locator-scan inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#cbd5e1] bg-[#f8fbff] text-[#0f4c81] hover:bg-[#eef8ff] disabled:opacity-50"><Camera className="h-5 w-5" /></button>
+            {searchedPartNo && !isSearching ? (
+              <div className="pc-locator-header-actions">
+                <button type="button" onClick={() => void searchForPart(searchedPartNo)} aria-label="Refresh Jabalpur stock and locations" title="Refresh Jabalpur stock and locations" className="pc-locator-header-refresh"><RefreshCw className="h-4 w-4" /></button>
+                {canManage ? <Button type="button" variant="secondary" className="pc-locator-header-add" onClick={() => navigate(`/parts/location-finder/manage?partNo=${encodeURIComponent(searchedPartNo)}`)}><Plus className="h-4 w-4" />Add</Button> : null}
+              </div>
+            ) : null}
             <Button type="submit" disabled={isSearching} className="pc-locator-submit h-10 w-full shrink-0 rounded-xl px-4 sm:w-auto">{isSearching ? 'Searching…' : 'Search'}</Button>
           </div>
         </form>
-        {searchedPartNo && !isSearching ? (
-            <div className="pc-locator-header-actions">
-              <button type="button" onClick={() => void searchForPart(searchedPartNo)} aria-label="Refresh Jabalpur stock and locations" className="pc-locator-header-refresh"><RefreshCw className="h-4 w-4" />Refresh</button>
-              {canManage ? <Button type="button" variant="secondary" className="pc-locator-header-add" onClick={() => navigate(`/parts/location-finder/manage?partNo=${encodeURIComponent(searchedPartNo)}`)}><Plus className="h-4 w-4" />Add</Button> : null}
-            </div>
-          ) : null}
+
 
 
 
@@ -345,7 +346,7 @@ export function PartLocationFinderPage() {
                   ))}
                 </div>
               ) : (
-                <div className="rounded-xl border border-dashed border-[#cbd5e1] bg-[#f8fafc] p-5 text-center"><MapPin className="mx-auto h-6 w-6 text-[#94a3b8]" /><p className="mt-2 text-sm font-bold text-[#334155]">No location mapped</p><p className="mt-1 text-xs text-[#64748b]">This part does not have an active storage location yet.</p>{canManage ? <Button type="button" className="mt-3 rounded-lg px-3 py-2 text-xs" onClick={() => navigate(`/parts/location-finder/manage?partNo=${encodeURIComponent(searchedPartNo)}`)}><Plus className="h-4 w-4" />Add Location</Button> : null}</div>
+                <div className="pc-locator-empty rounded-xl border border-dashed border-[#cbd5e1] bg-[#f8fafc] p-5 text-center"><MapPin className="pc-locator-empty-pin mx-auto h-6 w-6 text-[#94a3b8]" /><p className="mt-2 text-sm font-bold text-[#334155]">No location mapped</p><p className="mt-1 text-xs text-[#64748b]">This part does not have an active storage location yet.</p>{canManage ? <Button type="button" className="pc-locator-add-location mt-3 rounded-lg px-3 py-2 text-xs" onClick={() => navigate(`/parts/location-finder/manage?partNo=${encodeURIComponent(searchedPartNo)}`)}><Plus className="h-4 w-4" />Add Location</Button> : null}</div>
               )}
               <p className="mt-3 text-[10px] text-[#64748b]">Jabalpur quantity is the total DBMS stock, not a rack-wise physical count. Other branches are excluded.</p>
             </div>
