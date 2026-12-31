@@ -222,3 +222,13 @@ html body #root .pc-app .customer-ledger-list table tbody tr:last-child > td {
   box-shadow:0 2px 5px rgba(23,65,83,.09);
 }
 .customer-ledger-list .customer-ledger-textured-kpis>div>p:first-child{color:#253e4b!important}
+
+
+/* Center-align Customer Ledger table values and their headings; keep customer and office left-aligned. */
+.customer-ledger-list table th:nth-child(n+3),
+.customer-ledger-list table td:nth-child(n+3){
+  text-align:center!important;
+}
+.customer-ledger-list table td:last-child > div{
+  justify-content:center!important;
+}
