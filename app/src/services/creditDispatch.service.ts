@@ -42,6 +42,7 @@ export type CreditDispatchFormInput = {
   customerName: string;
   customerType: CreditDispatchRecord['customer_type'];
   poFile?: File | null;
+  existingPoAttachmentPath?: string | null;
   mobileNo: string;
   documentType: CreditDispatchRecord['document_type'];
   documentNo: string;
@@ -135,7 +136,7 @@ function withDerivedRecoveryStatus(row: CreditDispatchRecord): CreditDispatchRec
 }
 
 function validateRequestInput(input: CreditDispatchFormInput) {
-  if (input.customerType === 'PO' && !input.poFile) throw new Error('Attach PO is mandatory for PO customer type.');
+  if (input.customerType === 'PO' && !input.poFile && !input.existingPoAttachmentPath) throw new Error('Attach PO is mandatory for PO customer type.');
   if (!input.customerName.trim()) throw new Error('Customer name is required.');
   if (!/^\d{10}$/.test(input.mobileNo.trim())) throw new Error('Enter a valid 10 digit mobile number.');
   if (!input.documentNo.trim()) throw new Error('Document no. is required.');
@@ -205,6 +206,7 @@ export async function resubmitCorrectedCreditDispatch(dispatchId: string, input:
   if (normalizeBranch(current.branch) !== normalizeBranch(loggedInBranch)) throw new Error('This request belongs to another branch.');
 
   const salesEmployeeName = await ensureSalesEmployeeName(input.salesEmployeeName ?? '');
+  const poAttachmentPath = input.customerType === 'PO' && input.poFile ? await uploadCreditDispatchPoFile(input.poFile) : input.customerType === 'PO' ? current.po_attachment_path : null;
   const customerSignaturePath = await uploadSignature(input.customerSignatureDataUrl, 'customer');
   const issuerSignaturePath = await uploadSignature(input.issuerSignatureDataUrl, 'issuer');
   const nowIso = new Date().toISOString();
@@ -215,6 +217,7 @@ export async function resubmitCorrectedCreditDispatch(dispatchId: string, input:
     .update({
       customer_name: input.customerName.trim(),
       customer_type: input.customerType,
+      po_attachment_path: poAttachmentPath,
       mobile_no: input.mobileNo.trim(),
       document_type: input.documentType,
       document_no: input.documentNo.trim(),
