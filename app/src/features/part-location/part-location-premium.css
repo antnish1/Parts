@@ -924,3 +924,12 @@ html body #root .pc-app .pc-content .pc-locator-reference.pc-locator-has-results
   margin-top:8px!important;
   padding-top:8px!important;
 }
+
+/* Light theme: keep all three Part Location Finder panels pure white. */
+html body #root .pc-app:not([data-theme="dark-pro"]) .pc-content .pc-locator-reference.pc-locator-has-results .pc-locator-part-head,
+html body #root .pc-app:not([data-theme="dark-pro"]) .pc-content .pc-locator-reference.pc-locator-has-results .pc-locator-metrics > div:first-child,
+html body #root .pc-app:not([data-theme="dark-pro"]) .pc-content .pc-locator-reference.pc-locator-has-results .pc-locator-storage {
+  background:#fff!important;
+  background-color:#fff!important;
+  background-image:none!important;
+}
