@@ -13,7 +13,7 @@ import {
 import { SalesEmployeeAutocomplete } from './SalesEmployeeAutocomplete';
 import { SignaturePad } from './SignaturePad';
 
-const customerTypes = ['Major Account', 'Retailer', 'Customer', 'PO'] as const;
+const customerTypes = ['Retailer', 'Customer', 'PO'] as const;
 const documentTypes = ['DC', 'Tax Invoice', 'PI'] as const;
 const closureOptions = [7, 15, 30] as const;
 type EditState = Omit<CreditDispatchFormInput, 'creditAmount'> & { creditAmount: string };
@@ -115,7 +115,7 @@ export function EditCreditDispatchPage() {
         <div className="grid gap-3 md:grid-cols-2">
           <label><span className="mb-1 block text-xs font-semibold text-slate-500">Customer Name</span><input className={inputClass} value={form.customerName} onChange={(e) => update('customerName', e.target.value)} /></label>
           <label><span className="mb-1 block text-xs font-semibold text-slate-500">Mobile No.</span><input className={inputClass} value={form.mobileNo} maxLength={10} onChange={(e) => update('mobileNo', e.target.value.replace(/\D/g, '').slice(0, 10))} /></label>
-          <label><span className="mb-1 block text-xs font-semibold text-slate-500">Customer Type</span><select className={inputClass} value={form.customerType} onChange={(e) => update('customerType', e.target.value as EditState['customerType'])}>{customerTypes.map((x) => <option key={x}>{x}</option>)}</select></label>
+          <label><span className="mb-1 block text-xs font-semibold text-slate-500">Customer Type</span><select className={inputClass} value={form.customerType} onChange={(e) => update('customerType', e.target.value as EditState['customerType'])}>{customerTypes.map((x) => <option key={x} value={x}>{x === 'PO' ? 'PO/MAJOR ACCOUNT' : x}</option>)}</select></label>
           {form.customerType === 'PO' ? <label><span className="mb-1 block text-xs font-semibold text-slate-500">PO Number <span className="text-red-600">*</span></span><input className={inputClass} required value={form.poNumber ?? ''} onChange={(e) => update('poNumber', e.target.value.toUpperCase())} /></label> : null}
           {form.customerType === "PO" ? <label><span className="mb-1 block text-xs font-semibold text-slate-500">Attach PO {form.existingPoAttachmentPath ? "(replace existing)" : "*"}</span><input type="file" accept=".pdf,.png,.jpg,.jpeg,.webp" className={`${inputClass} !bg-white !shadow-none`} style={{ backgroundColor: "#fff", backgroundImage: "none" }} onChange={(event) => setPoFile(event.target.files?.[0] ?? null)} />{form.existingPoAttachmentPath ? <small className="text-slate-500">Existing PO retained unless replaced.</small> : null}</label> : null}
           <label><span className="mb-1 block text-xs font-semibold text-slate-500">Branch</span><input className={`${inputClass} bg-slate-50`} value={form.branch} readOnly /></label>

@@ -10,7 +10,7 @@ import { SignaturePad } from './SignaturePad';
 import { SalesEmployeeAutocomplete } from './SalesEmployeeAutocomplete';
 import './NewCreditDispatchPage.css';
 
-const customerTypes = ['Major Account', 'Retailer', 'Customer', 'PO'] as const;
+const customerTypes = ['Retailer', 'Customer', 'PO'] as const;
 const documentTypes = ['DC', 'Tax Invoice', 'PI'] as const;
 const closureOptions = [7, 15, 30] as const;
 const today = new Date().toISOString().slice(0, 10);
@@ -167,7 +167,7 @@ export function NewCreditDispatchPage() {
             <div className="credit-dispatch-customer-grid" >
               <Field label="Customer Name"><input className={`${inputClass} cd-customer-name-input`} value={form.customerName} onChange={(event) => update('customerName', event.target.value.toUpperCase())} placeholder="Enter customer name" /></Field>
               <Field label="Mobile No."><input className={inputClass} inputMode="numeric" maxLength={10} value={form.mobileNo} onChange={(event) => update('mobileNo', event.target.value.replace(/\D/g, '').slice(0, 10))} placeholder="10 digit mobile no." /></Field>
-              <Field label="Customer Type"><select className={inputClass} value={form.customerType} onChange={(event) => update('customerType', event.target.value as FormState['customerType'])}>{customerTypes.map((item) => <option key={item} value={item}>{item}</option>)}</select></Field>
+              <Field label="Customer Type"><select className={inputClass} value={form.customerType} onChange={(event) => update('customerType', event.target.value as FormState['customerType'])}>{customerTypes.map((item) => <option key={item} value={item}>{item === 'PO' ? 'PO/MAJOR ACCOUNT' : item}</option>)}</select></Field>
               {form.customerType === 'PO' ? <Field label="PO Number *"><input className={inputClass} value={form.poNumber ?? ''} onChange={(event) => update('poNumber', event.target.value.toUpperCase())} placeholder="Enter PO number" required /></Field> : null}
               {form.customerType === 'PO' ? <Field label="Attach PO *"><input type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,application/pdf,image/png,image/jpeg,image/webp" className={`${inputClass} !bg-white !shadow-none focus:!bg-white`} style={{ backgroundColor: '#fff', backgroundImage: 'none' }} onChange={(event) => setPoFile(event.target.files?.[0] ?? null)} aria-required="true" /></Field> : null}
               <Field label="Branch"><input className={`${inputClass} bg-slate-50`} value={form.branch} readOnly /></Field>
