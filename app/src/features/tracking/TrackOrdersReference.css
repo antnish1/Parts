@@ -2007,3 +2007,11 @@ html body #root .track-reference .track-orders-stable-table tbody td{
 html body #root .track-reference .track-orders-stable-table tbody td :is(.pc-status-badge,.track-type-liquid){
   max-width:100%;
 }
+
+/* Final Track Orders active indicator: keep the 4px line inside the tab's
+   clipping boundary so wide-screen scrolling and browser zoom cannot hide it. */
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference [aria-label="Order status cards"] > div > button.pc-kpi-card > [data-track-active-underline] {
+  bottom:2px!important;
+  height:4px!important;
+  z-index:20!important;
+}
