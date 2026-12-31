@@ -449,7 +449,7 @@ export function CreditDispatchListPage() {
       row.created_at, creatorNamesQuery.data?.[row.created_by ?? ''] ?? '', row.branch, row.customer_name,
       row.customer_type === 'PO' ? 'PO/MAJOR ACCOUNT' : row.customer_type, row.mobile_no,
       row.document_type, row.document_no, row.credit_amount, row.balance_amount, row.due_date,
-      isCreditDispatchOverdue(row) ? 'Overdue' : 'Normal', getCreditDispatchProgressStatus(row),
+      isCreditDispatchOverdue(getCreditDispatchProgressStatus(row)) ? 'Overdue' : 'Normal', getCreditDispatchProgressStatus(row),
     ]);
     const csv = '\uFEFF' + [headings, ...data].map(values => values.map(escapeCsv).join(',')).join('\r\n');
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
