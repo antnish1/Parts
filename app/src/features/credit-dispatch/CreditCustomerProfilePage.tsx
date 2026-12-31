@@ -40,7 +40,7 @@ export function CreditCustomerProfilePage() {
   useEffect(() => {
     const row = customerQuery.data;
     if (!row) return;
-    setForm({ customer_name: row.customer_name, mobile_no: row.mobile_no, customer_type: row.customer_type, default_branch: row.default_branch ?? '', address: row.address ?? '', gst_no: row.gst_no ?? '', business_partner_code: row.business_partner_code ?? '', credit_limit: row.credit_limit ? String(row.credit_limit) : '' });
+    setForm({ customer_name: row.customer_name, mobile_no: row.mobile_no, customer_type: row.customer_type === 'PO' ? 'Customer' : row.customer_type, default_branch: row.default_branch ?? '', address: row.address ?? '', gst_no: row.gst_no ?? '', business_partner_code: row.business_partner_code ?? '', credit_limit: row.credit_limit ? String(row.credit_limit) : '' });
   }, [customerQuery.data]);
 
   const mutation = useMutation({ mutationFn: () => updateCreditCustomer({ id: customerId, customer_name: form.customer_name, mobile_no: form.mobile_no, customer_type: form.customer_type, default_branch: form.default_branch, address: form.address, gst_no: form.gst_no, business_partner_code: form.business_partner_code, credit_limit: form.credit_limit ? Number(form.credit_limit) : null }), onSuccess: async () => { await queryClient.invalidateQueries({ queryKey: ['credit-customer', customerId] }); await queryClient.invalidateQueries({ queryKey: ['credit-customers'] }); await queryClient.invalidateQueries({ queryKey: ['credit-aging'] }); } });
