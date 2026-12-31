@@ -2156,3 +2156,41 @@ section[data-page-title="Track Orders"] [aria-label="Order status cards"] button
 section[data-page-title="Track Orders"] [aria-label="Order status cards"] button.pc-kpi-card:not([data-active="true"]) {
   background-image:none!important;
 }
+
+
+/* Zoom-safe selected status tab: a physical 4px border is reserved inside
+   the 44px tab box, not clipped by an absolutely positioned underline. */
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference > [aria-label="Order status cards"] {
+  display:block!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  padding:0 0 12px!important;
+  margin-bottom:8px!important;
+  scrollbar-gutter:stable!important;
+}
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference > [aria-label="Order status cards"] > div {
+  display:flex!important;
+  flex-wrap:nowrap!important;
+  align-items:stretch!important;
+  min-height:48px!important;
+}
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference > [aria-label="Order status cards"] > div > button.pc-kpi-card,
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference > [aria-label="Order status cards"] > div > button.pc-kpi-card:is(:hover,:focus,:focus-visible,:active) {
+  position:relative!important;
+  box-sizing:border-box!important;
+  height:48px!important;
+  min-height:48px!important;
+  max-height:48px!important;
+  padding-bottom:12px!important;
+  border-bottom:4px solid transparent!important;
+  background-image:none!important;
+  overflow:visible!important;
+  box-shadow:none!important;
+}
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference > [aria-label="Order status cards"] > div > button.pc-kpi-card[data-active="true"],
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference > [aria-label="Order status cards"] > div > button.pc-kpi-card[data-active="true"]:is(:hover,:focus,:focus-visible,:active) {
+  border-bottom:4px solid #0d9488!important;
+}
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference > [aria-label="Order status cards"] > div > button.pc-kpi-card > [data-track-active-underline] {
+  display:none!important;
+}
