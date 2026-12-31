@@ -1257,3 +1257,27 @@ html body #root .pc-app .cd-credit-modal.cd-received-payment-modal .cd-received-
   color: #fff !important;
   -webkit-text-fill-color: #fff !important;
 }
+
+
+/* Credit Dispatch Export: glossy cyan trigger, pure white foreground and clean white menu. */
+.cd-shell .cd-export-glossy-trigger{
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  border:1px solid #0788a2!important;
+  background:linear-gradient(180deg,#6be8f2 0%,#10b9cf 35%,#079ab6 56%,#006986 100%)!important;
+  box-shadow:inset 0 2px 2px rgba(255,255,255,.75),inset 0 -2px 3px rgba(0,58,82,.25),0 3px 7px rgba(0,95,122,.25)!important;
+  text-shadow:0 1px 1px rgba(0,62,85,.55);
+  white-space:nowrap;
+}
+.cd-shell .cd-export-glossy-trigger:hover{filter:brightness(1.06)}
+.cd-shell .cd-export-glossy-trigger:active{transform:translateY(1px)}
+.cd-shell .cd-export-glossy-trigger *, .cd-shell .cd-export-glossy-trigger svg{
+  color:#fff!important;stroke:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+.cd-shell .cd-export-chevron{transform:rotate(90deg);transition:transform .15s ease}
+.cd-shell .cd-export-chevron.is-open{transform:rotate(-90deg)}
+.cd-shell .cd-export-glossy-menu{background:#fff!important;border:1px solid #d7e4e9!important;box-shadow:0 12px 26px rgba(25,55,71,.18),0 2px 5px rgba(25,55,71,.08)!important}
+.cd-shell .cd-export-glossy-option{color:#19384b!important;background:#fff!important;transition:background .15s ease}
+.cd-shell .cd-export-glossy-option svg{color:#087f91!important;stroke:#087f91!important}
+.cd-shell .cd-export-glossy-option:hover:not(:disabled){background:#edf9fb!important}
+.cd-shell .cd-export-glossy-option.is-selected{background:#e8f8fa!important;color:#086b7b!important}
+.cd-shell .cd-export-glossy-option:disabled{opacity:.4;cursor:not-allowed}
