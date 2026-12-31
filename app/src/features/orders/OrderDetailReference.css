@@ -1970,3 +1970,25 @@ html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-det
  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-grid > .order-detail-summary-field {grid-column:auto!important;min-width:0!important;}
  html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-grid::before {grid-row:2!important;grid-column:1 / -1!important;background:#e2e8f0!important;}
 }
+
+/* Override legacy white-text specificity on outlined Order Summary pills. */
+html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-field > p.order-detail-glossy-value.order-detail-glossy-red {
+ background:#fff!important;background-image:none!important;
+ border-color:#e41c4a!important;color:#e41c4a!important;-webkit-text-fill-color:#e41c4a!important;
+ --adaptive-ink:#e41c4a!important;text-shadow:none!important;box-shadow:none!important;
+}
+html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-field > p.order-detail-glossy-value.order-detail-glossy-teal {
+ background:#fff!important;background-image:none!important;
+ border-color:#009fa9!important;color:#009fa9!important;-webkit-text-fill-color:#009fa9!important;
+ --adaptive-ink:#009fa9!important;text-shadow:none!important;box-shadow:none!important;
+}
+html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-field > p.order-detail-glossy-value.order-detail-glossy-gold {
+ background:#fff!important;background-image:none!important;
+ border-color:#d6a000!important;color:#d6a000!important;-webkit-text-fill-color:#d6a000!important;
+ --adaptive-ink:#d6a000!important;text-shadow:none!important;box-shadow:none!important;
+}
+html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-summary-field > p.order-detail-glossy-value.order-detail-glossy-green {
+ background:#fff!important;background-image:none!important;
+ border-color:#168d30!important;color:#168d30!important;-webkit-text-fill-color:#168d30!important;
+ --adaptive-ink:#168d30!important;text-shadow:none!important;box-shadow:none!important;
+}
