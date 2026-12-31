@@ -2565,3 +2565,19 @@ html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .tra
   width:0!important;
   height:0!important;
 }
+
+
+/* Halve the spacing below the Track Orders status filters (6px -> 3px
+   outer margin, 8px -> 4px inner bottom padding). Keep pill sizing intact. */
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference.track-status-filter-section {
+  margin-bottom:3px!important;
+  height:56px!important;
+  min-height:56px!important;
+  max-height:56px!important;
+}
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference.track-status-filter-section [aria-label="Order status cards"] {
+  height:56px!important;
+  min-height:56px!important;
+  max-height:56px!important;
+  padding-bottom:4px!important;
+}
