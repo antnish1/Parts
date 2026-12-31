@@ -779,20 +779,26 @@ export function OrderDetailPage() {
           {comments.map((comment) => {
             const authorName = comment.author?.full_name || 'Unknown User';
             return (
-              <div key={comment.id} className="order-detail-comment-record rounded-md border border-[#e4e7ec] bg-[#f8fbff] px-3 py-2 text-xs">
-                <span className="order-detail-comment-author font-semibold text-[#0f172a]">{authorName}</span>
-                <p className="order-detail-comment-body font-semibold text-[#0f172a]">{comment.body || '-'}</p>
-                <time className="order-detail-comment-date text-[10px] text-[#667085]">{formatDate(comment.created_at)}</time>
-                {comment.attachments.length ? (
-                  <div className="no-print mt-2 flex flex-wrap items-center gap-3">
-                    {comment.attachments.map((attachment) => (
-                      <button key={attachment.id} type="button" className="inline-flex items-center gap-1.5 rounded-md border border-[#d9dee7] bg-white px-2 py-1 text-[11px] font-black text-[#0f4c81] hover:bg-[#eef8ff] disabled:opacity-50" disabled={isBlockingAction} onClick={() => void handleAttachmentDownload(attachment.id)}>
-                        <Paperclip className="h-3.5 w-3.5" />
-                        {attachmentBusy === attachment.id ? 'Opening...' : `${attachment.original_file_name} (${formatBytes(attachment.file_size_bytes)})`}
-                      </button>
-                    ))}
-                  </div>
-                ) : null}
+              <div key={comment.id} className="order-detail-comment-record rounded-xl border border-[#91cdd0] bg-white px-3 py-2 text-xs">
+                <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2 md:flex-nowrap">
+                  <span className="order-detail-comment-author shrink-0 font-bold text-[#0f172a]">{authorName}</span>
+                  <span className="hidden h-5 w-px shrink-0 bg-[#cbd5e1] md:block" aria-hidden="true" />
+                  <p className="order-detail-comment-body min-w-0 shrink-0 font-semibold text-[#0f172a]">{comment.body || '-'}</p>
+                  {comment.attachments.length ? (
+                    <>
+                      <span className="hidden h-5 w-px shrink-0 bg-[#cbd5e1] md:block" aria-hidden="true" />
+                      <div className="no-print flex min-w-0 flex-1 flex-wrap items-center gap-2">
+                        {comment.attachments.map((attachment) => (
+                          <button key={attachment.id} type="button" className="inline-flex min-w-0 max-w-full items-center gap-1.5 rounded-full border border-[#82c8cc] bg-white px-2.5 py-1 text-[11px] font-bold text-[#07546b] hover:bg-[#f1fbfb] disabled:opacity-50" disabled={isBlockingAction} onClick={() => void handleAttachmentDownload(attachment.id)} title={attachment.original_file_name}>
+                            <Paperclip className="h-3.5 w-3.5 shrink-0" />
+                            <span className="min-w-0 truncate">{attachmentBusy === attachment.id ? 'Opening...' : `${attachment.original_file_name} (${formatBytes(attachment.file_size_bytes)})`}</span>
+                          </button>
+                        ))}
+                      </div>
+                    </>
+                  ) : null}
+                  <time className="order-detail-comment-date ml-auto shrink-0 text-[10px] text-[#667085]">{formatDate(comment.created_at)}</time>
+                </div>
               </div>
             );
           })}
