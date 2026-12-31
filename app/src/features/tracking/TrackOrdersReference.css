@@ -1979,3 +1979,31 @@ html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .tra
 html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference [aria-label="Order status cards"] > div > button.pc-kpi-card:is([data-active="true"],[aria-selected="true"],[aria-pressed="true"]):is(:hover,:focus,:focus-visible,:active)::after {
   background:#008f89!important;
 }
+
+
+/* Keep Track Orders column geometry stable across filtering, loading and viewport changes. */
+html body #root .track-reference .track-orders-table-viewport{
+  min-width:0!important;
+  overflow-x:auto!important;
+  overflow-y:auto!important;
+  scrollbar-gutter:stable;
+}
+html body #root .track-reference table.track-orders-stable-table{
+  width:100%!important;
+  min-width:1120px!important;
+  table-layout:fixed!important;
+}
+html body #root .track-reference .track-orders-stable-table :is(th,td){
+  box-sizing:border-box;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+html body #root .track-reference .track-orders-stable-table th{
+  white-space:nowrap;
+}
+html body #root .track-reference .track-orders-stable-table tbody td{
+  white-space:nowrap;
+}
+html body #root .track-reference .track-orders-stable-table tbody td :is(.pc-status-badge,.track-type-liquid){
+  max-width:100%;
+}
