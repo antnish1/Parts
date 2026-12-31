@@ -2007,3 +2007,16 @@ html body #root .track-reference .track-orders-stable-table tbody td{
 html body #root .track-reference .track-orders-stable-table tbody td :is(.pc-status-badge,.track-type-liquid){
   max-width:100%;
 }
+
+/* Track Orders: status text must never wrap into two lines. */
+html body #root .track-reference .track-orders-stable-table td.track-orders-status-cell,
+html body #root .track-reference .track-orders-stable-table td.track-orders-status-cell .pc-status-badge {
+  white-space:nowrap!important;
+  overflow-wrap:normal!important;
+  word-break:normal!important;
+}
+html body #root .track-reference .track-orders-stable-table td.track-orders-status-cell .pc-status-badge {
+  flex-wrap:nowrap!important;
+  max-width:none!important;
+  width:max-content!important;
+}
