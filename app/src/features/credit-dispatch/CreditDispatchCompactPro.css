@@ -1280,4 +1280,17 @@ html body #root .pc-app .cd-credit-modal.cd-received-payment-modal .cd-received-
 .cd-shell .cd-export-glossy-option svg{color:#087f91!important;stroke:#087f91!important}
 .cd-shell .cd-export-glossy-option:hover:not(:disabled){background:#edf9fb!important}
 .cd-shell .cd-export-glossy-option.is-selected{background:#e8f8fa!important;color:#086b7b!important}
-.cd-shell .cd-export-glossy-option:disabled{opacity:.4;cursor:not-allowed}
+.cd-shell .cd-export-glossy-option:disabled{opacity:1!important;cursor:not-allowed;color:#19384b!important;background:#fff!important}
+html body #root .pc-app .cd-shell .cd-export-glossy-trigger,
+html body #root .pc-app .cd-shell .cd-export-glossy-trigger .cd-export-glossy-label{
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+html body #root .pc-app .cd-shell .cd-export-glossy-trigger svg{
+  color:#fff!important;stroke:#fff!important;
+}
+html body #root .pc-app .cd-shell .cd-export-glossy-option:not(.is-selected){
+  background:#fff!important;
+}
+html body #root .pc-app .cd-shell .cd-export-glossy-option:not(.is-selected):hover:not(:disabled){
+  background:#edf9fb!important;
+}
