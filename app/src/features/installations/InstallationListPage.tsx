@@ -82,7 +82,7 @@ export function InstallationListPage() {
   </label>;
   const headerTabs = <div role="tablist" aria-label="Installation status filters" className="installation-header-tabs flex min-w-0 items-center gap-1 overflow-x-auto">{cards.map(([key, label, count]) => {
     const active = status === key;
-    return <button key={key} type="button" role="tab" aria-selected={active} onClick={() => update('status', key)} className={`installation-status-tab relative shrink-0 whitespace-nowrap px-2 py-2 text-[11px] font-semibold transition-colors ${active ? 'installation-status-tab--active' : ''}`}>{label} <span className="installation-status-count tabular-nums">({count})</span></button>;
+    return <button key={key} type="button" role="tab" aria-selected={active} onClick={() => update('status', key)} className={`installation-status-tab relative shrink-0 whitespace-nowrap px-2 py-2 text-[11px] font-bold transition-colors ${active ? 'installation-status-tab--active' : ''}`}>{label} <span className="installation-status-count tabular-nums">({count})</span></button>;
   })}</div>;
 
   return <PageCard eyebrow="" title="Engine Installation Management" description="Engine and Rock Breaker installation documentation workflow"
