@@ -479,10 +479,10 @@ html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Delayed VOR"]
 html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Delayed VOR"] .dvor-outline-tabs {
   display:grid!important;
   grid-template-columns:repeat(7,minmax(0,1fr))!important;
-  gap:10px!important;
+  gap:12px!important;
   width:100%!important;
   min-width:0!important;
-  padding:18px 0 16px!important;
+  padding:26px 0 22px!important;
   background:#fff!important;
 }
 html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Delayed VOR"] .dvor-outline-tab {
@@ -490,10 +490,10 @@ html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Delayed VOR"]
   display:block!important;
   width:100%!important;
   min-width:0!important;
-  height:66px!important;
+  height:54px!important;
   padding:0!important;
   border:2px solid #97a5bd!important;
-  border-radius:15px!important;
+  border-radius:14px!important;
   background:#fff!important;
   box-shadow:none!important;
   transform:none!important;
@@ -514,7 +514,7 @@ html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Delayed VOR"]
   background:#fff!important;
   color:#086c73!important;
   -webkit-text-fill-color:#086c73!important;
-  font-size:clamp(11px,1.15vw,17px)!important;
+  font-size:clamp(11px,1.12vw,18px)!important;
   font-weight:750!important;
   line-height:1.3!important;
   white-space:nowrap!important;
