@@ -165,7 +165,7 @@ if (!source.includes('data-track-status-legend')) {
   if (labelStart < 0 || countStart < 0 || labelOpen < 0 || countOpen < 0 || labelClose < 4 || countClose < 4) throw new Error('Track status legend: label/count markers missing');
   const labelTag = button.slice(labelOpen, labelClose);
   const countTag = button.slice(countOpen, countClose);
-  const withLegend = button.replace(labelTag, '<span className="track-status-legend" data-track-status-legend>{label} ({count})</span>').replace(countTag, '');
+  const withLegend = button.replace(labelTag, '<span className="track-status-pill-label">{label}</span><span className="track-status-pill-count">{count}</span>').replace(countTag, '');
   source = source.slice(0, buttonStart) + withLegend + source.slice(buttonEnd);
 }
 
@@ -179,7 +179,7 @@ if (!source.includes('track-status-filter-section')) {
   const mapAt = source.indexOf('].map(([key, label, count, value])', stripAt);
   const stripEnd = source.indexOf('))}</div></div>', mapAt);
   if (start < 0 || stripAt < 0 || mapAt < 0 || stripEnd < 0) throw new Error('Track status separation: expected generated strip missing');
-  source = source.slice(0, stripEnd + '))}</div></div>'.length) + '\\n      </div>\\n      <div className="track-reference track-orders-full-height track-orders-table-container">' + source.slice(stripEnd + '))}</div></div>'.length);
+  source = source.slice(0, stripEnd + '))}</div></div>'.length) + '\n      </div>\n      <div className="track-reference track-orders-full-height track-orders-table-container">' + source.slice(stripEnd + '))}</div></div>'.length);
   source = source.replace(wrapper, '<div className="track-reference track-status-filter-section">');
 }
 
