@@ -2004,3 +2004,15 @@ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-
 }
 html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts .order-parts-water-status.order-parts-water-green {background:#168c50!important;background-image:none!important;}
 html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts .order-parts-water-status.order-parts-water-purple {background:#7132b5!important;background-image:none!important;}
+
+/* Value is the ninth Part Details column: center its heading and each value pill. */
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts > div > table > thead > tr > th:nth-child(9),
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts > div > table > tbody > tr > td:nth-child(9) {
+ text-align:center!important;
+}
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts > div > table > tbody > tr > td:nth-child(9) > .order-parts-water-pill {
+ display:flex!important;
+ width:max-content!important;
+ max-width:100%!important;
+ margin-inline:auto!important;
+}
