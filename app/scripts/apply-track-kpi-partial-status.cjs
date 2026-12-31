@@ -156,8 +156,8 @@ if (!source.includes('data-track-status-legend')) {
   const buttonEnd = source.indexOf('</button>', buttonStart);
   if (tabMapStart < 0 || buttonStart < 0 || buttonEnd < 0) throw new Error('Track status legend: generated tab button missing');
   const button = source.slice(buttonStart, buttonEnd);
-  const labelMatch = button.match(/<p className=[^>]*pc-kpi-label[^>]*>\\{label\\}<\\/p>/);
-  const countMatch = button.match(/<p className=[^>]*pc-kpi-count[^>]*>\\{count\\}<\\/p>/);
+  const labelMatch = button.match(/<p[^>]*pc-kpi-label[^>]*>[^<]*<\\/p>/);
+  const countMatch = button.match(/<p[^>]*pc-kpi-count[^>]*>[^<]*<\\/p>/);
   if (!labelMatch || !countMatch) throw new Error('Track status legend: label/count markers missing');
   const withLegend = button.replace(labelMatch[0], '<span className="track-status-legend" data-track-status-legend>{label} ({count})</span>').replace(countMatch[0], '');
   source = source.slice(0, buttonStart) + withLegend + source.slice(buttonEnd);
