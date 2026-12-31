@@ -88,24 +88,24 @@ export function TadaTrackingPage() {
       }
       headerAction={
         <div className="tada-header-controls">
-          <div className="tada-reference-kpis" role="group" aria-label="Filter TA/DA dispatches by status">
-            <div className="tada-reference-grid">
+          {canCreate ? <Link to="/ta-da/new" className="tada-header-new-dispatch"><Button className="px-3"><FilePlus2 className="h-4 w-4" /><span>New Dispatch</span></Button></Link> : null}
+        </div>
+      }>
+          <div className="tada-outline-kpis" role="group" aria-label="Filter TA/DA dispatches by status">
+            <div className="tada-outline-grid">
               {prioritizedStatuses.flatMap((status) => status === 'COMPLETED' ? [status, 'ALL' as const] : [status]).map((status) => {
                 const isAll = status === 'ALL';
                 const meta = isAll ? null : getTadaStatusMeta(status);
                 const active = statusFilter === status;
                 const label = isAll ? 'All' : meta!.shortLabel;
                 const count = isAll ? dispatches.length : counts[status];
-                return <button key={status} type="button" aria-label={`Filter TA/DA bills: ${label}`} aria-pressed={active} onClick={() => setStatusFilter((current) => current === status ? 'ALL' : status)} className="tada-reference-kpi">
-                  <span className="tada-reference-kpi-label">{label}</span>
-                  <span className="tada-reference-kpi-count">{count}</span>
+                return <button key={status} type="button" aria-label={`Filter TA/DA bills: ${label}`} aria-pressed={active} onClick={() => setStatusFilter((current) => current === status ? 'ALL' : status)} className="tada-outline-kpi">
+                  <span className="tada-outline-label">{label} ({count})</span>
                 </button>;
               })}
             </div>
           </div>
-          {canCreate ? <Link to="/ta-da/new" className="tada-header-new-dispatch"><Button className="px-3"><FilePlus2 className="h-4 w-4" /><span>New Dispatch</span></Button></Link> : null}
-        </div>
-      }>
+
       {isDeveloper ? <div className="mt-2 flex items-center gap-2 rounded-lg border border-red-200 bg-red-50/60 px-3 py-2 text-[10px] text-[#64748b]"><ShieldAlert className="h-4 w-4 shrink-0 text-red-700" /><p><b className="text-red-800">Developer controls active.</b> Use Manage to edit the list or individual SVRs at any stage, or Delete to remove the complete TA/DA list with a mandatory audit reason.</p></div> : null}
       {developerMessage ? <p className="mt-2 rounded-md border border-[#dbe3ec] bg-white px-3 py-2 text-[11px] font-bold text-[#334155]">{developerMessage}</p> : null}
 
