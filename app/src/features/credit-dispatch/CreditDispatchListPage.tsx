@@ -2,7 +2,7 @@ import { useFullscreenPageSize } from '../../layouts/useFullscreenPageSize';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { AlertTriangle, ArrowDownUp, CalendarDays, ChevronLeft, ChevronRight, Check, CheckCircle2, Clock, CreditCard, Eye, FileText, IndianRupee, LayoutGrid, Plus, RotateCcw, Search, Wallet, X, XCircle } from 'lucide-react';
+import { AlertTriangle, ArrowDownUp, CalendarDays, ChevronLeft, ChevronRight, Check, CheckCircle2, Clock, CreditCard, Download, Eye, FileText, IndianRupee, LayoutGrid, Plus, RotateCcw, Search, Wallet, X, XCircle } from 'lucide-react';
 import { Button } from '../../components/ui/Button';
 import { supabase } from '../../lib/supabase';
 import './CreditDispatchCompactPro.css';
@@ -374,6 +374,7 @@ export function CreditDispatchListPage() {
   const queryClient = useQueryClient();
   const { profile } = useAuth();
   const [searchText, setSearchText] = useState('');
+  const [exportOpen, setExportOpen] = useState(false);
   const [kpiFilter, setKpiFilter] = useState<KpiKey>(profile?.role === 'accounts' ? 'Pending Accounts Approval' : profile?.role === 'manager' ? 'Pending Manager Approval' : 'Pending Accounts Approval');
   useEffect(() => { if (profile?.role === 'accounts') setKpiFilter('Pending Accounts Approval'); else if (profile?.role === 'manager') setKpiFilter('Pending Manager Approval'); }, [profile?.role]);
   const [approvalTarget, setApprovalTarget] = useState<{ row: CreditDispatchRecord; action: CreditDispatchApprovalAction } | null>(null);
@@ -438,6 +439,30 @@ export function CreditDispatchListPage() {
       sortBy==='due' ? a.due_date.localeCompare(b.due_date) : new Date(b.created_at).getTime()-new Date(a.created_at).getTime());
   }, [kpiFilter,rows,searchText,branchFilter,sortBy,dateFrom,dateTo]);
 
+  const exportCredits = (type: 'All' | 'Retailer' | 'Customer' | 'PO') => {
+    setExportOpen(false);
+    const selected = filteredRows.filter(row => type === 'All' || row.customer_type.toLowerCase() === type.toLowerCase());
+    if (!selected.length) return;
+    const headings = ['Date & Time','Entered By','Branch','Customer','Customer Type','Mobile','Document Type','Document No','Credit','Balance','Due Date','Priority','Status'];
+    const escapeCsv = (value: unknown) => '"' + String(value ?? '').replace(/"/g, '""') + '"';
+    const data = selected.map(row => [
+      row.created_at, creatorNamesQuery.data?.[row.created_by ?? ''] ?? '', row.branch, row.customer_name,
+      row.customer_type === 'PO' ? 'PO/MAJOR ACCOUNT' : row.customer_type, row.mobile_no,
+      row.document_type, row.document_no, row.credit_amount, row.balance_amount, row.due_date,
+      isCreditDispatchOverdue(row) ? 'Overdue' : 'Normal', getCreditDispatchProgressStatus(row),
+    ]);
+    const csv = '\uFEFF' + [headings, ...data].map(values => values.map(escapeCsv).join(',')).join('\r\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `credit-dispatch-${type === 'PO' ? 'po-major-account' : type.toLowerCase()}-${today}.csv`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+  };
+
   useEffect(() => { setPage(1); }, [searchText, kpiFilter, branchFilter, sortBy, dateFrom, dateTo]);
   const totalPages = Math.max(1, Math.ceil(filteredRows.length / pageSize));
   const currentPage = Math.min(page, totalPages);
@@ -455,7 +480,12 @@ export function CreditDispatchListPage() {
           <label className="cd-pro-search"><Search size={16} aria-hidden="true"/><input aria-label="Search credit dispatches" value={searchText} onChange={event=>setSearchText(event.target.value)} placeholder="Find customer"/>{searchText&&<button type="button" aria-label="Clear search" onClick={()=>setSearchText('')}><X size={14}/></button>}</label>
         </div>
         <div className="cd-pro-hero-right">
-        <div className="cd-pro-header-filters"><DateRangeFilter from={dateFrom} to={dateTo} onChange={(from,to)=>{setDateFrom(from);setDateTo(to)}}/>
+        <div className="cd-pro-header-filters"><div className="relative">
+          <button type="button" aria-expanded={exportOpen} aria-haspopup="menu" onClick={() => setExportOpen(value => !value)} className="inline-flex min-h-9 items-center gap-2 rounded-lg border border-cyan-500 bg-gradient-to-b from-cyan-400 via-cyan-600 to-cyan-800 px-3 text-xs font-semibold text-white shadow-[inset_0_2px_2px_rgba(255,255,255,.65),0_3px_6px_rgba(8,145,178,.28)] hover:brightness-110 active:translate-y-px"><Download size={15}/>Export <span aria-hidden="true">▾</span></button>
+          {exportOpen && <><button type="button" className="fixed inset-0 z-40 cursor-default" aria-label="Close export menu" onClick={() => setExportOpen(false)}/><div role="menu" aria-label="Export Credit Dispatch" className="absolute right-0 top-full z-50 mt-1 min-w-[210px] rounded-xl border border-slate-200 bg-white p-1 shadow-xl">
+            {([['All','All'],['Retailer','Retailer'],['Customer','Customer'],['PO','PO/MAJOR ACCOUNT']] as const).map(([value,label]) => <button type="button" role="menuitem" key={value} disabled={!filteredRows.some(row => value === 'All' || row.customer_type.toLowerCase() === value.toLowerCase())} onClick={() => exportCredits(value)} className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs font-semibold text-slate-800 hover:bg-cyan-50 disabled:cursor-not-allowed disabled:opacity-40"><Download size={14}/>{label}</button>)}
+          </div></>}
+        </div><DateRangeFilter from={dateFrom} to={dateTo} onChange={(from,to)=>{setDateFrom(from);setDateTo(to)}}/>
           <label className="cd-pro-filter-select cd-pro-sort"><ArrowDownUp size={15}/><span className="sr-only">Sort credits</span><select aria-label="Sort credits" value={sortBy} onChange={event=>setSortBy(event.target.value as SortKey)}><option value="newest">Newest</option><option value="due">Due first</option><option value="balance">Highest balance</option></select></label>
 
         {(searchText||branchFilter||sortBy!=='newest'||dateFrom||dateTo)&&<button className="cd-pro-reset" type="button" onClick={()=>{setSearchText('');setBranchFilter('');setSortBy('newest');setDateFrom('');setDateTo('');}} title="Clear search and filters">Clear</button>}</div>
