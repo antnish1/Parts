@@ -1992,3 +1992,15 @@ html body #root .pc-app .pc-page-card[data-page-title="Order Detail"] .order-det
  border-color:#168d30!important;color:#168d30!important;-webkit-text-fill-color:#168d30!important;
  --adaptive-ink:#168d30!important;text-shadow:none!important;box-shadow:none!important;
 }
+
+/* Part Details status: compact flat-color pills matching the approved reference. */
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts .order-parts-water-status {
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ min-height:23px!important;padding:3px 12px!important;border:0!important;
+ border-radius:999px!important;background-image:none!important;
+ box-shadow:none!important;text-shadow:none!important;
+ font-size:11px!important;font-weight:700!important;line-height:1.3!important;
+ color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts .order-parts-water-status.order-parts-water-green {background:#168c50!important;background-image:none!important;}
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts .order-parts-water-status.order-parts-water-purple {background:#7132b5!important;background-image:none!important;}
