@@ -169,11 +169,9 @@ export function OrderDetailPage() {
 
   const summaryRows = [
     { label: 'Order Type', value: order.order_type },
-    { label: 'Order For', value: order.order_for === 'Customer' ? order.customer_name || 'Customer' : 'Stock' },
+    { label: 'Order For', value: order.order_for === 'Customer' ? 'Customer' : 'Stock' },
     { label: 'Branch', value: order.branch },
     { label: 'Call ID', value: order.call_id || '-' },
-    { label: 'Employee Name', value: order.employee?.full_name || '-' },
-    { label: 'Status', value: displayStatus, type: 'status' },
     { label: 'Machine No', value: order.machine_no || '-' },
     { label: 'Customer', value: order.customer_name || '-' },
     { label: 'Machine Type', value: order.warranty_status || '-' },
