@@ -22,6 +22,7 @@ function initialState(branch: string): FormState {
     branch,
     customerName: '',
     customerType: 'Customer',
+    poNumber: '',
     mobileNo: '',
     documentType: 'DC',
     documentNo: '',
@@ -92,6 +93,7 @@ export function NewCreditDispatchPage() {
 
   function validateAll(): string[] {
     const issues: string[] = [];
+    if (form.customerType === 'PO' && !form.poNumber?.trim()) issues.push('PO Number: PO Number is required.');
     if (form.customerType === 'PO' && !poFile) issues.push('Attach PO: PO attachment is required.');
     if (!form.customerName.trim()) issues.push('Customer Name: Customer name is required.');
     if (!/^\d{10}$/.test(form.mobileNo.trim())) issues.push('Mobile No.: Enter a valid 10-digit mobile number.');
@@ -166,7 +168,8 @@ export function NewCreditDispatchPage() {
               <Field label="Customer Name"><input className={`${inputClass} cd-customer-name-input`} value={form.customerName} onChange={(event) => update('customerName', event.target.value.toUpperCase())} placeholder="Enter customer name" /></Field>
               <Field label="Mobile No."><input className={inputClass} inputMode="numeric" maxLength={10} value={form.mobileNo} onChange={(event) => update('mobileNo', event.target.value.replace(/\D/g, '').slice(0, 10))} placeholder="10 digit mobile no." /></Field>
               <Field label="Customer Type"><select className={inputClass} value={form.customerType} onChange={(event) => update('customerType', event.target.value as FormState['customerType'])}>{customerTypes.map((item) => <option key={item} value={item}>{item}</option>)}</select></Field>
-              {form.customerType === 'PO' ? <Field label="Attach PO *"><input type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,application/pdf,image/png,image/jpeg,image/webp" className={inputClass} onChange={(event) => setPoFile(event.target.files?.[0] ?? null)} aria-required="true" /><span className="mt-1 block text-[11px] text-slate-500">PDF or image, maximum 10 MB. Required for PO.</span></Field> : null}
+              {form.customerType === 'PO' ? <Field label="PO Number *"><input className={inputClass} value={form.poNumber ?? ''} onChange={(event) => update('poNumber', event.target.value.toUpperCase())} placeholder="Enter PO number" required /></Field> : null}
+              {form.customerType === 'PO' ? <Field label="Attach PO *"><input type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,application/pdf,image/png,image/jpeg,image/webp" className={`${inputClass} !bg-white !shadow-none focus:!bg-white`} style={{ backgroundColor: '#fff', backgroundImage: 'none' }} onChange={(event) => setPoFile(event.target.files?.[0] ?? null)} aria-required="true" /></Field> : null}
               <Field label="Branch"><input className={`${inputClass} bg-slate-50`} value={form.branch} readOnly /></Field>
               <Field label="Sales Employee Name *"><SalesEmployeeAutocomplete inputClassName={inputClass} value={form.salesEmployeeName ?? ''} onChange={(value) => update('salesEmployeeName', value)} /></Field>
             </div>
@@ -238,6 +241,7 @@ export function NewCreditDispatchPage() {
                   ['Customer', form.customerName, UserRound],
                   ['Mobile', form.mobileNo, Phone],
                   ['Customer Type', form.customerType, UsersRound],
+                  ...(form.customerType === 'PO' ? [['PO Number', form.poNumber ?? '', FileText], ['Attached PO', poFile?.name ?? 'Missing', FileText]] as Array<[string, string, LucideIcon]> : []),
                   ['Sales Employee', form.salesEmployeeName ?? '—', IdCard],
                   ['Branch', form.branch, MapPin],
                   ['Document', `${form.documentType} • ${form.documentNo}`, FileText],

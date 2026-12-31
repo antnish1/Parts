@@ -9,6 +9,7 @@ export type CreditDispatchRecord = {
   customer_name: string;
   customer_type: 'Major Account' | 'Retailer' | 'Customer' | 'PO';
   po_attachment_path?: string | null;
+  po_number?: string | null;
   po_receipt_path?: string | null;
   po_accepted_at?: string | null;
   mobile_no: string;
@@ -42,6 +43,7 @@ export type CreditDispatchFormInput = {
   customerName: string;
   customerType: CreditDispatchRecord['customer_type'];
   poFile?: File | null;
+  poNumber?: string;
   existingPoAttachmentPath?: string | null;
   mobileNo: string;
   documentType: CreditDispatchRecord['document_type'];
@@ -136,6 +138,7 @@ function withDerivedRecoveryStatus(row: CreditDispatchRecord): CreditDispatchRec
 }
 
 function validateRequestInput(input: CreditDispatchFormInput) {
+  if (input.customerType === 'PO' && !input.poNumber?.trim()) throw new Error('PO Number is required.');
   if (input.customerType === 'PO' && !input.poFile && !input.existingPoAttachmentPath) throw new Error('Attach PO is mandatory for PO customer type.');
   if (!input.customerName.trim()) throw new Error('Customer name is required.');
   if (!/^\d{10}$/.test(input.mobileNo.trim())) throw new Error('Enter a valid 10 digit mobile number.');
@@ -218,6 +221,7 @@ export async function resubmitCorrectedCreditDispatch(dispatchId: string, input:
       customer_name: input.customerName.trim(),
       customer_type: input.customerType,
       po_attachment_path: poAttachmentPath,
+      po_number: input.customerType === 'PO' ? input.poNumber?.trim().toUpperCase() : null,
       mobile_no: input.mobileNo.trim(),
       document_type: input.documentType,
       document_no: input.documentNo.trim(),
@@ -264,6 +268,7 @@ export async function createCreditDispatch(input: CreditDispatchFormInput) {
       customer_name: input.customerName.trim(),
       customer_type: input.customerType,
       po_attachment_path: poAttachmentPath,
+      po_number: input.customerType === 'PO' ? input.poNumber?.trim().toUpperCase() : null,
       mobile_no: input.mobileNo.trim(),
       document_type: input.documentType,
       document_no: input.documentNo.trim(),
