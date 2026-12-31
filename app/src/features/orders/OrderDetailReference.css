@@ -2127,3 +2127,24 @@ html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-
     grid-column:3!important;
   }
 }
+
+
+/* Correct the high-specificity light-theme grid that kept descriptions at 50%.
+   Keep this selector at least as specific as the light-theme override above. */
+@media screen and (min-width:751px) {
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] .order-activity-panel .order-activity-record,
+  html body #root .pc-app[data-theme="dark-pro"] .pc-page-card[data-page-title="Order Detail"] .order-activity-panel .order-activity-record {
+    display:grid!important;
+    grid-template-columns:170px minmax(0,1fr) max-content!important;
+    column-gap:16px!important;
+    align-items:center!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] .order-activity-panel .order-activity-status,
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] .order-activity-panel .order-activity-notes,
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] .order-activity-panel .order-activity-date {
+    grid-row:1!important;
+  }
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] .order-activity-panel .order-activity-status {grid-column:1!important;}
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] .order-activity-panel .order-activity-notes {grid-column:2!important;}
+  html body #root .pc-app:not([data-theme="dark-pro"]) .pc-page-card[data-page-title="Order Detail"] .order-activity-panel .order-activity-date {grid-column:3!important;}
+}
