@@ -409,3 +409,6 @@ html body #root .pc-app .aging-report-page span.aging-risk-gloss:active {
   color:#ffffff!important;
   -webkit-text-fill-color:#ffffff!important;
 }
+
+/* Slightly emphasize only the three aging KPI names; leave values and layout unchanged. */
+.aging-report-page .aging-summary-item > span{font-weight:600!important}
