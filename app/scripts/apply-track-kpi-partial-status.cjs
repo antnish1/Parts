@@ -165,7 +165,7 @@ if (!source.includes('data-track-status-legend')) {
   if (labelStart < 0 || countStart < 0 || labelOpen < 0 || countOpen < 0 || labelClose < 4 || countClose < 4) throw new Error('Track status legend: label/count markers missing');
   const labelTag = button.slice(labelOpen, labelClose);
   const countTag = button.slice(countOpen, countClose);
-  const withLegend = button.replace(labelTag, '<span className="track-status-legend" data-track-status-legend>{label} ({count})</span>').replace(countTag, '');
+  const withLegend = button.replace(labelTag, '<span className="track-status-pill-label">{label}</span><span className="track-status-pill-count">{count}</span>').replace(countTag, '');
   source = source.slice(0, buttonStart) + withLegend + source.slice(buttonEnd);
 }
 
