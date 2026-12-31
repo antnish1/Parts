@@ -2072,3 +2072,8 @@ html body #root .pc-app[data-theme] .pc-page-card[data-page-title="Order Detail"
  color:#087c80!important;-webkit-text-fill-color:#087c80!important;
  --adaptive-ink:#087c80!important;font-weight:800!important;
 }
+
+/* Part Details heading: teal package icon and thin vertical divider. */
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts > .order-detail-stepped-heading {display:flex!important;align-items:center!important;gap:9px!important;color:#111827!important;letter-spacing:normal!important;text-transform:none!important;font-size:13px!important;font-weight:700!important;}
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts > .order-detail-stepped-heading .order-detail-heading-icon {display:inline-flex!important;align-items:center!important;justify-content:center!important;color:#0b9996!important;font-size:initial!important;line-height:1!important;}
+html body #root .pc-page-card[data-page-title="Order Detail"] .order-detail-ref-redesign .order-detail-parts > .order-detail-stepped-heading .order-detail-part-heading-divider {display:inline-block!important;width:1px!important;height:17px!important;flex:none!important;background:#0b9996!important;}
