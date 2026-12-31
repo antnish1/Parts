@@ -2353,3 +2353,76 @@ html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .tra
   min-width:0!important;
   margin:0!important;
 }
+
+
+/* Track Orders regression repair: status strip is a compact independent row.
+   Keep the border legends entirely inside the scroll viewport. */
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference.track-status-filter-section {
+  position:relative!important;
+  display:block!important;
+  flex:none!important;
+  height:82px!important;
+  min-height:82px!important;
+  max-height:82px!important;
+  box-sizing:border-box!important;
+  padding:0 12px!important;
+  margin:0 0 8px!important;
+  overflow:visible!important;
+}
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference.track-status-filter-section [aria-label="Order status cards"] {
+  position:relative!important;
+  display:block!important;
+  height:82px!important;
+  min-height:82px!important;
+  max-height:82px!important;
+  box-sizing:border-box!important;
+  padding:22px 3px 10px!important;
+  margin:0!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+}
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference.track-status-filter-section [aria-label="Order status cards"] > div {
+  position:relative!important;
+  display:flex!important;
+  flex-wrap:nowrap!important;
+  align-items:flex-start!important;
+  height:50px!important;
+  min-height:50px!important;
+  max-height:50px!important;
+  padding:0!important;
+  margin:0!important;
+  gap:10px!important;
+}
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference.track-status-filter-section [aria-label="Order status cards"] > div > button.pc-kpi-card .track-status-legend {
+  top:-11px!important;
+  line-height:20px!important;
+  font-size:12px!important;
+  padding:0 5px!important;
+  white-space:nowrap!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+}
+html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference.track-orders-table-container {
+  display:flex!important;
+  flex-direction:column!important;
+  min-width:0!important;
+  min-height:0!important;
+  height:auto!important;
+  flex:1 1 auto!important;
+  overflow:hidden!important;
+  margin:0!important;
+}
+@media (min-width:768px) {
+  html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-orders-mobile-cards {
+    display:none!important;
+    height:0!important;
+    min-height:0!important;
+    padding:0!important;
+    margin:0!important;
+  }
+}
+@media (max-width:767px) {
+  html body #root .pc-app[data-theme] section[data-page-title="Track Orders"] .track-reference.track-orders-table-container {
+    overflow:visible!important;
+  }
+}
