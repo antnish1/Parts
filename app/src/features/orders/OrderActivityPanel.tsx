@@ -32,9 +32,9 @@ export function OrderActivityPanel({ events }: { events: TestOrderEvent[] }) {
     <div className="order-activity-panel rounded-lg border border-[#34383d] bg-[#101317] p-3">
       <div className="order-activity-scroll">
         {events.map((event) => (
-          <div key={event.id} className="order-activity-record" title={`${readableEventType(event.event_type)} — ${renderActivityNotes(event.notes || '-')} — ${formatDate(event.created_at)}`}>
+          <div key={event.id} className="order-activity-record" title={`${readableEventType(event.event_type)} — ${event.notes || '-'} — ${formatDate(event.created_at)}`}>
             <span className="order-activity-status" title={readableEventType(event.event_type)}>{readableEventType(event.event_type)}</span>
-            <span className="order-activity-notes">{event.notes || '-'}</span>
+            <span className="order-activity-notes">{renderActivityNotes(event.notes || '-')}</span>
             <time className="order-activity-date" dateTime={event.created_at}>{formatDate(event.created_at)}</time>
           </div>
         ))}
