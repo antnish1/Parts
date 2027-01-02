@@ -53,7 +53,7 @@ function KpiCard({ label, count, amount, icon: Icon, selected, onClick }: { labe
  const tone:Record<KpiKey,string> = {'Pending Accounts Approval':'ocean','Pending Manager Approval':'amber','Overdue':'amber','Pending Payment':'teal','Rejected':'coral','Closed':'mint','Correction':'slate','Pending PO Acceptance':'amber','All':'navy'};
  return <button type="button" aria-pressed={selected} aria-label={`${label}: ${count} records, ${formatMoney(amount)} original credit`} title={`${label} · Original credit ${formatMoney(amount)}`}
   onClick={onClick} className={`cd-pro-kpi cd-pro-kpi--${tone[label]} ${selected?'cd-pro-kpi--active':''}`}>
-  <Icon className="cd-pro-kpi-icon" size={21} aria-hidden="true"/><span className="cd-pro-kpi-copy"><span className="cd-pro-kpi-heading"><span className="cd-pro-kpi-name">{label}</span><strong className="cd-pro-kpi-count">({count})</strong></span><small className="cd-pro-kpi-amount">{formatMoney(amount)}</small></span>
+  <span className="cd-pro-kpi-copy"><span className="cd-pro-kpi-heading"><span className="cd-pro-kpi-name">{label}</span><strong className="cd-pro-kpi-count">{count}</strong></span></span>
  </button>;
 }
 
@@ -489,7 +489,7 @@ export function CreditDispatchListPage() {
           {exportOpen && <><button type="button" className="fixed inset-0 z-40 cursor-default" aria-label="Close export menu" onClick={() => setExportOpen(false)}/><div role="menu" aria-label="Export Credit Dispatch" className="cd-export-glossy-menu absolute right-0 top-full z-50 mt-2 min-w-[224px] rounded-xl p-1.5">
             {([['All','All'],['Retailer','Retailer'],['Customer','Customer'],['PO','PO/MAJOR ACCOUNT']] as const).map(([value,label]) => <button type="button" role="menuitemradio" aria-checked={selectedExportType === value} key={value} disabled={!filteredRows.some(row => value === 'All' || row.customer_type.toLowerCase() === value.toLowerCase())} onClick={() => exportCredits(value)} className={`cd-export-glossy-option flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-xs font-semibold ${selectedExportType === value ? 'is-selected' : ''}`}><Download size={15} aria-hidden="true"/><span className="flex-1">{label}</span>{selectedExportType === value && <Check size={15} aria-hidden="true"/>}</button>)}
           </div></>}
-        </div><DateRangeFilter from={dateFrom} to={dateTo} onChange={(from,to)=>{setDateFrom(from);setDateTo(to)}}/>
+        </div><label className="cd-pro-filter-select cd-pro-branch"><span className="sr-only">Branch</span><select aria-label="Filter by branch" value={branchFilter} onChange={event=>setBranchFilter(event.target.value)}><option value="">All branches</option>{branchOptions.map(branch=><option key={branch} value={branch}>{branch.replace(/_/g,' ')}</option>)}</select></label><DateRangeFilter from={dateFrom} to={dateTo} onChange={(from,to)=>{setDateFrom(from);setDateTo(to)}}/>
           <label className="cd-pro-filter-select cd-pro-sort"><ArrowDownUp size={15}/><span className="sr-only">Sort credits</span><select aria-label="Sort credits" value={sortBy} onChange={event=>setSortBy(event.target.value as SortKey)}><option value="newest">Newest</option><option value="due">Due first</option><option value="balance">Highest balance</option></select></label>
 
         {(searchText||branchFilter||sortBy!=='newest'||dateFrom||dateTo)&&<button className="cd-pro-reset" type="button" onClick={()=>{setSearchText('');setBranchFilter('');setSortBy('newest');setDateFrom('');setDateTo('');}} title="Clear search and filters">Clear</button>}</div>
@@ -515,7 +515,7 @@ export function CreditDispatchListPage() {
           <KpiCard label="All" count={kpiData.All.count} amount={kpiData.All.amount} icon={CreditCard} selected={kpiFilter==='All'} onClick={()=>{setKpiFilter('All');}}/>
         </div>
       </nav>
-      <div className="cd-pro-tab-filters"><label className="cd-pro-filter-select cd-pro-branch"><span className="sr-only">Branch</span><select aria-label="Filter by branch" value={branchFilter} onChange={event=>setBranchFilter(event.target.value)}><option value="">All branches</option>{branchOptions.map(branch=><option key={branch} value={branch}>{branch.replace(/_/g,' ')}</option>)}</select></label>
+      <div className="cd-pro-tab-filters">
         </div>
        </div>
        {approvalMutation.error||paymentMutation.error?<div className="cd-pro-error" role="alert">{((approvalMutation.error||paymentMutation.error) as Error).message||'Could not complete action.'}</div>:null}
