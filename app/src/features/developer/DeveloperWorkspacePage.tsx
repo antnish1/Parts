@@ -207,7 +207,7 @@ export function DeveloperWorkspacePage() {
       </dialog>
       <dialog ref={editDialog} aria-labelledby="developer-edit-title" className="developer-profile-edit-dialog developer-edit-v2" onCancel={(event) => { if (savingEdit) event.preventDefault(); else closeEdit(); }}>
         <div className="developer-edit-v2-header">
-          <h2 id="developer-edit-title"><UserRoundPlus size={23} aria-hidden="true" /> Edit User Profile</h2>
+          <h2 id="developer-edit-title" className="!text-white" style={{ color: "#FFFFFF", WebkitTextFillColor: "#FFFFFF" }}><UserRoundPlus size={23} aria-hidden="true" /> Edit User Profile</h2>
           <button type="button" onClick={closeEdit} disabled={savingEdit} aria-label="Close edit profile" className="developer-edit-v2-close"><X size={22} /></button>
         </div>
         {selectedProfile && <form className="developer-edit-v2-form" onSubmit={(event) => { event.preventDefault(); void saveEdit(selectedProfile); }}>
@@ -217,8 +217,8 @@ export function DeveloperWorkspacePage() {
           <label className="developer-edit-v2-field"><span><Building2 size={18} aria-hidden="true" /> Branch <b>*</b></span><select className={inputClass} value={editBranch} onChange={(event) => setEditBranch(event.target.value)} disabled={savingEdit} required><option value="">Select Branch</option>{editRole === 'director' ? <option value="ALL_BRANCHES">All Branches</option> : null}{branchOptions}</select></label>
           {editError && <p role="alert" className="developer-edit-v2-error">{editError}</p>}
           <div className="developer-edit-v2-actions">
-            <button type="button" onClick={closeEdit} disabled={savingEdit} className="developer-edit-v2-cancel">Cancel</button>
-            <button type="submit" disabled={savingEdit} className="developer-edit-v2-save">{savingEdit ? 'Saving…' : 'Save Changes'}</button>
+            <button type="button" onClick={closeEdit} disabled={savingEdit} className="developer-edit-v2-cancel !text-white" style={{ color: "#FFFFFF", WebkitTextFillColor: "#FFFFFF" }}>Cancel</button>
+            <button type="submit" disabled={savingEdit} className="developer-edit-v2-save !text-white" style={{ color: "#FFFFFF", WebkitTextFillColor: "#FFFFFF" }}>{savingEdit ? 'Saving…' : 'Save Changes'}</button>
           </div>
         </form>}
       </dialog>
