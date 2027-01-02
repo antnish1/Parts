@@ -205,20 +205,20 @@ export function DeveloperWorkspacePage() {
           </div>
         </div>}
       </dialog>
-      <dialog ref={editDialog} className="developer-profile-edit-dialog w-[min(94vw,490px)] max-h-[88vh] overflow-y-auto rounded-xl border border-slate-200 bg-white p-0 text-slate-800 shadow-2xl backdrop:bg-black/40" onCancel={(event) => { if (savingEdit) event.preventDefault(); else closeEdit(); }}>
-        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
-          <h2 className="text-base font-bold text-slate-900">Edit User Profile</h2>
-          <button type="button" onClick={closeEdit} disabled={savingEdit} aria-label="Close edit profile" className="rounded-md p-1 text-slate-600 hover:bg-slate-100"><X size={18} /></button>
+      <dialog ref={editDialog} aria-labelledby="developer-edit-title" className="developer-profile-edit-dialog developer-edit-v2" onCancel={(event) => { if (savingEdit) event.preventDefault(); else closeEdit(); }}>
+        <div className="developer-edit-v2-header">
+          <h2 id="developer-edit-title"><UserRoundPlus size={23} aria-hidden="true" /> Edit User Profile</h2>
+          <button type="button" onClick={closeEdit} disabled={savingEdit} aria-label="Close edit profile" className="developer-edit-v2-close"><X size={22} /></button>
         </div>
-        {selectedProfile && <form className="grid gap-4 p-5" onSubmit={(event) => { event.preventDefault(); void saveEdit(selectedProfile); }}>
-          <label className="grid gap-1 text-xs font-semibold text-slate-700">User ID<input className={inputClass} value={editLoginId} onChange={(event) => setEditLoginId(event.target.value.toUpperCase())} disabled={savingEdit} /></label>
-          <label className="grid gap-1 text-xs font-semibold text-slate-700">Name<input className={inputClass} value={editName} onChange={(event) => setEditName(event.target.value)} disabled={savingEdit} required /></label>
-          <label className="grid gap-1 text-xs font-semibold text-slate-700">Role<select className={inputClass} value={editRole} onChange={(event) => setEditRole(event.target.value)} disabled={savingEdit}>{roles.map((item) => <option key={item} value={item}>{item}</option>)}</select></label>
-          <label className="grid gap-1 text-xs font-semibold text-slate-700">Branch<select className={inputClass} value={editBranch} onChange={(event) => setEditBranch(event.target.value)} disabled={savingEdit} required><option value="">Select Branch</option>{editRole === 'director' ? <option value="ALL_BRANCHES">All Branches</option> : null}{branchOptions}</select></label>
-          {editError && <p role="alert" className="text-xs text-red-600">{editError}</p>}
-          <div className="flex justify-end gap-2 border-t border-slate-100 pt-3">
-            <button type="button" onClick={closeEdit} disabled={savingEdit} className="rounded-lg border border-slate-300 px-4 py-2 text-xs font-semibold text-slate-700">Cancel</button>
-            <button type="submit" disabled={savingEdit} className="rounded-lg bg-teal-700 px-4 py-2 text-xs font-semibold text-white">{savingEdit ? 'Saving…' : 'Save Changes'}</button>
+        {selectedProfile && <form className="developer-edit-v2-form" onSubmit={(event) => { event.preventDefault(); void saveEdit(selectedProfile); }}>
+          <label className="developer-edit-v2-field"><span><UserRound size={18} aria-hidden="true" /> User ID <b>*</b></span><input className={inputClass} value={editLoginId} onChange={(event) => setEditLoginId(event.target.value.toUpperCase())} disabled={savingEdit} required /></label>
+          <label className="developer-edit-v2-field"><span><UserRound size={18} aria-hidden="true" /> Name <b>*</b></span><input className={inputClass} value={editName} onChange={(event) => setEditName(event.target.value)} disabled={savingEdit} required /></label>
+          <label className="developer-edit-v2-field"><span><ShieldCheck size={18} aria-hidden="true" /> Role <b>*</b></span><select className={inputClass} value={editRole} onChange={(event) => setEditRole(event.target.value)} disabled={savingEdit} required>{roles.map((item) => <option key={item} value={item}>{item}</option>)}</select></label>
+          <label className="developer-edit-v2-field"><span><Building2 size={18} aria-hidden="true" /> Branch <b>*</b></span><select className={inputClass} value={editBranch} onChange={(event) => setEditBranch(event.target.value)} disabled={savingEdit} required><option value="">Select Branch</option>{editRole === 'director' ? <option value="ALL_BRANCHES">All Branches</option> : null}{branchOptions}</select></label>
+          {editError && <p role="alert" className="developer-edit-v2-error">{editError}</p>}
+          <div className="developer-edit-v2-actions">
+            <button type="button" onClick={closeEdit} disabled={savingEdit} className="developer-edit-v2-cancel">Cancel</button>
+            <button type="submit" disabled={savingEdit} className="developer-edit-v2-save">{savingEdit ? 'Saving…' : 'Save Changes'}</button>
           </div>
         </form>}
       </dialog>
