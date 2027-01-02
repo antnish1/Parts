@@ -1429,6 +1429,56 @@ html body #root .pc-app .cd-credit-review-modal .cd-credit-review-actions .cd-cr
 @media(max-width:560px){html body #root .pc-app .cd-credit-review-modal .cd-credit-review{padding:0 2px!important}}
 
 
+/* Received Payment compact dimensions and guaranteed white title (2027-01-02). */
+html body #root .pc-app .cd-credit-modal.cd-received-payment-modal{
+  width:min(620px,calc(100vw - 24px))!important;
+  max-width:620px!important;
+  padding:8px!important;
+}
+html body #root .pc-app .cd-credit-modal.cd-received-payment-modal .cd-received-payment-header{
+  min-height:52px!important;
+  margin-bottom:12px!important;
+  padding:10px 13px!important;
+  gap:9px!important;
+}
+html body #root .pc-app .cd-credit-modal.cd-received-payment-modal .cd-received-payment-header h2,
+html body #root .pc-app .cd-credit-modal.cd-received-payment-modal #cd-received-payment-title{
+  color:#FFFFFF!important;
+  -webkit-text-fill-color:#FFFFFF!important;
+  opacity:1!important;
+  font-size:18px!important;
+  font-weight:750!important;
+  text-shadow:0 1px 2px #003f4a!important;
+}
+html body #root .pc-app .cd-credit-modal.cd-received-payment-modal .cd-received-payment-fields{
+  padding:0 9px!important;
+  gap:10px 12px!important;
+}
+html body #root .pc-app .cd-credit-modal.cd-received-payment-modal .cd-received-payment-fields label>span{
+  margin-bottom:4px!important;
+  font-size:11px!important;
+}
+html body #root .pc-app .cd-credit-modal.cd-received-payment-modal .cd-received-payment-fields :is(input,select,textarea){
+  min-height:36px!important;
+  font-size:13px!important;
+}
+html body #root .pc-app .cd-credit-modal.cd-received-payment-modal .cd-received-payment-fields textarea{
+  min-height:65px!important;
+  height:65px!important;
+}
+html body #root .pc-app .cd-credit-modal.cd-received-payment-modal .cd-received-payment-actions{
+  margin:10px 3px 0!important;
+  padding:10px 8px 1px!important;
+}
+html body #root .pc-app .cd-credit-modal.cd-received-payment-modal .cd-received-payment-actions button{
+  min-height:35px!important;
+  min-width:110px!important;
+}
+@media(max-width:560px){
+  html body #root .pc-app .cd-credit-modal.cd-received-payment-modal .cd-received-payment-header{flex-wrap:wrap!important}
+  html body #root .pc-app .cd-credit-modal.cd-received-payment-modal .cd-received-payment-header h2{font-size:16px!important}
+}
+
 /* Compact Review Credit Approval dialog (2027-01-02). */
 html body #root .pc-app .cd-credit-modal.cd-credit-review-modal{
   width:min(570px,calc(100vw - 24px))!important;
