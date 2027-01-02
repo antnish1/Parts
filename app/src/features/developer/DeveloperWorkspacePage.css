@@ -578,3 +578,13 @@ html body .developer-edit-v2-save {border:1px solid #008783;background:linear-gr
  html body .developer-edit-v2-field {grid-template-columns:1fr;gap:6px}
  html body .developer-edit-v2-header h2 {font-size:17px}
 }
+
+/* The app-wide glossy text rules can override color alone via -webkit-text-fill-color.
+   Keep this dialog's title and action labels white in every interaction state. */
+html body dialog.developer-profile-edit-dialog.developer-edit-v2 .developer-edit-v2-header h2,
+html body dialog.developer-profile-edit-dialog.developer-edit-v2 .developer-edit-v2-header h2 *,
+html body dialog.developer-profile-edit-dialog.developer-edit-v2 .developer-edit-v2-actions button,
+html body dialog.developer-profile-edit-dialog.developer-edit-v2 .developer-edit-v2-actions button:is(:hover, :focus-visible, :active, :disabled) {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
