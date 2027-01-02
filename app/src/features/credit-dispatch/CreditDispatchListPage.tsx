@@ -99,10 +99,10 @@ function DateRangeFilter({from,to,onChange}:{from:string;to:string;onChange:(fro
 function Dialog({ title, description, children, onClose, customHeader }: { title: string; description?: string; children: ReactNode; onClose: () => void; customHeader?: ReactNode }) {
   return (
     <div className="cd-credit-modal-overlay fixed inset-0 z-[80] flex items-end p-3 sm:items-center sm:justify-center" onMouseDown={onClose}>
-      <section className="cd-pro-dialog cd-credit-modal w-full max-h-[90dvh] overflow-y-auto rounded-2xl border border-slate-200 bg-white p-3 shadow-2xl sm:max-w-lg sm:p-4" onMouseDown={(event) => event.stopPropagation()}>
-        <div className="mb-3 flex items-start justify-between gap-3">
+      <section className={`cd-pro-dialog cd-credit-modal ${customHeader ? "cd-credit-review-modal" : ""} w-full max-h-[90dvh] overflow-y-auto rounded-2xl border border-slate-200 bg-white p-3 shadow-2xl sm:max-w-lg sm:p-4" onMouseDown={(event) => event.stopPropagation()}>
+        <div className="cd-credit-dialog-heading mb-3 flex items-start justify-between gap-3">
           <div>
-            <h2 className="text-base font-bold text-slate-950">{title}</h2>
+            {customHeader ?? <h2 className="text-base font-bold text-slate-950">{title}</h2>}
             {description ? <p className="mt-1 text-sm font-semibold text-slate-500">{description}</p> : null}
           </div>
           <button type="button" className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-slate-200 text-slate-500" onClick={onClose}><X className="h-4 w-4" /></button>
@@ -156,7 +156,7 @@ function ReviewApprovalDialog({ row, isBusy, onClose, onSubmit }: { row: CreditD
     if (action !== 'Approved' && !note.trim()) { setError(action === 'Rejected' ? 'Rejection reason is required.' : 'Correction note is required.'); return; }
     onSubmit(action, note.trim());
   };
-  return <Dialog title="Review Credit Approval" onClose={onClose} customHeader={<div className="cd-credit-review-header-line"><h2>Review Credit Approval</h2><span data-adaptive-ignore className="cd-credit-review-header-badge cd-credit-review-header-branch">{row.branch}</span><span data-adaptive-ignore className="cd-credit-review-header-badge cd-credit-review-header-balance" aria-label={`Balance ${formatMoney(row.balance_amount)}`}>Balance {formatMoney(row.balance_amount)}</span></div>}>
+  return <Dialog title="Review Credit Approval" onClose={onClose} customHeader={<div className="cd-credit-review-header-line"><h2>Review Credit Approval</h2></div>}>
     <div className="cd-credit-review space-y-4 text-slate-900">
       <div className="cd-credit-review-details grid grid-cols-1 gap-0 overflow-hidden rounded-xl border border-sky-200 sm:grid-cols-3">
         {([
