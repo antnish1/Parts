@@ -135,11 +135,3 @@ html body #root .pc-app .installation-header-add:is(:hover,:focus,:focus-visible
   color:#000000!important;
   stroke:#000000!important;
 }
-
-/* Installation filters: separate flat tab row below header; preserve header Add New Entry. */
-html body #root .pc-app .installation-body-filter-row{display:flex;width:100%;min-width:0;margin:0 0 7px;padding:0 4px;border-bottom:1px solid #dce5eb;background:transparent}
-html body #root .pc-app .installation-body-filter-row .installation-header-tabs{display:flex!important;flex-wrap:nowrap!important;gap:10px!important;width:100%;overflow-x:auto;scrollbar-width:thin}
-html body #root .pc-app .installation-body-filter-row .installation-status-tab{position:relative!important;display:inline-flex!important;align-items:center!important;gap:4px!important;padding:10px 12px 12px!important;border:0!important;border-bottom:3px solid transparent!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#17212b!important;white-space:nowrap!important;font-size:12px!important;font-weight:600!important}
-html body #root .pc-app .installation-body-filter-row .installation-status-tab--active{border-bottom-color:#008f91!important}
-html body #root .pc-app .installation-body-filter-row .installation-status-count{color:#008f91!important;font-size:12px!important;font-weight:600!important}
-html body #root .pc-app .installation-body-filter-row .installation-status-tab::after{display:none!important}

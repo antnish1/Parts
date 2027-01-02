@@ -86,9 +86,8 @@ export function InstallationListPage() {
   })}</div>;
 
   return <PageCard eyebrow="" title="Engine Installation Management" description="Engine and Rock Breaker installation documentation workflow"
-    headerLeadingAction={<div className="installation-header-controls flex min-w-0 items-center gap-2">{headerSearch}</div>}
+    headerLeadingAction={<div className="installation-header-controls flex min-w-0 items-center gap-2">{headerSearch}{headerTabs}</div>}
     headerAction={canCreate ? <button onClick={() => navigate('/installations/new')} data-adaptive-ignore className="installation-header-add inline-flex h-9 shrink-0 items-center gap-2 rounded-md bg-[#ffd21f] px-3 text-xs font-semibold text-[#171717] hover:bg-[#d9a900]"><FilePlus2 className="h-4 w-4"/>Add New Entry</button> : null}>
-    <div className="installation-body-filter-row">{headerTabs}</div>
     {isDeveloper ? <div className="mb-3 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-800">Developer override enabled: you can delete any Engine & Breaker entry regardless of its current stage. Every deletion requires a reason and is permanently audited.</div> : null}
     {isServiceCrm ? <div className="mb-3 rounded-lg border border-[#b9d5ef] bg-[#eef7ff] px-3 py-2 text-xs font-semibold text-[#0b4d8a]">Service CRM queue: Acceptance Pending entries require equipment registration and final acceptance.</div> : profile?.role==='viewer' ? <div className="mb-3 rounded-lg border border-[#d8e0ea] bg-[#f8fafc] px-3 py-2 text-xs text-[#526071]">Viewer access: all installation entries and reports are available in read-only mode.</div> : null}
     {deleteMessage ? <p className="mt-3 rounded-md border border-[#d8e0ea] bg-white p-2.5 text-xs font-semibold text-[#334155]">{deleteMessage}</p> : null}
