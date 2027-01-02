@@ -1427,3 +1427,53 @@ html body #root .pc-app .cd-credit-review-modal .cd-credit-review-actions .cd-cr
   background:linear-gradient(#37d9d3,#009e9e 48%,#00656e)!important;border:2px solid #007c82!important;
 }
 @media(max-width:560px){html body #root .pc-app .cd-credit-review-modal .cd-credit-review{padding:0 2px!important}}
+
+
+/* Compact Review Credit Approval dialog (2027-01-02). */
+html body #root .pc-app .cd-credit-modal.cd-credit-review-modal{
+  width:min(570px,calc(100vw - 24px))!important;
+  max-width:570px!important;
+  padding:8px!important;
+}
+html body #root .pc-app .cd-credit-review-modal .cd-credit-dialog-heading{
+  min-height:49px!important;
+  padding:9px 12px!important;
+  margin-bottom:10px!important;
+}
+html body #root .pc-app .cd-credit-review-modal .cd-credit-dialog-heading h2{
+  font-size:17px!important;
+}
+html body #root .pc-app .cd-credit-review-modal .cd-credit-dialog-heading>button{
+  width:32px!important;height:32px!important;
+}
+html body #root .pc-app .cd-credit-review-modal .cd-credit-review{
+  padding:0 5px 2px!important;
+  gap:11px!important;
+}
+html body #root .pc-app .cd-credit-review-modal .cd-credit-review-details>div{
+  padding:7px 9px!important;
+}
+html body #root .pc-app .cd-credit-review-modal .cd-credit-review-details span:first-child{
+  font-size:9px!important;
+}
+html body #root .pc-app .cd-credit-review-modal .cd-credit-review-details span:last-child{
+  font-size:11px!important;margin-top:2px!important;
+}
+html body #root .pc-app .cd-credit-review-modal .cd-credit-decision{
+  min-height:33px!important;
+  font-size:12px!important;
+}
+html body #root .pc-app .cd-credit-review-modal .cd-credit-review label>span{
+  font-size:10px!important;margin-bottom:4px!important;
+}
+html body #root .pc-app .cd-credit-review-modal .cd-credit-review textarea.cd-credit-field{
+  height:65px!important;min-height:65px!important;
+  padding:8px 10px!important;font-size:12px!important;
+}
+html body #root .pc-app .cd-credit-review-modal .cd-credit-review-actions{
+  margin-top:0!important;padding:9px 0 0!important;gap:8px!important;
+}
+html body #root .pc-app .cd-credit-review-modal .cd-credit-review-actions .cd-credit-action{
+  min-height:34px!important;min-width:105px!important;
+  font-size:12px!important;
+}
