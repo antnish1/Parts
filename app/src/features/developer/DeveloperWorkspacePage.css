@@ -588,3 +588,11 @@ html body dialog.developer-profile-edit-dialog.developer-edit-v2 .developer-edit
   color: #FFFFFF !important;
   -webkit-text-fill-color: #FFFFFF !important;
 }
+
+/* Isolate text from global text-fill/gradient effects without filtering glossy surfaces. */
+html body dialog.developer-profile-edit-dialog.developer-edit-v2 .developer-edit-white-label {
+  display: inline-block;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  filter: brightness(0) invert(1);
+}
