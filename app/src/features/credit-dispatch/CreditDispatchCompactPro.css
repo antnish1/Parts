@@ -1353,3 +1353,77 @@ html body #root .pc-app .cd-received-payment-actions .cd-received-payment-save{
   html body #root .pc-app .cd-received-payment-header .cd-received-payment-badge--balance{margin-left:0}
   html body #root .pc-app .cd-received-payment-fields{padding:0 5px!important}
 }
+
+
+/* Review Credit Approval modal redesign (2027-01-02) */
+html body #root .pc-app .cd-credit-review-modal{
+  width:min(750px,calc(100vw - 24px))!important;max-width:750px!important;
+  padding:10px!important;border:2px solid #19b9b6!important;border-radius:18px!important;
+  background:#fff!important;box-shadow:0 16px 36px #103e4b40!important;
+}
+html body #root .pc-app .cd-credit-review-modal .cd-credit-dialog-heading{
+  display:flex;align-items:center;min-height:66px;margin:0 0 16px!important;
+  padding:12px 14px 12px 20px!important;border-radius:12px;
+  background:radial-gradient(ellipse at 75% 120%,#07aeb1 0%,transparent 58%),linear-gradient(165deg,#009f9e,#006b78 65%,#004c61)!important;
+  box-shadow:inset 0 3px 2px #ffffff70,inset 0 -3px 3px #002c4480,0 2px 4px #0003!important;
+}
+html body #root .pc-app .cd-credit-review-modal .cd-credit-dialog-heading h2{
+  font-size:clamp(17px,2.3vw,24px)!important;line-height:1.2!important;
+  font-weight:750!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+  text-shadow:0 2px 3px #003e4d99!important;
+}
+html body #root .pc-app .cd-credit-review-modal .cd-credit-dialog-heading>button{
+  width:37px!important;height:37px!important;border:1px solid #00d1d1!important;
+  border-radius:10px!important;background:linear-gradient(#28d5d1,#008c92 48%,#00646e)!important;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  box-shadow:inset 0 2px 2px #ffffffa0,inset 0 -3px 2px #0005,0 3px 5px #0003!important;
+}
+html body #root .pc-app .cd-credit-review-modal .cd-credit-dialog-heading>button svg{color:#fff!important;stroke:#fff!important}
+html body #root .pc-app .cd-credit-review-modal .cd-credit-review{padding:0 8px 4px!important;gap:17px!important}
+html body #root .pc-app .cd-credit-review-modal .cd-credit-review-details{
+  border:1px solid #a8dce9!important;border-radius:12px!important;
+  background:linear-gradient(#f7fcff,#d9f3fc)!important;box-shadow:0 3px 5px #164f5d1a!important;
+}
+html body #root .pc-app .cd-credit-review-modal .cd-credit-review-details>div{padding:10px 12px!important}
+html body #root .pc-app .cd-credit-review-modal .cd-credit-review-details span:first-child{
+  font-size:10px!important;letter-spacing:.07em!important;font-weight:700!important;color:#3b5564!important;
+}
+html body #root .pc-app .cd-credit-review-modal .cd-credit-review-details span:last-child{
+  font-size:12px!important;font-weight:650!important;color:#10212c!important;
+}
+html body #root .pc-app .cd-credit-review-modal .cd-credit-decision{
+  min-height:39px!important;border-radius:9px!important;background:#fff!important;
+  box-shadow:0 2px 4px #00000012!important;font-size:13px!important;font-weight:650!important;
+  text-shadow:none!important;transform:none!important;
+}
+html body #root .pc-app .cd-credit-review-modal .cd-credit-decision--approve{border:1.5px solid #09862b!important;color:#09802b!important;-webkit-text-fill-color:#09802b!important}
+html body #root .pc-app .cd-credit-review-modal .cd-credit-decision--reject{border:1.5px solid #00869a!important;color:#c8192d!important;-webkit-text-fill-color:#c8192d!important}
+html body #root .pc-app .cd-credit-review-modal .cd-credit-decision--correction{border:1.5px solid #00869a!important;color:#087b8d!important;-webkit-text-fill-color:#087b8d!important}
+html body #root .pc-app .cd-credit-review-modal .cd-credit-decision.is-selected{
+  outline:2px solid #008c99!important;outline-offset:2px!important;background:#e2f6fb!important;
+}
+html body #root .pc-app .cd-credit-review-modal .cd-credit-review label>span{
+  font-size:12px!important;letter-spacing:.08em!important;color:#087a83!important;
+  -webkit-text-fill-color:#087a83!important;font-weight:750!important;
+}
+html body #root .pc-app .cd-credit-review-modal .cd-credit-review textarea.cd-credit-field{
+  min-height:85px!important;height:85px!important;border:1px solid #b9c5ce!important;
+  border-radius:11px!important;background:#fff!important;color:#142635!important;
+  -webkit-text-fill-color:#142635!important;font-size:13px!important;
+  box-shadow:inset 0 1px 2px #0000000d!important;
+}
+html body #root .pc-app .cd-credit-review-modal .cd-credit-review-actions{
+  margin-top:5px!important;padding:13px 0 0!important;border-top:1px solid #d3e2e7!important;
+}
+html body #root .pc-app .cd-credit-review-modal .cd-credit-review-actions .cd-credit-action{
+  min-height:40px!important;min-width:125px!important;border-radius:10px!important;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;font-weight:750!important;
+  box-shadow:inset 0 2px 2px #ffffffaa,inset 0 -3px 2px #0005,0 3px 5px #0003!important;
+}
+html body #root .pc-app .cd-credit-review-modal .cd-credit-review-actions .cd-credit-action--cancel{
+  background:linear-gradient(#ff727b,#f60019 48%,#b60010)!important;border:2px solid #d30016!important;
+}
+html body #root .pc-app .cd-credit-review-modal .cd-credit-review-actions .cd-credit-action:not(.cd-credit-action--cancel){
+  background:linear-gradient(#37d9d3,#009e9e 48%,#00656e)!important;border:2px solid #007c82!important;
+}
+@media(max-width:560px){html body #root .pc-app .cd-credit-review-modal .cd-credit-review{padding:0 2px!important}}
