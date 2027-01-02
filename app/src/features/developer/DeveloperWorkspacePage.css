@@ -535,3 +535,46 @@ html body #root .pc-app dialog.developer-create-dialog .developer-create-actions
   padding: 0 !important;
   border-radius: 0 !important;
 }
+
+
+/* Developer user profile editor — compact glossy design, isolated from legacy dialogs */
+html body .developer-profile-edit-dialog.developer-edit-v2 {
+  width:min(94vw,620px); max-height:min(88vh,720px); padding:0;
+  overflow-y:auto; border:2px solid #10b9b5; border-radius:22px;
+  background:#fff; color:#172b3a;
+  box-shadow:0 20px 45px #092d3c55,0 0 0 3px #d5f9f6;
+}
+html body .developer-edit-v2::backdrop {background:rgba(16,25,34,.48)}
+html body .developer-edit-v2-header {
+  display:flex;align-items:center;justify-content:space-between;
+  min-height:64px;padding:12px 22px;
+  background:linear-gradient(180deg,#4ce0df 0%,#00aaa7 27%,#008c89 66%,#006d6b 100%);
+  border-bottom:1px solid #087c7c;border-radius:19px 19px 14px 14px;
+  box-shadow:inset 0 3px 3px #ffffffa8,inset 0 -3px 6px #005d5c66,0 4px 10px #0b666633;
+}
+html body .developer-edit-v2-header h2 {display:flex;align-items:center;gap:12px;margin:0;color:#fff;font-size:20px;font-weight:750;text-shadow:0 2px 3px #003c3b77}
+html body .developer-edit-v2-close {display:grid;place-items:center;border:0;background:transparent;color:#fff;padding:5px;border-radius:8px}
+html body .developer-edit-v2-close:hover {background:#ffffff22}
+html body .developer-edit-v2-form {display:grid;gap:14px;padding:22px 22px 18px}
+html body .developer-edit-v2-field {display:grid;grid-template-columns:120px minmax(0,1fr);align-items:center;gap:12px;font-size:13px;font-weight:650;color:#172b3a}
+html body .developer-edit-v2-field > span {display:flex;align-items:center;gap:10px;white-space:nowrap}
+html body .developer-edit-v2-field > span svg {color:#344c5b;flex:none}
+html body .developer-edit-v2-field > span b {color:#ed3049;font-size:15px}
+html body .developer-edit-v2-field input,html body .developer-edit-v2-field select {
+  width:100%;height:44px;padding:0 14px;border:1px solid #cbd5e1;border-radius:13px;
+  background:linear-gradient(180deg,#fff,#f9fbfd);color:#172b3a;font-size:13px;font-weight:550;
+  box-shadow:0 2px 4px #18384d18,inset 0 1px 2px #ffffff;
+}
+html body .developer-edit-v2-field input:focus,html body .developer-edit-v2-field select:focus {border-color:#0d9488;outline:2px solid #99f6e4;outline-offset:1px}
+html body .developer-edit-v2-error {font-size:12px;color:#c91c35}
+html body .developer-edit-v2-actions {display:flex;justify-content:flex-end;gap:12px;margin-top:5px;padding-top:17px;border-top:1px solid #e2e8f0}
+html body .developer-edit-v2-actions button {min-height:45px;border-radius:24px;padding:0 23px;color:#fff!important;font-size:14px;font-weight:700;text-shadow:0 1px 2px #0007;transition:filter .15s,transform .15s}
+html body .developer-edit-v2-actions button:hover:not(:disabled) {filter:brightness(1.07);transform:translateY(-1px)}
+html body .developer-edit-v2-actions button:disabled {opacity:.65;cursor:wait}
+html body .developer-edit-v2-cancel {border:1px solid #e72b43;background:linear-gradient(180deg,#ff9ca9 0%,#ff3553 35%,#d9092d 100%);box-shadow:inset 0 2px 2px #ffffffa8,inset 0 -3px 4px #970b25aa,0 4px 8px #aa183044}
+html body .developer-edit-v2-save {border:1px solid #008783;background:linear-gradient(180deg,#73ece8 0%,#09b7b2 32%,#007b79 100%);box-shadow:inset 0 2px 2px #ffffffa8,inset 0 -3px 4px #005d5baa,0 4px 8px #006e6c44}
+@media(max-width:560px) {
+ html body .developer-edit-v2-form {padding:16px;gap:12px}
+ html body .developer-edit-v2-field {grid-template-columns:1fr;gap:6px}
+ html body .developer-edit-v2-header h2 {font-size:17px}
+}
