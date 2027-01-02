@@ -99,7 +99,7 @@ function DateRangeFilter({from,to,onChange}:{from:string;to:string;onChange:(fro
 function Dialog({ title, description, children, onClose, customHeader }: { title: string; description?: string; children: ReactNode; onClose: () => void; customHeader?: ReactNode }) {
   return (
     <div className="cd-credit-modal-overlay fixed inset-0 z-[80] flex items-end p-3 sm:items-center sm:justify-center" onMouseDown={onClose}>
-      <section className={`cd-pro-dialog cd-credit-modal ${customHeader ? "cd-credit-review-modal" : ""} w-full max-h-[90dvh] overflow-y-auto rounded-2xl border border-slate-200 bg-white p-3 shadow-2xl sm:max-w-lg sm:p-4" onMouseDown={(event) => event.stopPropagation()}>
+      <section className={`cd-pro-dialog cd-credit-modal ${customHeader ? "cd-credit-review-modal" : ""} w-full max-h-[90dvh] overflow-y-auto rounded-2xl border border-slate-200 bg-white p-3 shadow-2xl sm:max-w-lg sm:p-4`} onMouseDown={(event) => event.stopPropagation()}>
         <div className="cd-credit-dialog-heading mb-3 flex items-start justify-between gap-3">
           <div>
             {customHeader ?? <h2 className="text-base font-bold text-slate-950">{title}</h2>}
